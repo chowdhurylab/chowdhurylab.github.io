@@ -76,7 +76,6 @@ main{flex:1;width:100%;max-width:492px;margin:0 auto;padding:14px max(16px,env(s
 .ico{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px}
 .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .txt{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
-.lrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
 .lbl{font-size:20px;font-weight:800;line-height:1.2}
 .sub{margin-top:1px;font-size:14px;font-weight:600;line-height:1.25}
 .chev{position:relative;flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
@@ -86,11 +85,7 @@ main{flex:1;width:100%;max-width:492px;margin:0 auto;padding:14px max(16px,env(s
 .gold .ico{background:rgba(200,16,46,.12)}
 .red{--edge:#7a0a1c;background:var(--cardinal);color:var(--gold)}
 .red .ico{background:rgba(241,190,72,.17)}
-.soon{display:inline-block;padding:2px 7px;border-radius:999px;background:var(--cardinal-deep);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;line-height:1.35;text-transform:uppercase;transform:rotate(4deg);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.wiggle .ico{animation:wig .6s ease}
-.wiggle .soon{animation:boing .5s ease}
-@keyframes wig{20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
-@keyframes boing{40%{transform:rotate(-4deg) scale(1.25)}}
+.red .sub{color:var(--gold-light)}
 
 
 /* ---------- Mix card ---------- */
@@ -235,28 +230,20 @@ footer a:focus-visible{outline:3px solid var(--ink);outline-offset:-2px;border-r
     <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
    </a>
   </li>
-  <li style="--i:1">
-   <!-- INFO SESSION has no link yet, so it is a <button> that shows a toast.
-     When the URL arrives, replace the whole <button>...</button> with this <a> (put the URL in href; no JS change):
-
-   <a class="btn gold" href="PASTE-INFO-SESSION-URL-HERE">
-    <span class="fx"></span>
-    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg></span>
-    <span class="txt"><span class="lbl">Info Session</span></span>
-    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-   </a>
-   -->
-   <button class="btn gold" type="button" data-soon="info">
-    <span class="fx"></span>
-    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg></span>
-    <span class="txt"><span class="lrow"><span class="lbl">Info Session</span><span class="soon">Soon</span></span></span>
-   </button>
-  </li>
  </ul>
 
  <h2 class="kick">Graduate and research</h2>
  <!-- Cardinal buttons, gold text -->
  <ul class="links">
+  <li style="--i:1">
+   <!-- Graduate info session: Wed, Nov 18, 2026, 8 PM Central (Microsoft Teams). Update or remove after the session. -->
+   <a class="btn red" href="https://teams.microsoft.com/meet/2584270408096975?p=jCfq6yeQFQLljhydeP">
+    <span class="fx"></span>
+    <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg></span>
+    <span class="txt"><span class="lbl">Graduate Info Session</span><span class="sub">Wed, Nov 18 · 8 PM Central · Teams</span></span>
+    <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+   </a>
+  </li>
   <li style="--i:2">
    <a class="btn red" href="https://www.cbe.iastate.edu/graduate-programs/how-to-apply/">
     <span class="fx"></span>
@@ -400,20 +387,6 @@ footer a:focus-visible{outline:3px solid var(--ink);outline-offset:-2px;border-r
   }, 3260);
  }
 
- /* Friendly toast for buttons that are not live yet */
- var lines = {
-  info: ['The info session link will be posted soon.']
- };
- var count = { info: 0 };
- var soon = d.querySelectorAll('[data-soon]');
- for (var j = 0; j < soon.length; j++) {
-  soon[j].addEventListener('click', function () {
-   var k = this.getAttribute('data-soon'), list = lines[k];
-   say(list[count[k]++ % list.length], this.getBoundingClientRect().top < 130);
-   if (rm.matches) return;
-   restart(this, 'wiggle');
-  });
- }
 
  /* Mix card: pick one or more from each list, then Mix. Mix fills any skipped list at random.
     After the first mix, changing a pick mixes again. */
