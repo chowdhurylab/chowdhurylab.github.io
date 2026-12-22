@@ -22,13 +22,18 @@
   assets/data/publications-sources.json.
 */
 import { readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+// The same lab-member directory the website uses (members.json + name variants).
+const LabPeople = createRequire(import.meta.url)('../assets/js/lab-people.js');
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILES = {
   publications: path.join(ROOT, 'assets/data/publications.json'),
+  members: path.join(ROOT, 'assets/data/members.json'),
   authors: path.join(ROOT, 'assets/data/authors.json'),
   config: path.join(ROOT, 'assets/data/publications-sources.json'),
 };
@@ -104,17 +109,6 @@ export function titleSimilarity(a, b) {
   return shared / (left.size + right.size - shared);
 }
 
-function normalizeName(name) {
-  return String(name || '')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/,?\s*ph\.?d\.?$/, '')
-    .replace(/[^a-z\s-]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 function initialsOf(token) {
   if (/^[A-Z]{2,3}$/.test(token)) return token.split('').map((letter) => `${letter}.`).join(' ');
   return token
@@ -141,28 +135,13 @@ export function formatAuthors(fullAuthors) {
   return `${names[0]} et al.`;
 }
 
-/** Names (as printed on the paper) that belong to lab members in authors.json. */
-export function findLabMembers(fullAuthors, registry) {
-  const exact = new Set();
-  const firstLast = new Set();
-  (registry || []).forEach((author) => {
-    [author.displayName, author.memberName, ...(author.fullNameVariants || [])].forEach((name) => {
-      const normalized = normalizeName(name);
-      if (!normalized) return;
-      exact.add(normalized);
-      const parts = normalized.split(' ');
-      if (parts.length >= 2 && parts[0].length > 1 && parts[parts.length - 1].length > 1) {
-        firstLast.add(`${parts[0]} ${parts[parts.length - 1]}`);
-      }
-    });
-  });
+export function buildDirectory(membersData, authorRegistry) {
+  return LabPeople.build(membersData, authorRegistry);
+}
 
-  return (fullAuthors || []).filter((name) => {
-    const normalized = normalizeName(name);
-    if (exact.has(normalized)) return true;
-    const parts = normalized.split(' ');
-    return parts.length >= 2 && parts[0].length > 1 && firstLast.has(`${parts[0]} ${parts[parts.length - 1]}`);
-  });
+/** Names (as printed on the paper) that belong to current or former lab members. */
+export function findLabMembers(fullAuthors, directory) {
+  return (fullAuthors || []).filter((name) => directory.match(name));
 }
 
 // ---------- Converting OpenAlex works ----------
@@ -181,7 +160,7 @@ function publicationLink(doi) {
 }
 
 /** Returns { entry } for a usable work, or { skip } with a reason. */
-export function workToEntry(work, { registry, config }) {
+export function workToEntry(work, { directory, config }) {
   const title = cleanText(work.title || work.display_name);
   const doi = normalizeDoi(work.doi);
   const type = work.type || '';
@@ -206,7 +185,7 @@ export function workToEntry(work, { registry, config }) {
       link: publicationLink(doi),
       articleType: type === 'review' ? 'Review Article' : 'Article',
       fullAuthors,
-      labMemberAuthors: findLabMembers(fullAuthors, registry),
+      labMemberAuthors: findLabMembers(fullAuthors, directory),
       doi,
     },
   };
@@ -227,7 +206,7 @@ function preferred(a, b) {
  * Decide which works are new. Pure: no network or file access.
  * Returns { additions: [entry], skipped: [{ title, doi, reason }] }.
  */
-export function planSync({ works, existing, registry, config }) {
+export function planSync({ works, existing, directory, config }) {
   const fromYear = Number(config.fromYear) || 0;
   const ignored = new Set((config.ignore || []).map((item) => normalizeDoi(item.doi)).filter(Boolean));
   const existingDois = new Set();
@@ -250,7 +229,7 @@ export function planSync({ works, existing, registry, config }) {
     if (doi && ignored.has(doi)) return note('on the ignore list');
     if (doi && existingDois.has(doi)) return;
 
-    const { entry, skip } = workToEntry(work, { registry, config });
+    const { entry, skip } = workToEntry(work, { directory, config });
     if (skip) return note(skip);
 
     const sameAsExisting = (existing || []).find((pub) => titleSimilarity(pub.title, title) >= SAME_WORK_SIMILARITY);
@@ -402,12 +381,13 @@ async function main(argv) {
   const write = argv.includes('--write');
   const check = argv.includes('--check');
 
-  const [publicationsData, authorsData, config] = await Promise.all(
-    [FILES.publications, FILES.authors, FILES.config].map(async (file) => JSON.parse(await readFile(file, 'utf8'))),
+  const [publicationsData, membersData, authorsData, config] = await Promise.all(
+    [FILES.publications, FILES.members, FILES.authors, FILES.config].map(async (file) => JSON.parse(await readFile(file, 'utf8'))),
   );
   const existing = publicationsData.publications || [];
+  const directory = buildDirectory(membersData, authorsData.authors || []);
   const { works, notInOpenAlex } = await collectWorks(config);
-  const { additions, skipped } = planSync({ works, existing, registry: authorsData.authors || [], config });
+  const { additions, skipped } = planSync({ works, existing, directory, config });
 
   if (write && additions.length) {
     publicationsData.publications = mergePublications(existing, additions);

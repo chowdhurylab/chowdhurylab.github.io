@@ -12,8 +12,12 @@ on:
   pull_request:
     paths:
       - scripts/sync-publications.mjs
+      - assets/js/lab-people.js
       - tests/publications-sync.test.mjs
+      - tests/lab-people.test.mjs
       - assets/data/publications.json
+      - assets/data/members.json
+      - assets/data/authors.json
       - assets/data/publications-sources.json
       - .github/workflows/publications-check.yml
 
@@ -32,7 +36,7 @@ jobs:
           fetch-depth: 1
 
       - name: Test the sync rules
-        run: node --test tests/publications-sync.test.mjs
+        run: node --test tests/publications-sync.test.mjs tests/lab-people.test.mjs
 
       - name: Look for new publications
         if: github.event_name != 'pull_request'

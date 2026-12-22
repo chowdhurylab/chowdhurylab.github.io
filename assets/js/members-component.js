@@ -6,7 +6,7 @@
     { key: 'remoteInterns', containerId: 'remoteinterns-container' }
   ];
 
-  var authorRegistry = [];
+  var directory = null;
 
   function escapeHtml(text) {
     return String(text || '')
@@ -17,27 +17,12 @@
       .replace(/'/g, '&#39;');
   }
 
-  function normalizeMemberName(text) {
-    return String(text || '')
-      .toLowerCase()
-      .replace(/,?\s*ph\.?d\.?/g, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  function lookupAuthorId(memberName) {
-    var normalized = normalizeMemberName(memberName);
-    var match = authorRegistry.find(function (author) {
-      return author.memberName && normalizeMemberName(author.memberName) === normalized;
-    });
-    return match ? match.id : '';
-  }
-
+  // Every current member gets a Research Stats link; alumni do not.
   function renderResearchStatsLink(memberName) {
-    if (memberName === 'Ratul Chowdhury, PhD') return '';
-    var authorId = lookupAuthorId(memberName);
-    if (!authorId) return '';
-    return '<p class="members-stats-link-wrap"><a class="members-stats-link" href="author.html?author=' + encodeURIComponent(authorId) + '&from=members">Research Stats</a></p>';
+    if (!directory) return '';
+    var person = directory.find(window.LabPeople.slugify(memberName));
+    if (!person || !person.isActive || person.isPI) return '';
+    return '<p class="members-stats-link-wrap"><a class="members-stats-link" href="' + escapeHtml(directory.statsUrl(person, 'members')) + '">Research Stats</a></p>';
   }
 
   function renderProfileLinks(links) {
@@ -182,7 +167,7 @@
       ]);
 
       var data = results[0];
-      authorRegistry = results[1].authors || [];
+      directory = window.LabPeople.build(data, results[1].authors || []);
 
       renderPI(data.pi || []);
       sectionConfig.forEach(function (section) {

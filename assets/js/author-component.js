@@ -10,110 +10,25 @@
       .replace(/'/g, '&#39;');
   }
 
-  function slugify(text) {
-    return String(text || '')
-      .toLowerCase()
-      .replace(/,?\s*ph\.?d\.?/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '');
-  }
-
   function getQueryParam(name) {
     var params = new URLSearchParams(window.location.search);
     return params.get(name) || '';
   }
 
-  function normalizeCitationName(text) {
-    return String(text || '')
-      .replace(/\s+et al\.?$/i, '')
-      .trim();
-  }
-
-  function buildMemberLookup(members) {
-    var map = {};
-    members.forEach(function (member) {
-      map[member.fullName] = member;
-      map[slugify(member.fullName)] = member;
-      (member.aliases || []).forEach(function (alias) {
-        map[alias] = member;
-      });
-    });
-    return map;
-  }
-
-  function buildAuthorRegistryLookup(authorRegistry) {
-    var map = {};
-    (authorRegistry || []).forEach(function (author) {
-      map[author.id] = author;
-      (author.publicationNames || []).forEach(function (name) {
-        map['pub:' + normalizeCitationName(name)] = author;
-      });
-      (author.fullNameVariants || []).forEach(function (name) {
-        map['full:' + normalizeCitationName(name)] = author;
-      });
-    });
-    return map;
-  }
-
-  function flattenMembers(membersData) {
-    var buckets = ['pi', 'postdocs', 'graduates', 'undergraduates', 'remoteInterns'];
-    var flat = [];
-
-    function buildMemberAliases(member) {
-      var aliases = [];
-      var fullName = String(member.name || '').replace(/,?\s*PhD/gi, '').trim();
-      var parts = fullName.split(/\s+/).filter(Boolean);
-
-      aliases.push(slugify(fullName));
-
-      if (parts.length >= 2) {
-        var surname = parts[parts.length - 1];
-        var given = parts[0];
-        aliases.push(slugify(surname + ' ' + given.charAt(0)));
-        aliases.push(slugify(surname + ', ' + given.charAt(0) + '.'));
-      }
-
-      return aliases.filter(Boolean).filter(function (value, index, array) {
-        return array.indexOf(value) === index;
-      });
-    }
-
-    buckets.forEach(function (bucket) {
-      (membersData[bucket] || []).forEach(function (member) {
-        flat.push({
-          fullName: member.name,
-          name: member.name,
-          slug: slugify(member.name),
-          aliases: buildMemberAliases(member),
-          image: member.image,
-          email: member.email,
-          role: member.role || (bucket === 'pi' ? 'Principal Investigator' : ''),
-          affiliation: member.affiliation || (member.positionLines ? member.positionLines.join(' · ') : ''),
-          bio: member.research ? 'Research focus: ' + member.research + (member.loves ? '. Loves: ' + member.loves + '.' : '.') : (member.positionLines ? member.positionLines.join('. ') + '.' : ''),
-          research: member.research || '',
-          loves: member.loves || '',
-          links: member.links || {},
-          positionLines: member.positionLines || []
-        });
-      });
-    });
-
-    return flat;
-  }
-
-  function buildFallbackAuthorProfile(authorEntry) {
+  function profileFor(person) {
+    var member = person.member || {};
     return {
-      fullName: authorEntry.displayName || authorEntry.id,
-      name: authorEntry.displayName || authorEntry.id,
-      slug: authorEntry.id,
-      image: 'images/rz.png',
-      email: '',
-      role: 'Author profile',
-      affiliation: '',
-      bio: 'This profile was generated from the author registry because no matching member profile was found on the Members page.',
-      research: '',
-      loves: '',
-      links: {}
+      fullName: person.name,
+      name: person.name,
+      slug: person.id,
+      image: member.image,
+      email: member.email,
+      role: member.role || (person.isPI ? 'Principal Investigator' : ''),
+      affiliation: member.affiliation || (member.positionLines ? member.positionLines.join(' · ') : ''),
+      bio: member.research ? 'Research focus: ' + member.research + (member.loves ? '. Loves: ' + member.loves + '.' : '.') : (member.positionLines ? member.positionLines.join('. ') + '.' : ''),
+      research: member.research || '',
+      loves: member.loves || '',
+      links: member.links || {}
     };
   }
 
@@ -220,7 +135,8 @@
 
     return '<div class="author-paper-group">' + list.map(function (pub) {
       var authorLine = (pub.fullAuthors && pub.fullAuthors.length) ? pub.fullAuthors.join(', ') : pub.authors;
-      var labLine = (pub.labMemberAuthors && pub.labMemberAuthors.length) ? '<div class="author-paper-meta">Lab members: ' + escapeHtml(pub.labMemberAuthors.join(', ')) + '</div>' : '';
+      var labNames = (pub._labPeople || []).map(function (person) { return person.name; });
+      var labLine = labNames.length ? '<div class="author-paper-meta">Lab members: ' + escapeHtml(labNames.join(', ')) + '</div>' : '';
       return '' +
         '<article class="author-paper-card">' +
         '  <div class="author-paper-meta">' + escapeHtml(pub.year) + ' · ' + escapeHtml(pub.journal) + '</div>' +
@@ -232,13 +148,33 @@
     }).join('') + '</div>';
   }
 
-  function renderAuthorPage(author, papers, expertise, mount) {
+  function backLink() {
     var from = getQueryParam('from');
     var backHref = from === 'members' ? 'members.html' : 'publications.html';
     var backLabel = from === 'members' ? 'Back to Members' : 'Back to Publications';
+    return '<a class="author-back-link" href="' + backHref + '"><span class="icon solid fa-arrow-left"></span><span>' + backLabel + '</span></a>';
+  }
+
+  // Alumni (and anyone who is not a lab member) have no active stats page.
+  function renderInactivePage(person, mount) {
+    var title = person ? person.name : 'Research Stats unavailable';
+    var message = person
+      ? person.name + ' is a Chowdhury Lab alum. Research Stats pages are only active for current lab members; their papers are still listed on the Publications page.'
+      : 'This Research Stats page is not available. Research Stats pages are only active for current lab members.';
+    var now = person && person.member && person.member.now ? '<p class="author-affiliation">Now: ' + escapeHtml(person.member.now) + '</p>' : '';
 
     mount.innerHTML = '' +
-      '<a class="author-back-link" href="' + backHref + '"><span class="icon solid fa-arrow-left"></span><span>' + backLabel + '</span></a>' +
+      backLink() +
+      '<section class="author-panel author-inactive">' +
+      '  <h1 class="author-name">' + escapeHtml(title) + '</h1>' +
+      (person ? '<p class="author-role">Lab alum</p>' + now : '') +
+      '  <p class="author-note">' + escapeHtml(message) + '</p>' +
+      '</section>';
+  }
+
+  function renderAuthorPage(author, papers, expertise, mount) {
+    mount.innerHTML = '' +
+      backLink() +
       '<div class="author-hero">' +
       '  <img class="author-hero-image" src="' + escapeHtml(author.image || 'images/rz.png') + '" alt="' + escapeHtml(author.fullName || author.name) + '">' +
       '  <div class="author-hero-copy">' +
@@ -249,7 +185,7 @@
       '    <div class="author-links">' + renderLinks(author) + '</div>' +
       '  </div>' +
       '</div>' +
-      '<p class="author-note">These stats use full author metadata behind the scenes, while the Publications page keeps its abbreviated citation style.</p>' +
+      '<p class="author-note">Papers are matched to lab members automatically from each paper\'s author list.</p>' +
       '<div class="author-charts-grid">' +
       '  <section class="author-panel">' +
       '    <h2 class="author-panel-title">Publication role summary</h2>' +
@@ -272,38 +208,15 @@
       '</div>';
   }
 
-  function computeAuthorPapers(authorEntry, publications) {
+  function computeAuthorPapers(person, publications, directory) {
     var firstAuthor = [];
     var coAuthor = [];
-    var citationNames = (authorEntry.publicationNames || []).map(normalizeCitationName);
-    var fullNames = (authorEntry.fullNameVariants || []).map(normalizeCitationName);
-    var memberName = normalizeCitationName(authorEntry.memberName || '');
 
     publications.forEach(function (pub) {
-      var citation = normalizeCitationName(pub.authors || '');
-      var fullAuthors = (pub.fullAuthors || []).map(normalizeCitationName);
-      var labMembers = (pub.labMemberAuthors || []).map(normalizeCitationName);
-
-      var isFirstAuthor = (citationNames.length && citationNames.some(function (name) {
-        return citation.indexOf(name) === 0;
-      })) || (fullNames.length && fullAuthors.length && fullNames.indexOf(fullAuthors[0]) !== -1);
-
-      if (isFirstAuthor) {
-        firstAuthor.push(pub);
-        return;
-      }
-
-      var appearsAsFullAuthor = fullNames.some(function (name) {
-        return fullAuthors.indexOf(name) !== -1;
-      });
-      var appearsAsLabMember = memberName && labMembers.indexOf(memberName) !== -1;
-      var appearsInCitation = citationNames.some(function (name) {
-        return citation.indexOf(name) !== -1;
-      });
-
-      if (appearsAsFullAuthor || appearsAsLabMember || appearsInCitation) {
-        coAuthor.push(pub);
-      }
+      if ((pub._labPeople || []).indexOf(person) === -1) return;
+      var leadAuthor = (pub.fullAuthors || [])[0];
+      if (leadAuthor && directory.match(leadAuthor) === person) firstAuthor.push(pub);
+      else coAuthor.push(pub);
     });
 
     return { firstAuthor: firstAuthor, coAuthor: coAuthor };
@@ -327,34 +240,21 @@
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
-      var members = flattenMembers(results[0]);
+      var directory = window.LabPeople.build(results[0], results[3].authors || []);
+      var person = directory.find(authorId);
+      if (!person || !person.isActive) {
+        renderInactivePage(person, mount);
+        return;
+      }
+
       var publications = results[1].publications || [];
-      var expertiseData = results[2] || {};
-      var authorRegistry = results[3].authors || [];
+      publications.forEach(function (pub) {
+        pub._labPeople = directory.labAuthors(pub);
+      });
 
-      var memberLookup = buildMemberLookup(members);
-      var authorLookup = buildAuthorRegistryLookup(authorRegistry);
-      var authorEntry = authorLookup[authorId] || authorLookup['pub:' + normalizeCitationName(authorId)] || authorLookup['full:' + normalizeCitationName(authorId)] || {
-        id: authorId,
-        displayName: authorId.replace(/-/g, ' '),
-        publicationNames: [authorId],
-        memberName: ''
-      };
-
-      var author = (authorEntry.memberName && memberLookup[authorEntry.memberName]) || memberLookup[authorId] || buildFallbackAuthorProfile(authorEntry);
-      author.slug = authorEntry.id || author.slug;
-      author.fullName = author.fullName || authorEntry.displayName;
-      author.name = author.name || authorEntry.displayName;
-
-      if ((!authorEntry.fullNameVariants || !authorEntry.fullNameVariants.length) && author.fullName) {
-        authorEntry.fullNameVariants = [author.fullName.replace(/,?\s*PhD/gi, '').trim()];
-      }
-      if (!authorEntry.memberName && author.fullName) {
-        authorEntry.memberName = author.fullName;
-      }
-
-      var papers = computeAuthorPapers(authorEntry, publications);
-      var expertise = summarizeExpertise(author, expertiseData);
+      var author = profileFor(person);
+      var papers = computeAuthorPapers(person, publications, directory);
+      var expertise = summarizeExpertise(author, results[2] || {});
 
       renderAuthorPage(author, papers, expertise, mount);
     } catch (err) {

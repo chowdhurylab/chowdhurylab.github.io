@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import {
+  buildDirectory,
   citationName,
   doiFromLink,
   findLabMembers,
@@ -11,11 +12,14 @@ import {
   titleSimilarity,
 } from "../scripts/sync-publications.mjs";
 
-const registry = [
-  { displayName: "Ratul Chowdhury, PhD", memberName: "", fullNameVariants: ["Ratul Chowdhury"] },
-  { displayName: "Hannah Gates", memberName: "Hannah Gates", fullNameVariants: ["Hannah Gates"] },
-  { displayName: "Mohammad Reza Zargar", memberName: "Mohammad Reza Zargar", fullNameVariants: ["Mohammad R Zargar"] },
-];
+const directory = buildDirectory(
+  {
+    pi: [{ name: "Ratul Chowdhury, PhD" }],
+    graduates: [{ name: "Hannah Gates" }, { name: "Mohammad Reza Zargar" }],
+    alumni: [{ name: "Bibek Acharya" }],
+  },
+  [{ id: "mohammad-reza-zargar", displayName: "Mohammad Reza Zargar", memberName: "Mohammad Reza Zargar", fullNameVariants: ["Mohammad R Zargar"] }],
+);
 
 const config = {
   fromYear: 2026,
@@ -68,10 +72,10 @@ test("titles that differ only in wording details count as the same paper", () =>
   assert.ok(titleSimilarity("Seq2Bind webserver for binding site prediction", "pH Effects in Lanmodulin Enable Adjacent REE Separation") < 0.2);
 });
 
-test("lab members are matched by name, including middle-initial variants", () => {
+test("lab members (current and alumni) are matched by name, including middle-initial variants", () => {
   assert.deepEqual(
-    findLabMembers(["Jeremy A. Seidel", "Hannah Gates", "Mohammad R. Zargar", "Ratul Chowdhury"], registry),
-    ["Hannah Gates", "Mohammad R. Zargar", "Ratul Chowdhury"],
+    findLabMembers(["Jeremy A. Seidel", "Hannah Gates", "Mohammad R. Zargar", "Bibek Acharya", "Ratul Chowdhury"], directory),
+    ["Hannah Gates", "Mohammad R. Zargar", "Bibek Acharya", "Ratul Chowdhury"],
   );
 });
 
@@ -96,7 +100,7 @@ test("only new, eligible papers are proposed, one version each", () => {
       primary_location: { source: { display_name: "PLoS Biology", type: "journal" } } }),
   ];
 
-  const { additions, skipped } = planSync({ works, existing, registry, config });
+  const { additions, skipped } = planSync({ works, existing, directory, config });
 
   assert.deepEqual(additions.map((entry) => entry.doi), ["10.1000/published", "10.1000/review"]);
   assert.deepEqual(additions[0], {
