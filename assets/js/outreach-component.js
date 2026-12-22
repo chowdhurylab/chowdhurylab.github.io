@@ -57,7 +57,7 @@
         return (
           '<section class="training-card">' +
           '  <div class="training-card-header">' +
-          '    <span class="training-card-year">' + escapeHtml(section.year) + '</span>' +
+          (section.year ? '    <span class="training-card-year">' + escapeHtml(section.year) + '</span>' : '') +
           '    <h3 class="training-card-title">' + escapeHtml(section.program) + '</h3>' +
           '  </div>' +
           '  <div class="training-participants">' +
@@ -69,6 +69,10 @@
                 '  <div class="training-participant-copy">' +
                 '    <h4>' + escapeHtml(participant.name) + '</h4>' +
                 '    <p>' + escapeHtml(participant.role) + '</p>' +
+                (participant.year ? '    <p class="training-participant-year">' + escapeHtml(participant.year) + '</p>' : '') +
+                (participant.notes
+                  ? '    <a class="training-participant-notes" href="' + escapeHtml(participant.notes) + '" target="_blank" rel="noopener noreferrer">Notes ↗</a>'
+                  : '') +
                 '  </div>' +
                 '</article>'
               );

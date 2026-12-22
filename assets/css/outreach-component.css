@@ -169,6 +169,30 @@
   color: #4b5563;
 }
 
+.training-participant-copy .training-participant-year {
+  margin-top: 0.35rem;
+  color: #d9480f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.training-participant-notes,
+.training-participant-notes:visited {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: #d9480f !important;
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.training-participant-notes:hover,
+.training-participant-notes:focus {
+  color: #9a3412 !important;
+  text-decoration: underline;
+}
+
 .ai4ia-section-header {
   max-width: 42rem;
   margin-bottom: 1.75rem;

@@ -44,24 +44,20 @@
 
   "training": [
     {
-      "year": "Summer 2026",
-      "program": "Research Experience for Teachers",
-      "participants": [
-        {
-          "name": "Erin McBroom",
-          "role": "High School Science Teacher, Pleasantville Community School District",
-          "image": "images/erin-mcbroom.jpg"
-        }
-      ]
-    },
-    {
-      "year": "Summer 2025",
       "program": "Research Experience for Teachers",
       "participants": [
         {
           "name": "Matt Cain",
           "role": "STEM Instructor, West Branch Community Schools",
+          "year": "Summer 2025",
           "image": "images/Matt.jpg"
+        },
+        {
+          "name": "Erin McBroom",
+          "role": "High School Science Teacher, Pleasantville Community School District",
+          "year": "Summer 2026",
+          "image": "images/erin-mcbroom.jpg",
+          "notes": "https://chemurgy.vpresearch.iastate.edu/files/inline-files/Erin%20McBroom%20Reflection.pdf"
         }
       ]
     }
