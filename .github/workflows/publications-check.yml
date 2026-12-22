@@ -1,0 +1,40 @@
+name: Publications check
+
+# Every Monday, look for new lab publications on OpenAlex and ORCID.
+# When some are found this run fails, so GitHub sends an email; the run summary
+# lists them. Add them locally with `node scripts/sync-publications.mjs --write`,
+# review, and commit. This workflow never commits or opens pull requests.
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays, 8 or 9 a.m. in Ames
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/sync-publications.mjs
+      - tests/publications-sync.test.mjs
+      - assets/data/publications.json
+      - assets/data/publications-sources.json
+      - .github/workflows/publications-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  publications:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Test the sync rules
+        run: node --test tests/publications-sync.test.mjs
+
+      - name: Look for new publications
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: node scripts/sync-publications.mjs --check | tee -a "$GITHUB_STEP_SUMMARY"

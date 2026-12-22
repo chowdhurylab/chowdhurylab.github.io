@@ -2,6 +2,303 @@
   "publications": [
     {
       "year": 2026,
+      "journal": "Viruses",
+      "authors": "Jones, B. et al.",
+      "title": "Exploring the Efficacy of FDA-Approved Inhibitors on Rift Valley Fever Virus Replication in Human and Mouse Liver Cells",
+      "link": "https://doi.org/10.3390/v18121403",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Brianna Jones",
+        "Breigha Boyle",
+        "Lauren Bloodgood",
+        "Mohammad Reza Zargar",
+        "Ratul Chowdhury",
+        "Virginia A. Espina",
+        "Kylene Kehn‐Hall",
+        "Todd M. Bell"
+      ],
+      "labMemberAuthors": [
+        "Mohammad Reza Zargar",
+        "Ratul Chowdhury"
+      ],
+      "doi": "10.3390/v18121403"
+    },
+    {
+      "year": 2026,
+      "journal": "Journal of the American Chemical Society",
+      "authors": "Seidel, J. A. et al.",
+      "title": "pH Effects in Lanmodulin Enable Adjacent REE Separation",
+      "link": "https://doi.org/10.1021/jacs.6c13194",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Jeremy A. Seidel",
+        "Ziye Dong",
+        "Nicholas Brady",
+        "Norris Harward",
+        "Hannah Gates",
+        "Elliot Chang",
+        "Patrick Diep",
+        "Patricia Uychoco",
+        "Ratul Chowdhury",
+        "Dan Mcfarland Park"
+      ],
+      "labMemberAuthors": [
+        "Hannah Gates",
+        "Ratul Chowdhury"
+      ],
+      "doi": "10.1021/jacs.6c13194"
+    },
+    {
+      "year": 2026,
+      "journal": "arXiv",
+      "authors": "Dey, S. et al.",
+      "title": "FastCREST: GPU-Accelerated CREST Conformer Searches with Consistent Energies and Gradients",
+      "link": "https://arxiv.org/abs/2611.28599",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Supantha Dey",
+        "Nilusha L. Kariyawasam",
+        "Ratul Chowdhury"
+      ],
+      "labMemberAuthors": [
+        "Supantha Dey",
+        "Ratul Chowdhury"
+      ],
+      "doi": "10.48550/arxiv.2611.28599"
+    },
+    {
+      "year": 2026,
+      "journal": "bioRxiv",
+      "authors": "Salehi, R. et al.",
+      "title": "Structural characterization of Posaconazole- parechovirus A3 capsid interaction using molecular simulations and cell infection assays",
+      "link": "https://doi.org/10.64898/2026.11.11.765989",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Rahil Salehi",
+        "Debarpan Dhar",
+        "Rangaraj Selvarangan",
+        "Ratul Chowdhury"
+      ],
+      "labMemberAuthors": [
+        "Rahil Salehi",
+        "Ratul Chowdhury"
+      ],
+      "doi": "10.64898/2026.11.11.765989"
+    },
+    {
+      "year": 2026,
+      "journal": "bioRxiv",
+      "authors": "Zargar, M. R. & Chowdhury, R.",
+      "title": "FluxSprout: Single-cell metabolic modeling of vascular sprouting in zebrafish",
+      "link": "https://doi.org/10.64898/2026.10.24.761567",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Mohammad Reza Zargar",
+        "Ratul Chowdhury"
+      ],
+      "labMemberAuthors": [
+        "Mohammad Reza Zargar",
+        "Ratul Chowdhury"
+      ],
+      "doi": "10.64898/2026.10.24.761567"
+    },
+    {
+      "year": 2026,
+      "journal": "bioRxiv",
+      "authors": "Alwer, S. et al.",
+      "title": "Accessing Enzyme Kinetic Data and Prediction Methods at Scale",
+      "link": "https://doi.org/10.64898/2026.09.25.751968",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Saleh Alwer",
+        "Hugues Escoffier",
+        "Karim Taha",
+        "Veda Sheersh Boorla",
+        "Han Yu",
+        "Somtirtha Santra",
+        "Zechen Wang",
+        "Chidi Egwu",
+        "Abraham Osinuga",
+        "Supantha Dey",
+        "Vaishnavey Srinivasan Raghunath",
+        "Farid Zare",
+        "Jack McGoldrick",
+        "Jan-Niklas Weder",
+        "Eduard Johannes Kerkhoven",
+        "Xiaozhou Luo",
+        "Costas D. Maranas",
+        "Liangzhen Zheng",
+        "Ulrike Wittig",
+        "Ratul Chowdhury",
+        "Rajib Saha",
+        "Nadine Töpfer",
+        "Thomas Sauter",
+        "Ronan M. T. Fleming"
+      ],
+      "labMemberAuthors": [
+        "Supantha Dey",
+        "Vaishnavey Srinivasan Raghunath",
+        "Ratul Chowdhury"
+      ],
+      "doi": "10.64898/2026.09.25.751968"
+    },
+    {
+      "year": 2026,
+      "journal": "PNAS Nexus",
+      "authors": "Sajeevan, K. A. et al.",
+      "title": "CatRange enables robust prediction of enzyme variant kinetic regimes",
+      "link": "https://doi.org/10.1093/pnasnexus/pgag309",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Karuna Anna Sajeevan",
+        "Abraham Osinuga",
+        "B. Arunraj",
+        "Sakib Ferdous",
+        "Nabia Shahreen",
+        "Mohammed Sakib Noor",
+        "Shashank Koneru",
+        "Laura Mariana Santos-Correa",
+        "Rahil Salehi",
+        "Niaz Bahar Chowdhury",
+        "Randy Aryee",
+        "Brisa Calderon-Lopez",
+        "Supantha Dey",
+        "Ankur Mali",
+        "Rajib Saha",
+        "Ratul Chowdhury"
+      ],
+      "labMemberAuthors": [
+        "Karuna Anna Sajeevan",
+        "Sakib Ferdous",
+        "Mohammed Sakib Noor",
+        "Shashank Koneru",
+        "Rahil Salehi",
+        "Randy Aryee",
+        "Supantha Dey",
+        "Ratul Chowdhury"
+      ],
+      "doi": "10.1093/pnasnexus/pgag309"
+    },
+    {
+      "year": 2026,
+      "journal": "Bioinformatics",
+      "authors": "Chowdhury, R. et al.",
+      "title": "EscaPRRS-ORF5: a structure-aware evolutionary framework for prioritizing immune escape-prone variants in porcine reproductive and respiratory syndrome virus",
+      "link": "https://doi.org/10.1093/bioinformatics/btag529",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Ratul Chowdhury",
+        "Vaishnavey SR",
+        "Supantha Dey",
+        "Sakib Ferdous",
+        "Riza Danurdoro",
+        "Michael A. Zeller"
+      ],
+      "labMemberAuthors": [
+        "Ratul Chowdhury",
+        "Vaishnavey SR",
+        "Supantha Dey",
+        "Sakib Ferdous",
+        "Riza Danurdoro"
+      ],
+      "doi": "10.1093/bioinformatics/btag529"
+    },
+    {
+      "year": 2026,
+      "journal": "Research Square",
+      "authors": "Chowdhury, R. et al.",
+      "title": "Cyclome930: Large-scale replica-exchange dynamics of 930 cyclic peptide reveal thermal stability and critical metal-binding likelihood",
+      "link": "https://doi.org/10.21203/rs.3.rs-10013030/v1",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Ratul Chowdhury",
+        "Karuna Anna Sajeevan",
+        "Hannah Gates",
+        "Vaishnavey SR",
+        "Curwen Tan",
+        "Riza Danurdoro",
+        "Julia Young"
+      ],
+      "labMemberAuthors": [
+        "Ratul Chowdhury",
+        "Karuna Anna Sajeevan",
+        "Hannah Gates",
+        "Vaishnavey SR",
+        "Curwen Tan",
+        "Riza Danurdoro",
+        "Julia Young"
+      ],
+      "doi": "10.21203/rs.3.rs-10013030/v1"
+    },
+    {
+      "year": 2026,
+      "journal": "bioRxiv",
+      "authors": "Zargar, M. R. et al.",
+      "title": "Thermodynamic Quality Control Reshapes Spatially Resolved Metabolic Flux Predictions in Prostate Cancer",
+      "link": "https://doi.org/10.64898/2026.06.25.734531",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Mohammad Reza Zargar",
+        "Sunayana Malla",
+        "Rajib Saha",
+        "Ratul Chowdhury"
+      ],
+      "labMemberAuthors": [
+        "Mohammad Reza Zargar",
+        "Ratul Chowdhury"
+      ],
+      "doi": "10.64898/2026.06.25.734531"
+    },
+    {
+      "year": 2026,
+      "journal": "ACS Applied Materials & Interfaces",
+      "authors": "White, B. M. et al.",
+      "title": "Dual-Targeting iRGD-Functionalized Pentablock Copolymer Nanosystem for miR-345-5p and Gemcitabine Delivery to Pancreatic Tumors",
+      "link": "https://doi.org/10.1021/acsami.5c25021",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Brianna M. White",
+        "Nagabhishek Sirpu Natesh",
+        "Susheel Kumar Nethi",
+        "Khloe Dao",
+        "Blake M. Arciga",
+        "Chandrashekara Puthanapura Mahadevappa",
+        "Jack R. Girton",
+        "Ratul Chowdhury",
+        "Satyanarayana Rachagani",
+        "Surya K. Mallapragada"
+      ],
+      "labMemberAuthors": [
+        "Jack R. Girton",
+        "Ratul Chowdhury"
+      ],
+      "doi": "10.1021/acsami.5c25021"
+    },
+    {
+      "year": 2026,
+      "journal": "Protein Engineering, Design and Selection",
+      "authors": "Scherer, M. et al.",
+      "title": "Decoupling cellular complexity: comparative mass transport analysis of wild-type and mutant PhoE in nanoreactors",
+      "link": "https://doi.org/10.1093/protein/gzag034",
+      "articleType": "Article",
+      "fullAuthors": [
+        "Maike Scherer",
+        "Vaishnavey SR",
+        "Daniela Wegner",
+        "Michael Marburger",
+        "Robert Schober",
+        "Maximilian Schäfer",
+        "Ratul Chowdhury",
+        "Kathrin Castiglione"
+      ],
+      "labMemberAuthors": [
+        "Vaishnavey SR",
+        "Ratul Chowdhury"
+      ],
+      "doi": "10.1093/protein/gzag034"
+    },
+    {
+      "year": 2026,
       "journal": "Advanced Functional Materials",
       "authors": "Koshani, R. et al.",
       "title": "Selective Separation of the Rare Earth Elements Dysprosium and Neodymium via Tailoring Nanocellulose Chemical Structure",
@@ -1109,8 +1406,7 @@
       ],
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
-      ],
-      "doi": "10.1016/j.bpj.2017.11.2005"
+      ]
     },
     {
       "year": 2018,

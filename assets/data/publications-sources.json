@@ -1,0 +1,18 @@
+{
+  "notes": [
+    "Settings for scripts/sync-publications.mjs, which adds new papers to publications.json.",
+    "Only works published in fromYear or later are considered; earlier years are curated by hand.",
+    "To stop a paper from being suggested again, add { \"doi\": \"...\", \"reason\": \"...\" } to ignore."
+  ],
+  "orcid": "0000-0003-4522-6911",
+  "openalexAuthorIds": [],
+  "fromYear": 2026,
+  "includeTypes": ["article", "review", "preprint", "letter", "book-chapter"],
+  "journalNames": {
+    "PLoS Biology": "PLOS Biology",
+    "PLoS Computational Biology": "PLOS Computational Biology",
+    "PLoS ONE": "PLOS ONE",
+    "Protein Engineering Design and Selection": "Protein Engineering, Design and Selection"
+  },
+  "ignore": []
+}
