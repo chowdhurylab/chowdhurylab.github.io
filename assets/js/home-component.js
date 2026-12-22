@@ -50,7 +50,8 @@
       { src: 'images/us-department-of-energy.png', alt: 'U.S. Department of Energy', href: 'https://www.energy.gov/' },
       { src: 'images/national-science-foundation.png', alt: 'National Science Foundation', href: 'https://www.nsf.gov/' },
       { src: 'images/global-methane-hub.png', alt: 'Global Methane Hub', href: 'https://globalmethanehub.org/' },
-      { src: 'images/iowa-economic-development.png', alt: 'Iowa Economic Development', href: 'https://iowaeda.com/' }
+      { src: 'images/iowa-economic-development.png', alt: 'Iowa Economic Development', href: 'https://iowaeda.com/' },
+      { src: 'images/nih-logo.png', alt: 'National Institutes of Health', href: 'https://www.nih.gov/' }
     ];
     var externalLogosMarkup = externalLogos.map(function (logo) {
       return '<a class="home-external-logo-link" href="' + logo.href + '" target="_blank" rel="noopener noreferrer" aria-label="' + logo.alt + '"><img class="home-external-logo" src="' + logo.src + '" alt="' + logo.alt + '" loading="lazy" /></a>';
