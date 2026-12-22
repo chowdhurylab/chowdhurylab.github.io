@@ -83,23 +83,62 @@
     container.innerHTML = sections || '<p class="outreach-empty">No training entries available yet.</p>';
   }
 
-  function findImmuneInvadersProject(trainingList) {
-    return (trainingList || []).find(function (section) {
-      return section.description;
-    });
+  function externalLink(url, text, className) {
+    return (
+      '<a class="' + className + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(text) + ' ↗</a>'
+    );
   }
 
-  function renderImmuneInvadersSection(project, team, container) {
+  function renderAi4iaAward(award) {
+    if (!award) return '';
+
+    return (
+      '<aside class="ai4ia-award">' +
+      '  <img class="ai4ia-award-seal" src="' + escapeHtml(award.image) + '" alt="' + escapeHtml(award.imageAlt || award.label) + '">' +
+      '  <div class="ai4ia-award-copy">' +
+      '    <span class="ai4ia-eyebrow">Awarded</span>' +
+      '    <h3 class="ai4ia-award-title">' + escapeHtml(award.label) + '</h3>' +
+      '    <p>' + escapeHtml(award.description) + '</p>' +
+      (award.link ? externalLink(award.link, award.linkText || 'Read more', 'ai4ia-link') : '') +
+      '  </div>' +
+      '</aside>'
+    );
+  }
+
+  function renderAi4iaEvents(events) {
+    if (!events || !events.length) return '';
+
+    return events
+      .map(function (event) {
+        return (
+          '<article class="ai4ia-event">' +
+          (event.image
+            ? '  <img class="ai4ia-event-image" src="' + escapeHtml(event.image) + '" alt="' + escapeHtml(event.imageAlt || event.title) + '" loading="lazy">'
+            : '') +
+          '  <div class="ai4ia-event-copy">' +
+          '    <span class="ai4ia-eyebrow">' + escapeHtml(event.date) + '</span>' +
+          '    <h3 class="ai4ia-event-title">' + escapeHtml(event.title) + '</h3>' +
+          '    <p>' + escapeHtml(event.description) + '</p>' +
+          (event.link ? externalLink(event.link, event.linkText || 'View session', 'ai4ia-link') : '') +
+          '  </div>' +
+          '</article>'
+        );
+      })
+      .join("");
+  }
+
+  function renderAi4iaSection(program, container) {
     if (!container) return;
 
-    if (!project && (!team || !team.length)) {
-      container.innerHTML = '<p class="outreach-empty">No Immune Invaders details available yet.</p>';
+    if (!program) {
+      container.innerHTML = '<p class="outreach-empty">No AI4IA details available yet.</p>';
       return;
     }
 
-    var descriptionMarkup = project && project.description && project.description.length
-      ? '<ul class="immune-hero-list">' +
-        project.description
+    var highlights = program.highlights && program.highlights.length
+      ? '<ul class="ai4ia-list">' +
+        program.highlights
           .map(function (line) {
             return '<li>' + escapeHtml(line) + '</li>';
           })
@@ -107,47 +146,22 @@
         '</ul>'
       : '';
 
-    var teamMarkup = team && team.length
-      ? '<div class="immune-team-grid">' +
-        team
-          .map(function (member) {
-            return (
-              '<article class="immune-team-card">' +
-              '  <img class="immune-team-image" src="' + escapeHtml(member.image) + '" alt="' + escapeHtml(member.name) + '">' +
-              '  <div class="immune-team-copy">' +
-              '    <h3 class="immune-team-name">' + escapeHtml(member.name) + '</h3>' +
-              '    <p class="immune-team-meta">' + escapeHtml(member.field) + ', ' + escapeHtml(member.years) + '</p>' +
-              '    <p class="immune-team-role">' + escapeHtml(member.contribution) + '</p>' +
-              '  </div>' +
-              '</article>'
-            );
-          })
-          .join("") +
-        '</div>'
-      : '';
-
     container.innerHTML =
-      '<section class="immune-section">' +
-      '  <div class="immune-section-header">' +
-      '    <span class="outreach-section-kicker immune-kicker">Immune Invaders</span>' +
-      '    <h2 class="immune-section-title">Edu-game development</h2>' +
-      '    <p class="immune-section-subtitle">A single outreach project, from concept to implementation.</p>' +
+      '<section class="ai4ia-section">' +
+      '  <div class="ai4ia-section-header">' +
+      '    <span class="outreach-section-kicker ai4ia-kicker">' + escapeHtml(program.name) + '</span>' +
+      '    <h2 class="ai4ia-section-title">' + escapeHtml(program.title) + '</h2>' +
       '  </div>' +
-      '  <div class="immune-section-shell">' +
-      '    <div class="immune-hero">' +
-      '      <div class="immune-hero-copy">' +
-      '        <span class="immune-eyebrow">Project overview</span>' +
-      '        <h3 class="immune-hero-title">' + escapeHtml((project && project.year) || 'Immune Invaders Edu-Game') + '</h3>' +
-      descriptionMarkup +
+      '  <div class="ai4ia-shell">' +
+      '    <div class="ai4ia-hero">' +
+      '      <div class="ai4ia-hero-copy">' +
+      '        <span class="ai4ia-eyebrow">Program overview</span>' +
+      '        <p class="ai4ia-summary">' + escapeHtml(program.summary) + '</p>' +
+      highlights +
       '      </div>' +
+      renderAi4iaAward(program.award) +
       '    </div>' +
-      '    <div class="immune-team-block">' +
-      '      <div class="immune-team-header">' +
-      '        <span class="immune-eyebrow">Development team</span>' +
-      '        <h3 class="immune-team-title">The people behind the build</h3>' +
-      '      </div>' +
-      teamMarkup +
-      '    </div>' +
+      renderAi4iaEvents(program.events) +
       '  </div>' +
       '</section>';
   }
@@ -156,25 +170,24 @@
     var introMount = document.getElementById("outreach-intro");
     var teachingContainer = document.getElementById("teaching-container");
     var trainingContainer = document.getElementById("training-container");
-    var teamContainer = document.getElementById("immuneinvaders-team");
+    var ai4iaContainer = document.getElementById("ai4ia-section");
 
-    if (!introMount || !teachingContainer || !trainingContainer || !teamContainer) return;
+    if (!introMount || !teachingContainer || !trainingContainer || !ai4iaContainer) return;
 
     try {
       var res = await fetch("assets/data/outreach.json");
       var data = await res.json();
-      var immuneProject = findImmuneInvadersProject(data.training || []);
 
       renderIntro(introMount);
       renderTeaching(data.teaching, teachingContainer);
       renderTraining(data.training, trainingContainer);
-      renderImmuneInvadersSection(immuneProject, data.immuneInvadersTeam, teamContainer);
+      renderAi4iaSection(data.ai4ia, ai4iaContainer);
     } catch (err) {
       console.error("Outreach load error:", err);
       introMount.innerHTML = '<p class="outreach-empty">Could not load outreach overview.</p>';
       teachingContainer.innerHTML = '<p class="outreach-empty">Could not load teaching.</p>';
       trainingContainer.innerHTML = '<p class="outreach-empty">Could not load training.</p>';
-      teamContainer.innerHTML = '<p class="outreach-empty">Could not load Immune Invaders section.</p>';
+      ai4iaContainer.innerHTML = '<p class="outreach-empty">Could not load the AI4IA section.</p>';
     }
   }
 

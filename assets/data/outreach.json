@@ -1,8 +1,8 @@
 {
   "teaching": [
     {
-      "term": "Fall '25",
-      "course": "CHE 4400/5400 // Biomedical Applications in Chemical Engineering",
+      "term": "Spring '26",
+      "course": "CHE/BME 4400 // Biomedical Applications in Chemical Engineering",
       "link": "https://catalog.iastate.edu/search/?search=che+4400&search-submit=Submit"
     },
     {
@@ -44,61 +44,51 @@
 
   "training": [
     {
-      "year": "Summer 2025",
+      "year": "Summer 2025 – 2026",
       "program": "Research Experience for Teachers",
       "participants": [
         {
           "name": "Matt Cain",
           "role": "STEM Instructor, West Branch Community Schools",
           "image": "images/Matt.jpg"
+        },
+        {
+          "name": "Erin McBroom",
+          "role": "High School Science Teacher, Pleasantville Community School District",
+          "image": "images/erin-mcbroom.jpg"
         }
-      ]
-    },
-    {
-      "year": "Immune Invaders Edu-Game",
-      "description": [
-        "Interactive gameplay to defeat flu variants by taking command of the human immune system.",
-        "15 levels of gameplay on the web.",
-        "For K–12 education about biology of the body."
       ]
     }
   ],
 
-  "immuneInvadersTeam": [
-    {
-      "name": "Riza Danurdoro",
-      "field": "COM S",
-      "years": "2024 -",
-      "image": "images/riza.jpg",
-      "contribution": "All Aspect"
+  "ai4ia": {
+    "name": "AI4IA",
+    "title": "AI for Iowa Biotechnology",
+    "summary": "AI4IA brings artificial intelligence and 3D printing into Iowa high school classrooms. Students use AI tools to predict and explore protein structures, study how proteins bind metals, and turn those digital models into 3D-printed pieces they can hold.",
+    "highlights": [
+      "Guided AI-based protein visualization with freely available tools.",
+      "Interpreting molecular function, such as how proteins hold on to metals.",
+      "Hands-on work with 3D-printed protein models.",
+      "Built to be low-cost and scalable, so schools across Iowa can adopt it."
+    ],
+    "award": {
+      "label": "2026 Iowa STEM Seal of Approval",
+      "description": "AI4IA received the 2026 Seal of Approval from the Iowa Governor's STEM Advisory Council.",
+      "image": "images/ai4ia-stem-seal-of-approval-2026.png",
+      "imageAlt": "Governor's STEM Advisory Council Seal of Approval",
+      "link": "https://educate.iowa.gov/iowa-stem/stem-seal-approval/recipients",
+      "linkText": "See the 2026 recipients"
     },
-    {
-      "name": "Dylan Topic",
-      "field": "COM S",
-      "years": "2024",
-      "image": "images/Dylan.png",
-      "contribution": "Logic Flow, Buttons"
-    },
-    {
-      "name": "Davis Schmidt",
-      "field": "CBE",
-      "years": "2024",
-      "image": "images/Davis.jpg",
-      "contribution": "Design, Illustration"
-    },
-    {
-      "name": "Adam Lee",
-      "field": "COM S",
-      "years": "2024",
-      "image": "images/Adam.jpg",
-      "contribution": "Scoring, Leaderboard"
-    },
-    {
-      "name": "Tanisha Magikar",
-      "field": "COM S",
-      "years": "2024",
-      "image": "images/Tanisha.png",
-      "contribution": "Ideation, User Score & Leaderboard"
-    }
-  ]
+    "events": [
+      {
+        "date": "November 6, 2026",
+        "title": "Iowa STEM Summit 2026, Des Moines",
+        "description": "Prof. Chowdhury presented a live demo of how AI and 3D printing can help STEM education, bringing 3D-printed protein models and simulation videos for educators to explore.",
+        "image": "images/ai4ia-iowa-stem-summit-2026.jpg",
+        "imageAlt": "Prof. Chowdhury presenting AI4IA at the Iowa STEM Summit 2026",
+        "link": "https://iowastemsummit2026.sched.com/event/2WFVA/enabling-stem-learning-through-ai-and-3d-printing",
+        "linkText": "Enabling STEM learning through AI and 3D printing"
+      }
+    ]
+  }
 }

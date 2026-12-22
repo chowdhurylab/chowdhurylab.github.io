@@ -29,7 +29,7 @@
 }
 
 .outreach-section-block,
-.immune-section {
+.ai4ia-section {
   margin-top: 0;
   margin-bottom: 3.5rem;
 }
@@ -52,7 +52,7 @@
 }
 
 .training-heading .outreach-section-kicker,
-.immune-kicker {
+.ai4ia-kicker {
   color: #d9480f;
 }
 
@@ -138,6 +138,7 @@
 
 .training-participants {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
   gap: 1.2rem;
 }
 
@@ -168,22 +169,17 @@
   color: #4b5563;
 }
 
-.immune-section-header {
+.ai4ia-section-header {
   max-width: 42rem;
   margin-bottom: 1.75rem;
 }
 
-.immune-section-title {
-  margin: 0 0 0.5rem;
+.ai4ia-section-title {
+  margin: 0;
   color: #1f2937;
 }
 
-.immune-section-subtitle {
-  margin: 0;
-  color: #4b5563;
-}
-
-.immune-section-shell {
+.ai4ia-shell {
   border: 1px solid rgba(126, 126, 126, 0.14);
   border-radius: 1.35rem;
   overflow: hidden;
@@ -191,16 +187,16 @@
   box-shadow: 0 18px 40px rgba(17, 24, 39, 0.07);
 }
 
-.immune-hero {
-  padding: 2rem 2rem 1.5rem;
+.ai4ia-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+  align-items: start;
+  gap: 2rem;
+  padding: 2rem;
   border-bottom: 1px solid rgba(217, 72, 15, 0.12);
 }
 
-.immune-hero-copy {
-  max-width: 52rem;
-}
-
-.immune-eyebrow {
+.ai4ia-eyebrow {
   display: inline-block;
   margin-bottom: 0.65rem;
   color: #d9480f;
@@ -210,81 +206,85 @@
   text-transform: uppercase;
 }
 
-.immune-hero-title,
-.immune-team-title {
+.ai4ia-summary {
   margin: 0 0 1rem;
-  color: #111827;
+  color: #1f2937;
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 
-.immune-hero-list {
+.ai4ia-list {
   margin: 0;
   padding-left: 1.1rem;
   color: #374151;
 }
 
-.immune-hero-list li {
+.ai4ia-list li {
   margin-bottom: 0.6rem;
 }
 
-.immune-hero-list li:last-child {
+.ai4ia-list li:last-child {
   margin-bottom: 0;
 }
 
-.immune-team-block {
-  padding: 1.75rem 2rem 2rem;
-}
-
-.immune-team-header {
-  margin-bottom: 1.25rem;
-}
-
-.immune-team-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.85rem;
-}
-
-.immune-team-card {
-  border: 1px solid rgba(126, 126, 126, 0.14);
-  border-radius: 0.9rem;
-  overflow: hidden;
+.ai4ia-award {
+  padding: 1.25rem;
+  border: 1px solid rgba(122, 184, 63, 0.35);
+  border-radius: 1rem;
   background: #ffffff;
-  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.05);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.06);
+  text-align: center;
 }
 
-.immune-team-image {
-  width: calc(100% - 1.5rem);
-  max-width: 150px;
+.ai4ia-award-seal {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  margin: 0 auto 0.75rem;
+}
+
+.ai4ia-award-title,
+.ai4ia-event-title {
+  margin: 0 0 0.5rem;
+  color: #111827;
+  line-height: 1.3;
+}
+
+.ai4ia-award-copy p,
+.ai4ia-event-copy p {
+  margin: 0 0 0.75rem;
+  color: #4b5563;
+}
+
+.ai4ia-link,
+.ai4ia-link:visited {
+  color: #d9480f !important;
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.ai4ia-link:hover,
+.ai4ia-link:focus {
+  color: #9a3412 !important;
+  text-decoration: underline;
+}
+
+.ai4ia-event {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.ai4ia-event-image {
+  display: block;
+  width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  display: block;
-  border-radius: 50%;
-  margin: 0.85rem auto 0;
-}
-
-.immune-team-copy {
-  padding: 0.75rem 0.8rem 0.85rem;
-}
-
-.immune-team-name {
-  margin: 0 0 0.25rem;
-  color: #111827;
-  font-size: 1.2rem;
-  line-height: 1.2;
-}
-
-.immune-team-meta {
-  margin: 0 0 0.45rem;
-  color: #6b7280;
-  font-size: 0.95rem;
-  line-height: 1.35;
-}
-
-.immune-team-role {
-  margin: 0;
-  color: #374151;
-  font-size: 0.95rem;
-  line-height: 1.4;
+  border-radius: 1rem;
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
 }
 
 .outreach-loading,
@@ -292,25 +292,21 @@
   color: #7e7e7e;
 }
 
-@media screen and (max-width: 1280px) {
-  .immune-team-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 @media screen and (max-width: 980px) {
   .teaching-cards {
     grid-template-columns: 1fr;
   }
 
-  .immune-team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .immune-hero,
-  .immune-team-block {
+  .ai4ia-hero,
+  .ai4ia-event {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
     padding-left: 1.5rem;
     padding-right: 1.5rem;
+  }
+
+  .ai4ia-award {
+    max-width: 24rem;
   }
 }
 
@@ -324,12 +320,12 @@
     margin: 0 auto;
   }
 
-  .immune-team-grid {
+  .training-participants {
     grid-template-columns: 1fr;
   }
 
-  .immune-hero,
-  .immune-team-block {
+  .ai4ia-hero,
+  .ai4ia-event {
     padding-left: 1.2rem;
     padding-right: 1.2rem;
   }
