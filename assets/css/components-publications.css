@@ -131,19 +131,22 @@
 }
 
 .publication-meta {
-  font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
-  font-weight: 300;
-  color: #4b5563;
-  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #252525;
 }
 
 .publication-journal {
-  color: #374151;
+  font-size: 13px;
+  font-weight: 500;
+  color: #007fff;
 }
 
 .publication-meta-sep {
-  margin: 0 0.35rem;
-  color: #9ca3af;
+  color: #aaaaaa;
 }
 
 .publication-authors {
@@ -151,19 +154,8 @@
   font-size: 0.92em;
 }
 
-/* Lab members on a paper: current members link to their Research Stats page,
-   alumni are shown but not clickable. */
-.publication-meta:has(.publication-people) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.publication-meta:has(.publication-people) .publication-meta-sep {
-  margin: 0;
-}
-
+/* Lab members on a paper: current members link to their Research Stats page;
+   alumni are shown the same way but are not clickable and do not react to hover. */
 .publication-people {
   display: contents;
 }
@@ -172,39 +164,49 @@
 .publication-person:visited {
   display: inline-flex;
   align-items: center;
-  padding: 0.15rem 0.75rem;
-  border: 1px solid rgba(255, 131, 0, 0.45);
-  border-radius: 999px;
-  background: rgba(255, 131, 0, 0.08);
-  color: #c2410c !important;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.6;
+  padding: 4px 12px;
+  border: 1px solid #c4c4c4;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #666666 !important;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
   white-space: nowrap;
-  border-bottom: 1px solid rgba(255, 131, 0, 0.45);
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 a.publication-person:hover,
 a.publication-person:focus-visible {
-  background: #ff8300;
-  border-color: #ff8300;
+  background: #404040;
+  border-color: #404040;
   color: #ffffff !important;
+  text-decoration: none;
+}
+
+a.publication-person:focus-visible {
+  outline: 2px solid #404040;
+  outline-offset: 2px;
 }
 
 .publication-person.is-alumni {
-  border-color: #e5e7eb;
-  background: #f3f4f6;
-  color: #6b7280 !important;
-  font-weight: 500;
   cursor: default;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .publication-person {
+    transition: none;
+  }
+}
+
 .publication-title {
-  color: #7e7e7e;
-  font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
-  font-size: 1.03rem;
-  margin-bottom: 0.45rem;
+  color: #252525;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 600;
+  margin: 12px 0 0.45rem;
 }
 
 .publication-links-row {

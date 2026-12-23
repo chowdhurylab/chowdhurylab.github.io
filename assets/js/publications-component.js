@@ -94,7 +94,7 @@
     if (!shown.length) return '';
 
     return (
-      '    <span class="publication-meta-sep">—</span>' +
+      '    <span class="publication-meta-sep" aria-hidden="true">—</span>' +
       '<span class="publication-people">' +
       shown
         .map(function (person) {
