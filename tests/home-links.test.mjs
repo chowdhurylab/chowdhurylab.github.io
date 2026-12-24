@@ -18,7 +18,12 @@ test("home affiliation links and StructF CTA retain real destinations and two-li
   assert.match(html, /href="https:\/\/agrivax\.studio\/structf-tools" class="home-hero-cta"/);
   assert.match(html, /class="home-hero-cta-label">StructF\.studio<\/span><span class="home-hero-cta-subtitle">\(structure function tools\)/);
   assert.doesNotMatch(html, /<b>Nanovaccine Institute|AgriVax\.studio/);
+  assert.match(html,/aria-roledescription="carousel"/);
+  assert.equal((html.match(/class="home-external-logo-link"/g)||[]).length,5);
+  assert.match(html,/images\/iowa-economic-development\.png/);
   const css=read("assets/css/components-home.css");
+  assert.match(css,/\.home-hero-external-logos \{[^}]*flex-wrap: nowrap;[^}]*overflow-x: auto;/);
+  assert.match(css,/\.home-external-logo-link:not\(:last-child\) \{ border-right: 1px solid #d0d0d0; \}/);
   assert.match(css,/\.home-hero-affiliations \.home-affiliation-link \{[^}]*font-weight: 400;/);
   assert.match(css,/a\.home-hero-cta:hover,[\s\S]*?background: #000;[\s\S]*?color: #fff !important;/);
   assert.match(css,/a\.home-hero-cta:active \{[^}]*translateY\(4px\)/);
@@ -28,4 +33,30 @@ test("software studio landing links are updated without removing tool entries",(
   assert.match(nav,/href="https:\/\/agrivax\.studio\/structf-tools"[^>]*>StructF\.studio<\/a>/);
   assert.match(nav,/href="https:\/\/agrivax\.studio\/pixf-tools"[^>]*>PixF\.studio<\/a>/);
   for(const tool of ["OsteoClust","anionPDB","BERTose","CatLog","cyclome930","openPTM"])assert.ok(nav.includes(">"+tool+"</a>"));
+});
+
+test("Join Us portfolio percentage labels match the dark-orange bars",()=>{
+  const css=read("assets/css/components-joinus.css");
+  assert.match(css,/\.joinus-portfolio-row > strong \{[^}]*color: var\(--join-orange\);/);
+  assert.match(css,/--join-orange: #b64d00;/);
+});
+
+test("funding carousel advances, wraps, pauses and respects reduced motion",async()=>{
+  const data=JSON.parse(read("assets/data/home.json"));
+  const handlers={},buttons=["previous","next","pause"].map(action=>({getAttribute:()=>action,addEventListener:(_,cb)=>handlers[action]=cb,setAttribute(){}}));
+  let timer;
+  const viewport={scrollWidth:900,clientWidth:300,scrollLeft:0,scrollTo(opts){this.scrollLeft=opts.left;}};
+  const shell={querySelectorAll:()=>buttons,matches:()=>false,contains:()=>false};
+  const mount={innerHTML:"",querySelector:s=>s===".home-hero-external-logos"?viewport:shell};
+  const doc={getElementById:id=>id==="home-hero-content"?mount:id==="home-hero-image"?{innerHTML:""}:null,addEventListener:(_,cb)=>load=cb};
+  let load, reduced={matches:false};
+  vm.runInNewContext(read("assets/js/home-component.js"),{document:doc,window:{matchMedia:()=>reduced,setInterval:cb=>timer=cb},fetch:async()=>({json:async()=>data}),console});
+  await load();
+  timer();assert.equal(viewport.scrollLeft,225);
+  handlers.previous();assert.equal(viewport.scrollLeft,0);
+  handlers.pause();timer();assert.equal(viewport.scrollLeft,0);
+  handlers.pause();timer();assert.equal(viewport.scrollLeft,225);
+  reduced.matches=true;timer();assert.equal(viewport.scrollLeft,225);
+  handlers.next();assert.equal(viewport.scrollLeft,450);
+  viewport.scrollLeft=600;handlers.next();assert.equal(viewport.scrollLeft,0);
 });

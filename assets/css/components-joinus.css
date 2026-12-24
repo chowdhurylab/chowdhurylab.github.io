@@ -322,7 +322,7 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
-.joinus-portfolio-row > strong { text-align: right; font-weight: 600; }
+.joinus-portfolio-row > strong { text-align: right; font-weight: 600; color: var(--join-orange); }
 .joinus-portfolio-row .joinus-history-track > span { background: var(--join-orange); }
 .joinus-index { flex: 3 1 18rem; min-width: 0; }
 .joinus-index-value {

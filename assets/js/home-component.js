@@ -41,6 +41,43 @@
     return links.join(', ');
   }
 
+  function initFundingCarousel(mount) {
+    if (!mount.querySelector) return;
+    var viewport = mount.querySelector('.home-hero-external-logos');
+    var shell = mount.querySelector('.home-hero-external');
+    if (!viewport || !shell) return;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var paused = false;
+    function move(direction) {
+      var max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      if (max < 2) return;
+      var current = viewport.scrollLeft;
+      var step = Math.max(100, viewport.clientWidth * .75);
+      var target = direction > 0
+        ? (current >= max - 2 ? 0 : Math.min(max, current + step))
+        : (current <= 2 ? max : Math.max(0, current - step));
+      viewport.scrollTo({left:target,behavior:reducedMotion.matches?'instant':'smooth'});
+    }
+    shell.querySelectorAll('[data-funding-action]').forEach(function(button){
+      button.addEventListener('click',function(){
+        var action = button.getAttribute('data-funding-action');
+        if (action === 'next') move(1);
+        else if (action === 'previous') move(-1);
+        else {
+          paused = !paused;
+          button.setAttribute('aria-pressed',String(paused));
+          button.setAttribute('aria-label',paused?'Resume funding logo carousel':'Pause funding logo carousel');
+          button.textContent = paused?'▶':'Ⅱ';
+        }
+      });
+    });
+    window.setInterval(function(){
+      if (paused || reducedMotion.matches || document.hidden ||
+          shell.matches(':hover') || shell.contains(document.activeElement)) return;
+      move(1);
+    }, 4500);
+  }
+
   function renderHero(data) {
     var mount = document.getElementById('home-hero-content');
     var imageMount = document.getElementById('home-hero-image');
@@ -76,8 +113,15 @@
       '<span class="home-hero-cta-label">' + escapeHtml(cta.label || 'Learn more') + '</span>' +
       (cta.subtitle ? '<span class="home-hero-cta-subtitle">' + escapeHtml(cta.subtitle) + '</span>' : '') + '</a></li>' +
       '</ul>' +
-      '<div class="home-hero-external"><span class="home-hero-external-label">External Funding:</span><div class="home-hero-external-logos">' + externalLogosMarkup + '</div></div>';
+      '<section class="home-hero-external" aria-label="External funding logos" aria-roledescription="carousel">' +
+      '<div class="home-funding-header"><span class="home-hero-external-label">External Funding:</span>' +
+      '<div class="home-funding-controls" role="group" aria-label="Funding logo carousel controls">' +
+      '<button type="button" data-funding-action="previous" aria-label="Previous funding logos">‹</button>' +
+      '<button type="button" data-funding-action="next" aria-label="Next funding logos">›</button>' +
+      '<button type="button" data-funding-action="pause" aria-label="Pause funding logo carousel" aria-pressed="false">Ⅱ</button></div></div>' +
+      '<div class="home-hero-external-logos" tabindex="0" aria-label="Funding organizations">' + externalLogosMarkup + '</div></section>';
 
+    initFundingCarousel(mount);
     imageMount.innerHTML = '<img src="' + (image.src || '') + '" alt="' + (image.alt || '') + '" />';
   }
 
