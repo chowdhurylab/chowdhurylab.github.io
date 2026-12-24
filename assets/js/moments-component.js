@@ -56,8 +56,8 @@
       '<header><h2 id="moments-featured-title">'+esc(f.title)+'</h2><span>'+esc(f.subtitle)+'</span></header>' +
       '<div class="moments-media-grid">' +
         '<article class="moments-media-card"><div class="moments-media-preview moments-report-preview">' +
-          '<iframe loading="lazy" title="Preview of the State of the Science report, page 39" src="'+esc(f.report.url)+'&amp;view=FitH"></iframe>' +
-        '</div><div class="moments-media-copy"><div><h3>'+esc(f.report.title)+'</h3><span>Report · Page 39</span></div>' +
+          '<iframe loading="lazy" title="Preview of the State of the Science report, page 40" src="'+esc(f.report.url)+'&amp;view=FitH"></iframe>' +
+        '</div><div class="moments-media-copy"><div><h3>'+esc(f.report.title)+'</h3><span>Report · Page 40</span></div>' +
           '<a class="moments-pill" href="'+esc(f.report.url)+'" target="_blank" rel="noopener noreferrer">Read report</a></div></article>' +
         '<article class="moments-media-card"><div class="moments-media-preview moments-video-preview">' +
           '<button type="button" class="moments-video-play" data-video="'+esc(f.video.id)+'" aria-label="Play summit talk">' +
@@ -85,7 +85,7 @@
     var mount=document.getElementById('moments-collage'), filters=document.getElementById('moments-filters'), count=document.getElementById('moments-count'), featured=document.getElementById('moments-featured');
     if(!mount || !filters || !count || !featured) return;
     try {
-      var res=await fetch('assets/data/moments.json?v=gallery-20261224');
+      var res=await fetch('assets/data/moments.json?v=gallery-revised-20261224');
       if(!res.ok) throw Error('Photos unavailable');
       var data=await res.json(), active='All', lastWidth=0;
       featured.innerHTML=buildFeatured(data.featured);

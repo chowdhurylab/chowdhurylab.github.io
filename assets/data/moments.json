@@ -17,71 +17,71 @@
       "height": 656
     },
     {
-      "src": "assets/images/moments/iowa-stem-summit.jpg",
-      "caption": "Iowa STEM Summit with astronaut Clayton Anderson",
-      "category": "Outreach",
-      "width": 1200,
-      "height": 1200
-    },
-    {
       "src": "assets/images/moments/sakib-phd-defense.jpg",
-      "caption": "Sakib Ferdous’s PhD defense",
+      "caption": "Sakib Ferdous’s PhD defense, Spring 2025",
       "category": "Milestones",
       "width": 1200,
-      "height": 1180
+      "height": 1180,
+      "year": 2025
     },
     {
       "src": "assets/images/moments/aquaporin-model.jpg",
-      "caption": "Aquaporin in 3D",
-      "category": "In the lab",
+      "caption": "Aquaporin in 3D, ai4ia outreach at Gilbert High School, Summer 2025",
+      "category": "Outreach",
       "width": 933,
-      "height": 1200
+      "height": 1200,
+      "year": 2025
     },
     {
       "src": "assets/images/moments/doe-protein-design.jpg",
-      "caption": "Rare-earth protein design at the DOE exhibit",
+      "caption": "Ratul represents AMES lab at AI+Expo, June 2025. Washington DC",
       "category": "Conferences",
       "width": 1200,
-      "height": 900
+      "height": 900,
+      "year": 2025
     },
     {
       "src": "assets/images/moments/protein-model-workstation.jpg",
-      "caption": "From molecular simulations to physical models",
+      "caption": "Mahbuba compares 3D printed models with simulations",
       "category": "In the lab",
       "width": 1200,
       "height": 900
     },
     {
       "src": "assets/images/moments/team-lunch.jpg",
-      "caption": "Lab lunch together",
+      "caption": "Lab lunch with REU Halcy and RET Erin at Jade Dragon, Summer 2026",
       "category": "Lab life",
       "width": 1200,
-      "height": 671
+      "height": 671,
+      "year": 2026
     },
     {
       "src": "assets/images/moments/printed-protein.jpg",
-      "caption": "A multicolor 3D-printed protein model",
-      "category": "In the lab",
+      "caption": "Protease in 3D, ai4ia outreach at Gilbert High School, Summer 2025",
+      "category": "Outreach",
       "width": 1078,
-      "height": 1200
+      "height": 1200,
+      "year": 2025
     },
     {
       "src": "assets/images/moments/molecular-dynamics-talk.jpg",
-      "caption": "Presenting molecular dynamics of viral capsids",
+      "caption": "Ella's talk on Parechovirus at Children's Mercy Hospital, Fall 2026",
       "category": "Conferences",
       "width": 1200,
-      "height": 785
+      "height": 785,
+      "year": 2026
     },
     {
       "src": "assets/images/moments/ankeny-lab-lunch.jpg",
-      "caption": "Lab lunch in Ankeny, Iowa",
+      "caption": "Spring 2026, Lab Lunch at Spice Rasta.",
       "category": "Lab life",
       "width": 1088,
-      "height": 1088
+      "height": 1088,
+      "year": 2026
     },
     {
       "src": "assets/images/moments/catlog-talk.jpg",
-      "caption": "Presenting the CatLog agentic framework",
+      "caption": "Ratul's talk at Children's Mercy Hospital, Fall 2026",
       "category": "Conferences",
       "year": 2026,
       "width": 1200,
@@ -89,78 +89,75 @@
     },
     {
       "src": "assets/images/moments/atlanta-airport.jpg",
-      "caption": "Making the most of an Atlanta airport delay",
+      "caption": "Making the most of an Atlanta airport delay (Spring 2026)",
       "category": "Lab life",
       "width": 1058,
-      "height": 794
-    },
-    {
-      "src": "images/IMG_0684.jpg",
-      "caption": "Lab gathering at Spice Rasta",
-      "category": "Lab life",
-      "year": 2026,
-      "width": 3032,
-      "height": 1620
+      "height": 794,
+      "year": 2026
     },
     {
       "src": "images/carouselThumbnail/fall24.png",
-      "caption": "Celebrating qualification exams and welcoming new lab members",
+      "caption": "Celebrating quals and new members at The Cafe, Fall 2024",
       "category": "Milestones",
       "year": 2024,
       "width": 2220,
       "height": 1662
     },
     {
-      "src": "images/carouselThumbnail/Priyanshu_lunch.jpg",
-      "caption": "A sunny lab lunch",
+      "src": "assets/images/moments/brick-city-grill.jpg",
+      "caption": "Lab lunch at Brick City Grill celebrating Priyanshu's visit, Summer 2024",
       "category": "Lab life",
-      "width": 2018,
-      "height": 1628
+      "width": 1200,
+      "height": 775,
+      "year": 2024
     },
     {
       "src": "images/carouselThumbnail/dublin.png",
-      "caption": "Spring 2024 lab lunch at Dublin Bay",
+      "caption": "Lab Dinner at Dublin Bay, Spring 2024",
       "category": "Lab life",
       "year": 2024,
       "width": 2216,
       "height": 1638
     },
     {
-      "src": "images/carouselThumbnail/perfect1.jpeg",
-      "caption": "Celebrating Yee’s MS graduation at Perfect Games",
+      "src": "assets/images/moments/yee-ms-celebration.jpg",
+      "caption": "Celebrating Yee’s MS graduation at Perfect Games, Spring 2024",
       "category": "Milestones",
-      "width": 4000,
-      "height": 2250
+      "width": 1100,
+      "height": 696,
+      "year": 2024
     },
     {
-      "src": "images/carouselThumbnail/perfect2.jpeg",
-      "caption": "Bowling at Perfect Games",
-      "category": "Lab life",
-      "width": 4000,
-      "height": 2250
+      "src": "assets/images/moments/yee-ms-defense.jpg",
+      "caption": "Yee's MS Thesis defense, Spring 2024",
+      "category": "Milestones",
+      "year": 2024,
+      "width": 1200,
+      "height": 1128
     },
     {
-      "src": "images/carouselThumbnail/perfect3.jpeg",
-      "caption": "Relaxing together at Perfect Games",
+      "src": "assets/images/moments/noor-bowling.jpg",
+      "caption": "Noor finally breaking his streak of gutter balls, Perfect Games, Spring 2024",
       "category": "Lab life",
-      "width": 4000,
-      "height": 2250
+      "width": 1154,
+      "height": 760,
+      "year": 2024
+    },
+    {
+      "src": "assets/images/moments/oviya-perfect-games.jpg",
+      "caption": "Lab's youngest member Oviya approves, Spring 2024",
+      "category": "Lab life",
+      "width": 1040,
+      "height": 774,
+      "year": 2024
     },
     {
       "src": "images/ScholarsDay2.jpg",
-      "caption": "Using origami to explain protein folding at Scholars' Day",
+      "caption": "Ratul uses origami to explain protein folding at BME Scholars' Day, Fall 2023",
       "category": "Outreach",
       "year": 2023,
       "width": 3157,
       "height": 1775
-    },
-    {
-      "src": "images/ScholarsDay1.jpg",
-      "caption": "Introducing biomedical engineering students to protein science",
-      "category": "Outreach",
-      "year": 2023,
-      "width": 2458,
-      "height": 1383
     }
   ],
   "featured": {
@@ -168,7 +165,7 @@
     "subtitle": "UC Davis · 2025",
     "report": {
       "title": "State of the Science Report",
-      "url": "https://clear.ucdavis.edu/sites/g/files/dgvnsk7876/files/inline-files/2025-State-of-the-Science-Report-UC%20Davis-CLEAR-Center.pdf#page=39"
+      "url": "https://clear.ucdavis.edu/sites/g/files/dgvnsk7876/files/inline-files/2025-State-of-the-Science-Report-UC%20Davis-CLEAR-Center.pdf#page=40"
     },
     "video": {
       "title": "Ratul Chowdhury’s summit talk",
