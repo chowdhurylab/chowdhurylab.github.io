@@ -1,4 +1,4 @@
-/* Render the original GIF frame-for-frame, with one color-preserving digital
+/* Render the original GIF frame-for-frame, with two color-preserving digital
    transformation per rotation. No substitute molecular model or extra asset. */
 (function(root){
   'use strict';
@@ -10,7 +10,9 @@
     return ((Math.imul(x+1,73856093)^Math.imul(y+1,19349663)^Math.imul(salt+1,83492791))>>>0)%2048/2048;
   }
   function phaseAt(fraction) {
-    var p=((fraction%1)+1)%1;
+    // Two identical morph windows centered at 25% and 75% of the rotation.
+    // The intervening views retain the unmodified protein.
+    var p=(((fraction*2)%1)+1)%1;
     function ease(v){v=Math.min(1,Math.max(0,v));return v*v*(3-2*v);}
     if(p<.28 || p>=.72)return {pixels:0,binary:0};
     if(p<.38)return {pixels:ease((p-.28)/.10),binary:0};

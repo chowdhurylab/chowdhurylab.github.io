@@ -19,16 +19,22 @@ test("original GIF frames decode pixel for pixel, preserve timing, and loop",()=
   const c=protein.createCompositor(gif,{createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(img){pixels=img.data;}});
   for(let loop=0;loop<2;loop++)gif.frames.forEach((_,i)=>{c.draw(i);assert.equal(createHash("sha256").update(pixels).digest("hex"),hashes[i]);});
 });
-test("one continuous rotation enters pixels, morphs into binary, and restores the original",()=>{
-  assert.deepEqual(protein.phaseAt(0),{pixels:0,binary:0});
-  assert.deepEqual(protein.phaseAt(.20),{pixels:0,binary:0});
-  assert.ok(protein.phaseAt(.33).pixels>0&&protein.phaseAt(.33).pixels<1);
-  assert.deepEqual(protein.phaseAt(.38),{pixels:1,binary:0});
-  assert.ok(protein.phaseAt(.41).binary>0&&protein.phaseAt(.41).binary<1);
-  assert.deepEqual(protein.phaseAt(.50),{pixels:1,binary:1});
-  assert.ok(Math.abs(protein.phaseAt(.41).binary-protein.phaseAt(.59).binary)<1e-8);
-  assert.ok(Math.abs(protein.phaseAt(.33).pixels-protein.phaseAt(.67).pixels)<1e-8);
-  assert.deepEqual(protein.phaseAt(.8),{pixels:0,binary:0});
+test("two opposite views per rotation enter pixels, binary, and return to the original",()=>{
+  for(const offset of [0,.5]){
+    const phase=v=>protein.phaseAt(offset+v/2);
+    assert.deepEqual(phase(0),{pixels:0,binary:0});
+    assert.deepEqual(phase(.20),{pixels:0,binary:0});
+    assert.ok(phase(.33).pixels>0&&phase(.33).pixels<1);
+    assert.ok(Math.abs(phase(.38).pixels-1)<1e-8);
+    assert.ok(phase(.41).binary>0&&phase(.41).binary<1);
+    assert.deepEqual(phase(.50),{pixels:1,binary:1});
+    assert.ok(Math.abs(phase(.41).binary-phase(.59).binary)<1e-8);
+    assert.ok(Math.abs(phase(.33).pixels-phase(.67).pixels)<1e-8);
+    assert.deepEqual(phase(.8),{pixels:0,binary:0});
+  }
+  assert.deepEqual(protein.phaseAt(.25),{pixels:1,binary:1});
+  assert.deepEqual(protein.phaseAt(.50),{pixels:0,binary:0});
+  assert.deepEqual(protein.phaseAt(.75),{pixels:1,binary:1});
   assert.deepEqual(protein.phaseAt(1),{pixels:0,binary:0});
   assert.equal(protein.rank(8,9,2),protein.rank(8,9,2));
 });
