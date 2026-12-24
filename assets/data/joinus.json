@@ -96,7 +96,6 @@
     "email": "ratul@iastate.edu"
   },
   "researchStats": {
-    "portfolioYear": 2026,
     "classifications": [
       {
         "title": "Exploring the Efficacy of FDA-Approved Inhibitors on Rift Valley Fever Virus Replication in Human and Mouse Liver Cells",
@@ -202,6 +201,98 @@
         "mode": "experiment",
         "evidence": "In vitro rumen fermentation assays alongside modeling",
         "source": "https://www.biorxiv.org/content/10.64898/2026.02.25.708075.abstract"
+      },
+      {
+        "title": "Spatial mapping of influenza and coronavirus receptors in the respiratory and intestinal tract epithelium of beef cattle using advanced PixF image analysis",
+        "topic": "Health & therapeutics"
+      },
+      {
+        "title": "Seq2Bind webserver for binding site prediction from sequences using fine-tuned protein language models",
+        "topic": "Molecular methods & transport"
+      },
+      {
+        "title": "AstraMEV (AI-Guided Structural Assembly of Multi-Epitope Vaccines) Against Infectious Bronchitis Virus",
+        "topic": "Health & therapeutics"
+      },
+      {
+        "title": "Structurally Informed Fitness Landscapes for Surveillance of Emerging PRRSV Variants",
+        "topic": "Health & therapeutics"
+      },
+      {
+        "title": "Twin peaks: Dual-head architecture for structure-free prediction of protein-protein binding affinity and mutation effects",
+        "topic": "Molecular methods & transport"
+      },
+      {
+        "title": "Viral escape-inspired framework for structure-guided dual bait protein biosensor design",
+        "topic": "Health & therapeutics"
+      },
+      {
+        "title": "Next-generation metabolic models informed by biomolecular simulations",
+        "topic": "Metabolic systems"
+      },
+      {
+        "title": "Computationally derived structural insights into Rare Earth selectivity in lanmodulin and its variants",
+        "topic": "Metals & enzyme design"
+      },
+      {
+        "title": "Fermi calculations enable quick downselection of target genes and process optimization in photosynthetic systems",
+        "topic": "Metabolic systems"
+      },
+      {
+        "title": "Robust prediction of enzyme variant kinetics with RealKcat",
+        "topic": "Metals & enzyme design"
+      },
+      {
+        "title": "Improved functional classification of hydrolases through pairwise structural similarity of reaction cores",
+        "topic": "Metals & enzyme design"
+      },
+      {
+        "title": "Computational approaches for enteric methane mitigation research: from fermi calculations to artificial intelligence paradigms",
+        "topic": "Metabolic systems"
+      },
+      {
+        "title": "Dissecting metabolic landscape of alveolar macrophage",
+        "topic": "Metabolic systems"
+      },
+      {
+        "title": "Biomimetic Materials to Fabricate Artificial Cells",
+        "topic": "Molecular methods & transport"
+      },
+      {
+        "title": "Identification and biophysical characterization of epitope atlas of Porcine Reproductive and Respiratory Syndrome Virus",
+        "topic": "Health & therapeutics"
+      },
+      {
+        "title": "Reinforcement learning-guided control strategies for CAR T-cell activation and expansion",
+        "topic": "Health & therapeutics"
+      },
+      {
+        "title": "Inhibiting the cGAS-STING Pathway in Ulcerative Colitis with Programmable Micelles",
+        "topic": "Health & therapeutics"
+      },
+      {
+        "title": "Distributed Stochastic Contextual Bandits for Protein Drug Interaction",
+        "topic": "Health & therapeutics"
+      },
+      {
+        "title": "A multi-organ maize metabolic model connects temperature stress with energy production and reducing power generation",
+        "topic": "Metabolic systems"
+      },
+      {
+        "title": "Protein engineering of pores for separation, sensing, and sequencing",
+        "topic": "Molecular methods & transport"
+      },
+      {
+        "title": "A single amino acid change led to structural and functional differentiation of PvHd1 to control flowering in switchgrass",
+        "topic": "Molecular methods & transport"
+      },
+      {
+        "title": "Evaluation of strategies to narrow the product chain-length distribution of microbially synthesized free fatty acids",
+        "topic": "Metabolic systems"
+      },
+      {
+        "title": "Advances in protein structure, function, and design",
+        "topic": "Molecular methods & transport"
       }
     ]
   }

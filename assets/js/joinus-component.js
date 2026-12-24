@@ -48,22 +48,41 @@
     var mount = document.getElementById('joinus-stats');
     if (!mount) return;
     var directory = window.LabPeople.build(members, (authors || {}).authors || []);
-    var s = window.JoinUsStats.compute(publications.publications || [], directory);
+    var s = window.JoinUsStats.compute(publications.publications || [], directory, data.researchStats);
     if (!s.total) { mount.innerHTML = '<p class="joinus-empty">Research metrics are not available yet.</p>'; return; }
-    var fmt = function(n){return n===null ? '—' : Number.isInteger(n) ? String(n) : n.toFixed(1);};
+    var fmt = function(n){return Number(n.toFixed(2)).toString();};
     var max = Math.max.apply(null, [1].concat(s.annual.map(function(row){return row.count;})));
     var chart = s.annual.map(function(row){
       return '<div class="joinus-history-row"><span>' + row.year + '</span><span class="joinus-history-track" aria-hidden="true"><span style="width:' + (row.count/max*100) + '%"></span></span><strong>' + row.count + '</strong></div>';
     }).join('');
-    var cohorts = '<table class="joinus-stat-table"><thead><tr><th scope="col">Role</th><th scope="col">Papers</th><th scope="col">Co-authored</th></tr></thead><tbody>' +
-      s.cohorts.map(function(row){return '<tr><th scope="row">' + escapeHtml(row.label) + '</th><td>' + fmt(row.median) + '</td><td>' + fmt(row.medianCo) + '</td></tr>';}).join('') + '</tbody></table>';
+    var portfolio = Object.keys(s.topics).sort(function(a,b){return s.topics[b]-s.topics[a];}).map(function(topic){
+      var percent = 100*s.topics[topic]/s.total;
+      return '<div class="joinus-portfolio-row"><span>' + escapeHtml(topic) + '</span><span class="joinus-history-track" aria-hidden="true"><span style="width:' + percent + '%"></span></span><strong>' + Math.round(percent) + '%</strong></div>';
+    }).join('');
+    var index = s.collaborationIndex;
+    var range = '<p class="joinus-history-note">No lead-author papers recorded yet.</p>';
+    if (index.min !== null) {
+      // A readable, zero-based number line, with four evenly spaced ticks.
+      var magnitude = Math.pow(10,Math.floor(Math.log10(Math.max(index.max/4,0.25))));
+      var step = [1,2,2.5,5,10].map(function(n){return n*magnitude;}).find(function(n){return n>=index.max/4;}) || magnitude*10;
+      var axisEnd = step*4;
+      var low = index.min/axisEnd*100, high = index.max/axisEnd*100;
+      var ticks = Array.from({length:5},function(_,i){
+        return '<span>' + fmt(i*step) + '</span>';
+      }).join('');
+      range = '<div class="joinus-index-value">' + fmt(index.min) + '–' + fmt(index.max) + '</div>' +
+        '<div class="joinus-index-numberline" role="img" aria-label="Collaborative index range: ' + fmt(index.min) + ' to ' + fmt(index.max) + ' co-author contributions per lead-author paper">' +
+        '<div class="joinus-index-track"><span class="joinus-index-range" style="left:' + low + '%;width:' + (high-low) + '%"></span>' +
+        '<span class="joinus-index-endpoint" style="left:' + low + '%"></span><span class="joinus-index-endpoint" style="left:' + high + '%"></span></div>' +
+        '<div class="joinus-index-ticks">' + ticks + '</div></div>';
+    }
     mount.innerHTML = '<section class="joinus-section-block joinus-stats"><h2 class="joinus-block-title">Research productivity</h2>' +
       '<div class="joinus-history-grid"><div><h3 class="joinus-history-heading">Papers and preprints by year</h3><div class="joinus-history-chart" role="group" aria-label="Annual publication counts">' + chart +
-      '</div></div><div><h3 class="joinus-history-heading">Median papers per member · 2023–' + s.year + '</h3>' + cohorts + '</div></div>' +
-      '<div class="joinus-history-metrics"><div class="joinus-history-metric"><strong>' + s.total + '</strong><span>Research outputs since 2023</span></div>' +
-      '<div class="joinus-history-metric"><strong>' + fmt(s.coauthorIndex) + '</strong><span>Co-authorship index · median non-first-author papers per member</span></div>' +
-      '<div class="joinus-history-metric"><strong>' + Math.round(s.collaborationIndex*100) + '%</strong><span>Collaborative index · papers with ≥2 non-PI lab authors</span></div></div>' +
-      '<p class="joinus-history-note">Current members and alumni, including zero-paper members; excluding the PI. Cumulative medians, not tenure-normalized.</p></section>';
+      '</div></div><div><h3 class="joinus-history-heading">Research portfolio</h3><div class="joinus-history-chart" role="group" aria-label="Percentage of papers by research area">' + portfolio + '</div></div></div>' +
+      '<div class="joinus-history-metrics"><div class="joinus-history-metric"><strong>' + s.total + '</strong><span>Research outputs</span></div>' +
+      '<div class="joinus-history-metric"><strong>' + s.undergraduateCoauthored + '</strong><span>Papers co-authored by undergrads / REUs</span></div>' +
+      '<div class="joinus-index"><h3 class="joinus-history-heading">Collaborative index</h3>' + range +
+      '<p class="joinus-history-note">Non-first-author contributions per first-author paper, across current members and alumni (excluding PI). Members without first-author papers have no defined ratio.</p></div></div></section>';
   }
 
   function renderResearchPreview(data) {

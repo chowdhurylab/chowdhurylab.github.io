@@ -269,7 +269,7 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
   }
 }
 
-/* Historical productivity: one compact chart and a role-median table. */
+/* Historical productivity, research portfolio, and collaborative-index range. */
 .joinus-history-grid {
   display: grid;
   grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
@@ -312,26 +312,60 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
   background: #0076dd;
 }
 .joinus-history-row > strong { text-align: right; font-weight: 600; color: var(--join-ink); }
-.joinus-content table.joinus-stat-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: .78rem;
-  margin: 0;
-  text-align: right;
+.joinus-portfolio-row {
+  display: grid;
+  grid-template-columns: minmax(8rem,1.65fr) minmax(2rem,1fr) 2.6em;
+  align-items: center;
+  gap: .45rem;
+  color: var(--join-ink);
+  font-size: .8rem;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
-.joinus-content table.joinus-stat-table th,
-.joinus-content table.joinus-stat-table td {
-  padding: .28rem .35rem;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--join-line);
-  color: var(--join-ink);
-  font-weight: 400;
-  text-align: right;
+.joinus-portfolio-row > strong { text-align: right; font-weight: 600; }
+.joinus-portfolio-row .joinus-history-track > span { background: #ff8000; }
+.joinus-index { flex: 3 1 18rem; min-width: 0; }
+.joinus-index-value {
+  color: #222;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: .5rem;
 }
-.joinus-content table.joinus-stat-table th:first-child { text-align: left; }
-.joinus-content table.joinus-stat-table thead th { font-weight: 600; font-size: .72rem; }
+.joinus-index-numberline { margin: .15rem .55rem .2rem; }
+.joinus-index-track {
+  position: relative;
+  height: .22rem;
+  border-radius: 2px;
+  background: #a9a9a9;
+}
+.joinus-index-range {
+  position: absolute;
+  height: .46rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #007fff;
+  border-radius: 3px;
+}
+.joinus-index-endpoint {
+  position: absolute;
+  width: .65rem;
+  height: .65rem;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: #007fff;
+  border: 1px solid white;
+}
+.joinus-index-ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--join-muted);
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: .35rem;
+}
 .joinus-history-metrics {
   display: flex;
   flex-wrap: wrap;
