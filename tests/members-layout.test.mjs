@@ -124,12 +124,12 @@ test('member cards put joined, stats, email, education, research, hobbies and so
     }
   }
   assert.match(containers['graduates-container'].innerHTML,/Rahil Salehi \(Ella\)/);
-  assert.match(containers['graduates-container'].innerHTML,/Vashkur Kanti Roy \(VK\)/);
+  assert.match(containers['graduates-container'].innerHTML,/Vaskur Kanti Roy \(VK\)/);
   assert.match(containers['graduates-container'].innerHTML,/Fort Hays State University/);
   assert.equal(members.undergraduates.find(m=>m.name==='Laura Mariana Correa').research,'Enzyme kinetics');
 });
 
-test('every current member has circular LinkedIn and Scholar actions, with honest search fallbacks',async()=>{
+test('Scholar icons render only for direct profile links; LinkedIn remains available',async()=>{
   const containers = Object.fromEntries(['pi-container','postdocs-container','graduates-container','undergraduates-container','remoteinterns-container','alumni-container'].map(id => [id,{innerHTML:''}]));
   let start;
   vm.runInNewContext(component,{window:{LabPeople},console,document:{getElementById:id=>containers[id],addEventListener:(name,fn)=>{start=fn;}},fetch:async path=>({json:async()=>path.includes('members.json')?members:{authors:[]}})});
@@ -137,18 +137,25 @@ test('every current member has circular LinkedIn and Scholar actions, with hones
   for(const group of ['pi','postdocs','graduates','undergraduates']){
     const html=containers[group+'-container'].innerHTML;
     assert.equal((html.match(/fa-linkedin-in/g)||[]).length,members[group].length);
-    assert.equal((html.match(/fa-graduation-cap/g)||[]).length,members[group].length);
+    assert.equal((html.match(/fa-graduation-cap/g)||[]).length,members[group].filter(m=>m.links?.scholar).length);
     assert.doesNotMatch(html,/members-social-pill/);
   }
   assert.match(containers['postdocs-container'].innerHTML,/Prior postdoc · Aalto University/);
-  assert.match(containers['postdocs-container'].innerHTML,/Search Google Scholar for Sean Yang/);
+  assert.doesNotMatch(containers['postdocs-container'].innerHTML,/Search Google Scholar/);
+  assert.doesNotMatch(containers['graduates-container'].innerHTML,/Search Google Scholar/);
+  assert.match(containers['graduates-container'].innerHTML,/class="member-stats"><a class="members-pill members-stats-link"[\s\S]*?<a class="members-pill members-social-circle"/);
+  assert.match(containers['postdocs-container'].innerHTML,/Nilusha Kariyawasam<\/h2>/);
+  assert.doesNotMatch(containers['postdocs-container'].innerHTML,/Nilusha Kariyawasam, PhD/);
+  const directory=LabPeople.build(members,[]);
+  assert.equal(directory.find('vashkur-kanti-roy'),directory.find('vaskur-kanti-roy'));
+  assert.equal(directory.match('Vashkur Kanti Roy').name,'Vaskur Kanti Roy');
   assert.match(containers['graduates-container'].innerHTML,/brandon-shurdhi-174329228/);
   assert.match(css,/\.member-research \{[\s\S]*?font-size: \.84rem;/);
   assert.match(css,/\.member-loves \{[\s\S]*?font-size: \.84rem;/);
 });
 
 test('updated graduate research and concise title-case hobbies use current data',()=>{
-  const expected = {"Randy Aryee":"Enzyme engineering (Dry + Wet lab)","Mohammed Sakib Noor":"PTMs in protein interactions","Ella Salehi":"Metal- and drug-protein interactions","Hannah Gates":"Critical mineral separations","Supantha Dey":"Immuno-informatics, Agentic workflows","Vaishnavey SR":"Structural biology, Algorithms","Mohammad Reza Zargar":"Multi-omics metabolic modeling, Algorithms","Madison Ellis":"PTMs in protein complexes (Dry + Wet lab)","Mahbuba Ferdaous":"Transition metal-protein interactions","Vashkur Kanti Roy":"Proteins + electric fields, Agentic workflows","Brandon Shurdhi":"PTMs in protein interactions"};
+  const expected = {"Randy Aryee":"Enzyme engineering (Dry + Wet lab)","Mohammed Sakib Noor":"PTMs in protein interactions","Ella Salehi":"Metal- and drug-protein interactions","Hannah Gates":"Critical mineral separations","Supantha Dey":"Immuno-informatics, Agentic workflows","Vaishnavey SR":"Structural biology, Algorithms","Mohammad Reza Zargar":"Multi-omics metabolic modeling, Algorithms","Madison Ellis":"PTMs in protein complexes (Dry + Wet lab)","Mahbuba Ferdaous":"Transition metal-protein interactions","Vaskur Kanti Roy":"Proteins + electric fields, Agentic workflows","Brandon Shurdhi":"PTMs in protein interactions"};
   for(const member of members.graduates){
     assert.equal(member.research,expected[member.name],member.name);
     assert.equal(member.researchDisplay,undefined,member.name);

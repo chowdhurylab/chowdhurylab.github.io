@@ -28,12 +28,12 @@
   ],
   "postdocs": [
     {
-      "name": "Nilusha Kariyawasam, PhD",
+      "name": "Nilusha Kariyawasam",
       "image": "images/Nilusha.png",
       "email": "",
       "role": "Postdoctoral Scholar",
       "affiliation": "PhD, Chemistry, Kansas State University",
-      "research": "Molecular dynamics simulations, computational biophysics",
+      "research": "Quantum chemistry, Biophysics",
       "loves": "",
       "links": {
         "linkedin": "https://www.linkedin.com/in/nilusha-kariyawasam-a1750a138"
@@ -50,8 +50,7 @@
       },
       "joinedYear": 2026,
       "joinedYearSource": "Dated lab joining announcement",
-      "educationDisplay": "PhD, Chemistry · Kansas State University",
-      "researchDisplay": "MD simulations, computational biophysics"
+      "educationDisplay": "PhD, Chemistry · Kansas State University"
     },
     {
       "name": "Sean Yang",
@@ -59,7 +58,7 @@
       "email": "seanyang@iastate.edu",
       "role": "Postdoc",
       "affiliation": "Previous postdoc, Aalto University",
-      "research": "MD simulations, biomolecular condensates",
+      "research": "Quantum chemistry, metalloenzymes",
       "loves": "reading, hiking",
       "links": {},
       "portrait": {
@@ -83,7 +82,7 @@
       "email": "asuresh@iastate.edu",
       "role": "Postdoctoral Fellow",
       "affiliation": "PhD, Physics, Drexel University",
-      "research": "Molecular dynamics simulations, and metal binding peptides/proteins",
+      "research": "Critical mineral separations, Force fields",
       "loves": "",
       "links": {},
       "portrait": {
@@ -98,8 +97,7 @@
       },
       "joinedYear": 2026,
       "joinedYearSource": "Earliest documented active roster",
-      "educationDisplay": "PhD, Physics · Drexel University",
-      "researchDisplay": "MD simulations, metal-binding peptides/proteins"
+      "educationDisplay": "PhD, Physics · Drexel University"
     }
   ],
   "graduates": [
@@ -339,7 +337,7 @@
       "lovesDisplay": "Plants, Bangla Folk Music, Travelling"
     },
     {
-      "name": "Vashkur Kanti Roy",
+      "name": "Vaskur Kanti Roy",
       "image": "images/vk.jpg",
       "email": "vkroy@iastate.edu",
       "role": "Graduate Research Assistant (CBE)",
@@ -360,8 +358,14 @@
       "joinedYear": 2026,
       "joinedYearSource": "Earliest documented active roster",
       "department": "Chemical & Biological Engineering",
-      "displayName": "Vashkur Kanti Roy (VK)",
-      "educationDisplay": "BS, Chemical Engineering · BUET"
+      "displayName": "Vaskur Kanti Roy (VK)",
+      "educationDisplay": "BS, Chemical Engineering · BUET",
+      "nameAliases": [
+        "Vashkur Kanti Roy"
+      ],
+      "legacyIds": [
+        "vashkur-kanti-roy"
+      ]
     },
     {
       "name": "Brandon Shurdhi",

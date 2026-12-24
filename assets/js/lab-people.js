@@ -86,9 +86,10 @@
         isPI: section === 'pi',
         isActive: status === 'current',
         member: member,
-        variants: [name]
+        variants: [name].concat((member.nameAliases || []).map(cleanName).filter(Boolean))
       };
       byId[id] = person;
+      (member.legacyIds || []).forEach(function (legacyId) { if (legacyId && !byId[legacyId]) byId[legacyId] = person; });
       people.push(person);
     }
 

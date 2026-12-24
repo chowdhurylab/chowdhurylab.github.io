@@ -94,8 +94,7 @@
     var networks = [
       { key: 'linkedin', label: 'LinkedIn', icon: 'brands fa-linkedin-in',
         fallback: 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(name + ' Iowa State University') },
-      { key: 'scholar', label: 'Google Scholar', icon: 'solid fa-graduation-cap',
-        fallback: 'https://scholar.google.com/citations?view_op=search_authors&mauthors=' + encodeURIComponent(name) },
+      { key: 'scholar', label: 'Google Scholar', icon: 'solid fa-graduation-cap' },
       { key: 'twitter', label: 'Twitter', icon: 'brands fa-twitter' }
     ];
     return networks.map(function (network) {
@@ -136,13 +135,12 @@
       '<div class="members-structured-details">' +
       '<div class="member-joined">' + joined + '</div>' +
       (department ? '<div class="member-department">' + escapeHtml(department) + '</div>' : '') +
-      (stats ? '<div class="member-stats">' + stats + '</div>' : '') +
+      (stats || socials ? '<div class="member-stats">' + stats + socials + '</div>' : '') +
       '<div class="member-email">' + email + '</div>' +
       (education ? '<div class="member-education" title="' + escapeHtml(member.affiliation) + '">' + education + '</div>' : '') +
       '<div class="member-research" title="' + escapeHtml(member.research) + '">' + research + '</div>' +
       (loves ? '<div class="member-loves" title="' + escapeHtml(member.loves) + '">' + loves + '</div>' : '') +
       '</div>' +
-      (socials ? '<div class="members-card-pills">' + socials + '</div>' : '') +
       '</div></article>'
     );
   }
@@ -217,7 +215,7 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=member-black-wash-20261224').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=member-profile-links-20261224').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
