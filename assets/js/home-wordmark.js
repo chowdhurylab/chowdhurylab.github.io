@@ -6,7 +6,7 @@
   var DOMAIN={x:230,y:82,width:222,height:21};
   var DWELL=2000, MORPH=420;
   var LABELS=['chowdhurylab.github.io','agrivax.structf.studio','agrivax.pixf.studio'];
-  var GLYPHS={"a":["0000","0000","0110","0001","0111","1001","0111"],"g":["0000","0000","0111","1001","0111","0001","1110"],"r":["000","000","101","110","100","100","100"],"i":["1","0","1","1","1","1","1"],"v":["00000","00000","10001","10001","01010","01010","00100"],"x":["00000","00000","10001","01010","00100","01010","10001"],".":["0","0","0","0","0","0","1"],"s":["0000","0000","0111","1000","0110","0001","1110"],"t":["010","010","111","010","010","010","001"],"u":["0000","0000","1001","1001","1001","1001","0111"],"c":["0000","0000","0111","1000","1000","1000","0111"],"f":["011","010","111","010","010","010","010"],"d":["0001","0001","0111","1001","1001","1001","0111"],"o":["0000","0000","0110","1001","1001","1001","0110"],"p":["0000","0000","1110","1001","1110","1000","1000"]};
+  var DOMAIN_FONT='20px Arial, Helvetica, sans-serif';
   function decode(data) {
     if(data.width!==WIDTH || data.height!==HEIGHT || data.encoding!=='rgba8-run-position-le16-length-u8')throw new Error('Invalid wordmark data');
     var bytes=atob(data.runs), pixels=new Uint8ClampedArray(WIDTH*HEIGHT*4);
@@ -21,36 +21,24 @@
     }
     return pixels;
   }
-  function originalDomain(pixels) {
-    var cropped=new Uint8ClampedArray(DOMAIN.width*DOMAIN.height*4);
-    for(var y=0;y<DOMAIN.height;y++){
-      var start=((DOMAIN.y+y)*WIDTH+DOMAIN.x)*4;
-      cropped.set(pixels.subarray(start,start+DOMAIN.width*4),y*DOMAIN.width*4);
-    }
-    return cropped;
+  // Keep the exact logo silhouette and alpha values, changing only its ink.
+  function blackPixels(pixels) {
+    var black = new Uint8ClampedArray(pixels.length);
+    for(var i=3;i<pixels.length;i+=4) black[i]=pixels[i];
+    return black;
   }
-  function pixelDomain(label) {
-    var frame=new Uint8ClampedArray(DOMAIN.width*DOMAIN.height*4),cursor=1,scale=2;
-    label.split('').forEach(function(ch){
-      var rows=GLYPHS[ch];
-      if(!rows)throw new Error('Unsupported wordmark glyph: '+ch);
-      rows.forEach(function(row,y){
-        row.split('').forEach(function(p,x){
-          if(p!=='1')return;
-          for(var yy=0;yy<scale;yy++)for(var xx=0;xx<scale;xx++){
-            var px=cursor+x*scale+xx,py=2+y*scale+yy;
-            if(px>=DOMAIN.width||py>=DOMAIN.height)throw new Error('Wordmark glyph overflow');
-            var k=(py*DOMAIN.width+px)*4;
-            frame[k]=84;frame[k+1]=87;frame[k+2]=91;frame[k+3]=255;
-          }
-        });
-      });
-      cursor+=(rows[0].length+1)*scale;
+  // Rasterize every steady-state address with the same smooth font, size,
+  // baseline and color. Only the transition uses the 2x2 pixel-block effect.
+  function domainFrames(context) {
+    return LABELS.map(function(label){
+      context.clearRect(0,0,DOMAIN.width,DOMAIN.height);
+      context.font=DOMAIN_FONT;
+      context.fillStyle='#000';
+      context.textAlign='left';
+      context.textBaseline='alphabetic';
+      context.fillText(label,0,16);
+      return new Uint8ClampedArray(context.getImageData(0,0,DOMAIN.width,DOMAIN.height).data);
     });
-    return frame;
-  }
-  function domainFrames(pixels) {
-    return [originalDomain(pixels),pixelDomain(LABELS[1]),pixelDomain(LABELS[2])];
   }
   // Deterministic 2×2 pixel-block dissolution. Interleaved tiles reveal the
   // next letters progressively while the rest of the wordmark never moves.
@@ -79,7 +67,10 @@
     try {
       var res=await fetch('assets/data/home-wordmark.json');
       if(!res.ok)throw new Error('Wordmark data unavailable');
-      var pixels=decode(await res.json()),frames=domainFrames(pixels);
+      var pixels=blackPixels(decode(await res.json()));
+      var raster=document.createElement('canvas');
+      raster.width=DOMAIN.width;raster.height=DOMAIN.height;
+      var frames=domainFrames(raster.getContext('2d'));
       var original=ctx.createImageData(WIDTH,HEIGHT);original.data.set(pixels);
       ctx.putImageData(original,0,0);
       canvas.hidden=false;fallback.hidden=true;
@@ -90,6 +81,8 @@
         if(animation!==null)root.cancelAnimationFrame(animation);
         animation=null;start=null;last='';
         ctx.putImageData(original,0,0);
+        region.data.set(frames[0]);
+        ctx.putImageData(region,DOMAIN.x,DOMAIN.y);
       }
       function tick(now){
         if(motion.matches){restore();return;}
@@ -116,7 +109,7 @@
       console.warn('Animated wordmark unavailable:',error);
     }
   }
-  var api={decode:decode,domainFrames:domainFrames,morph:morph,frameAt:frameAt,init:init,labels:LABELS,domain:DOMAIN};
+  var api={decode:decode,blackPixels:blackPixels,domainFrames:domainFrames,morph:morph,frameAt:frameAt,init:init,labels:LABELS,domain:DOMAIN};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.HomeWordmark=api;
 })(typeof window!=='undefined'?window:this);

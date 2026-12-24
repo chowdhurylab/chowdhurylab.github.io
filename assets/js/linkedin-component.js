@@ -1,124 +1,148 @@
 (function () {
-  var shell = null;
-  var track = null;
-  var isPointerDown = false;
-  var startX = 0;
-  var startScrollLeft = 0;
-  var singleBatchWidth = 0;
+  'use strict';
+  var shell, track, items = [], batchWidth = 0, repetitions = 1;
+  var previousTime = 0, carry = 0, dragging = false, pointer = null;
+  var suppressClick = false, resumeAfter = 0;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function renderCard(item, hidden) {
-    var hiddenAttr = hidden ? ' aria-hidden="true"' : '';
-    return '' +
-      '<article class="linkedin-loop-card"' + hiddenAttr + '>' +
-      '  <a class="linkedin-loop-media-link" href="' + (item.href || '#') + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + (item.title || 'LinkedIn update') + '">' +
-      '    <div class="linkedin-loop-media">' +
-      '      <img src="' + (item.image || '') + '" alt="' + (item.imageAlt || item.title || 'LinkedIn update image') + '" />' +
-      '    </div>' +
-      '  </a>' +
-      '  <div class="linkedin-loop-content">' +
-      '    <h3>' + (item.title || '') + '</h3>' +
-      '    <p>' + (item.description || '') + '</p>' +
-      '    <a class="linkedin-post-link" href="' + (item.href || '#') + '" target="_blank" rel="noopener noreferrer">View post</a>' +
-      '  </div>' +
-      '</article>';
+  function escapeHtml(value) {
+    return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
 
-  function updateBatchWidth() {
-    if (!track) return;
-    singleBatchWidth = track.scrollWidth / 2;
+  function renderCard(item, duplicate) {
+    var hiddenAttr = duplicate ? ' aria-hidden="true"' : '';
+    var tabAttr = duplicate ? ' tabindex="-1"' : '';
+    var title = escapeHtml(item.title);
+    var description = escapeHtml(item.description);
+    var href = escapeHtml(item.href || '#');
+    return '<article class="linkedin-loop-card"' + hiddenAttr + '>' +
+      '<a class="linkedin-loop-media-link" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + title + '"' + tabAttr + '>' +
+      '<div class="linkedin-loop-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.imageAlt || item.title) + '" draggable="false" /></div></a>' +
+      '<div class="linkedin-loop-content"><h3 title="' + title + '">' + title + '</h3>' +
+      '<p title="' + description + '">' + description + '</p>' +
+      '<a class="linkedin-post-link" href="' + href + '" target="_blank" rel="noopener noreferrer"' + tabAttr + '>View post</a></div></article>';
+  }
+
+  function renderBatch(duplicate) {
+    var cards = '';
+    for (var i=0; i<repetitions; i++) {
+      cards += items.map(function(item){ return renderCard(item,duplicate || i>0); }).join('');
+    }
+    return '<div class="linkedin-loop-batch"' + (duplicate?' aria-hidden="true"':'') + '>' + cards + '</div>';
+  }
+
+  function measure() {
+    var batch = track.querySelector('.linkedin-loop-batch');
+    return batch ? batch.getBoundingClientRect().width : 0;
+  }
+
+  function buildBatches(position) {
+    track.innerHTML = renderBatch(true) + renderBatch(false) + renderBatch(true);
+    batchWidth = measure();
+    // Each batch must be wider than the viewport, even with a tiny post
+    // collection or an ultrawide display. All three batches stay identical.
+    if (batchWidth && batchWidth < shell.clientWidth + 2) {
+      repetitions *= Math.ceil((shell.clientWidth + 2)/batchWidth);
+      track.innerHTML = renderBatch(true) + renderBatch(false) + renderBatch(true);
+      batchWidth = measure();
+    }
+    shell.scrollLeft = batchWidth * (1 + (position || 0));
   }
 
   function normalizeScroll() {
-    if (!shell || !singleBatchWidth) return;
-
-    if (shell.scrollLeft >= singleBatchWidth) {
-      shell.scrollLeft -= singleBatchWidth;
-      if (isPointerDown) startScrollLeft -= singleBatchWidth;
-    } else if (shell.scrollLeft <= 0) {
-      shell.scrollLeft += singleBatchWidth;
-      if (isPointerDown) startScrollLeft += singleBatchWidth;
+    if (!batchWidth) return;
+    var left = shell.scrollLeft;
+    var shift = left < batchWidth ? batchWidth : left >= 2*batchWidth ? -batchWidth : 0;
+    if (shift) {
+      shell.scrollLeft = left + shift;
+      if (pointer) pointer.left += shift;
     }
   }
 
-  function getClientX(event) {
-    return event.pageX || (event.touches && event.touches[0] && event.touches[0].pageX) || 0;
-  }
-
-  function onPointerDown(event) {
-    if (!shell) return;
-    isPointerDown = true;
-    shell.classList.add('is-dragging', 'is-interacting');
-    startX = getClientX(event);
-    startScrollLeft = shell.scrollLeft;
-  }
-
-  function onPointerMove(event) {
-    if (!shell || !isPointerDown) return;
-    var currentX = getClientX(event);
-    var walk = currentX - startX;
-    shell.scrollLeft = startScrollLeft - walk;
-    normalizeScroll();
-  }
-
-  function stopDragging() {
-    if (!shell) return;
-    isPointerDown = false;
-    shell.classList.remove('is-dragging');
-    window.setTimeout(function () {
-      if (shell) shell.classList.remove('is-interacting');
-    }, 1200);
-  }
-
-  function renderCarousel(items) {
-    var mount = document.getElementById('linkedin-carousel-mount');
-    if (!mount) return;
-
-    if (!items || !items.length) {
-      mount.innerHTML = '<p class="carousel-empty">No LinkedIn highlights available.</p>';
-      return;
+  function frame(time) {
+    var elapsed = previousTime ? Math.min(80,time-previousTime) : 0;
+    previousTime = time;
+    if (!reducedMotion.matches && !document.hidden && !dragging && !pointer &&
+        !shell.matches(':hover') && !shell.contains(document.activeElement) && time >= resumeAfter) {
+      // Accumulate fractional pixels rather than rounding each animation tick.
+      carry += elapsed * .055;
+      var pixels = Math.floor(carry);
+      carry -= pixels;
+      if (pixels) {
+        shell.scrollLeft += pixels;
+        normalizeScroll();
+      }
     }
-
-    var firstBatch = items.map(function (item) { return renderCard(item, false); }).join('');
-    var secondBatch = items.map(function (item) { return renderCard(item, true); }).join('');
-
-    mount.innerHTML = '' +
-      '<div class="linkedin-loop-shell">' +
-      '  <div class="linkedin-loop-track" id="linkedinLoopTrack">' + firstBatch + secondBatch + '</div>' +
-      '</div>';
-
-    shell = mount.querySelector('.linkedin-loop-shell');
-    track = document.getElementById('linkedinLoopTrack');
-    updateBatchWidth();
-    shell.scrollLeft = 1;
-    bindControls();
+    window.requestAnimationFrame(frame);
   }
 
   function bindControls() {
-    if (!shell) return;
-
-    shell.addEventListener('scroll', function () {
-      if (!isPointerDown) normalizeScroll();
+    shell.addEventListener('scroll', normalizeScroll, {passive:true});
+    // Native touch scrolling retains vertical page gestures and momentum.
+    shell.addEventListener('touchstart',function(){resumeAfter=Infinity;},{passive:true});
+    function resumeTouch(){resumeAfter=performance.now()+1800;}
+    shell.addEventListener('touchend',resumeTouch,{passive:true});
+    shell.addEventListener('touchcancel',resumeTouch,{passive:true});
+    shell.addEventListener('pointerdown',function(event){
+      if(event.pointerType!=='mouse' || event.button!==0) return;
+      pointer={id:event.pointerId,x:event.clientX,left:shell.scrollLeft};
+      suppressClick=false;
     });
-
-    shell.addEventListener('mousedown', onPointerDown);
-    shell.addEventListener('touchstart', onPointerDown, { passive: true });
-    window.addEventListener('mousemove', onPointerMove);
-    window.addEventListener('touchmove', onPointerMove, { passive: true });
-    window.addEventListener('mouseup', stopDragging);
-    window.addEventListener('touchend', stopDragging);
-    window.addEventListener('touchcancel', stopDragging);
-
-    shell.addEventListener('wheel', function (event) {
-      shell.classList.add('is-interacting');
-      shell.scrollLeft += event.deltaY;
+    window.addEventListener('pointermove',function(event){
+      if(!pointer || event.pointerId!==pointer.id) return;
+      var distance=event.clientX-pointer.x;
+      if(!dragging && Math.abs(distance)<5) return;
+      if(!dragging){
+        dragging=true;
+        shell.classList.add('is-dragging');
+        shell.setPointerCapture(event.pointerId);
+      }
+      event.preventDefault();
+      shell.scrollLeft=pointer.left-distance;
       normalizeScroll();
-      window.clearTimeout(shell._wheelTimer);
-      shell._wheelTimer = window.setTimeout(function () {
-        shell.classList.remove('is-interacting');
-      }, 900);
-    }, { passive: true });
+    });
+    function finish(event){
+      if(!pointer || event.pointerId!==pointer.id) return;
+      suppressClick=dragging;
+      pointer=null;
+      dragging=false;
+      shell.classList.remove('is-dragging');
+      resumeAfter=performance.now()+1200;
+      if(suppressClick) window.setTimeout(function(){suppressClick=false;},0);
+    }
+    window.addEventListener('pointerup',finish);
+    window.addEventListener('pointercancel',finish);
+    shell.addEventListener('click',function(event){
+      if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false;}
+    },true);
+    shell.addEventListener('wheel',function(){
+      resumeAfter=performance.now()+1200;
+    },{passive:true});
+    window.addEventListener('resize',function(){
+      if(!batchWidth)return;
+      var position=((shell.scrollLeft/batchWidth)%1+1)%1;
+      batchWidth=measure();
+      if(batchWidth < shell.clientWidth+2) buildBatches(position);
+      else shell.scrollLeft=batchWidth*(1+position);
+    });
+    window.requestAnimationFrame(frame);
+  }
 
-    window.addEventListener('resize', updateBatchWidth);
+  function renderCarousel(data) {
+    var mount = document.getElementById('linkedin-carousel-mount');
+    if (!mount) return;
+    items = data || [];
+    if (!items.length) {
+      mount.innerHTML = '<p class="carousel-empty">No LinkedIn highlights available.</p>';
+      return;
+    }
+    mount.innerHTML = '<div class="linkedin-loop-shell" role="region" aria-label="LinkedIn lab updates">' +
+      '<div class="linkedin-loop-track" id="linkedinLoopTrack"></div></div>';
+    shell=mount.querySelector('.linkedin-loop-shell');
+    track=mount.querySelector('.linkedin-loop-track');
+    buildBatches(0);
+    bindControls();
   }
 
   async function loadLinkedInData() {
@@ -128,12 +152,9 @@
       renderCarousel((data && data.items) || []);
     } catch (err) {
       var mount = document.getElementById('linkedin-carousel-mount');
-      if (mount) {
-        mount.innerHTML = '<p class="carousel-empty">Could not load LinkedIn highlights.</p>';
-      }
+      if (mount) mount.innerHTML = '<p class="carousel-empty">Could not load LinkedIn highlights.</p>';
       console.error('LinkedIn content load error:', err);
     }
   }
-
-  document.addEventListener('DOMContentLoaded', loadLinkedInData);
+  document.addEventListener('DOMContentLoaded',loadLinkedInData);
 })();

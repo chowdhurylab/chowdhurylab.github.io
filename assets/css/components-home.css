@@ -12,6 +12,7 @@
 
 .home-hero-branding .home-hero-wordmark[hidden] { display: none; }
 .home-wordmark-canvas { pointer-events: none; }
+.home-wordmark-fallback { filter: brightness(0); }
 
 .home-hero-subtitle,
 .home-hero-description,
@@ -593,8 +594,8 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
   scrollbar-width: none;
   -ms-overflow-style: none;
   cursor: grab;
-  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
 }
 
 .linkedin-loop-shell::-webkit-scrollbar {
@@ -607,18 +608,21 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
 
 .linkedin-loop-track {
   display: flex;
-  gap: 1rem;
   width: max-content;
-  animation: linkedin-loop-scroll 34s linear infinite;
+  padding-bottom: .5rem;
 }
-
-.linkedin-loop-shell.is-interacting .linkedin-loop-track,
-.linkedin-loop-shell:hover .linkedin-loop-track,
-.linkedin-loop-shell:focus-within .linkedin-loop-track {
-  animation-play-state: paused;
+.linkedin-loop-batch {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 1rem;
+  padding-right: 1rem;
+  box-sizing: content-box;
 }
 
 .linkedin-loop-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   width: 320px;
   flex: 0 0 320px;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -662,20 +666,36 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
 }
 
 .linkedin-loop-content {
-  padding: 1rem 1rem 1.1rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: .8rem 1rem 1rem;
 }
 
 .linkedin-loop-content h3 {
   margin: 0 0 0.55rem;
   color: #111;
-  font-size: 1.05rem;
+  width: 100%;
+  font-size: .95rem;
   line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .linkedin-loop-content p {
-  margin: 0 0 0.9rem;
+  margin: 0 0 .75rem;
   color: #4b5563;
-  line-height: 1.55;
+  font-size: .86rem;
+  line-height: 1.45;
+  block-size: 4.35em;
+  width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 
 .linkedin-loop-content .linkedin-post-link {
@@ -717,15 +737,6 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
   .linkedin-loop-content .linkedin-post-link:active { transform: none; }
 }
 
-@keyframes linkedin-loop-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-50% - 0.5rem));
-  }
-}
-
 @media (min-width: 1024px) {
   .card-wrapper {
     flex: 0 0 390px !important;
@@ -733,12 +744,6 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
 
   .card-inner {
     max-width: 390px !important;
-  }
-}
-
-@media (max-width: 1023px) {
-  .linkedin-loop-track {
-    animation-duration: 40s;
   }
 }
 
