@@ -1,24 +1,37 @@
-/* Minimal, campus-backed Join Us page. The image stays in the hero; sections
-   below use the same white, compact, divider-led layout as Outreach+. */
+/* Full-bleed campus photo throughout Join Us, with a translucent reading
+   surface to keep text legible even as the page scrolls. */
+body.joinus-page {
+  min-height: 100vh;
+  isolation: isolate;
+  background: #f5f5f5;
+}
+body.joinus-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('../../images/isucampus2.jpg') center / cover no-repeat;
+  pointer-events: none;
+}
 .joinus-content {
   --join-ink: #414141;
-  --join-muted: #666;
-  --join-line: #e7e7e7;
+  --join-muted: #505050;
+  --join-line: rgba(65,65,65,.18);
   --join-orange: #b64d00;
   --join-blue: #0067c7;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--join-ink);
+  background: rgba(255,255,255,.85);
+  padding: clamp(1.1rem, 2.8vw, 2rem);
+  border-radius: 6px;
 }
+.joinus-page header.main.lab-page-header > p { color: #555; }
 .joinus-hero-panel {
   box-sizing: border-box;
-  background: linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.95) 48%, rgba(255,255,255,.88) 68%, rgba(255,255,255,.12) 100%), url('../../images/isucampus2.jpg') center / cover no-repeat;
-  padding: clamp(1.1rem, 2.8vw, 2rem);
-  border: 1px solid var(--join-line);
-  border-radius: 8px;
   margin: 0 0 1.25rem;
 }
 .joinus-hero-panel > * {
-  max-width: min(42rem, 68%);
+  max-width: 48rem;
 }
 .joinus-section-title {
   color: var(--join-ink);
@@ -42,8 +55,8 @@
 .joinus-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: .45rem;
-  margin: .75rem 0 .65rem;
+  gap: .5rem;
+  margin: .75rem 0 .85rem;
 }
 .joinus-content .joinus-action {
   display: inline-flex;
@@ -53,24 +66,26 @@
   padding: .32rem .65rem;
   border: 1px solid currentColor;
   border-radius: 4px;
-  color: var(--join-orange) !important;
+  --join-action-accent: var(--join-orange);
+  color: var(--join-action-accent) !important;
   background: #fff;
   font-size: .85rem;
   font-weight: 500;
   line-height: 1.5;
-  transition: transform .32s cubic-bezier(.34,1.56,.64,1), background .15s, color .15s;
+  box-shadow: 0 4px 0 var(--join-action-accent);
+  transition: transform .14s ease, box-shadow .14s ease, background .14s ease, color .14s ease;
 }
-.joinus-content .joinus-action-secondary { color: var(--join-blue) !important; }
+.joinus-content .joinus-action-secondary { --join-action-accent: var(--join-blue); }
 .joinus-content .joinus-action:hover, .joinus-content .joinus-action:focus-visible {
-  background: var(--join-orange);
-  border-color: var(--join-orange);
+  background: var(--join-action-accent);
+  border-color: var(--join-action-accent);
   color: #fff !important;
-  transform: translateY(-3px) rotate(3deg);
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--join-action-accent);
 }
-.joinus-content .joinus-action-secondary:hover, .joinus-content .joinus-action-secondary:focus-visible {
-  background: var(--join-blue);
-  border-color: var(--join-blue);
-  transform: translateY(-3px) rotate(-3deg);
+.joinus-content .joinus-action:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.24);
 }
 .joinus-content a:focus-visible {
   outline: 2px solid var(--join-blue);
@@ -189,9 +204,7 @@
 }
 .joinus-empty { color: var(--join-muted); }
 @media (max-width: 780px) {
-  .joinus-hero-panel {
-    background-image: linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.93)), url('../../images/isucampus2.jpg');
-  }
+  .joinus-content { padding: 1rem; }
   .joinus-hero-panel > * { max-width: 100%; }
   .joinus-card { grid-template-columns: 1fr; }
   .joinus-card-top { grid-row: auto; }
@@ -204,5 +217,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .joinus-content .joinus-action { transition: none; }
-  .joinus-content .joinus-action:hover, .joinus-content .joinus-action:focus-visible { transform: none; }
+  .joinus-content .joinus-action:hover, .joinus-content .joinus-action:focus-visible, .joinus-content .joinus-action:active { transform: none; }
 }

@@ -46,3 +46,11 @@ test("Join Us keeps campus background, all opportunities and valid contact links
   assert.match(read("assets/css/components-joinus.css"), /url\('\.\.\/\.\.\/images\/isucampus2\.jpg'\)/);
   assert.ok(fs.existsSync(new URL("../images/isucampus2.jpg", import.meta.url)));
 });
+
+test("Join Us uses an edge-to-edge fixed photo and a formal button press", () => {
+  assert.match(read("joinus.html"), /<body class="is-preload joinus-page">/);
+  const css = read("assets/css/components-joinus.css");
+  assert.match(css, /body\.joinus-page::before\s*\{[^}]*position: fixed;[^}]*inset: 0;[^}]*isucampus2\.jpg/);
+  assert.match(css, /\.joinus-action:active\s*\{[^}]*translateY\(4px\)[^}]*box-shadow: inset/);
+  assert.doesNotMatch(css, /rotate\(/);
+});
