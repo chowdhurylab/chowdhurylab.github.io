@@ -49,9 +49,13 @@
   margin-bottom: .35rem;
 }
 
+/* The original and the background share identical cover/zoom geometry. */
 .members-portrait .members-avatar,
-.members-portrait .members-pi-avatar {
+.members-portrait .members-pi-avatar,
+.members-portrait .members-portrait-backdrop {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
@@ -59,27 +63,57 @@
   object-fit: cover;
   object-position: center;
   transform: translate(var(--portrait-x, 0%), var(--portrait-y, 0%)) scale(var(--portrait-zoom, 1));
+}
+
+.members-portrait .members-avatar,
+.members-portrait .members-pi-avatar {
   filter: contrast(1.13) saturate(1.04);
 }
 
-/* Soft background wash: leave the central face naturally colored. */
-.members-portrait--postdocs { --portrait-wash: 0, 127, 255; }
-.members-portrait--graduates { --portrait-wash: 255, 131, 0; }
-.members-portrait--undergraduates { --portrait-wash: 0, 0, 0; }
+/* Only the isolated background layer receives a role color. The original
+   foreground pixels retain their color, contrast, clothing and facial detail. */
+.members-portrait--postdocs { --portrait-background: #007fff; --portrait-background-opacity: .73; }
+.members-portrait--graduates { --portrait-background: #ff8300; --portrait-background-opacity: .73; }
+.members-portrait--undergraduates { --portrait-background: #000; --portrait-background-opacity: .57; }
 
+.members-portrait .members-portrait-backdrop {
+  display: none;
+}
+
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  .members-portrait--isolated {
+    background-color: var(--portrait-background, #fff);
+  }
+
+  .members-portrait--isolated .members-portrait-backdrop {
+    display: block;
+    filter: grayscale(.5) contrast(.95) brightness(.98) blur(.7px);
+    opacity: var(--portrait-background-opacity, .65);
+  }
+
+  .members-portrait--undergraduates.members-portrait--isolated .members-portrait-backdrop {
+    filter: grayscale(.9) contrast(.95) brightness(.98) blur(.7px);
+  }
+
+  .members-portrait--isolated .members-avatar {
+    -webkit-mask-image: var(--portrait-mask);
+    mask-image: var(--portrait-mask);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    mask-mode: alpha;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+}
+
+/* Disable an earlier appearance rule even if an older stylesheet is cached. */
 .members-portrait--postdocs::after,
 .members-portrait--graduates::after,
 .members-portrait--undergraduates::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(ellipse 43% 55% at 50% 45%,
-    rgba(var(--portrait-wash), 0) 55%,
-    rgba(var(--portrait-wash), .12) 70%,
-    rgba(var(--portrait-wash), .65) 100%,
-    rgba(var(--portrait-wash), .83) 125%);
+  content: none;
+  display: none;
 }
 
 .members-name {

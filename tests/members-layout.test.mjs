@@ -20,9 +20,9 @@ test('roles and crop data are consistent', () => {
     }
   }
   assert.equal(members.pi[0].image, 'images/ratul-green-dp.jpeg');
-  assert.match(css, /postdocs \{ --portrait-wash: 0, 127, 255/);
-  assert.match(css, /graduates \{ --portrait-wash: 255, 131, 0/);
-  assert.match(css, /undergraduates \{ --portrait-wash: 0, 0, 0/);
+  assert.match(css, /postdocs \{ --portrait-background: #007fff/);
+  assert.match(css, /graduates \{ --portrait-background: #ff8300/);
+  assert.match(css, /undergraduates \{ --portrait-background: #000/);
 });
 
 test('members renderer groups all alumni by descending joining term', async () => {
@@ -31,7 +31,7 @@ test('members renderer groups all alumni by descending joining term', async () =
   vm.runInNewContext(component, {
     window: { LabPeople }, console,
     document: { getElementById: id => containers[id], addEventListener: (name,fn) => { start=fn; } },
-    fetch: async path => ({json: async () => path.endsWith('members.json') ? members : { authors: [] }})
+    fetch: async path => ({json: async () => path.includes('members.json') ? members : { authors: [] }})
   });
   await start();
   assert.match(containers['pi-container'].innerHTML, /ratul-green-dp.jpeg/);
@@ -47,4 +47,33 @@ test('members renderer groups all alumni by descending joining term', async () =
   assert.equal((alumni.match(/members-alumni-entry/g)||[]).length,members.alumni.length);
   const directory = LabPeople.build(members, []);
   assert.equal(directory.match('Avishek Bhattacharya').isActive,false);
+});
+
+test('all student and postdoc portraits use separate source-bound foreground mattes', async () => {
+  for (const group of ['postdocs','graduates','undergraduates']) {
+    for (const member of members[group]) {
+      const mask = member.portrait.foregroundMask;
+      assert.equal(mask.source, member.image);
+      assert.match(mask.asset, /^images\/member-masks\/[a-z0-9-]+\.(png|svg)$/);
+      assert.match(mask.path, /^M[MLQCSZ0-9. ,\\-]+Z$/);
+    }
+  }
+  assert.equal(members.pi[0].portrait.foregroundMask, undefined);
+  assert.doesNotMatch(css, /radial-gradient\(ellipse 43%/);
+  const containers = Object.fromEntries(['pi-container','postdocs-container','graduates-container','undergraduates-container','remoteinterns-container','alumni-container'].map(id => [id,{innerHTML:''}]));
+  let start;
+  vm.runInNewContext(component, {
+    window: { LabPeople }, console,
+    document: { getElementById: id => containers[id], addEventListener: (name,fn) => { start=fn; } },
+    fetch: async path => ({json: async () => path.includes('members.json') ? members : { authors: [] }})
+  });
+  await start();
+  for (const group of ['postdocs','graduates','undergraduates']) {
+    const html = containers[group+'-container'].innerHTML;
+    assert.equal((html.match(/members-portrait--isolated/g)||[]).length,members[group].length);
+    assert.equal((html.match(/class="members-portrait-backdrop"/g)||[]).length,members[group].length);
+    for (const member of members[group]) assert.ok(html.includes(member.portrait.foregroundMask.asset));
+    for (const member of members[group]) assert.ok(html.includes('alt="'+member.name+'"'));
+  }
+  assert.doesNotMatch(containers['pi-container'].innerHTML,/members-portrait--isolated|members-portrait-backdrop/);
 });
