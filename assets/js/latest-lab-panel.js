@@ -77,7 +77,7 @@
       if (!feature || feature.matches(':hover') || feature.contains(document.activeElement) || document.hidden) return;
       featureIndex = (featureIndex + 1) % featured.length;
       renderFeature(false);
-    }, 8500);
+    }, 2000);
   }
   function changeFeature(direction) {
     if (featured.length < 2) return;
