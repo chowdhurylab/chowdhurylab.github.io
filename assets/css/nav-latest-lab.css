@@ -1,11 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap");
-
 /* Global right floating Latest in Lab mini-panel */
 .latest-lab-panel {
-  --latest-pixel-font: "Pixelify Sans", "Courier New", monospace;
+  --latest-font: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --latest-font-size: .76rem;
   --latest-lime: #7CFC00;
-  font: 400 var(--latest-font-size)/1.45 var(--latest-pixel-font);
+  font: 400 var(--latest-font-size)/1.45 var(--latest-font);
   position: fixed;
   right: 0;
   top: 0;
@@ -27,7 +25,7 @@
   background: #000000;
   color: #ffffff !important;
   padding: 1rem 0.55rem;
-  font: 400 var(--latest-font-size)/1.1 var(--latest-pixel-font);
+  font: 400 var(--latest-font-size)/1.1 var(--latest-font);
   letter-spacing: 0.06em;
   line-height: 1.1;
   cursor: pointer;
@@ -90,7 +88,7 @@
   min-height: 0;
   min-width: 0;
   line-height: 1;
-  font: 400 var(--latest-font-size)/1 var(--latest-pixel-font);
+  font: 400 var(--latest-font-size)/1 var(--latest-font);
   letter-spacing: 0;
   text-transform: none;
   box-shadow: none;
@@ -151,13 +149,13 @@
 }
 .latest-feature-label,
 .latest-feature-meta {
-  font: 400 var(--latest-font-size)/1.35 var(--latest-pixel-font);
-  color: var(--latest-lime);
+  font: 400 var(--latest-font-size)/1.35 var(--latest-font);
+  color: #fff;
 }
-.latest-feature-label { text-transform: uppercase; letter-spacing: .045em; }
+.latest-feature-label { color: var(--latest-lime); text-transform: uppercase; letter-spacing: .045em; }
 .latest-feature-title {
-  font: 400 var(--latest-font-size)/1.35 var(--latest-pixel-font);
-  color: var(--latest-lime);
+  font: 400 var(--latest-font-size)/1.35 var(--latest-font);
+  color: #fff;
   overflow-wrap: anywhere;
 }
 .latest-feature-journal { color: #fff; }
@@ -195,7 +193,7 @@
   color: #fff !important;
   border-radius: 20px;
   padding: 2px 8px;
-  font: 400 var(--latest-font-size)/1.5 var(--latest-pixel-font);
+  font: 400 var(--latest-font-size)/1.5 var(--latest-font);
   letter-spacing: 0;
   text-transform: none;
   display: inline-flex;
@@ -268,29 +266,31 @@
 }
 
 .latest-lab-date {
-  color: var(--latest-lime);
-  font: 400 var(--latest-font-size)/1.45 var(--latest-pixel-font);
+  color: #fff;
+  font: 400 var(--latest-font-size)/1.45 var(--latest-font);
   margin-bottom: 0.1rem;
 }
 
 .latest-lab-text {
   color: #ffffff;
-  font: 400 var(--latest-font-size)/1.45 var(--latest-pixel-font);
+  font: 400 var(--latest-font-size)/1.45 var(--latest-font);
 }
 
 .latest-lab-text a {
-  color: #ff8300;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .latest-lab-text a:hover,
 .latest-lab-text a:focus,
 .latest-lab-text a:visited {
-  color: #ff8300;
+  color: #fff !important;
 }
 
 .latest-lab-panel .inline-audio-time,
 .latest-lab-panel .inline-audio-play {
-  font: 400 var(--latest-font-size)/1 var(--latest-pixel-font);
+  font: 400 var(--latest-font-size)/1 var(--latest-font);
 }
 .latest-lab-icon {
   color: #818589;

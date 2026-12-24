@@ -60,7 +60,10 @@ test("shared markup and monochrome compact filter styles",()=>{
   assert.match(css,/padding: 2px 8px;\s*font: 400 var\(--latest-font-size\)/);
   assert.match(css,/--latest-font-size: \.76rem;/);
   assert.match(css,/--latest-lime: #7CFC00;/);
-  assert.match(css,/--latest-pixel-font: "Pixelify Sans"/);
+  assert.match(css,/--latest-font: system-ui/);
+  assert.doesNotMatch(css,/Pixelify Sans|Pixelify\+Sans/);
+  assert.match(css,/\.latest-feature-label \{ color: var\(--latest-lime\)/);
+  assert.match(css,/\.latest-lab-date \{\s*color: #fff;/);
   assert.match(css,/\.latest-feature-journal \{ color: #fff; \}/);
   assert.match(css,/transform: translateY\(3px\)/);
 });
