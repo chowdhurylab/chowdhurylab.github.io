@@ -62,6 +62,18 @@
       '</td><td>' + esc(row.title) + (row.role ? '<div class="outreach-meta">' + esc(row.role) + '</div>' : "") + '</td></tr>',
       "teaching assignments");
   }
+  // Use a square viewport around the face without changing the original photograph.
+  function portrait(p) {
+    const c = p.portraitCrop;
+    const validCrop = c && [c.width, c.height, c.x, c.y, c.size].every(Number.isFinite) &&
+      c.x >= 0 && c.y >= 0 && c.size > 0 && c.x + c.size <= c.width && c.y + c.size <= c.height;
+    const img = ' src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy"';
+    if (!validCrop) return '<img class="outreach-avatar"' + img + '>';
+    const percent = n => (n / c.size * 100).toFixed(3) + "%";
+    return '<span class="outreach-avatar outreach-cropped-avatar"><img' + img +
+      ' style="width:' + percent(c.width) + ';height:' + percent(c.height) +
+      ';left:' + percent(-c.x) + ';top:' + percent(-c.y) + '"></span>';
+  }
   function renderTraining(list, container) {
     const groups = groupByYear((list || []).flatMap(program =>
       (program.participants || []).map(p => ({ ...p, program, date: p.year || program.year }))));
@@ -72,7 +84,7 @@
       const label = program.link ? link(program.link, program.program) : '<span class="outreach-independent">' + esc(program.program) + '</span>';
       const showPhoto = ["RET", "REU"].includes(program.type);
       const photo = !showPhoto ? "" : p.image ?
-        '<img class="outreach-avatar" src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' :
+        portrait(p) :
         '<span class="outreach-initials" aria-hidden="true">' + esc(p.initials || p.name.split(/\s+/).map(x => x[0]).slice(0, 2).join("")) + '</span>';
       const resources = p.resources || (p.notes ? [{ label: "Testimonial (PDF)", url: p.notes }] : []);
       const showTell = resources.length ? '<details class="outreach-show-tell"><summary class="outreach-funky outreach-orange">Show &amp; Tell <span class="outreach-chevron" aria-hidden="true">⌄</span></summary><div class="outreach-resources">' +

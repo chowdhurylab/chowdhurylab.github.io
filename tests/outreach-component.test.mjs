@@ -60,7 +60,10 @@ test("training archives show resources only when present and no school student a
   assert.match(html, /Erin%20McBroom%20Reflection\.pdf/);
   assert.match(html, /Halcyon Botvinick-Greenhouse/);
   assert.match(html, /Physics student at/);
-  assert.match(html, /wesleyan.edu\/physics/);
+  assert.match(html, /Wesleyan University/);
+  assert.doesNotMatch(html, /wesleyan.edu\/physics/);
+  assert.match(html, /halcyon-botvinick-greenhouse-reu\.jpg/);
+  assert.match(html, /outreach-cropped-avatar/);
   assert.match(html, /7485004202264424448/);
   assert.match(html, /https:\/\/www.cbe.iastate.edu\/biomap-reu\//);
   const aarna = html.split("<tr>").find(row => row.includes("Aarna Chary"));
@@ -69,12 +72,15 @@ test("training archives show resources only when present and no school student a
   assert.equal(mount.children[".outreach-count"].textContent, "3 of 6 mentees");
   mount.collections["[data-year]"][1].click();
   assert.match(mount.children.tbody.innerHTML, /Ali Zahedi/);
+  assert.match(mount.children.tbody.innerHTML, /ali-zahedi-reu\.jpg/);
+  assert.match(mount.children.tbody.innerHTML, /outreach-cropped-avatar/);
   assert.match(mount.children.tbody.innerHTML, /Show &amp; Tell/);
   assert.match(mount.children.tbody.innerHTML, /University of California, Irvine/);
   assert.match(mount.children.tbody.innerHTML, /2025-ret-participants/);
   assert.match(mount.children.tbody.innerHTML, /7342975826025467904/);
   mount.collections["[data-year]"][2].click();
   assert.match(mount.children.tbody.innerHTML, /Brooklyn Mills/);
+  assert.match(mount.children.tbody.innerHTML, /bmills\.png/);
   assert.match(mount.children.tbody.innerHTML, /2023-biomap-reus/);
 });
 test("ai4ia feed filters, invitation, seal link and logo", () => {

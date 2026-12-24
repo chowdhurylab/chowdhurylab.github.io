@@ -99,7 +99,8 @@
               "label": "Cohort announcement",
               "url": "https://jarboe.cbe.iastate.edu/2023/06/05/engineering/chemical-biological-engineering/biomap-undergrad-research-program-underway/"
             }
-          ]
+          ],
+          "image": "images/bmills.png"
         },
         {
           "name": "Ali Zahedi",
@@ -111,7 +112,15 @@
               "label": "BioMAP cohort spotlight",
               "url": "https://www.linkedin.com/posts/meet-our-2025-biomap-reu-cohort-ali-zahedi-share-7342975826025467904-PBaV/"
             }
-          ]
+          ],
+          "image": "images/ali-zahedi-reu.jpg",
+          "portraitCrop": {
+            "width": 715,
+            "height": 477,
+            "x": 421,
+            "y": 5,
+            "size": 245
+          }
         },
         {
           "name": "Halcyon Botvinick-Greenhouse",
@@ -119,13 +128,20 @@
           "year": "Summer 2026",
           "initials": "HB",
           "rolePrefix": "Physics student at",
-          "roleLink": "https://www.wesleyan.edu/physics/Student%20Events%20-%20Fun%20Stuff/index.html",
           "resources": [
             {
               "label": "BioMAP cohort spotlight",
               "url": "https://www.linkedin.com/posts/meet-our-2026-biomap-reu-cohort-halcyon-share-7485004202264424448-RJJl/"
             }
-          ]
+          ],
+          "image": "images/halcyon-botvinick-greenhouse-reu.jpg",
+          "portraitCrop": {
+            "width": 715,
+            "height": 704,
+            "x": 22,
+            "y": 207,
+            "size": 267
+          }
         }
       ]
     },

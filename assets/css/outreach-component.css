@@ -86,3 +86,7 @@
 
 html:has(body.outreach-page) { scroll-behavior:smooth; }
 @media(prefers-reduced-motion:reduce) { html:has(body.outreach-page) { scroll-behavior:auto; } }
+
+/* Face-centered viewport for REU source photos; keep the original aspect ratio. */
+.outreach-cropped-avatar { position:relative; display:block; overflow:hidden; }
+.outreach-cropped-avatar img { position:absolute; display:block; max-width:none; max-height:none; border-radius:0; object-fit:fill; }
