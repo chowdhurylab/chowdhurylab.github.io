@@ -27,22 +27,32 @@ test("highlights loop forward every two seconds, with manual pause, hover, and r
   shell.hover=false;reduced.matches=true;timer();assert.equal(virtual(),before);
   window.scrollCarousel(1);assert.equal(idx(),1);assert.equal(track.style.transition,"none");
   reduced.matches=false;timer();assert.equal(idx(),2);
-  assert.match(wrapper.innerHTML,/class="carousel-card-link">Read<\/a>/);
+  assert.equal((wrapper.innerHTML.match(/<a class="card-inner carousel-card-target"/g)||[]).length,count*5);
+  assert.equal((wrapper.innerHTML.match(/<a\b/g)||[]).length,count*5);
+  for(const card of data.cards) {
+    assert.ok(wrapper.innerHTML.includes('href="'+card.link+'"'));
+    assert.equal(card.description.trim().split(/\s+/).length,8);
+  }
+  assert.match(wrapper.innerHTML,/<p class="carousel-card-description"><span>Predict binding affinity and<\/span><span>hotspots from protein sequences<\/span><\/p>/);
+  assert.doesNotMatch(wrapper.innerHTML,/carousel-card-link|carousel-card-actions|>Read<|>Paper</);
 });
-test("heading brush is noninteractive and repeats every two seconds; Read uses compact blue deep press",()=>{
+test("heading brush is noninteractive and repeats every two seconds; whole highlight card is linked",()=>{
   const html=read("home.html"),css=read("assets/css/components-home.css");
   assert.match(html,/class="home-highlight-brush" aria-hidden="true">Lab Highlights/);
   assert.match(css,/\.home-highlight-title \{[^}]*font-weight: 300;[^}]*color: #007FFF/);
   assert.match(css,/\.home-highlight-brush \{[^}]*pointer-events: none;[^}]*animation: home-highlight-sweep 2s/);
-  assert.match(css,/\.carousel-card-link \{[^}]*padding: 4px 12px;[^}]*background: #fff;[^}]*border-radius: 5px;[^}]*border: 1px solid var\(--highlight-blue\)/);
-  assert.match(css,/\.carousel-card-link:active \{[^}]*translateY\(4px\)/);
+  assert.match(css,/\.journal-category \{[^}]*text-align: center/);
+  assert.match(css,/\.carousel-card-description > span \{[^}]*display: block/);
+  assert.match(css,/\.carousel-card-target:active \{[^}]*box-shadow: inset/);
 });
 
-test("LinkedIn View post uses the compact orange deep press and external links omit unsupported glyphs",()=>{
+test("LinkedIn full-card link preserves orange feedback and external links omit unsupported glyphs",()=>{
   const css=read("assets/css/components-home.css");
-  assert.match(read("assets/js/linkedin-component.js"),/class="linkedin-post-link"/);
-  assert.match(css,/\.linkedin-loop-content \.linkedin-post-link \{[^}]*#FF8000;[^}]*padding: 4px 12px/);
-  assert.match(css,/\.linkedin-loop-content \.linkedin-post-link:active \{[^}]*translateY\(4px\)/);
+  const js=read("assets/js/linkedin-component.js");
+  assert.match(js,/<a class="linkedin-loop-card" href=/);
+  assert.doesNotMatch(js,/linkedin-post-link|View post/);
+  assert.match(css,/\.linkedin-loop-card:focus-visible \{[^}]*outline: 2px solid #FF8000/);
+  assert.match(css,/\.linkedin-loop-card:active \{[^}]*box-shadow: inset/);
   for(const name of ["author-component","latest-lab-panel","outreach-component"]){
     assert.doesNotMatch(read("assets/js/"+name+".js"),/\u2197/);
   }

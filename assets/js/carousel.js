@@ -14,45 +14,41 @@
   var reducedMotion = null;
   var shell = null;
 
-  function renderCard(card, hidden) {
-    var hiddenAttr = hidden ? ' aria-hidden="true"' : '';
-    var github = card.github
-      ? `<a href="${card.github}" target="_blank" rel="noopener noreferrer" class="carousel-card-meta-link"><span class="icon brands fa-github" aria-hidden="true"></span><span>GitHub</span></a>`
-      : '';
-    var media = card.media
-      ? `<a href="${card.media}" target="_blank" rel="noopener noreferrer" class="carousel-card-meta-link"><span class="icon solid fa-photo-video" aria-hidden="true"></span><span>Media</span></a>`
-      : '';
-    var hasMeta = !!(github || media);
-    var metaLinks = hasMeta
-      ? `<div class="carousel-card-meta-links">${github}${media}</div>`
-      : '';
-    var headerClass = hasMeta ? 'carousel-card-header has-meta' : 'carousel-card-header';
+  function escapeHtml(value) {
+    return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
 
+  function captionLines(description) {
+    var words = String(description || '').trim().split(/\s+/).filter(Boolean);
+    var midpoint = Math.ceil(words.length / 2);
+    return [words.slice(0,midpoint), words.slice(midpoint)].map(function(line){
+      return '<span>' + escapeHtml(line.join(' ')) + '</span>';
+    }).join('');
+  }
+
+  function renderCard(card, hidden) {
+    var hiddenAttr = hidden ? ' aria-hidden="true" inert' : '';
+    var title = escapeHtml(card.title);
     return `
       <div class="card-wrapper"${hiddenAttr}>
-        <article class="card-inner">
-          <header class="${headerClass}">
-            <div class="carousel-card-header-left">
-              ${metaLinks}
-            </div>
+        <a class="card-inner carousel-card-target" href="${escapeHtml(card.link || '#')}" target="_blank" rel="noopener noreferrer" aria-label="Open ${title}">
+          <header class="carousel-card-header">
             <div class="carousel-card-header-main">
-              <div class="journal-header">${card.journal || ''}</div>
-              <div class="journal-category">${card.category || ''}</div>
+              <div class="journal-header">${escapeHtml(card.journal)}</div>
+              <div class="journal-category">${escapeHtml(card.category)}</div>
             </div>
           </header>
 
           <div class="carousel-card-media">
-            <img src="${card.image || ''}" alt="${card.imageAlt || card.title || 'carousel image'}">
+            <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.imageAlt || card.title || 'carousel image')}" draggable="false">
           </div>
 
           <div class="carousel-card-body">
-            <p class="card-title">${card.title || ''}</p>
-            <p class="carousel-card-description">${card.description || ''}</p>
-            <div class="carousel-card-actions">
-              <a href="${card.link || '#'}" target="_blank" rel="noopener noreferrer" class="carousel-card-link">Read</a>
-            </div>
+            <p class="card-title">${title}</p>
+            <p class="carousel-card-description">${captionLines(card.description)}</p>
           </div>
-        </article>
+        </a>
       </div>
     `;
   }

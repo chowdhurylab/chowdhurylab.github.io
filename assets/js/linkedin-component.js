@@ -16,12 +16,10 @@
     var title = escapeHtml(item.title);
     var description = escapeHtml(item.description);
     var href = escapeHtml(item.href || '#');
-    return '<article class="linkedin-loop-card"' + hiddenAttr + '>' +
-      '<a class="linkedin-loop-media-link" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + title + '"' + tabAttr + '>' +
-      '<div class="linkedin-loop-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.imageAlt || item.title) + '" draggable="false" /></div></a>' +
+    return '<a class="linkedin-loop-card" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + title + '"' + hiddenAttr + tabAttr + ' draggable="false">' +
+      '<div class="linkedin-loop-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.imageAlt || item.title) + '" draggable="false" /></div>' +
       '<div class="linkedin-loop-content"><h3 title="' + title + '">' + title + '</h3>' +
-      '<p title="' + description + '">' + description + '</p>' +
-      '<a class="linkedin-post-link" href="' + href + '" target="_blank" rel="noopener noreferrer"' + tabAttr + '>View post</a></div></article>';
+      '<p title="' + description + '">' + description + '</p></div></a>';
   }
 
   function renderBatch(duplicate) {

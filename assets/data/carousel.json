@@ -6,7 +6,7 @@
       "image": "images/carousel/publication-cards/astra-mev.png",
       "imageAlt": "AstraMEV protein design graphic",
       "title": "AstraMEV",
-      "description": "Multi-epitope vaccine design platform",
+      "description": "Design multi-epitope vaccines with structural models and optimization",
       "link": "https://pubs.acs.org/doi/abs/10.1021/acs.jcim.5c01809"
     },
     {
@@ -24,7 +24,7 @@
       "image": "images/carousel/publication-cards/rare-earth-recovery.png",
       "imageAlt": "Advanced Functional Materials cover for rare earth recovery",
       "title": "Rare Earth Recovery",
-      "description": "Functionalize nanocellulose for lanthanide selectivity",
+      "description": "Tune nanocellulose chemistry for selective recovery of lanthanides",
       "link": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.202526281"
     },
     {
@@ -33,7 +33,7 @@
       "image": "images/carousel/publication-cards/cyclome930.png",
       "imageAlt": "Cyclome930 peptide structure logo",
       "title": "Cyclome930.studio",
-      "description": "REMD simulations on all known cyclic peptides",
+      "description": "Explore REMD simulations of all known cyclic peptides",
       "link": "https://cyclome930.studio/"
     }
   ]

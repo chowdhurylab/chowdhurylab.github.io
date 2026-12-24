@@ -16,7 +16,10 @@ test("LinkedIn carousel advances across repeated batches with no terminal scroll
   vm.runInNewContext(read("assets/js/linkedin-component.js"),{document,window,fetch:async()=>({json:async()=>data}),console});
   await load();
   assert.equal(shell.scrollLeft,width);
-  assert.equal((track.innerHTML.match(/class="linkedin-loop-card"/g)||[]).length,data.items.length*3);
+  assert.equal((track.innerHTML.match(/<a class="linkedin-loop-card"/g)||[]).length,data.items.length*3);
+  assert.equal((track.innerHTML.match(/<a\b/g)||[]).length,data.items.length*3);
+  for(const item of data.items)assert.ok(track.innerHTML.includes('href="'+item.href.replace(/&/g,'&amp;')+'"'));
+  assert.doesNotMatch(track.innerHTML,/View post|linkedin-post-link/);
   nextFrame(16);
   for(let i=2;i<10000;i++) {
     nextFrame(i*16);

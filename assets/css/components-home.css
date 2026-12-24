@@ -441,9 +441,9 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
   font-weight: normal;
   color: #000;
   letter-spacing: 0.4px;
-  text-align: right;
+  text-align: center;
   margin-top: -0.12rem;
-  padding-right: 0.5rem;
+  padding-right: 0;
 }
 
 .carousel-card-media {
@@ -465,6 +465,8 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
 }
 
 .carousel-card-body {
+  box-sizing: border-box;
+  container-type: inline-size;
   padding: 14px;
   text-align: center;
   width: 100%;
@@ -484,61 +486,38 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
 .carousel-card-description {
   color: #666;
   line-height: 1.45;
-  margin-bottom: 14px;
-  font-size: 0.92rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: calc(0.92rem * 1.45 * 2);
-}
-
-.carousel-card-actions {
-  margin-top: auto;
+  margin: 0 0 .25rem;
+  font-size: .92rem;
+  font-size: clamp(.66rem, 4.05cqw, .92rem);
+  min-block-size: 2.9em;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
+}
+.carousel-card-description > span {
+  display: block;
+  white-space: nowrap;
 }
 
-
-.carousel-card-link {
-  --highlight-blue: #007FFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  padding: 4px 12px;
-  background: #fff;
-  color: var(--highlight-blue) !important;
+.carousel-card-target,
+.carousel-card-target:visited {
+  color: inherit !important;
   text-decoration: none;
-  border-radius: 5px;
-  font: 400 .82rem/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  border: 1px solid var(--highlight-blue);
-  box-shadow: 0 4px 0 var(--highlight-blue);
-  transition: background .14s ease, color .14s ease, transform .14s ease, box-shadow .14s ease;
+  cursor: pointer;
+  transition: border-color .14s ease, box-shadow .14s ease;
 }
-.carousel-card-link:visited { color: var(--highlight-blue) !important; }
-.carousel-card-link:hover,
-.carousel-card-link:focus-visible {
-  color: #fff !important;
-  background: var(--highlight-blue);
-  border-color: var(--highlight-blue);
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--highlight-blue);
+.carousel-card-target:hover,
+.carousel-card-target:focus-visible {
+  border-color: #007FFF;
+  box-shadow: 0 3px 0 #007FFF;
 }
-.carousel-card-link:active {
-  transform: translateY(4px);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,.24);
+.carousel-card-target:active {
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.18);
 }
-.carousel-card-link:focus-visible {
-  outline: 2px solid var(--highlight-blue);
-  outline-offset: 3px;
+.carousel-card-target:focus-visible {
+  outline: 2px solid #007FFF;
+  outline-offset: -2px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .carousel-card-link { transition: none; }
-  .carousel-card-link:hover, .carousel-card-link:focus-visible, .carousel-card-link:active { transform: none; }
+  .carousel-card-target { transition: none; }
 }
 
 .carousel-card-meta-links {
@@ -634,17 +613,6 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
   user-select: none;
 }
 
-.linkedin-loop-media-link {
-  display: block;
-  border-bottom: 0;
-}
-
-.linkedin-loop-media-link:hover,
-.linkedin-loop-media-link:focus,
-.linkedin-loop-media-link:visited {
-  border-bottom: 0;
-}
-
 .linkedin-loop-media {
   width: 100%;
   height: 220px;
@@ -686,7 +654,7 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
 }
 
 .linkedin-loop-content p {
-  margin: 0 0 .75rem;
+  margin: 0;
   color: #4b5563;
   font-size: .86rem;
   line-height: 1.45;
@@ -698,43 +666,30 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
   overflow: hidden;
 }
 
-.linkedin-loop-content .linkedin-post-link {
-  --linkedin-orange: #FF8000;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 12px;
-  background: #fff;
-  color: var(--linkedin-orange) !important;
-  border: 1px solid var(--linkedin-orange);
-  border-radius: 5px;
-  font: 400 .82rem/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif;
+.linkedin-loop-card,
+.linkedin-loop-card:visited {
+  color: inherit !important;
   text-decoration: none;
-  box-shadow: 0 4px 0 var(--linkedin-orange);
-  transition: background .14s ease, color .14s ease, transform .14s ease, box-shadow .14s ease;
+  cursor: pointer;
+  transition: border-color .14s ease, box-shadow .14s ease;
 }
-.linkedin-loop-content .linkedin-post-link:visited { color: var(--linkedin-orange) !important; }
-.linkedin-loop-content .linkedin-post-link:hover,
-.linkedin-loop-content .linkedin-post-link:focus-visible {
-  color: #fff !important;
-  background: var(--linkedin-orange);
-  border-color: var(--linkedin-orange);
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--linkedin-orange);
+.linkedin-loop-card:hover,
+.linkedin-loop-card:focus-visible {
+  border-color: #FF8000;
+  box-shadow: 0 3px 0 #FF8000;
 }
-.linkedin-loop-content .linkedin-post-link:active {
-  transform: translateY(4px);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,.24);
+.linkedin-loop-card:active {
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.18);
 }
-.linkedin-loop-content .linkedin-post-link:focus-visible {
-  outline: 2px solid var(--linkedin-orange);
-  outline-offset: 3px;
+.linkedin-loop-card:focus-visible {
+  outline: 2px solid #FF8000;
+  outline-offset: -2px;
+}
+.linkedin-loop-shell.is-dragging .linkedin-loop-card {
+  cursor: grabbing;
 }
 @media (prefers-reduced-motion: reduce) {
-  .linkedin-loop-content .linkedin-post-link { transition: none; }
-  .linkedin-loop-content .linkedin-post-link:hover,
-  .linkedin-loop-content .linkedin-post-link:focus-visible,
-  .linkedin-loop-content .linkedin-post-link:active { transform: none; }
+  .linkedin-loop-card { transition: none; }
 }
 
 @media (min-width: 1024px) {
