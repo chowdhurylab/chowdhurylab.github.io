@@ -269,7 +269,7 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
   }
 }
 
-/* Historical productivity, research portfolio, and collaborative-index range. */
+/* Historical productivity, research portfolio, and collaborative authorship heatmap. */
 .joinus-history-grid {
   display: grid;
   grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
@@ -324,52 +324,31 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 }
 .joinus-portfolio-row > strong { text-align: right; font-weight: 600; color: var(--join-orange); }
 .joinus-portfolio-row .joinus-history-track > span { background: var(--join-orange); }
-.joinus-index { flex: 3 1 18rem; min-width: 0; }
-.joinus-index-value {
-  color: #222;
-  font-size: 1.35rem;
-  line-height: 1.2;
-  font-weight: 600;
+.joinus-phase { flex: 3 1 19rem; min-width: 0; }
+.joinus-phase-figure { margin: 0; max-width: 29rem; }
+.joinus-phase-plot { display: block; width: 100%; height: auto; }
+.joinus-phase-grid line { stroke: rgba(65,65,65,.14); stroke-width: .6; }
+.joinus-phase-grid text, .joinus-phase-label {
+  font-family: inherit;
+  fill: var(--join-ink);
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
-  margin-bottom: .5rem;
 }
-.joinus-index-numberline { margin: .15rem .55rem .2rem; }
-.joinus-index-track {
-  position: relative;
-  height: .22rem;
-  border-radius: 2px;
-  background: #a9a9a9;
-}
-.joinus-index-range {
-  position: absolute;
-  height: .46rem;
-  top: 50%;
-  transform: translateY(-50%);
-  background: #007fff;
-  border-radius: 3px;
-}
-.joinus-index-endpoint {
-  position: absolute;
-  width: .65rem;
-  height: .65rem;
-  top: 50%;
-  transform: translate(-50%,-50%);
-  border-radius: 50%;
-  background: #007fff;
-  border: 1px solid white;
-}
-.joinus-index-ticks {
-  position: relative;
-  height: 1.2em;
+.joinus-phase-label { font-weight: 500; }
+.joinus-phase-axes { fill: none; stroke: var(--join-muted); stroke-width: .7; pointer-events: none; }
+.joinus-phase-cell { fill: #007fff; stroke: rgba(255,255,255,.55); stroke-width: .5; }
+.joinus-phase-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .35rem .7rem;
   color: var(--join-muted);
-  font-size: .72rem;
-  font-variant-numeric: tabular-nums;
-  margin-top: .35rem;
+  font-size: .73rem;
+  line-height: 1.4;
 }
-.joinus-index-ticks > span {
-  position: absolute;
-  transform: translateX(-50%);
-}
+.joinus-phase-legend > span { display: inline-flex; align-items: center; gap: .25rem; }
+.joinus-phase-legend i { width: .7rem; height: .7rem; border-radius: 1px; background: #007fff; }
 .joinus-content .joinus-publications-button {
   font-size: .84rem;
   margin: .45rem 0 .3rem;

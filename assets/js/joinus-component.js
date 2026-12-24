@@ -44,13 +44,51 @@
       '</div>';
   }
 
+  function renderCollaborationPhase(phase) {
+    if (!phase.cells.length) return '<p class="joinus-history-note">No authorship data available yet.</p>';
+    var left=48, right=400, top=12, bottom=302;
+    var sx=(right-left)/(phase.xMax+1), sy=(bottom-top)/(phase.yMax+1);
+    var px=function(n){return left+(n+.5)*sx;}, py=function(n){return bottom-(n+.5)*sy;};
+    function ticks(max) {
+      var step=Math.max(1,Math.ceil(max/8)), values=[0];
+      for(var i=step;i<max;i+=step) if(max-i>=step*.65) values.push(i);
+      values.push(max);
+      return values;
+    }
+    var grid=Array.from({length:phase.xMax+2},function(_,i){
+      var x=left+i*sx; return '<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+bottom+'"/>';
+    }).join('')+Array.from({length:phase.yMax+2},function(_,i){
+      var y=bottom-i*sy; return '<line x1="'+left+'" y1="'+y+'" x2="'+right+'" y2="'+y+'"/>';
+    }).join('')+ticks(phase.xMax).map(function(n){
+      return '<text x="'+px(n)+'" y="'+(bottom+17)+'" text-anchor="middle">'+n+'</text>';
+    }).join('')+ticks(phase.yMax).map(function(n){
+      return '<text x="'+(left-8)+'" y="'+(py(n)+4)+'" text-anchor="end">'+n+'</text>';
+    }).join('');
+    var cells=phase.cells.map(function(cell){
+      return '<rect class="joinus-phase-cell" x="'+(left+cell.lead*sx)+'" y="'+(bottom-(cell.co+1)*sy)+'" width="'+sx+'" height="'+sy+'" fill-opacity="'+(cell.count/phase.maxFrequency)+'">'+
+        '<title>'+cell.lead+' first-author, '+cell.co+' co-author: '+cell.count+' '+(cell.count===1?'member':'members')+'</title></rect>';
+    }).join('');
+    var legendValues=Array.from(new Set([1,Math.ceil(phase.maxFrequency/2),phase.maxFrequency]));
+    var legend=legendValues.map(function(n){
+      return '<span><i aria-hidden="true" style="opacity:'+(n/phase.maxFrequency)+'"></i>'+n+'</span>';
+    }).join('');
+    return '<figure class="joinus-phase-figure">'+
+      '<svg class="joinus-phase-plot" viewBox="0 0 412 347" role="img" aria-labelledby="joinus-phase-title joinus-phase-desc">'+
+      '<title id="joinus-phase-title">Collaborative authorship heatmap</title>'+
+      '<desc id="joinus-phase-desc">First-author papers, 0 to '+phase.xMax+'; co-author papers, 0 to '+phase.yMax+'. Blue opacity represents members per cell. Current members and alumni with at least one publication are included, including the PI.</desc>'+
+      '<g class="joinus-phase-grid">'+grid+'</g>'+cells+
+      '<rect class="joinus-phase-axes" x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'"/>'+
+      '<text class="joinus-phase-label" x="'+((left+right)/2)+'" y="342" text-anchor="middle">First-author papers</text>'+
+      '<text class="joinus-phase-label" x="0" y="0" text-anchor="middle" transform="translate(12 '+((top+bottom)/2)+') rotate(-90)">Co-author papers</text>'+
+      '</svg><figcaption class="joinus-phase-legend">Members per cell '+legend+'</figcaption></figure>';
+  }
+
   function renderResearchStats(data, publications, members, authors) {
     var mount = document.getElementById('joinus-stats');
     if (!mount) return;
     var directory = window.LabPeople.build(members, (authors || {}).authors || []);
     var s = window.JoinUsStats.compute(publications.publications || [], directory, data.researchStats);
     if (!s.total) { mount.innerHTML = '<p class="joinus-empty">Research metrics are not available yet.</p>'; return; }
-    var fmt = function(n){return Number(n.toFixed(2)).toString();};
     var max = Math.max.apply(null, [1].concat(s.annual.map(function(row){return row.count;})));
     var chart = s.annual.map(function(row){
       return '<div class="joinus-history-row"><span>' + row.year + '</span><span class="joinus-history-track" aria-hidden="true"><span style="width:' + (row.count/max*100) + '%"></span></span><strong>' + row.count + '</strong></div>';
@@ -59,27 +97,13 @@
       var percent = 100*s.topics[topic]/s.total;
       return '<div class="joinus-portfolio-row"><span>' + escapeHtml(topic) + '</span><span class="joinus-history-track" aria-hidden="true"><span style="width:' + percent + '%"></span></span><strong>' + Math.round(percent) + '%</strong></div>';
     }).join('');
-    var index = s.collaborationIndex;
-    var range = '<p class="joinus-history-note">No authorship data available yet.</p>';
-    if (index.min !== null) {
-      // The normalized index always spans the same 0–10 scale.
-      var low = index.min*10, high = index.max*10;
-      var ticks = Array.from({length:6},function(_,i){
-        return '<span style="left:' + (i*20) + '%">' + (i*2) + '</span>';
-      }).join('');
-      range = '<div class="joinus-index-value">' + fmt(index.min) + '–' + fmt(index.max) + '</div>' +
-        '<div class="joinus-index-numberline" role="img" aria-label="Collaborative index range: ' + fmt(index.min) + ' to ' + fmt(index.max) + ' on a scale of 0 to 10">' +
-        '<div class="joinus-index-track"><span class="joinus-index-range" style="left:' + low + '%;width:' + (high-low) + '%"></span>' +
-        '<span class="joinus-index-endpoint" style="left:' + low + '%"></span><span class="joinus-index-endpoint" style="left:' + high + '%"></span></div>' +
-        '<div class="joinus-index-ticks">' + ticks + '</div></div>';
-    }
+    var phase = renderCollaborationPhase(s.collaborationPhase);
     mount.innerHTML = '<section class="joinus-section-block joinus-stats"><h2 class="joinus-block-title">Research productivity</h2>' +
       '<div class="joinus-history-grid"><div><h3 class="joinus-history-heading">Papers and preprints by year</h3><div class="joinus-history-chart" role="group" aria-label="Annual publication counts">' + chart +
       '</div></div><div><h3 class="joinus-history-heading">Research portfolio</h3><div class="joinus-history-chart" role="group" aria-label="Percentage of papers by research area">' + portfolio + '</div></div></div>' +
       '<div class="joinus-history-metrics"><div class="joinus-history-metric"><strong>' + s.total + '</strong><span>Research articles</span><a class="joinus-action joinus-action-secondary joinus-publications-button" href="/publications">Publications</a></div>' +
       '<div class="joinus-history-metric"><strong>' + s.undergraduateCoauthored + '</strong><span>Papers co-authored by undergrads / REUs</span></div>' +
-      '<div class="joinus-index"><h3 class="joinus-history-heading">Collaborative index</h3>' + range +
-      '<p class="joinus-history-note">10 × non-first-author papers / total papers, across current members and alumni with publications (excluding PI).</p></div></div></section>';
+      '<div class="joinus-phase"><h3 class="joinus-history-heading">Collaborative index</h3>' + phase + '</div></div></section>';
   }
 
   function renderResearchPreview(data) {

@@ -1,5 +1,5 @@
 /* Live, deduplicated archive statistics for the first full lab year onward.
-   Historical trainees include all current members and alumni, excluding PI. */
+   Authorship frequency includes current members and alumni with publications. */
 (function (root) {
   'use strict';
   var Search = typeof module !== 'undefined' && module.exports
@@ -58,24 +58,30 @@
     });
     var entries=papers.map(function(p){
       var first=(p.fullAuthors||[])[0];
-      return {people:directory.labAuthors(p).filter(function(person){return !person.isPI;}),
+      return {people:directory.labAuthors(p),
         lead:directory.match(first),leadKnown:!!first};
     });
-    var members=directory.people.filter(function(p){return !p.isPI;});
-    var contributions=members.map(function(p){
+    // Aggregate anonymously, keeping either zero axis but omitting (0, 0).
+    var bins = new Map(), xMax = 0, yMax = 0, maxFrequency = 0;
+    directory.people.forEach(function(p){
       var own=entries.filter(function(e){return e.people.indexOf(p)>=0 && e.leadKnown;});
       var lead=own.filter(function(e){return e.lead===p;}).length;
-      var co=own.filter(function(e){return e.lead!==p;}).length;
-      return {lead:lead,co:co,index:lead+co ? 10*co/(lead+co) : null};
+      var co=own.length-lead;
+      if (!lead && !co) return;
+      var k=lead+','+co, bin=bins.get(k)||{lead:lead,co:co,count:0};
+      bin.count++;
+      bins.set(k,bin);
+      xMax=Math.max(xMax,lead);
+      yMax=Math.max(yMax,co);
+      maxFrequency=Math.max(maxFrequency,bin.count);
     });
-    var finite=contributions.filter(function(c){return c.index!==null;}).map(function(c){return c.index;});
+    var cells=Array.from(bins.values()).sort(function(a,b){return a.lead-b.lead || a.co-b.co;});
     var undergraduateCoauthored = entries.filter(function(e){
       return e.leadKnown && e.people.some(function(p){return isUndergraduate(p) && e.lead!==p;});
     }).length;
     return {year:latest,total:papers.length,annual:annual,topics:topics,
       undergraduateCoauthored:undergraduateCoauthored,
-      collaborationIndex:{min:finite.length?Math.min.apply(null,finite):null,
-        max:finite.length?Math.max.apply(null,finite):null,withoutPapers:members.length-finite.length}};
+      collaborationPhase:{xMax:xMax+1,yMax:yMax+1,maxFrequency:maxFrequency,cells:cells}};
   }
   var api={compute:compute,uniquePapers:uniquePapers};
   if(typeof module!=='undefined' && module.exports)module.exports=api;
