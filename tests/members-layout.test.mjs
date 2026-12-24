@@ -20,9 +20,7 @@ test('roles and crop data are consistent', () => {
     }
   }
   assert.equal(members.pi[0].image, 'images/ratul-green-dp.jpeg');
-  assert.match(css, /\.members-portrait--postdocs,\s*\.members-portrait--graduates,\s*\.members-portrait--undergraduates\s*\{\s*--portrait-background: #000;\s*--portrait-background-opacity: \.57;/);
-  assert.doesNotMatch(css, /--portrait-background: #(007fff|ff8300)/i);
-  assert.match(css, /grayscale\(\.9\)/);
+  assert.doesNotMatch(css, /--portrait-background|grayscale\(|saturate\(|mask-image:/);
 });
 
 test('members renderer groups all alumni by descending joining term', async () => {
@@ -49,7 +47,7 @@ test('members renderer groups all alumni by descending joining term', async () =
   assert.equal(directory.match('Avishek Bhattacharya').isActive,false);
 });
 
-test('all student and postdoc portraits use separate source-bound foreground mattes', async () => {
+test('all student and postdoc portraits render one unaltered original image', async () => {
   for (const group of ['postdocs','graduates','undergraduates']) {
     for (const member of members[group]) {
       const mask = member.portrait.foregroundMask;
@@ -70,9 +68,9 @@ test('all student and postdoc portraits use separate source-bound foreground mat
   await start();
   for (const group of ['postdocs','graduates','undergraduates']) {
     const html = containers[group+'-container'].innerHTML;
-    assert.equal((html.match(/members-portrait--isolated/g)||[]).length,members[group].length);
-    assert.equal((html.match(/class="members-portrait-backdrop"/g)||[]).length,members[group].length);
-    for (const member of members[group]) assert.ok(html.includes(member.portrait.foregroundMask.asset));
+    assert.doesNotMatch(html,/members-portrait--isolated|members-portrait-backdrop|--portrait-mask/);
+    assert.equal((html.match(/class="members-avatar"/g)||[]).length,members[group].length);
+    for (const member of members[group]) assert.ok(html.includes('src="'+member.image+'"'));
     for (const member of members[group]) assert.ok(html.includes('alt="'+member.name+'"'));
   }
   assert.doesNotMatch(containers['pi-container'].innerHTML,/members-portrait--isolated|members-portrait-backdrop/);
@@ -240,4 +238,11 @@ test('alumni can be grouped by role, with joining terms sorted newest first in e
 test('Research Stats pill orange is consistent across link states',()=>{
   assert.match(css,/\.members-pill\.members-stats-link \{ --member-pill-ink: #ff8300; --member-pill-hover: #ff8300; \}/);
   assert.doesNotMatch(css,/\.members-stats-link:visited/);
+});
+
+
+test('social and email circles have the same diameter as the Research Stats pill height',()=>{
+  assert.match(css,/--member-action-size: calc\(1\.14rem \+ 6px\)/);
+  assert.match(css,/\.members-pill\.members-stats-link \{ height: var\(--member-action-size\); \}/);
+  assert.match(css,/\.members-pill\.members-social-circle \{\s*width: var\(--member-action-size\);\s*height: var\(--member-action-size\);\s*flex: 0 0 var\(--member-action-size\);/);
 });

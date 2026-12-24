@@ -32,21 +32,10 @@
     var limit = (zoom - 1) * 50;
     function shift(value) { return Math.max(-limit, Math.min(limit, Number(value) || 0)); }
     var style = '--portrait-zoom:' + zoom + ';--portrait-x:' + shift(crop.shiftX) + '%;--portrait-y:' + shift(crop.shiftY) + '%';
-    // A source-specific, feathered foreground matte in the 100×100 unzoomed cover frame.
-    // The original photograph supplies the foreground; only the separate backdrop is colorized.
-    // Replacing a source image invalidates its old matte, safely falling back to the original.
-    var matte = crop.foregroundMask;
-    var isolate = ['postdocs', 'graduates', 'undergraduates'].indexOf(group) !== -1 &&
-      matte && matte.source === member.image && typeof matte.asset === 'string' &&
-      new RegExp('^images/member-masks/[a-z0-9-]+[.](png|svg)$').test(matte.asset);
-    var background = '';
-    if (isolate) {
-      style += ';--portrait-mask:url("/' + matte.asset + '")';
-      background = '<img class="members-portrait-backdrop" src="' + escapeHtml(member.image) + '" alt="" aria-hidden="true" />';
-    }
+    // Display the unaltered source photograph with the existing portrait crop.
     return '<span class="members-portrait members-portrait--' + escapeHtml(group) +
-      (isolate ? ' members-portrait--isolated' : '') + '" style="' + escapeHtml(style) + '">' +
-      background + '<img class="' + (group === 'pi' ? 'members-pi-avatar' : 'members-avatar') +
+      '" style="' + escapeHtml(style) + '">' +
+      '<img class="' + (group === 'pi' ? 'members-pi-avatar' : 'members-avatar') +
       '" src="' + escapeHtml(member.image) + '" alt="' + escapeHtml(member.name) + '" />' +
       '</span>';
   }
@@ -224,7 +213,7 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=member-stats-orange-20261224').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=member-natural-portraits-20261224').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 

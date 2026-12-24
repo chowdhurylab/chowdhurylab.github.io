@@ -49,10 +49,9 @@
   margin-bottom: .35rem;
 }
 
-/* The original and the background share identical cover/zoom geometry. */
+/* Natural source colors; only crop and zoom are applied. */
 .members-portrait .members-avatar,
-.members-portrait .members-pi-avatar,
-.members-portrait .members-portrait-backdrop {
+.members-portrait .members-pi-avatar {
   display: block;
   position: absolute;
   inset: 0;
@@ -63,48 +62,6 @@
   object-fit: cover;
   object-position: center;
   transform: translate(var(--portrait-x, 0%), var(--portrait-y, 0%)) scale(var(--portrait-zoom, 1));
-}
-
-.members-portrait .members-avatar,
-.members-portrait .members-pi-avatar {
-  filter: contrast(1.13) saturate(1.04);
-}
-
-/* All current non-PI portraits use the same black background wash.
-   Natural foreground colors, detail and original photo crops remain intact. */
-.members-portrait--postdocs,
-.members-portrait--graduates,
-.members-portrait--undergraduates {
-  --portrait-background: #000;
-  --portrait-background-opacity: .57;
-}
-
-.members-portrait .members-portrait-backdrop {
-  display: none;
-}
-
-@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
-  .members-portrait--isolated {
-    background-color: var(--portrait-background, #fff);
-  }
-
-  .members-portrait--isolated .members-portrait-backdrop {
-    display: block;
-    filter: grayscale(.9) contrast(.95) brightness(.98) blur(.7px);
-    opacity: var(--portrait-background-opacity, .65);
-  }
-
-  .members-portrait--isolated .members-avatar {
-    -webkit-mask-image: var(--portrait-mask);
-    mask-image: var(--portrait-mask);
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    mask-mode: alpha;
-    -webkit-mask-position: center;
-    mask-position: center;
-  }
 }
 
 /* Disable an earlier appearance rule even if an older stylesheet is cached. */
@@ -379,6 +336,7 @@
   margin-top: .3rem;
 }
 .members-pill {
+  --member-action-size: calc(1.14rem + 6px);
   --member-pill-ink: #0069d9;
   --member-pill-hover: #007fff;
   display: inline-flex;
@@ -398,6 +356,7 @@
   transition: background-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 .members-pill.members-stats-link { --member-pill-ink: #ff8300; --member-pill-hover: #ff8300; }
+.members-pill.members-stats-link { height: var(--member-action-size); }
 .members-pill:hover,
 .members-pill:focus-visible {
   background: var(--member-pill-hover);
@@ -420,15 +379,15 @@
 .members-pi-pills { display:flex; justify-content:flex-start; flex-wrap:wrap; gap:.3rem; }
 @media (max-width:900px) { .members-pi-pills { justify-content:center; } }
 
-/* Social links are circular, not elongated pills. The stats link is unchanged. */
+/* Match every contact circle to the Research Stats pill's exact height. */
 .members-pill.members-social-circle {
-  width: 29px;
-  height: 29px;
-  flex: 0 0 29px;
+  width: var(--member-action-size);
+  height: var(--member-action-size);
+  flex: 0 0 var(--member-action-size);
   padding: 0;
   border-radius: 50%;
   line-height: 1;
-  font-size: .86rem;
+  font-size: .76rem;
 }
 .members-social-circle .icon {
   display: inline-flex;
