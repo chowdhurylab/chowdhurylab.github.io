@@ -2,26 +2,16 @@
   "cards": [
     {
       "journal": "PNAS Nexus",
-      "category": "RESEARCH",
+      "category": "RESEARCH + DATABASE",
       "image": "images/carousel/publication-cards/catrange.png",
       "imageAlt": "CatRange architecture, Figure 2 of the PNAS Nexus paper",
       "imageCredit": "Sajeevan et al., PNAS Nexus (2026), Figure 2, CC BY 4.0",
-      "title": "CatRange",
-      "description": "Predict enzyme kinetic regimes from sequences and substrates",
-      "link": "https://doi.org/10.1093/pnasnexus/pgag309",
-      "host": "StructF.studio"
-    },
-    {
-      "journal": "CatLog",
-      "category": "DATABASE",
-      "image": "images/carousel/publication-cards/catlog.png",
-      "imageAlt": "CatLog-27k seed dataset and kinetic landscape, Figure 1 of the PNAS Nexus paper",
-      "imageCredit": "Sajeevan et al., PNAS Nexus (2026), Figure 1, CC BY 4.0",
-      "title": "CatLog",
-      "description": "Browse curated enzyme kinetics with traceable literature provenance",
+      "title": "CatRange / CatLog",
+      "description": "Predict enzyme kinetics and explore curated experimental data",
       "link": "https://catlog.structf.studio/",
       "host": "StructF.studio",
-      "paperLink": "https://doi.org/10.1093/pnasnexus/pgag309"
+      "paperLink": "https://doi.org/10.1093/pnasnexus/pgag309",
+      "year": 2026
     },
     {
       "journal": "JACS",
@@ -31,7 +21,8 @@
       "imageCredit": "Seidel et al., Journal of the American Chemical Society (2026), visual abstract, CC BY 4.0",
       "title": "Lanmodulin pH Effects",
       "description": "Tune lanmodulin metal selectivity through buffered low-pH elution",
-      "link": "https://doi.org/10.1021/jacs.6c13194"
+      "link": "https://doi.org/10.1021/jacs.6c13194",
+      "year": 2026
     },
     {
       "journal": "Bioinformatics",
@@ -42,7 +33,8 @@
       "title": "EscaPRRS-ORF5",
       "description": "Track PRRSV variant evolution through structure-aware sequence analysis",
       "link": "https://doi.org/10.1093/bioinformatics/btag529",
-      "host": "StructF.studio"
+      "host": "StructF.studio",
+      "year": 2026
     },
     {
       "journal": "NAR Gen. & Bioinf.",
@@ -52,7 +44,8 @@
       "title": "Seq2Bind",
       "description": "Predict binding affinity and hotspots from protein sequences",
       "link": "https://academic.oup.com/nargab/article-abstract/7/4/lqaf154/8340159",
-      "host": "StructF.studio"
+      "host": "StructF.studio",
+      "year": 2025
     },
     {
       "journal": "Adv. Func Mater",
@@ -61,10 +54,11 @@
       "imageAlt": "Advanced Functional Materials cover for rare earth recovery",
       "title": "Rare Earth Recovery",
       "description": "Tune nanocellulose chemistry for selective recovery of lanthanides",
-      "link": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.202526281"
+      "link": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.202526281",
+      "year": 2026
     },
     {
-      "journal": "Cyclome930",
+      "journal": "Research Square",
       "category": "DATABASE",
       "image": "images/carousel/publication-cards/cyclome930.png",
       "imageAlt": "Cyclome930 peptide structure logo",
@@ -73,7 +67,8 @@
       "link": "https://cyclome930.structf.studio/",
       "host": "StructF.studio",
       "paperLink": "https://doi.org/10.21203/rs.3.rs-10013030/v1",
-      "paperType": "Preprint"
+      "paperType": "Preprint",
+      "year": 2026
     }
   ]
 }

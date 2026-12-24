@@ -373,6 +373,7 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
 }
 
 .card-wrapper {
+  position: relative;
   flex: 0 0 calc(100% - 1px);
   display: flex;
 }
@@ -488,6 +489,13 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
   min-block-size: 2.9em;
   width: 100%;
 }
+.carousel-card-journal {
+  color: #000;
+  margin: 2px 0 0;
+  line-height: 1.35;
+  font-size: .9rem;
+}
+.carousel-card-journal strong { color: #000; font-weight: 700; }
 .carousel-card-host {
   color: #777;
   font-size: .76rem;
@@ -497,21 +505,29 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
 }
 .highlight-database-choice {
   box-sizing: border-box;
-  position: fixed;
+  position: absolute;
   inset: 0;
+  max-width: 640px;
   margin: auto;
-  width: min(310px, calc(100vw - 32px));
-  max-width: 100%;
-  padding: 20px;
-  background: #fff;
-  color: #444;
-  border: 1px solid #aaa;
-  border-radius: 12px;
-  box-shadow: 0 10px 32px rgba(0,0,0,.18);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(255,255,255,.88);
+  border: 1px solid #007FFF;
+  border-radius: 14px;
+  z-index: 2;
 }
-.highlight-database-choice:not([open]) { display: none; }
-.highlight-database-choice::backdrop { background: rgba(0,0,0,.36); }
-.highlight-database-choice h3 { color: #555; font-weight: 400; font-size: 1.15rem; margin: 0 24px 14px 0; }
+.highlight-database-choice[hidden] { display: none; }
+.highlight-choice-panel {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 250px);
+  padding: 32px 12px 16px;
+  background: white;
+  border: 1px solid #aaa;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
 .highlight-database-choice .highlight-choice-close {
   position: absolute;
   top: 7px;

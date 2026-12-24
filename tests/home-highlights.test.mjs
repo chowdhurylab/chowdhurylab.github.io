@@ -13,9 +13,7 @@ test("highlights loop forward every two seconds, with manual pause, hover, and r
   const handlers={}; let timer,intervalMs,load;
   const pause={addEventListener:(_,fn)=>handlers.pause=fn,setAttribute(){}};
   const reduced={matches:false};
-  const dialogEls=Object.fromEntries(["#highlight-choice-title","[data-choice-paper]","[data-choice-database]","[data-choice-paper-type]"].map(key=>[key,{}]));
-  const dialog={open:false,querySelector:key=>dialogEls[key],showModal(){this.open=true;},close(){this.open=false;},addEventListener(name,fn){handlers.dialogClick=fn;}};
-  const document={hidden:false,getElementById:id=>id==="highlight-database-choice"?dialog:wrapper,querySelector:()=>pause,querySelectorAll:()=>[],addEventListener:(_,fn)=>load=fn};
+  const document={hidden:false,getElementById:()=>wrapper,querySelector:()=>pause,querySelectorAll:()=>[],addEventListener:(name,fn)=>{if(name==="DOMContentLoaded")load=fn;else handlers["document:"+name]=fn;}};
   const window={getComputedStyle:()=>({gap:"14px"}),requestAnimationFrame:fn=>fn(),setTimeout:fn=>{fn();return 1;},clearTimeout(){},setInterval:(fn,ms)=>{timer=fn;intervalMs=ms;return 1;},clearInterval(){},addEventListener(){},matchMedia:()=>reduced};
   vm.runInNewContext(read("assets/js/carousel.js"),{document,window,fetch:async()=>({json:async()=>data}),console});
   load(); await new Promise(resolve=>setImmediate(resolve));
@@ -30,30 +28,40 @@ test("highlights loop forward every two seconds, with manual pause, hover, and r
   window.scrollCarousel(1);assert.equal(idx(),1);assert.equal(track.style.transition,"none");
   reduced.matches=false;timer();assert.equal(idx(),2);
   assert.equal((wrapper.innerHTML.match(/<a class="card-inner carousel-card-target"/g)||[]).length,count*5);
-  assert.equal((wrapper.innerHTML.match(/<a\b/g)||[]).length,count*5);
+  assert.equal((wrapper.innerHTML.match(/<a\b/g)||[]).length,(count+2*data.cards.filter(c=>c.paperLink).length)*5);
   for(const card of data.cards) {
     assert.ok(wrapper.innerHTML.includes('href="'+card.link+'"'));
     assert.equal(card.description.trim().split(/\s+/).length,8);
   }
   assert.match(wrapper.innerHTML,/<p class="carousel-card-description"><span>Predict binding affinity and<\/span><span>hotspots from protein sequences<\/span><\/p>/);
-  assert.doesNotMatch(wrapper.innerHTML,/carousel-card-link|carousel-card-actions|>Read<|>Paper</);
+  assert.doesNotMatch(wrapper.innerHTML,/carousel-card-link|carousel-card-actions|>Read</);
   for(const card of data.cards) assert.ok(wrapper.innerHTML.includes('<div class="journal-header">'+card.title+'</div>'));
   assert.doesNotMatch(wrapper.innerHTML,/<div class="journal-header">[^<]*(?:StructF|PixF)\.studio/);
-  for(const name of ["CatLog","Cyclome930"]){
+  for(const card of data.cards) assert.ok(wrapper.innerHTML.includes('<strong>'+card.journal.replace(/&/g,"&amp;")+' '+card.year+'</strong>'));
+  const makeChoice=(name)=>{
     const index=data.cards.findIndex(card=>card.title===name),card=data.cards[index];
-    let prevented=false;
-    handlers.click({button:0,target:{closest:()=>({getAttribute:()=>String(index)})},preventDefault(){prevented=true;}});
-    assert.ok(prevented);
-    assert.ok(dialog.open);
-    assert.equal(dialogEls["#highlight-choice-title"].textContent,name);
-    assert.equal(dialogEls["[data-choice-paper]"].href,card.paperLink);
-    assert.equal(dialogEls["[data-choice-database]"].href,card.link);
-    assert.equal(dialogEls["[data-choice-paper-type]"].hidden,!card.paperType);
-    if(card.paperType) assert.equal(dialogEls["[data-choice-paper-type]"].textContent,"Preprint");
+    let prevented=false,focus=false;
+    const choice={hidden:true,querySelector:()=>({focus(){focus=true;}})};
+    const trigger={expanded:"false",parentElement:{querySelector:()=>choice},getAttribute:()=>String(index),setAttribute(_,value){this.expanded=value;},focus(){focus=true;}};
+    const click=()=>handlers.click({button:0,target:{closest:selector=>selector==="[data-database-choice]"?trigger:null},preventDefault(){prevented=true;}});
+    click();
+    assert.ok(prevented);assert.equal(choice.hidden,false);assert.equal(trigger.expanded,"true");assert.ok(focus);
+    assert.ok(wrapper.innerHTML.includes('data-choice-paper href="'+card.paperLink+'"'));
+    assert.ok(wrapper.innerHTML.includes('data-choice-database href="'+card.link+'"'));
     const position=virtual();timer();assert.equal(virtual(),position);
-    handlers.dialogClick({target:{closest:selector=>selector.includes("[data-choice-database]")}});
-    assert.equal(dialog.open,false);
-  }
+    return {choice,trigger,click};
+  };
+  const cat=makeChoice("CatRange / CatLog");
+  const cyclome=makeChoice("Cyclome930");
+  assert.equal(cat.choice.hidden,true);
+  handlers["document:keydown"]({key:"Escape",preventDefault(){}});
+  assert.equal(cyclome.choice.hidden,true);
+  assert.equal(cyclome.trigger.expanded,"false");
+  cyclome.click();
+  handlers.click({target:{closest:selector=>selector.includes("[data-choice-database]")?{}:null}});
+  assert.equal(cyclome.choice.hidden,true);
+  cyclome.click();window.scrollCarousel(1);assert.equal(cyclome.choice.hidden,true);
+  assert.match(wrapper.innerHTML,/<span class="highlight-choice-note">Preprint<\/span>/);
 });
 test("heading brush is noninteractive and repeats every two seconds; whole highlight card is linked",()=>{
   const html=read("home.html"),css=read("assets/css/components-home.css");
@@ -65,7 +73,9 @@ test("heading brush is noninteractive and repeats every two seconds; whole highl
   assert.match(css,/\.carousel-card-target:active \{[^}]*box-shadow: inset/);
   assert.match(css,/\.carousel-card-media img \{[^}]*padding: clamp\(12px, 5%, 22px\)/);
   assert.match(css,/\.carousel-card-description \{[^}]*color: #666;[^}]*font-weight: 300;/);
-  assert.match(html,/<dialog id="highlight-database-choice"/);
+  assert.doesNotMatch(html,/<dialog id="highlight-database-choice"/);
+  assert.match(css,/\.highlight-database-choice \{[^}]*position: absolute;/);
+  assert.match(css,/\.carousel-card-journal strong \{ color: #000; font-weight: 700; \}/);
 });
 
 test("LinkedIn full-card link preserves orange feedback and external links omit unsupported glyphs",()=>{
@@ -82,14 +92,14 @@ test("LinkedIn full-card link preserves orange feedback and external links omit 
 
 test("new highlight lineup uses local published artwork and verified targets",()=>{
   const cards=JSON.parse(read("assets/data/carousel.json")).cards;
-  assert.deepEqual(cards.map(c=>c.title),["CatRange","CatLog","Lanmodulin pH Effects","EscaPRRS-ORF5","Seq2Bind","Rare Earth Recovery","Cyclome930"]);
-  assert.equal(cards.find(c=>c.title==="CatLog").paperLink,"https://doi.org/10.1093/pnasnexus/pgag309");
+  assert.deepEqual(cards.map(c=>c.title),["CatRange / CatLog","Lanmodulin pH Effects","EscaPRRS-ORF5","Seq2Bind","Rare Earth Recovery","Cyclome930"]);
+  assert.equal(cards.find(c=>c.title==="CatRange / CatLog").paperLink,"https://doi.org/10.1093/pnasnexus/pgag309");
   const cyclome=cards.find(c=>c.title==="Cyclome930");
   assert.equal(cyclome.link,"https://cyclome930.structf.studio/");
   assert.equal(cyclome.paperLink,"https://doi.org/10.21203/rs.3.rs-10013030/v1");
   assert.equal(cyclome.paperType,"Preprint");
-  const targets=["https://doi.org/10.1093/pnasnexus/pgag309","https://catlog.structf.studio/","https://doi.org/10.1021/jacs.6c13194","https://doi.org/10.1093/bioinformatics/btag529"];
-  cards.slice(0,4).forEach((card,i)=>{
+  const targets=["https://catlog.structf.studio/","https://doi.org/10.1021/jacs.6c13194","https://doi.org/10.1093/bioinformatics/btag529"];
+  cards.slice(0,3).forEach((card,i)=>{
     assert.equal(card.link,targets[i]);
     assert.ok(card.imageCredit);
     assert.ok(fs.existsSync(new URL("../"+card.image,import.meta.url)));
