@@ -110,7 +110,31 @@
 .latest-feature-slide {
   min-height: 7.25rem;
   color: #fff;
+  display: grid;
+  overflow: hidden;
 }
+.latest-feature-frame {
+  grid-area: 1 / 1;
+  min-width: 0;
+  --ticker-direction: 1;
+}
+.latest-feature-frame.is-backward { --ticker-direction: -1; }
+.latest-feature-frame.is-incoming {
+  animation: latest-feature-ticker-in .3s cubic-bezier(.3,.65,.35,1) both;
+}
+.latest-feature-frame.is-outgoing {
+  pointer-events: none;
+  animation: latest-feature-ticker-out .3s cubic-bezier(.3,.65,.35,1) both;
+}
+@keyframes latest-feature-ticker-in {
+  from { transform: translateX(calc(100% * var(--ticker-direction))); }
+  to { transform: translateX(0); }
+}
+@keyframes latest-feature-ticker-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% * var(--ticker-direction))); visibility: hidden; }
+}
+.latest-feature-slide .latest-feature-card:focus-visible { outline-offset: -3px; }
 .latest-feature-card {
   display: grid;
   grid-template-columns: 3rem minmax(0,1fr);
@@ -232,6 +256,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .latest-feature-controls button[data-feature="pause"] { display: none; }
+  .latest-feature-frame.is-incoming, .latest-feature-frame.is-outgoing { animation: none; }
+  .latest-feature-frame.is-outgoing { display: none; }
   .latest-lab-filters button.latest-lab-filter,
   .latest-feature-card { transition: none; }
   .latest-lab-filters button.latest-lab-filter:hover,

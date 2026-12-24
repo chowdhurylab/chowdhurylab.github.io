@@ -8,13 +8,18 @@ function fixture(reduced=false) {
   function element(id) {
     return els[id] ||= {innerHTML:"",textContent:"",attrs:{},hidden:false,
       classList:{classes:new Set(id==="latest-lab-panel"?["is-collapsed"]:[]),toggle(c,on){on?this.classes.add(c):this.classes.delete(c)},contains(c){return this.classes.has(c)}},
-      setAttribute(k,v){this.attrs[k]=v},matches(){return false},contains(){return false},focus(){this.focused=true}};
+      setAttribute(k,v){this.attrs[k]=v},matches(){return false},contains(){return false},focus(){this.focused=true},
+      querySelector(selector){if(selector!==".is-outgoing"||!this.innerHTML.includes("is-outgoing"))return null;return {remove:()=>{this.innerHTML=this.innerHTML.replace(/<div class="latest-feature-frame is-outgoing[^>]*>[\s\S]*?<\/div>/,"");}};}};
   }
   const listeners = {};
   const document = {getElementById:element,querySelectorAll:()=>[],addEventListener:(n,fn)=>listeners[n]=fn,hidden:false};
-  let interval, stopped=false;
+  let sequence=0, stopped=false;
+  const timers=new Map();
   const window = {matchMedia:()=>({matches:reduced,addEventListener(){}}),
-    setInterval(fn){interval=fn;return 1},clearInterval(){stopped=true;interval=null}};
+    setTimeout(fn,ms){let id=++sequence;timers.set(id,{fn,ms});return id;},
+    clearTimeout(id){stopped=true;timers.delete(id);}};
+  function runTimer(delay){const next=[...timers.entries()].find(([,t])=>t.ms===delay);if(next){timers.delete(next[0]);next[1].fn();}}
+  function carouselDelay(){return [...timers.values()].find(t=>t.ms>=2500)?.ms;}
   const json = {"assets/data/latest.json":JSON.parse(read("assets/data/latest.json")),"assets/data/publications.json":JSON.parse(read("assets/data/publications.json"))};
   vm.runInNewContext(read("assets/js/latest-lab-panel.js"),{document,window,fetch:async p=>({ok:true,json:async()=>json[p]}),console});
   const click=(selector,feature)=>listeners.click({target:{closest(s){
@@ -23,7 +28,7 @@ function fixture(reduced=false) {
     return null;
   }}});
   const open=async()=>{click("#latest-lab-toggle");await new Promise(r=>setImmediate(r));};
-  return {element,click,open,auto:()=>interval?.(),isRotating:()=>!!interval,stopped:()=>stopped,json};
+  return {element,click,open,auto:()=>runTimer(carouselDelay()),finishSwipe:()=>runTimer(300),carouselDelay,isRotating:()=>!!carouselDelay(),stopped:()=>stopped,json};
 }
 test("compact carousel features latest archive article and latest software link",async()=>{
   const f=fixture();
@@ -37,11 +42,19 @@ test("compact carousel features latest archive article and latest software link"
   assert.equal((p.innerHTML.match(/pixel-on|pixel-off/g)||[]).length,100);
   assert.match(f.element("latest-lab-list").innerHTML,/Ashmita Mainali/);
   assert.ok(f.isRotating());
+  assert.equal(f.carouselDelay(),2500);
   f.auto();
+  assert.match(p.innerHTML,/class="latest-feature-frame is-outgoing" aria-hidden="true" inert/);
+  assert.match(p.innerHTML,/class="latest-feature-frame is-incoming"/);
+  assert.equal(f.carouselDelay(),2800);
   assert.match(p.innerHTML,/openPTM/);
   assert.match(p.innerHTML,/href="\/tools\/openptm\/"/);
+  f.finishSwipe();
+  assert.doesNotMatch(p.innerHTML,/is-outgoing/);
+  assert.match(p.innerHTML,/openPTM/);
   f.click("[data-feature]",{getAttribute:()=> "previous",closest:()=>true});
   assert.ok(p.innerHTML.includes(article.title));
+  assert.match(p.innerHTML,/is-incoming is-backward/);
   f.click("#latest-lab-close");
   assert.ok(f.stopped()&&!f.isRotating());
 });
@@ -51,6 +64,7 @@ test("reduced motion leaves carousel manually operable",async()=>{
   assert.ok(!f.isRotating());
   f.click("[data-feature]",{getAttribute:()=> "next",closest:()=>true});
   assert.match(f.element("latest-feature-slide").innerHTML,/openPTM/);
+  assert.doesNotMatch(f.element("latest-feature-slide").innerHTML,/is-incoming|is-outgoing/);
 });
 test("shared markup and monochrome compact filter styles",()=>{
   const nav=read("assets/js/navbar-component.js"),css=read("assets/css/nav-latest-lab.css");
@@ -69,4 +83,6 @@ test("shared markup and monochrome compact filter styles",()=>{
   assert.match(css,/box-shadow: inset 0 2px 3px var\(--latest-lime\);/);
   assert.match(css,/\.latest-feature-journal \{ color: #fff; \}/);
   assert.match(css,/transform: translateY\(3px\)/);
+  assert.match(css,/animation: latest-feature-ticker-in \.3s/);
+  assert.match(css,/animation: latest-feature-ticker-out \.3s/);
 });

@@ -6,7 +6,8 @@
   var latestData = null;
   var activeFilter = 'all';
   var featured = [], featureIndex = 0, featureTimer = null, featurePaused = false;
-  var panelOpen = false, loading = false;
+  var panelOpen = false, loading = false, featureCleanupTimer = null;
+  var FEATURE_DWELL_MS = 2500, FEATURE_SWIPE_MS = 300;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var pixelArt = {
     publication: ['0111111000','0100001100','0100001010','0100001110','0100000010','0111110010','0100000010','0111100010','0100000010','0111111110'],
@@ -44,50 +45,71 @@
         return '<i class="' + (pixel==='1'?'pixel-on':'pixel-off') + '"></i>';
       }).join('') + '</span>';
   }
-  function renderFeature(announce) {
+  function featureCard(item) {
+    var meta = item.type === 'publication'
+      ? (item.journal ? '<span class="latest-feature-journal">' + escapeHtml(item.journal) + '</span>' : '') +
+        (item.journal && item.year ? ' · ' : '') + (item.year ? '<span class="latest-feature-year">' + escapeHtml(item.year) + '</span>' : '')
+      : escapeHtml(item.meta);
+    return '<a class="latest-feature-card" href="' + escapeHtml(safeLink(item.link)) + '"' +
+      (/^https?:/i.test(item.link)?' target="_blank" rel="noopener noreferrer"':'') + '>' +
+      featurePixels(item.type) + '<span class="latest-feature-copy"><span class="latest-feature-label">' +
+      escapeHtml(item.label) + '</span><span class="latest-feature-title">' + escapeHtml(item.title) +
+      '</span><span class="latest-feature-meta">' + meta + '</span></span></a>';
+  }
+  function renderFeature(announce, previousIndex, direction) {
     var mount = document.getElementById('latest-feature-slide');
     var controls = document.getElementById('latest-feature-controls');
     var progress = document.getElementById('latest-feature-progress');
     if (!mount || !controls || !progress) return;
+    if (featureCleanupTimer !== null) window.clearTimeout(featureCleanupTimer);
+    featureCleanupTimer = null;
     controls.hidden = featured.length < 2;
     if (!featured.length) {
       mount.textContent = 'No featured updates yet.';
       return;
     }
-    var item = featured[featureIndex];
+    var animate = !reducedMotion.matches && previousIndex !== undefined && previousIndex !== featureIndex;
     mount.setAttribute('aria-live',announce?'polite':'off');
-    var meta = item.type === 'publication'
-      ? (item.journal ? '<span class="latest-feature-journal">' + escapeHtml(item.journal) + '</span>' : '') +
-        (item.journal && item.year ? ' · ' : '') + (item.year ? '<span class="latest-feature-year">' + escapeHtml(item.year) + '</span>' : '')
-      : escapeHtml(item.meta);
-    mount.innerHTML = '<a class="latest-feature-card" href="' + escapeHtml(safeLink(item.link)) + '"' +
-      (/^https?:/i.test(item.link)?' target="_blank" rel="noopener noreferrer"':'') + '>' +
-      featurePixels(item.type) + '<span class="latest-feature-copy"><span class="latest-feature-label">' +
-      escapeHtml(item.label) + '</span><span class="latest-feature-title">' + escapeHtml(item.title) +
-      '</span><span class="latest-feature-meta">' + meta + '</span></span></a>';
+    var card = featureCard(featured[featureIndex]);
+    if (animate) {
+      var reverse = direction < 0 ? ' is-backward' : '';
+      mount.innerHTML = '<div class="latest-feature-frame is-outgoing' + reverse + '" aria-hidden="true" inert>' +
+        featureCard(featured[previousIndex]) + '</div><div class="latest-feature-frame is-incoming' + reverse + '">' + card + '</div>';
+      featureCleanupTimer = window.setTimeout(function(){
+        var outgoing = mount.querySelector('.is-outgoing');
+        if (outgoing) outgoing.remove();
+        featureCleanupTimer = null;
+      }, FEATURE_SWIPE_MS);
+    } else {
+      mount.innerHTML = '<div class="latest-feature-frame">' + card + '</div>';
+    }
     progress.innerHTML = featured.map(function(_,i){
       return '<span class="' + (i===featureIndex?'is-current':'') + '"></span>';
     }).join('');
   }
   function stopFeatureTimer() {
-    if (featureTimer !== null) window.clearInterval(featureTimer);
+    if (featureTimer !== null) window.clearTimeout(featureTimer);
     featureTimer = null;
   }
-  function startFeatureTimer() {
+  function startFeatureTimer(afterSwipe) {
     stopFeatureTimer();
     if (!panelOpen || featurePaused || reducedMotion.matches || featured.length < 2) return;
-    featureTimer = window.setInterval(function(){
+    featureTimer = window.setTimeout(function(){
+      featureTimer = null;
       var feature = document.getElementById('latest-feature');
-      if (!feature || feature.matches(':hover') || feature.contains(document.activeElement) || document.hidden) return;
-      featureIndex = (featureIndex + 1) % featured.length;
-      renderFeature(false);
-    }, 2000);
+      if (!feature || feature.matches(':hover') || feature.contains(document.activeElement) || document.hidden) {
+        startFeatureTimer(false);
+        return;
+      }
+      changeFeature(1, false);
+    }, FEATURE_DWELL_MS + (afterSwipe ? FEATURE_SWIPE_MS : 0));
   }
-  function changeFeature(direction) {
+  function changeFeature(direction, announce) {
     if (featured.length < 2) return;
+    var previousIndex = featureIndex;
     featureIndex = (featureIndex + direction + featured.length) % featured.length;
-    renderFeature(true);
-    startFeatureTimer();
+    renderFeature(announce !== false, previousIndex, direction);
+    startFeatureTimer(true);
   }
 
 
@@ -216,7 +238,7 @@
 
   }
 
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', startFeatureTimer);
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', function(){ renderFeature(false); startFeatureTimer(false); });
   document.addEventListener('keydown', function(event){
     if (event.key === 'Escape' && panelOpen) {
       setPanelOpen(false);
