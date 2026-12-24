@@ -1,118 +1,179 @@
 {
-  "introText": " ",
-  "carousel": [
+  "gallery": [
     {
-      "image": "images/IMG_0681.jpg",
-      "alt": "Chowdhury Lab moment photo"
+      "src": "assets/images/moments/iowa-bio-panel.jpg",
+      "caption": "IowaBio panel discussion",
+      "category": "Conferences",
+      "year": 2026,
+      "width": 1200,
+      "height": 800
     },
     {
-      "image": "images/IMG_0684.jpg",
-      "alt": "Chowdhury Lab group moment"
+      "src": "assets/images/moments/acs-spring-atlanta.jpg",
+      "caption": "ACS Spring 2026, Atlanta",
+      "category": "Conferences",
+      "year": 2026,
+      "width": 1200,
+      "height": 656
     },
     {
-      "image": "images/carouselThumbnail/fall24.png",
-      "alt": "chowdhury lab event image 7"
+      "src": "assets/images/moments/iowa-stem-summit.jpg",
+      "caption": "Iowa STEM Summit with astronaut Clayton Anderson",
+      "category": "Outreach",
+      "width": 1200,
+      "height": 1200
     },
     {
-      "image": "images/carouselThumbnail/dublin.png",
-      "alt": "chowdhury lab event image 6"
+      "src": "assets/images/moments/sakib-phd-defense.jpg",
+      "caption": "Sakib Ferdous’s PhD defense",
+      "category": "Milestones",
+      "width": 1200,
+      "height": 1180
     },
     {
-      "image": "images/carouselThumbnail/bibek.jpeg",
-      "alt": "Thesis_Defense"
+      "src": "assets/images/moments/aquaporin-model.jpg",
+      "caption": "Aquaporin in 3D",
+      "category": "In the lab",
+      "width": 933,
+      "height": 1200
     },
     {
-      "image": "images/carouselThumbnail/perfect1.jpeg",
-      "alt": "chowdhury lab event image 1"
+      "src": "assets/images/moments/doe-protein-design.jpg",
+      "caption": "Rare-earth protein design at the DOE exhibit",
+      "category": "Conferences",
+      "width": 1200,
+      "height": 900
     },
     {
-      "image": "images/carouselThumbnail/perfect2.jpeg",
-      "alt": "chowdhury lab event image 2"
+      "src": "assets/images/moments/protein-model-workstation.jpg",
+      "caption": "From molecular simulations to physical models",
+      "category": "In the lab",
+      "width": 1200,
+      "height": 900
     },
     {
-      "image": "images/carouselThumbnail/perfect3.jpeg",
-      "alt": "chowdhury lab event image 3"
+      "src": "assets/images/moments/team-lunch.jpg",
+      "caption": "Lab lunch together",
+      "category": "Lab life",
+      "width": 1200,
+      "height": 671
     },
     {
-      "image": "images/carouselThumbnail/Priyanshu_lunch.jpg",
-      "alt": "chowdhury lab event image 4"
+      "src": "assets/images/moments/printed-protein.jpg",
+      "caption": "A multicolor 3D-printed protein model",
+      "category": "In the lab",
+      "width": 1078,
+      "height": 1200
+    },
+    {
+      "src": "assets/images/moments/molecular-dynamics-talk.jpg",
+      "caption": "Presenting molecular dynamics of viral capsids",
+      "category": "Conferences",
+      "width": 1200,
+      "height": 785
+    },
+    {
+      "src": "assets/images/moments/ankeny-lab-lunch.jpg",
+      "caption": "Lab lunch in Ankeny, Iowa",
+      "category": "Lab life",
+      "width": 1088,
+      "height": 1088
+    },
+    {
+      "src": "assets/images/moments/catlog-talk.jpg",
+      "caption": "Presenting the CatLog agentic framework",
+      "category": "Conferences",
+      "year": 2026,
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "src": "assets/images/moments/atlanta-airport.jpg",
+      "caption": "Making the most of an Atlanta airport delay",
+      "category": "Lab life",
+      "width": 1058,
+      "height": 794
+    },
+    {
+      "src": "images/IMG_0684.jpg",
+      "caption": "Lab gathering at Spice Rasta",
+      "category": "Lab life",
+      "year": 2026,
+      "width": 3032,
+      "height": 1620
+    },
+    {
+      "src": "images/carouselThumbnail/fall24.png",
+      "caption": "Celebrating qualification exams and welcoming new lab members",
+      "category": "Milestones",
+      "year": 2024,
+      "width": 2220,
+      "height": 1662
+    },
+    {
+      "src": "images/carouselThumbnail/Priyanshu_lunch.jpg",
+      "caption": "A sunny lab lunch",
+      "category": "Lab life",
+      "width": 2018,
+      "height": 1628
+    },
+    {
+      "src": "images/carouselThumbnail/dublin.png",
+      "caption": "Spring 2024 lab lunch at Dublin Bay",
+      "category": "Lab life",
+      "year": 2024,
+      "width": 2216,
+      "height": 1638
+    },
+    {
+      "src": "images/carouselThumbnail/perfect1.jpeg",
+      "caption": "Celebrating Yee’s MS graduation at Perfect Games",
+      "category": "Milestones",
+      "width": 4000,
+      "height": 2250
+    },
+    {
+      "src": "images/carouselThumbnail/perfect2.jpeg",
+      "caption": "Bowling at Perfect Games",
+      "category": "Lab life",
+      "width": 4000,
+      "height": 2250
+    },
+    {
+      "src": "images/carouselThumbnail/perfect3.jpeg",
+      "caption": "Relaxing together at Perfect Games",
+      "category": "Lab life",
+      "width": 4000,
+      "height": 2250
+    },
+    {
+      "src": "images/ScholarsDay2.jpg",
+      "caption": "Using origami to explain protein folding at Scholars' Day",
+      "category": "Outreach",
+      "year": 2023,
+      "width": 3157,
+      "height": 1775
+    },
+    {
+      "src": "images/ScholarsDay1.jpg",
+      "caption": "Introducing biomedical engineering students to protein science",
+      "category": "Outreach",
+      "year": 2023,
+      "width": 2458,
+      "height": 1383
     }
   ],
-  "postGroups": [
-    {
-      "items": [
-        {
-          "type": "image",
-          "src": "images/IMG_0681.jpg",
-          "alt": "Chowdhury Lab moment photo",
-          "heading": "Lab Moment",
-          "summary": "A new photo added to the Chowdhury Lab moments collection.",
-          "year": "2026",
-          "tag": "Moment",
-          "bullets": ["Added from the latest photo drop"]
-        },
-        {
-          "type": "image",
-          "src": "images/IMG_0684.jpg",
-          "alt": "Chowdhury Lab group moment",
-          "heading": "Lab Moment",
-          "summary": "Another snapshot added to the lab moments collage.",
-          "year": "2026",
-          "tag": "Moment",
-          "bullets": ["Added from the latest photo drop"]
-        },
-        {
-          "type": "image",
-          "src": "images/ScholarsDay2.jpg",
-          "alt": "Scholar's Day 2",
-          "heading": "Scholar's Day 2 BME",
-          "summary": "Sharing protein science through a simple origami analogy that made the idea instantly accessible.",
-          "year": "2023",
-          "tag": "Outreach",
-          "bullets": [
-            "Proteins are really like origami, one wrong fold and they don't work"
-          ]
-        },
-        {
-          "type": "image",
-          "src": "images/ScholarsDay1.jpg",
-          "alt": "Scholar's Day 1",
-          "heading": "Scholar's Day 1 BME",
-          "summary": "Introducing incoming BME students to research in Chowdhury Lab and the Nanovaccine Institute.",
-          "year": "2023",
-          "tag": "Talk",
-          "bullets": [
-            "Prof. Chowdhury addressing incoming BME freshmen students about research in Chowdhury Lab and Nanovaccine Institute"
-          ]
-        },
-        {
-          "type": "video",
-          "src": "https://www.youtube.com/embed/uobf7rA4iNE",
-          "title": "CASP14 + NeurIPS Dec 2020",
-          "heading": "CASP14 & NeurIPS Talk",
-          "summary": "A snapshot of AI-guided protein structure prediction during a major moment for the field.",
-          "year": "2020",
-          "tag": "Research Talk",
-          "bullets": [
-            "Predicting protein structures from amino acid sequences",
-            "Language models in biological sequences"
-          ]
-        },
-        {
-          "type": "video",
-          "src": "https://www.youtube.com/embed/4MbZtG7qeIs",
-          "title": "Chowdhury Thesis Defense",
-          "heading": "Chowdhury PhD Defense",
-          "summary": "A milestone presentation spanning protein design, optimization, and synthetic channels.",
-          "year": "2019",
-          "tag": "Milestone",
-          "bullets": [
-            "Integer optimization to design proteins",
-            "Design of porins, enzymes, and antibodies",
-            "Synthetic channels mimicking biological ones"
-          ]
-        }
-      ]
+  "featured": {
+    "title": "State of the Science Summit",
+    "subtitle": "UC Davis · 2025",
+    "report": {
+      "title": "State of the Science Report",
+      "url": "https://clear.ucdavis.edu/sites/g/files/dgvnsk7876/files/inline-files/2025-State-of-the-Science-Report-UC%20Davis-CLEAR-Center.pdf#page=39"
+    },
+    "video": {
+      "title": "Ratul Chowdhury’s summit talk",
+      "id": "4sJwA6oRmqc",
+      "url": "https://www.youtube.com/watch?v=4sJwA6oRmqc&list=PLYG8iUxLFRh54Yz08uFGhKwHIBxKX42xz&index=35"
     }
-  ]
+  }
 }

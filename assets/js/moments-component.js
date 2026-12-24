@@ -1,166 +1,121 @@
 (function () {
-  function escapeHtml(text) {
-    return String(text || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/\"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  'use strict';
+  var categories = ['All', 'Conferences', 'Milestones', 'In the lab', 'Outreach', 'Lab life'];
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
-
-  function renderIntro(text, mount) {
-    if (!mount) return;
-    if (!text) {
-      mount.innerHTML = '<p class="moments-empty">No intro available yet.</p>';
-      return;
-    }
-
-    mount.innerHTML = '<p class="moments-intro-paragraph">' + escapeHtml(text) + '</p>';
-  }
-
-  function shuffle(items) {
-    var copy = (items || []).slice();
-    for (var i = copy.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var temp = copy[i];
-      copy[i] = copy[j];
-      copy[j] = temp;
-    }
-    return copy;
-  }
-
-  function collectCollageImages(data) {
-    var carouselImages = (data.carousel || []).map(function (item) {
-      return {
-        src: item.image,
-        alt: item.alt || 'moment image'
-      };
+  function photos(data, category) {
+    var seen = new Set();
+    return (data.gallery || []).filter(function(p) {
+      if (!p.src || seen.has(p.src) || /bibek/i.test(p.src)) return false;
+      seen.add(p.src);
+      return category === 'All' || category === p.category;
     });
-
-    var timelineImages = (data.postGroups || []).reduce(function (all, group) {
-      return all.concat((group.items || []).filter(function (item) {
-        return item.type === 'image' && item.src;
-      }).map(function (item) {
-        return {
-          src: item.src,
-          alt: item.alt || item.heading || 'moment image'
-        };
-      }));
-    }, []);
-
-    var deduped = [];
-    var seen = {};
-
-    carouselImages.concat(timelineImages).forEach(function (item) {
-      if (!item.src || seen[item.src]) return;
-      seen[item.src] = true;
-      deduped.push(item);
-    });
-
-    return shuffle(deduped);
   }
-
-  function buildCollage(images) {
-    if (!images || !images.length) {
-      return '<p class="moments-empty">No collage items yet.</p>';
+  function ratio(p) { return Math.max(.45, Math.min(3.2, Number(p.width) / Number(p.height) || 1.4)); }
+  // Group in display order into justified rows, choosing the closer fit to the preferred height.
+  function layout(items, width) {
+    var gap = 10, target = width < 540 ? 145 : width < 850 ? 180 : 225;
+    var rows = [], row = [], sum = 0;
+    function rowHeight(n, r) { return (width - Math.max(0, n-1)*gap) / r; }
+    function finish(last) {
+      if (!row.length) return;
+      var height = rowHeight(row.length, sum);
+      if (last) height = Math.min(height, target);
+      rows.push({items:row, height:Math.max(70,height)});
+      row = []; sum = 0;
     }
-
-    return (
-      '<div class="moments-justified-grid">' +
-      images.map(function (item) {
-        return (
-          '<figure class="justified-grid-item">' +
-          '  <button type="button" class="moments-lightbox-trigger" data-full-src="' + escapeHtml(item.src) + '" data-full-alt="' + escapeHtml(item.alt || 'moment image') + '" aria-label="Open full image">' +
-          '    <img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.alt || 'moment image') + '">' +
-          '  </button>' +
-          '</figure>'
-        );
-      }).join('') +
-      '</div>'
-    );
-  }
-
-  function ensureLightbox() {
-    var existing = document.getElementById('moments-lightbox');
-    if (existing) return existing;
-
-    var lightbox = document.createElement('div');
-    lightbox.id = 'moments-lightbox';
-    lightbox.className = 'moments-lightbox';
-    lightbox.setAttribute('hidden', 'hidden');
-    lightbox.innerHTML = '' +
-      '<div class="moments-lightbox-backdrop" data-close-lightbox="true"></div>' +
-      '<div class="moments-lightbox-dialog" role="dialog" aria-modal="true" aria-label="Full image preview">' +
-      '  <button type="button" class="moments-lightbox-close" aria-label="Close image"><span class="moments-lightbox-close-icon" aria-hidden="true">×</span></button>' +
-      '  <img class="moments-lightbox-image" src="" alt="" />' +
-      '</div>';
-
-    document.body.appendChild(lightbox);
-    return lightbox;
-  }
-
-  function bindLightbox() {
-    var collageMount = document.getElementById('moments-collage');
-    if (!collageMount) return;
-
-    var lightbox = ensureLightbox();
-    var lightboxImage = lightbox.querySelector('.moments-lightbox-image');
-    var closeBtn = lightbox.querySelector('.moments-lightbox-close');
-
-    function closeLightbox() {
-      lightbox.setAttribute('hidden', 'hidden');
-      document.body.classList.remove('moments-lightbox-open');
-      lightboxImage.src = '';
-      lightboxImage.alt = '';
-    }
-
-    function openLightbox(src, alt) {
-      lightboxImage.src = src;
-      lightboxImage.alt = alt || 'moment image';
-      lightbox.removeAttribute('hidden');
-      document.body.classList.add('moments-lightbox-open');
-    }
-
-    collageMount.addEventListener('click', function (event) {
-      var trigger = event.target.closest('.moments-lightbox-trigger');
-      if (!trigger) return;
-      openLightbox(trigger.getAttribute('data-full-src') || '', trigger.getAttribute('data-full-alt') || '');
-    });
-
-    lightbox.addEventListener('click', function (event) {
-      if (event.target.closest('[data-close-lightbox="true"]') || event.target.closest('.moments-lightbox-close')) {
-        closeLightbox();
+    items.forEach(function(p) {
+      var r = ratio(p);
+      if (row.length >= 2) {
+        var oldHeight = rowHeight(row.length,sum);
+        var nextHeight = rowHeight(row.length+1,sum+r);
+        if (nextHeight < target && Math.abs(oldHeight-target) < Math.abs(nextHeight-target)) finish(false);
       }
+      row.push(p); sum += r;
+      if (rowHeight(row.length,sum) <= target || row.length >= 5) finish(false);
     });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !lightbox.hasAttribute('hidden')) {
-        closeLightbox();
-      }
-    });
-
-    closeBtn.addEventListener('click', closeLightbox);
+    finish(true);
+    return rows;
   }
-
-  async function loadMoments() {
-    var introMount = document.getElementById('moments-intro');
-    var collageMount = document.getElementById('moments-collage');
-
-    if (!introMount || !collageMount) return;
-
+  function buildGallery(items,width) {
+    if (!items.length) return '<p class="moments-empty">No photos in this category.</p>';
+    return layout(items,width).map(function(row){
+      return '<div class="moments-row" style="--photo-height:'+row.height.toFixed(2)+'px">' + row.items.map(function(p) {
+        var w = Math.max(1,row.height*ratio(p));
+        return '<figure class="moments-photo" style="--photo-width:'+w.toFixed(2)+'px">' +
+          '<button type="button" class="moments-lightbox-trigger" data-src="'+esc(p.src)+'" data-caption="'+esc(p.caption)+'" aria-label="View '+esc(p.caption)+'">' +
+          '<img loading="lazy" decoding="async" src="'+esc(p.src)+'" alt="'+esc(p.caption)+'" width="'+esc(p.width)+'" height="'+esc(p.height)+'"></button>' +
+          '<figcaption>'+esc(p.caption)+'</figcaption></figure>';
+      }).join('') + '</div>';
+    }).join('');
+  }
+  function buildFeatured(f) {
+    if (!f || !f.report || !f.video || !/^[\w-]{11}$/.test(f.video.id)) return '';
+    return '<section class="moments-featured" aria-labelledby="moments-featured-title">' +
+      '<header><h2 id="moments-featured-title">'+esc(f.title)+'</h2><span>'+esc(f.subtitle)+'</span></header>' +
+      '<div class="moments-media-grid">' +
+        '<article class="moments-media-card"><div class="moments-media-preview moments-report-preview">' +
+          '<iframe loading="lazy" title="Preview of the State of the Science report, page 39" src="'+esc(f.report.url)+'&amp;view=FitH"></iframe>' +
+        '</div><div class="moments-media-copy"><div><h3>'+esc(f.report.title)+'</h3><span>Report · Page 39</span></div>' +
+          '<a class="moments-pill" href="'+esc(f.report.url)+'" target="_blank" rel="noopener noreferrer">Read report</a></div></article>' +
+        '<article class="moments-media-card"><div class="moments-media-preview moments-video-preview">' +
+          '<button type="button" class="moments-video-play" data-video="'+esc(f.video.id)+'" aria-label="Play summit talk">' +
+          '<img loading="lazy" src="https://i.ytimg.com/vi/'+esc(f.video.id)+'/hqdefault.jpg" alt="Summit talk preview"><span class="moments-play-symbol" aria-hidden="true">▶</span></button>' +
+        '</div><div class="moments-media-copy"><div><h3>'+esc(f.video.title)+'</h3><span>Recorded presentation</span></div>' +
+          '<a class="moments-pill" href="'+esc(f.video.url)+'" target="_blank" rel="noopener noreferrer">Play talk</a></div></article>' +
+      '</div></section>';
+  }
+  function setupLightbox(mount) {
+    var dialog = document.createElement('dialog');
+    dialog.className = 'moments-lightbox'; dialog.setAttribute('aria-labelledby','moments-lightbox-caption');
+    dialog.innerHTML = '<div class="moments-lightbox-content"><button type="button" class="moments-lightbox-close" aria-label="Close photo">×</button><img alt=""><p id="moments-lightbox-caption"></p></div>';
+    document.body.appendChild(dialog);
+    var image = dialog.querySelector('img'), caption = dialog.querySelector('p'), trigger;
+    mount.addEventListener('click',function(e) {
+      var button=e.target.closest('.moments-lightbox-trigger'); if(!button) return;
+      trigger=button; image.src=button.dataset.src; image.alt=button.dataset.caption;
+      caption.textContent=button.dataset.caption; dialog.showModal();
+    });
+    dialog.querySelector('button').addEventListener('click',function(){dialog.close();});
+    dialog.addEventListener('click',function(e){if(e.target===dialog) dialog.close();});
+    dialog.addEventListener('close',function(){image.removeAttribute('src'); if(trigger && trigger.isConnected) trigger.focus();});
+  }
+  async function init() {
+    var mount=document.getElementById('moments-collage'), filters=document.getElementById('moments-filters'), count=document.getElementById('moments-count'), featured=document.getElementById('moments-featured');
+    if(!mount || !filters || !count || !featured) return;
     try {
-      var res = await fetch('assets/data/moments.json');
-      var data = await res.json();
-
-      renderIntro(data.introText || '', introMount);
-      collageMount.innerHTML = buildCollage(collectCollageImages(data));
-      bindLightbox();
-    } catch (err) {
-      console.error('Moments load error:', err);
-      introMount.innerHTML = '<p class="moments-empty">Could not load moments intro.</p>';
-      collageMount.innerHTML = '<p class="moments-empty">Could not load collage.</p>';
-    }
+      var res=await fetch('assets/data/moments.json?v=gallery-20261224');
+      if(!res.ok) throw Error('Photos unavailable');
+      var data=await res.json(), active='All', lastWidth=0;
+      featured.innerHTML=buildFeatured(data.featured);
+      filters.innerHTML=categories.map(function(c){return '<button type="button" class="moments-pill" data-category="'+esc(c)+'" aria-pressed="'+(c===active)+'">'+esc(c)+'</button>';}).join('');
+      function render(force) {
+        var width=Math.floor(mount.clientWidth);
+        if(!width || (!force && Math.abs(width-lastWidth)<8)) return;
+        lastWidth=width;
+        var visible=photos(data,active);
+        count.textContent=visible.length+' '+(visible.length===1?'photo':'photos');
+        mount.innerHTML=buildGallery(visible,width);
+      }
+      filters.addEventListener('click',function(e){
+        var button=e.target.closest('[data-category]'); if(!button) return;
+        active=button.dataset.category;
+        filters.querySelectorAll('[data-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
+        render(true);
+      });
+      featured.addEventListener('click',function(e){
+        var button=e.target.closest('.moments-video-play'); if(!button) return;
+        var frame=document.createElement('iframe');
+        frame.title='State of the Science Summit talk'; frame.src='https://www.youtube-nocookie.com/embed/'+button.dataset.video+'?autoplay=1';
+        frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen=true;
+        button.replaceWith(frame);
+      });
+      render(true); setupLightbox(mount);
+      if(typeof ResizeObserver==='function') new ResizeObserver(function(){render(false);}).observe(mount);
+      else window.addEventListener('resize',function(){render(false);});
+    } catch(e) { mount.innerHTML='<p class="moments-empty">Could not load photos. Please refresh the page.</p>'; console.error(e); }
   }
-
-  document.addEventListener('DOMContentLoaded', loadMoments);
+  if(typeof module!=='undefined' && module.exports) module.exports={layout:layout,photos:photos,buildGallery:buildGallery,buildFeatured:buildFeatured};
+  if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',init);
 })();
