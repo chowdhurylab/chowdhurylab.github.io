@@ -102,6 +102,8 @@ test("ai4ia feed filters, invitation, seal link and logo", () => {
   globalThis.window = { addEventListener() {} };
   try {
     component.renderAi4ia(data.ai4ia, mount);
+    assert.match(mount.innerHTML, /<h2>Programs<\/h2>/);
+    assert.match(mount.innerHTML, /outreach-orange[^>]*href="https:\/\/educate\.iowa\.gov\/iowa-stem\/stem-seal-approval\/recipients"[^>]*>ai4ia<\/a>/);
     assert.match(mount.innerHTML, /mailto:ratul@iastate\.edu\?subject=Interested%20in%20participating%20in%20ai4ia%20initiative/);
     assert.match(mount.innerHTML, /outreach-blue[^>]*href="https:\/\/educate\.iowa\.gov\/iowa-stem\/stem-seal-approval\/recipients"/);
     assert.match(mount.innerHTML, /images\/ai4ia-logo\.png/);

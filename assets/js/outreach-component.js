@@ -101,9 +101,9 @@
     if (!program) { container.innerHTML = '<p class="outreach-empty">No ai4ia details available yet.</p>'; return; }
     const contact = program.contact;
     const mail = contact ? "mailto:" + contact.email + "?subject=" + encodeURIComponent(contact.subject) : "";
-    container.innerHTML = '<section class="outreach-highlights"><h2>Training highlights</h2><div class="outreach-ai-heading">' +
+    container.innerHTML = '<section class="outreach-highlights"><h2>Programs</h2><div class="outreach-ai-heading">' +
       (program.logo ? '<img class="outreach-ai-logo" src="' + esc(program.logo) + '" alt="ai4ia logo">' : "") +
-      '<div><h3 class="outreach-ai-title">' + link("#ai4ia-section", program.name) + ' — ' + esc(program.title) + '</h3>' +
+      '<div><h3 class="outreach-ai-title">' + link(program.awardLink, program.name) + ' — ' + esc(program.title) + '</h3>' +
       '<p class="outreach-meta">' + esc(program.credit) + '</p></div></div>' +
       '<p class="outreach-ai-summary">' + esc(program.summary) + '</p><div class="outreach-ai-actions">' +
       (contact ? link(mail, contact.label, "orange", "outreach-invite") : "") +
