@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+
+const read = path => fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
+
+test("all five main pages use the same compact masthead", () => {
+  for (const [file, title] of Object.entries({
+    members: "Members", research: "Research", publications: "Publications",
+    moments: "Moments", outreach: "Outreach+"
+  })) {
+    const html = read(file + ".html");
+    assert.match(html, /<section class="lab-page-top[^"]*">\s*<header class="main lab-page-header">/);
+    assert.ok(html.includes(">" + title + "</h1>"));
+  }
+  const shared = read("assets/css/components-page-header.css");
+  assert.match(read("assets/css/main-components.css"), /components-page-header\.css/);
+  assert.match(shared, /font-size: clamp\(2\.4rem,4vw,3rem\)/);
+  assert.match(shared, /margin: 0 0 \.225rem/);
+  assert.match(shared, /color: #111/);
+  assert.match(shared, /color: #777/);
+});
+
+test("Join Us keeps campus background, all opportunities and valid contact links", async () => {
+  const data = JSON.parse(read("assets/data/joinus.json"));
+  const mounts = Object.fromEntries(["hero", "why", "research-preview", "opportunities", "apply"].map(id => ["joinus-" + id, {innerHTML: ""}]));
+  let load;
+  const doc = {getElementById: id => mounts[id], addEventListener: (_, callback) => {load = callback;}};
+  vm.runInNewContext(read("assets/js/joinus-component.js"), {
+    document: doc, fetch: async () => ({json: async () => data}), console
+  });
+  await load();
+  assert.match(mounts["joinus-hero"].innerHTML, /<header class="main lab-page-header">/);
+  assert.match(mounts["joinus-hero"].innerHTML, /Join Us<\/h1>/);
+  assert.match(mounts["joinus-hero"].innerHTML, /mailto:ratul@iastate\.edu/);
+  assert.match(mounts["joinus-hero"].innerHTML, /href="research\.html"/);
+  for (const opportunity of data.opportunities) {
+    assert.ok(mounts["joinus-opportunities"].innerHTML.includes(opportunity.title));
+    for (const link of Object.values(opportunity.links)) {
+      assert.ok(mounts["joinus-opportunities"].innerHTML.includes(link.href));
+    }
+  }
+  assert.equal((mounts["joinus-opportunities"].innerHTML.match(/<article class="joinus-card">/g)||[]).length, data.opportunities.length);
+  assert.match(mounts["joinus-apply"].innerHTML, /mailto:ratul@iastate\.edu/);
+  assert.match(read("assets/css/components-joinus.css"), /url\('\.\.\/\.\.\/images\/isucampus2\.jpg'\)/);
+  assert.ok(fs.existsSync(new URL("../images/isucampus2.jpg", import.meta.url)));
+});

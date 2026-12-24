@@ -1,0 +1,30 @@
+/* Shared compact masthead, based on the Outreach+ typography. */
+#main > .inner > section.lab-page-top {
+  padding-top: 2.5rem;
+}
+#main > .inner > section.lab-page-top--heading-only {
+  padding-bottom: .4rem;
+}
+header.main.lab-page-header {
+  margin: 0 0 1rem;
+}
+header.main.lab-page-header > h1 {
+  color: #111;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(2.4rem,4vw,3rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  margin: 0 0 .225rem;
+  overflow-wrap: anywhere;
+}
+header.main.lab-page-header > p {
+  color: #777;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: .8rem;
+  font-weight: 400;
+  letter-spacing: .13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  margin: 0;
+}

@@ -1,8 +1,8 @@
 {
   "hero": {
-    "eyebrow": "Join the Chowdhury Lab",
-    "title": "Build biology with us",
-    "subtitle": "Protein design, AI-driven optimization, and biological discovery in one collaborative lab.",
+    "title": "Join Us",
+    "subtitle": "Build biology with us",
+    "lead": "Protein design, AI-driven optimization, and biological discovery in one collaborative lab.",
     "heading": "We are hiring graduate students, postdoc candidates, and undergrads",
     "intro": [
       "We are building a team of motivated engineers and scientists who want to pursue fundamentally innovative ideas in biology in a multidisciplinary and collaborative research environment.",

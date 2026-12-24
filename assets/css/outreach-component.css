@@ -1,9 +1,5 @@
 /* Outreach+ component; scoped to the existing page shell. */
 .outreach-page { --outreach-blue:#007FFF; --outreach-orange:#FF8000; --outreach-ink:#414141; --outreach-muted:#777; --outreach-line:#ededed; }
-.outreach-page #main .inner > section { padding-top:2.5rem; }
-.outreach-page header.main { margin:0 0 1rem; }
-.outreach-page .research-page-title { color:var(--outreach-ink); font-size:clamp(2.4rem,4vw,3rem); font-weight:600; letter-spacing:-.04em; line-height:1.1; margin:0 0 .45rem; }
-.outreach-page .research-page-subtitle { color:#888; font-size:.8rem; font-weight:400; letter-spacing:.13em; text-transform:uppercase; margin:0; }
 .outreach-intro { margin:0 0 1.5rem; }
 .outreach-intro-text { color:#777; font-size:1.05rem; line-height:1.9; margin:0; }
 .outreach-section-block,.outreach-highlights { padding:1.1rem 0 1.3rem; border-top:1px solid var(--outreach-line); margin:0; }

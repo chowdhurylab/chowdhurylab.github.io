@@ -42,13 +42,12 @@
 
     mount.innerHTML = '' +
       '<div class="joinus-hero-panel">' +
-      '  <p class="joinus-eyebrow">' + escapeHtml(hero.eyebrow || '') + '</p>' +
-      '  <header class="main">' +
+      '  <header class="main lab-page-header">' +
       '    <h1 class="joinus-page-title">' + escapeHtml(hero.title || 'Join Us') + '</h1>' +
       '    <p class="joinus-page-subtitle">' + escapeHtml(hero.subtitle || '') + '</p>' +
       '  </header>' +
-      '  <h3 class="joinus-section-title">' + escapeHtml(hero.heading || '') + '</h3>' +
-      '  <div class="joinus-intro">' + intro + '</div>' +
+      '  <h2 class="joinus-section-title">' + escapeHtml(hero.heading || '') + '</h2>' +
+      '  <div class="joinus-intro">' + (hero.lead ? '<p class="joinus-lead">' + escapeHtml(hero.lead) + '</p>' : '') + intro + '</div>' +
       '  <div class="joinus-actions">' + actions + '</div>' +
       '  <ul class="joinus-highlights">' + highlights + '</ul>' +
       '</div>';
