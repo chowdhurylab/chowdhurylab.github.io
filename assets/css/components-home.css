@@ -10,6 +10,9 @@
   height: auto;
 }
 
+.home-hero-branding .home-hero-wordmark[hidden] { display: none; }
+.home-wordmark-canvas { pointer-events: none; }
+
 .home-hero-subtitle,
 .home-hero-description,
 .home-hero-affiliations,

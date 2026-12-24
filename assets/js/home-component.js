@@ -104,7 +104,8 @@
 
     mount.innerHTML = '' +
       '<header class="home-hero-branding">' +
-      '  <img class="home-hero-wordmark" src="images/chowdhury-lab-wordmark.png" alt="Chowdhury Lab" />' +
+      '  <img class="home-hero-wordmark home-wordmark-fallback" src="images/chowdhury-lab-wordmark.png" alt="Iowa State University Chowdhury Lab" />' +
+      '  <canvas class="home-hero-wordmark home-wordmark-canvas" width="488" height="126" role="img" aria-label="Iowa State University Chowdhury Lab" hidden></canvas>' +
       '</header>' +
       '<p class="home-hero-description">' + description + '</p>' +
       '<p class="home-hero-affiliations">' + affiliationPrefix + affiliationBody + affiliationSuffix + '</p>' +
@@ -121,6 +122,7 @@
       '<button type="button" data-funding-action="pause" aria-label="Pause funding logo carousel" aria-pressed="false">Ⅱ</button></div></div>' +
       '<div class="home-hero-external-logos" tabindex="0" aria-label="Funding organizations">' + externalLogosMarkup + '</div></section>';
 
+    if (typeof window !== 'undefined' && window.HomeWordmark) window.HomeWordmark.init(mount);
     initFundingCarousel(mount);
     imageMount.innerHTML = '<img src="' + (image.src || '') + '" alt="' + (image.alt || '') + '" />';
   }
