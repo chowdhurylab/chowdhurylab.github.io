@@ -87,8 +87,9 @@
         portrait(p) :
         '<span class="outreach-initials" aria-hidden="true">' + esc(p.initials || p.name.split(/\s+/).map(x => x[0]).slice(0, 2).join("")) + '</span>';
       const resources = p.resources || (p.notes ? [{ label: "Testimonial (PDF)", url: p.notes }] : []);
-      const showTell = resources.length ? '<details class="outreach-show-tell"><summary class="outreach-funky outreach-orange">Show &amp; Tell <span class="outreach-chevron" aria-hidden="true">⌄</span></summary><div class="outreach-resources">' +
-        resources.map(r => link(r.url, r.label + " ↗")).join("") + '</div></details>' : "";
+      const primaryResource = resources.find(r => r.url);
+      const showTell = primaryResource ? '<div class="outreach-show-tell">' +
+        link(primaryResource.url, "Show & Tell ↗") + '</div>' : "";
       return '<tr><td class="outreach-program">' +
         (i && rows[i - 1].program === program ? "" : label + (program.type ? '<div class="outreach-meta">' + esc(program.type) + '</div>' : "")) +
         '</td><td><div class="outreach-person">' + photo + '<div><div class="outreach-name">' + esc(p.name) + '</div>' +

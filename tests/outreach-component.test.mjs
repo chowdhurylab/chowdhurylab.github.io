@@ -56,7 +56,8 @@ test("training archives show resources only when present and no school student a
   component.renderTraining(data.training, mount);
   const html = mount.children.tbody.innerHTML;
   assert.match(html, /href="#ai4ia-section">ai4ia/);
-  assert.match(html, /Show &amp; Tell/);
+  assert.match(html, /<a class="outreach-funky outreach-orange" href="[^"]+7485004202264424448[^"]*"[^>]*>Show &amp; Tell ↗<\/a>/);
+  assert.doesNotMatch(html, /<details class="outreach-show-tell"|outreach-resources/);
   assert.match(html, /Erin%20McBroom%20Reflection\.pdf/);
   assert.match(html, /Halcyon Botvinick-Greenhouse/);
   assert.match(html, /Physics student at/);
@@ -68,7 +69,7 @@ test("training archives show resources only when present and no school student a
   assert.match(html, /https:\/\/www.cbe.iastate.edu\/biomap-reu\//);
   const aarna = html.split("<tr>").find(row => row.includes("Aarna Chary"));
   assert.ok(aarna);
-  assert.doesNotMatch(aarna, /outreach-avatar|outreach-initials/);
+  assert.doesNotMatch(aarna, /outreach-avatar|outreach-initials|Show &amp; Tell/);
   assert.equal(mount.children[".outreach-count"].textContent, "3 of 6 mentees");
   mount.collections["[data-year]"][1].click();
   assert.match(mount.children.tbody.innerHTML, /Ali Zahedi/);
@@ -81,7 +82,8 @@ test("training archives show resources only when present and no school student a
   mount.collections["[data-year]"][2].click();
   assert.match(mount.children.tbody.innerHTML, /Brooklyn Mills/);
   assert.match(mount.children.tbody.innerHTML, /bmills\.png/);
-  assert.match(mount.children.tbody.innerHTML, /2023-biomap-reus/);
+  assert.match(mount.children.tbody.innerHTML, /2023-biomap-reus\/[^>]*>Show &amp; Tell ↗<\/a>/);
+  assert.doesNotMatch(mount.children.tbody.innerHTML, /Cohort announcement|biomap-undergrad-research-program-underway/);
 });
 test("ai4ia feed filters, invitation, seal link and logo", () => {
   const mount = new FakeElement();

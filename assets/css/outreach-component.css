@@ -39,10 +39,7 @@
 .outreach-initials { display:grid; place-items:center; font-size:.7rem; color:#777; }
 .outreach-name { font-weight:500; color:#414141; }
 .outreach-show-tell { margin-top:3px; }
-.outreach-show-tell summary { display:inline-flex !important; align-items:center; gap:4px; font-size:.7rem; list-style:none; }
-.outreach-show-tell summary::-webkit-details-marker { display:none; }
-.outreach-show-tell[open] .outreach-chevron { transform:rotate(180deg); }
-.outreach-resources { display:flex; flex-direction:column; gap:4px; align-items:flex-start; padding-left:6px; margin:4px 0 0 5px; border-left:1px solid #ddd; font-size:.76rem; }
+.outreach-page .outreach-show-tell > a { display:inline-flex; align-items:center; gap:4px; font-size:.7rem; }
 .outreach-highlights h2 { margin-bottom:12px !important; }
 .outreach-ai-heading { display:flex; align-items:center; gap:14px; }
 .outreach-ai-logo { width:clamp(65px,10vw,105px); height:auto; flex-shrink:0; object-fit:contain; }
