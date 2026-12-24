@@ -231,15 +231,15 @@ header.major.home-highlight-header > .home-highlight-title {
 .home-highlight-text {
   position: relative;
   display: inline-block;
-  padding: .07em .19em;
-  margin-left: -.19em;
+  padding: .23em .48em;
+  margin-left: -.48em;
   white-space: nowrap;
 }
 .home-highlight-brush {
   position: absolute;
   inset: 0;
   display: block;
-  padding: .07em .19em;
+  padding: .23em .48em;
   font: inherit;
   color: #fff;
   background: #007FFF;
@@ -250,15 +250,15 @@ header.major.home-highlight-header > .home-highlight-title {
 @keyframes home-highlight-sweep {
   0%, 6% {
     opacity: 1;
-    clip-path: polygon(0 9%,0 5%,0 7%,0 1%,0 7%,0 20%,0 31%,0 44%,0 54%,0 68%,0 82%,0 93%,0 99%,0 94%,0 97%,0 80%,0 71%,0 58%,0 43%,0 26%);
+    clip-path: polygon(0 0,0 0,0 6%,0 13%,0 22%,0 32%,0 43%,0 52%,0 62%,0 72%,0 84%,0 93%,0 100%,0 100%);
   }
   57%, 87% {
     opacity: 1;
-    clip-path: polygon(1% 9%,13% 5%,36% 7%,62% 1%,98% 7%,100% 20%,98.5% 31%,100% 44%,99% 54%,100% 68%,98.5% 82%,99% 93%,74% 99%,36% 94%,1% 97%,3% 80%,0 71%,2.5% 58%,0 43%,2% 26%);
+    clip-path: polygon(0 0,96% 0,99% 6%,96.5% 13%,100% 22%,97% 32%,99.5% 43%,96% 52%,100% 62%,97.5% 72%,99% 84%,96.5% 93%,98% 100%,0 100%);
   }
   100% {
     opacity: 0;
-    clip-path: polygon(1% 9%,13% 5%,36% 7%,62% 1%,98% 7%,100% 20%,98.5% 31%,100% 44%,99% 54%,100% 68%,98.5% 82%,99% 93%,74% 99%,36% 94%,1% 97%,3% 80%,0 71%,2.5% 58%,0 43%,2% 26%);
+    clip-path: polygon(0 0,96% 0,99% 6%,96.5% 13%,100% 22%,97% 32%,99.5% 43%,96% 52%,100% 62%,97.5% 72%,99% 84%,96.5% 93%,98% 100%,0 100%);
   }
 }
 header.major.home-highlight-header > .home-highlight-pause {
