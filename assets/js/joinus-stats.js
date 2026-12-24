@@ -79,9 +79,15 @@
     var undergraduateCoauthored = entries.filter(function(e){
       return e.leadKnown && e.people.some(function(p){return isUndergraduate(p) && e.lead!==p;});
     }).length;
+    function documentedCount(collection) {
+      var rows=(collection || {}).records || [];
+      return {count:new Set(rows.filter(function(row){return row.id && row.year>=2023 && (row.students || []).length;}).map(function(row){return row.id;})).size,complete:!!(collection || {}).complete};
+    }
     return {year:latest,total:papers.length,annual:annual,topics:topics,
+      studentConferencePresentations:documentedCount((config || {}).conferencePresentations),
+      undergraduateTools:documentedCount((config || {}).undergraduateTools),
       undergraduateCoauthored:undergraduateCoauthored,
-      collaborationPhase:{xMax:xMax>6?xMax+1:6,yMax:yMax>10?yMax+1:10,maxFrequency:maxFrequency,cells:cells}};
+      collaborationPhase:{xMax:xMax>5?xMax+1:5,yMax:yMax>10?yMax+1:10,maxFrequency:maxFrequency,cells:cells}};
   }
   var api={compute:compute,uniquePapers:uniquePapers};
   if(typeof module!=='undefined' && module.exports)module.exports=api;

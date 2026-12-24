@@ -118,40 +118,41 @@
       var t=Math.sqrt(n/phase.maxFrequency);
       return 'rgb('+Math.round(255*(1-t))+','+Math.round(255-128*t)+',255)';
     }
-    function tooltip(p){
-      return 'Members: '+p.count+' | First-author papers: '+p.lead+' | Co-author papers: '+p.co;
+    function centroid(poly, fallback) {
+      var area2=0, cx=0, cy=0;
+      for(var i=0;i<poly.length;i++){
+        var a=poly[i], b=poly[(i+1)%poly.length], cross=a.x*b.y-b.x*a.y;
+        area2+=cross; cx+=(a.x+b.x)*cross; cy+=(a.y+b.y)*cross;
+      }
+      return Math.abs(area2)>1e-7 ? {x:cx/(3*area2),y:cy/(3*area2)} : fallback;
     }
+    var labels=[];
     var polygons=sites.map(function(p){
       var poly=hull.slice();
       sites.forEach(function(q){
         if(p===q || !poly.length) return;
         poly=clipPhasePolygon(poly,2*(q.x-p.x),2*(q.y-p.y),q.x*q.x+q.y*q.y-p.x*p.x-p.y*p.y);
       });
-      return '<polygon class="joinus-phase-region" points="'+pointsAttr(poly)+'" fill="'+frequencyColor(p.count)+'">'+
-        '<title>'+tooltip(p)+'</title></polygon>';
+      var center=centroid(poly,p);
+      var dark=Math.sqrt(p.count/phase.maxFrequency)>=.9;
+      labels.push('<text class="joinus-phase-frequency '+(dark?'joinus-phase-frequency-light':'joinus-phase-frequency-blue')+
+        '" x="'+center.x.toFixed(2)+'" y="'+center.y.toFixed(2)+'" text-anchor="middle" dominant-baseline="central">'+p.count+'</text>');
+      return '<polygon class="joinus-phase-region" points="'+pointsAttr(poly)+'" fill="'+frequencyColor(p.count)+'"/>';
     }).join('');
-    // Mark the actual observed coordinates rather than shifting them to a geometric
-    // polygon centroid, so the point still reads accurately against both axes.
-    var dots=sites.map(function(p){
-      var dark=Math.sqrt(p.count/phase.maxFrequency)>=.72;
-      return '<circle class="joinus-phase-site '+(dark?'joinus-phase-site-light':'joinus-phase-site-blue')+'" cx="'+p.x+'" cy="'+p.y+'" r="3.8"><title>'+tooltip(p)+'</title></circle>';
-    }).join('');
-    var legendValues=Array.from(new Set([0,1,Math.ceil(phase.maxFrequency/2),phase.maxFrequency]));
-    var legend=legendValues.map(function(n){
-      return '<span><i aria-hidden="true" style="background:'+frequencyColor(n)+'"></i>'+n+'</span>';
-    }).join('');
+    var accessibleCounts=sites.map(function(p){
+      return p.lead+' first-author, '+p.co+' co-author: '+p.count+' members';
+    }).join('; ');
     return '<figure class="joinus-phase-figure">'+
-      '<svg class="joinus-phase-plot" viewBox="0 0 480 205" role="img" aria-labelledby="joinus-phase-title joinus-phase-desc">'+
-      '<title id="joinus-phase-title">Collaborative authorship distribution</title>'+
-      '<desc id="joinus-phase-desc">First-author papers, 0 to '+phase.xMax+'; co-author papers, 0 to '+phase.yMax+'. The zero-zero origin is excluded. Opaque white-to-blue shading uses square-root-scaled frequency at the nearest observed location. Current and former members with publications, excluding PI.</desc>'+
+      '<svg class="joinus-phase-plot" viewBox="0 0 480 205" role="img" aria-label="Collaborative Score" aria-describedby="joinus-phase-desc">'+
+      '<desc id="joinus-phase-desc">First-author papers, 0 to '+phase.xMax+'; co-author papers, 0 to '+phase.yMax+'. The zero-zero origin is excluded. Opaque white-to-blue shading uses square-root-scaled frequency at the nearest observed location. Current and former members with publications, excluding PI. '+accessibleCounts+'.</desc>'+
       '<defs><clipPath id="joinus-phase-bounds"><rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'"/></clipPath></defs>'+
       '<rect class="joinus-phase-background" x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'"/>'+
       '<g class="joinus-phase-grid">'+grid+'</g>'+
       '<g clip-path="url(#joinus-phase-bounds)">'+polygons+'<polygon class="joinus-phase-outline" points="'+pointsAttr(hull)+'"/></g>'+
-      '<path class="joinus-phase-axes" d="M'+left+' '+top+'V'+bottom+'H'+right+'"/>'+dots+
+      '<path class="joinus-phase-axes" d="M'+left+' '+top+'V'+bottom+'H'+right+'"/>'+labels.join('')+
       '<text class="joinus-phase-label" x="'+((left+right)/2)+'" y="201" text-anchor="middle">First-author papers</text>'+
       '<text class="joinus-phase-label" x="0" y="0" text-anchor="middle" transform="translate(12 '+((top+bottom)/2)+') rotate(-90)">Co-author papers</text>'+
-      '</svg><figcaption class="joinus-phase-legend">Members per location '+legend+'</figcaption></figure>';
+      '</svg></figure>';
   }
 
   function renderResearchStats(data, publications, members, authors) {
@@ -169,11 +170,17 @@
       return '<div class="joinus-portfolio-row"><span>' + escapeHtml(topic) + '</span><span class="joinus-history-track" aria-hidden="true"><span style="width:' + percent + '%"></span></span><strong>' + Math.round(percent) + '%</strong></div>';
     }).join('');
     var phase = renderCollaborationPhase(s.collaborationPhase);
+    function displayCount(metric) { return metric.count+(metric.complete?'':'+'); }
     mount.innerHTML = '<section class="joinus-section-block joinus-stats"><h2 class="joinus-block-title">Research productivity</h2>' +
       '<div class="joinus-history-grid"><div><h3 class="joinus-history-heading">Papers and preprints by year</h3><div class="joinus-history-chart" role="group" aria-label="Annual publication counts">' + chart +
       '</div></div><div><h3 class="joinus-history-heading">Research portfolio</h3><div class="joinus-history-chart" role="group" aria-label="Percentage of papers by research area">' + portfolio + '</div></div></div>' +
-      '<div class="joinus-history-metrics"><div class="joinus-history-metric"><strong>' + s.total + '</strong><span>Research articles</span><a class="joinus-action joinus-action-secondary joinus-publications-button" href="/publications">Publications</a></div>' +
-      '<div class="joinus-history-metric"><strong>' + s.undergraduateCoauthored + '</strong><span>Papers co-authored by undergrads / REUs</span></div>' +
+      '<div class="joinus-history-metrics"><div class="joinus-metric-pair">'+
+      '<div class="joinus-metric-column"><div class="joinus-history-metric"><strong>' + s.total + '</strong><span>Research articles</span><a class="joinus-action joinus-action-secondary joinus-publications-button" href="/publications">Publications</a></div>'+
+      '<div class="joinus-history-metric"><strong>'+displayCount(s.studentConferencePresentations)+'</strong><span>Student conference presentations</span></div></div>'+
+      '<div class="joinus-metric-column"><div class="joinus-history-metric"><strong>' + s.undergraduateCoauthored + '</strong><span>Papers co-authored by undergrads / REUs</span></div>'+
+      '<div class="joinus-history-metric"><strong>'+displayCount(s.undergraduateTools)+'</strong><span>Databases &amp; tools co-developed by undergrads</span>'+
+      '<div class="joinus-tool-buttons"><a class="joinus-action joinus-action-secondary joinus-publications-button" href="https://agrivax.studio/pixf-tools" target="_blank" rel="noopener noreferrer">PixF.studio</a>'+
+      '<a class="joinus-action joinus-action-primary joinus-publications-button" href="https://agrivax.studio/structf-tools" target="_blank" rel="noopener noreferrer">StructF.studio</a></div></div></div></div>'+
       '<div class="joinus-phase"><h3 class="joinus-history-heading">Collaborative Score</h3>' + phase + '</div></div></section>';
   }
 

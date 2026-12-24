@@ -294,6 +294,123 @@
         "title": "Advances in protein structure, function, and design",
         "topic": "Molecular methods & transport"
       }
-    ]
+    ],
+    "conferencePresentations": {
+      "complete": false,
+      "notes": "Conservative lower bound from documented lab announcements and conference programs; Scholar was inaccessible. Count distinct presentations, not authors or acceptances.",
+      "records": [
+        {
+          "id": "2026-central-synthetic-bio-poster",
+          "year": 2026,
+          "event": "Central US Synthetic Biology Workshop",
+          "students": [
+            "Ashmita Mainali"
+          ],
+          "evidence": "assets/data/latest.json (Oct' 26); https://www.mcdb.iastate.edu/people/ashmita-mainali"
+        },
+        {
+          "id": "2026-acs-biot-zargar",
+          "year": 2026,
+          "event": "ACS BIOT Spring 2026",
+          "students": [
+            "Mohammad Reza Zargar"
+          ],
+          "evidence": "https://acs.digitellinc.com/live/36/session/572170"
+        },
+        {
+          "id": "2026-acs-biot-gates",
+          "year": 2026,
+          "event": "ACS BIOT Spring 2026",
+          "students": [
+            "Hannah Gates"
+          ],
+          "evidence": "assets/data/latest.json (Mar' 26)"
+        },
+        {
+          "id": "2026-acs-biot-salehi",
+          "year": 2026,
+          "event": "ACS BIOT Spring 2026",
+          "students": [
+            "Ella Salehi"
+          ],
+          "evidence": "assets/data/latest.json (Mar' 26, Rahil Salehi)"
+        },
+        {
+          "id": "2026-cmi-winter-gates",
+          "year": 2026,
+          "event": "CMI Winter Meeting",
+          "students": [
+            "Hannah Gates"
+          ],
+          "evidence": "assets/data/latest.json (Jan' 26)"
+        },
+        {
+          "id": "2025-crwad-astramev",
+          "year": 2025,
+          "event": "Conference of Research Workers in Animal Diseases",
+          "students": [
+            "Vaishnavey SR",
+            "Supantha Dey"
+          ],
+          "evidence": "assets/data/latest.json (Dec' 25); counted as one presentation conservatively"
+        },
+        {
+          "id": "2025-aiche-ctrlv-noor",
+          "year": 2025,
+          "event": "AIChE Annual Meeting",
+          "students": [
+            "Mohammed Sakib Noor"
+          ],
+          "evidence": "https://proceedings.aiche.org/conferences/aiche-annual-meeting/2025/proceeding/paper/viral-escape-inspired-framework"
+        }
+      ]
+    },
+    "undergraduateTools": {
+      "complete": false,
+      "notes": "Conservative count of distinct public tools/databases with documented undergraduate software-development or dataset contribution or resource authorship. Does not count aggregate studio wrappers or every co-authored article.",
+      "records": [
+        {
+          "id": "pixf",
+          "year": 2025,
+          "name": "PixF",
+          "students": [
+            "Curwen Pei Hong Tan",
+            "Riza Danurdoro"
+          ],
+          "evidence": "https://doi.org/10.1038/s41598-025-28429-0 (software development author statement)"
+        },
+        {
+          "id": "catlog",
+          "year": 2026,
+          "name": "CatLog",
+          "students": [
+            "Shashank Koneru",
+            "Laura Mariana Correa",
+            "Brisa Lopez Calderon"
+          ],
+          "evidence": "https://doi.org/10.1093/pnasnexus/pgag309 (data curation contribution and CatLog data availability)"
+        },
+        {
+          "id": "escaprrs",
+          "year": 2026,
+          "name": "EscaPRRS",
+          "students": [
+            "Riza Danurdoro"
+          ],
+          "evidence": "https://doi.org/10.1093/bioinformatics/btag529 (software lead)"
+        },
+        {
+          "id": "cyclome930",
+          "year": 2026,
+          "name": "Cyclome930",
+          "students": [
+            "Curwen Pei Hong Tan",
+            "Riza Danurdoro",
+            "Julia Young"
+          ],
+          "evidence": "https://github.com/chowdhurylab-studio/Cyclome930 (database and software citation)"
+        }
+      ]
+    }
   }
 }
