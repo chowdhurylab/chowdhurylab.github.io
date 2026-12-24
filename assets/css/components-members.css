@@ -447,3 +447,13 @@
 @media (prefers-reduced-motion: reduce) {
   .members-pill.members-social-circle { transition: none; }
 }
+
+/* Email is the final compact contact icon, distinct from the blue socials. */
+.members-pill.members-social-circle.members-email-circle {
+  --member-pill-ink: #000;
+  --member-pill-hover: #000;
+  opacity: .9;
+}
+.members-pill.members-social-circle.members-email-circle:hover,
+.members-pill.members-social-circle.members-email-circle:focus-visible,
+.members-pill.members-social-circle.members-email-circle:active { opacity: 1; }

@@ -45,7 +45,7 @@
         "foregroundMask": {
           "source": "images/Nilusha.png",
           "path": "M 11 105 L 13 83 Q 19 64 29 53 Q 32 39 33 25 Q 35 10 49 6 Q 63 3 70 14 Q 75 25 74 38 Q 74 46 78 50 Q 88 55 91 69 L 96 105 Z",
-          "asset": "images/member-masks/nilusha-kariyawasam-phd.png"
+          "asset": "images/member-masks/nilusha-kariyawasam-phd-edge-v2.png"
         }
       },
       "joinedYear": 2026,
@@ -60,7 +60,9 @@
       "affiliation": "Previous postdoc, Aalto University",
       "research": "Quantum chemistry, metalloenzymes",
       "loves": "reading, hiking",
-      "links": {},
+      "links": {
+        "scholar": "https://scholar.google.com/citations?hl=en&user=BhgzelMAAAAJ&view_op=list_works&sortby=pubdate"
+      },
       "portrait": {
         "zoom": 4,
         "shiftX": 15,
@@ -84,7 +86,9 @@
       "affiliation": "PhD, Physics, Drexel University",
       "research": "Critical mineral separations, Force fields",
       "loves": "",
-      "links": {},
+      "links": {
+        "scholar": "https://scholar.google.com/citations?hl=en&user=Hbi-rb8AAAAJ"
+      },
       "portrait": {
         "zoom": 1.7,
         "shiftX": 5,
@@ -92,7 +96,7 @@
         "foregroundMask": {
           "source": "images/athul.png",
           "path": "M 14 105 Q 17 90 23 82 Q 27 77 34 74 L 39 67 Q 35 63 32 57 Q 28 50 31 41 Q 33 34 43 31 Q 55 28 63 35 Q 71 39 72 51 Q 75 61 75 69 Q 82 76 88 82 L 95 105 Z",
-          "asset": "images/member-masks/athul-suresh.png"
+          "asset": "images/member-masks/athul-suresh-edge-v2.png"
         }
       },
       "joinedYear": 2026,
@@ -110,7 +114,8 @@
       "research": "Enzyme engineering (Dry + Wet lab)",
       "loves": "",
       "links": {
-        "linkedin": "https://www.linkedin.com/in/randy-aryee-074a88114/"
+        "linkedin": "https://www.linkedin.com/in/randy-aryee-074a88114/",
+        "scholar": "https://scholar.google.com/citations?hl=en&user=w5K62CoAAAAJ"
       },
       "portrait": {
         "zoom": 1.6,
@@ -119,7 +124,7 @@
         "foregroundMask": {
           "source": "images/Randy.jpeg",
           "path": "M 7 105 Q 9 86 14 69 Q 21 57 33 53 L 40 48 Q 39 43 38 37 Q 36 29 39 20 Q 42 11 51 9 Q 63 8 69 16 Q 74 23 72 33 L 70 44 Q 69 50 64 53 Q 76 55 84 61 Q 93 69 95 84 L 100 105 Z",
-          "asset": "images/member-masks/randy-aryee.png"
+          "asset": "images/member-masks/randy-aryee-edge-v2.png"
         }
       },
       "joinedYear": 2023,
@@ -135,7 +140,9 @@
       "affiliation": "BS, Chemical Engineering, Bangladesh University of Engineering and Technology (BUET), Bangladesh",
       "research": "PTMs in protein interactions",
       "loves": "soccer, movies, lord of the rings",
-      "links": {},
+      "links": {
+        "scholar": "https://scholar.google.com/citations?hl=en&user=l5EMtG4AAAAJ"
+      },
       "portrait": {
         "zoom": 1.55,
         "shiftX": -2,
@@ -143,7 +150,7 @@
         "foregroundMask": {
           "source": "images/noor.jpeg",
           "path": "M 0 105 Q 4 83 10 69 Q 18 59 30 55 L 40 50 Q 36 47 34 39 Q 29 32 31 21 Q 29 12 35 7 Q 41 0 51 0 Q 65 0 70 9 Q 74 18 71 28 Q 72 42 65 48 L 61 53 Q 74 57 84 61 Q 95 69 98 88 L 103 105 Z",
-          "asset": "images/member-masks/mohammed-sakib-noor.png"
+          "asset": "images/member-masks/mohammed-sakib-noor-edge-v2.png"
         }
       },
       "joinedYear": 2023,
@@ -160,7 +167,9 @@
       "affiliation": "BSc: Chemical Engineering, University of Shiraz, Iran. MSc: Chemical/Biomedical engineering, University of Tehran, Iran.",
       "research": "Metal- and drug-protein interactions",
       "loves": "cooking, movies",
-      "links": {},
+      "links": {
+        "scholar": "https://scholar.google.com/citations?hl=en&user=rXVsQFIAAAAJ"
+      },
       "portrait": {
         "zoom": 1.5,
         "shiftX": -3,
@@ -168,7 +177,7 @@
         "foregroundMask": {
           "source": "images/Rahil2.png",
           "path": "M -2 105 L 4 79 Q 10 63 22 51 Q 29 40 31 27 Q 33 12 42 6 Q 52 0 66 6 Q 81 16 81 38 Q 80 48 87 54 Q 96 60 101 70 L 105 105 Z",
-          "asset": "images/member-masks/ella-salehi.png"
+          "asset": "images/member-masks/ella-salehi-edge-v2.png"
         }
       },
       "joinedYear": 2023,
@@ -213,7 +222,9 @@
       "affiliation": "BS & MS: Genetic Engineering and Biotechnology, University of Dhaka, Bangladesh.",
       "research": "Immuno-informatics, Agentic workflows",
       "loves": "Blade Runner, Pearl Jam, Sunil",
-      "links": {},
+      "links": {
+        "scholar": "https://scholar.google.com/citations?hl=en&user=iQ90q6sAAAAJ"
+      },
       "portrait": {
         "zoom": 2,
         "shiftX": 10,
@@ -221,7 +232,7 @@
         "foregroundMask": {
           "source": "images/supantha.jpg",
           "path": "M 9 105 Q 9 86 15 72 Q 17 63 24 58 L 33 54 Q 35 51 36 47 Q 32 44 32 38 L 30 32 Q 30 23 39 19 Q 49 15 56 20 Q 62 25 61 31 L 58 36 Q 59 44 56 48 L 55 51 Q 65 50 72 54 Q 79 61 80 73 L 80 105 Z",
-          "asset": "images/member-masks/supantha-dey.png"
+          "asset": "images/member-masks/supantha-dey-edge-v2.png"
         }
       },
       "joinedYear": 2023,
@@ -247,8 +258,8 @@
         "shiftY": 0,
         "foregroundMask": {
           "source": "images/Vaishnevay.jpg",
-          "path": "M 9 105 Q 14 89 26 83 L 33 82 Q 36 80 36 73 Q 28 69 26 61 Q 23 58 24 49 Q 20 41 22 31 Q 22 19 34 8 Q 47 2 58 4 Q 74 6 81 20 Q 86 32 82 47 Q 85 56 79 62 Q 76 70 69 76 L 69 84 Q 77 85 83 91 L 92 105 Z",
-          "asset": "images/member-masks/vaishnavey-sr.png"
+          "path": "M 8 105 Q 14 89 26 83 L 34 82 Q 37 80 36 73 Q 28 69 26 61 Q 23 58 24 49 Q 23 41 25 31 Q 25 19 36 9 Q 47 4 57 5 Q 70 7 76 16 Q 81 25 79 39 Q 78 46 80 53 Q 79 60 76 64 Q 73 70 69 76 L 69 83 Q 77 84 83 91 L 92 105 Z",
+          "asset": "images/member-masks/vaishnavey-sr-edge-v2.png"
         }
       },
       "joinedYear": 2024,
@@ -266,7 +277,8 @@
       "research": "Multi-omics metabolic modeling, Algorithms",
       "loves": "Cooking, Volleyball, Soccer",
       "links": {
-        "linkedin": "https://www.linkedin.com/in/mohammadrezazargar12"
+        "linkedin": "https://www.linkedin.com/in/mohammadrezazargar12",
+        "scholar": "https://scholar.google.com/citations?hl=en&user=urUfzgwAAAAJ"
       },
       "portrait": {
         "zoom": 3.95,
@@ -275,7 +287,7 @@
         "foregroundMask": {
           "source": "images/Reza.jpg",
           "path": "M -4 85 L 9 80 L 23 75 L 33 67 Q 36 61 42 59 L 44 56 Q 41 53 41 49 Q 40 44 44 43 Q 48 42 51 45 Q 54 48 52 53 L 50 57 Q 53 59 58 60 Q 64 62 67 69 L 74 76 L 88 81 L 103 85 L 103 90 L 87 86 L 70 82 L 61 75 L 61 105 L 34 105 L 36 76 L 26 81 L 11 85 L -4 90 Z",
-          "asset": "images/member-masks/mohammad-reza-zargar.png"
+          "asset": "images/member-masks/mohammad-reza-zargar-edge-v2.png"
         }
       },
       "joinedYear": 2024,
@@ -301,8 +313,8 @@
         "shiftY": 0,
         "foregroundMask": {
           "source": "images/madison.jpg",
-          "path": "M -6 105 L -3 43 Q 1 20 15 8 Q 25 0 40 -5 L 73 -5 Q 89 1 94 19 Q 96 32 94 43 Q 99 57 95 71 L 100 105 Z",
-          "asset": "images/member-masks/madison-ellis.png"
+          "path": "M -6 105 L -3 43 Q 1 20 15 8 Q 25 0 40 -5 L 71 -5 Q 82 0 86 16 Q 90 27 88 41 Q 85 48 88 60 Q 91 70 90 78 Q 97 87 101 105 Z",
+          "asset": "images/member-masks/madison-ellis-edge-v2.png"
         }
       },
       "joinedYear": 2026,
@@ -319,7 +331,9 @@
       "affiliation": "BS, Biomedical Engineering, Bangladesh University of Engineering and Technology (BUET), Bangladesh",
       "research": "Transition metal-protein interactions",
       "loves": "Plants, Bangla Folk Music, Travelling",
-      "links": {},
+      "links": {
+        "scholar": "https://scholar.google.com/citations?hl=en&user=TZrQmpcAAAAJ"
+      },
       "portrait": {
         "zoom": 2.18,
         "shiftX": 6,
@@ -327,7 +341,7 @@
         "foregroundMask": {
           "source": "images/Mahbuba_Ferdaous.jpg",
           "path": "M 9 105 Q 12 89 16 75 Q 19 63 28 57 L 34 54 Q 33 49 35 44 L 35 37 Q 35 30 40 30 Q 47 28 53 31 Q 58 33 58 39 L 58 47 Q 60 51 58 55 Q 68 56 73 66 Q 82 83 88 105 Z",
-          "asset": "images/member-masks/mahbuba-ferdaous.png"
+          "asset": "images/member-masks/mahbuba-ferdaous-edge-v2.png"
         }
       },
       "joinedYear": 2026,
@@ -344,7 +358,9 @@
       "affiliation": "BS, Chemical Engineering, Bangladesh University of Engineering and Technology (BUET), Bangladesh",
       "research": "Proteins + electric fields, Agentic workflows",
       "loves": "",
-      "links": {},
+      "links": {
+        "scholar": "https://scholar.google.com/citations?hl=en&user=SDgEr6kAAAAJ"
+      },
       "portrait": {
         "zoom": 1.08,
         "shiftX": 0,
@@ -352,7 +368,7 @@
         "foregroundMask": {
           "source": "images/vk.jpg",
           "path": "M -4 105 L -3 90 Q 4 80 11 76 L 30 70 L 30 58 Q 26 53 24 44 L 22 38 Q 20 32 22 26 Q 21 19 27 12 Q 33 5 41 1 Q 50 0 56 4 Q 64 7 66 14 Q 70 15 69 21 L 68 26 L 64 29 Q 64 38 62 43 Q 62 54 57 60 L 59 69 Q 72 72 82 71 Q 88 73 90 85 L 92 105 Z",
-          "asset": "images/member-masks/vashkur-kanti-roy.png"
+          "asset": "images/member-masks/vashkur-kanti-roy-edge-v2.png"
         }
       },
       "joinedYear": 2026,
@@ -384,14 +400,14 @@
         "shiftY": 28,
         "foregroundMask": {
           "source": "images/brandon.jpg",
-          "path": "M -2 105 Q 0 87 9 76 Q 16 69 32 65 L 40 59 Q 41 54 40 50 Q 34 47 31 40 Q 26 35 27 29 Q 24 19 29 9 Q 35 2 44 0 Q 58 -1 64 7 Q 68 14 67 24 Q 70 30 66 36 Q 65 44 60 49 L 58 58 Q 64 63 73 66 Q 88 69 93 79 L 101 105 Z",
-          "asset": "images/member-masks/brandon-shurdhi.png"
+          "path": "M -2 105 Q 0 86 10 76 Q 16 69 33 65 L 40 59 Q 41 54 40 50 Q 34 47 31 40 Q 28 37 29 34 Q 28 27 29 20 Q 29 11 35 6 Q 40 1 46 0 Q 57 -1 63 6 Q 69 13 67 24 L 66 33 Q 68 36 65 42 Q 62 48 60 49 L 58 58 Q 65 63 75 66 Q 88 70 93 79 L 101 105 Z",
+          "asset": "images/member-masks/brandon-shurdhi-edge-v2.png"
         }
       },
       "joinedYear": 2026,
       "joinedYearSource": "Earliest documented active roster",
       "department": "Chemical & Biological Engineering",
-      "educationDisplay": "BS, Biochemistry\nUniversity of Illinois Urbana-Champaign",
+      "educationDisplay": "BS, Biochemistry\nUIUC",
       "lovesDisplay": "Soccer, Tennis, Movies"
     }
   ],
@@ -414,7 +430,7 @@
         "foregroundMask": {
           "source": "images/curwen.jpg",
           "path": "M 1 105 Q 13 92 27 88 L 35 85 L 37 73 Q 31 67 29 60 Q 26 57 27 50 L 25 42 Q 23 34 27 28 Q 30 22 36 18 Q 40 12 47 13 L 55 14 Q 66 17 72 24 Q 77 30 79 38 L 79 44 Q 77 50 75 55 Q 75 65 68 72 L 62 84 Q 70 86 79 89 Q 91 94 102 105 Z",
-          "asset": "images/member-masks/curwen-pei-hong-tan.png"
+          "asset": "images/member-masks/curwen-pei-hong-tan-edge-v2.png"
         }
       },
       "joinedYear": 2024,
@@ -440,7 +456,7 @@
         "foregroundMask": {
           "source": "images/Laura.jpg",
           "path": "M -4 105 L -4 72 Q 4 65 12 52 Q 20 39 23 26 Q 25 16 33 11 Q 40 6 50 7 Q 59 5 66 11 Q 72 16 72 26 Q 74 35 76 42 Q 81 51 80 66 Q 80 74 84 84 Q 92 90 98 105 Z M 70 28 Q 80 36 90 36 L 101 35 L 101 37 Q 88 39 78 35 L 71 32 Z",
-          "asset": "images/member-masks/laura-mariana-correa.png"
+          "asset": "images/member-masks/laura-mariana-correa-edge-v2.png"
         }
       },
       "joinedYear": 2024,
@@ -465,8 +481,8 @@
         "shiftY": 22,
         "foregroundMask": {
           "source": "images/riza.jpg",
-          "path": "M 8 105 L 10 86 Q 12 72 21 65 L 42 56 L 44 52 Q 42 48 42 43 Q 40 40 40 36 Q 38 30 41 25 Q 43 22 48 22 Q 55 20 59 23 Q 65 25 66 31 Q 67 36 65 40 Q 64 46 60 50 L 59 56 Q 72 59 76 64 Q 79 73 78 91 L 79 105 Z",
-          "asset": "images/member-masks/riza-danurdoro.png"
+          "path": "M 8 105 L 10 86 Q 12 72 21 65 L 41 56 L 44 52 Q 42 48 42 43 Q 40 40 40 36 Q 39 30 42 25 Q 44 22 49 22 Q 55 21 59 24 Q 64 25 65 31 Q 66 36 64 40 Q 63 46 60 50 L 59 56 Q 70 59 75 64 Q 78 73 78 91 L 79 105 Z",
+          "asset": "images/member-masks/riza-danurdoro-edge-v2.png"
         }
       },
       "joinedYear": 2024,

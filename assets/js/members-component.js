@@ -67,8 +67,7 @@
           })
           .join('');
 
-        var contact = renderSocialIcons(pi);
-        var email = displayEmail(pi.email);
+        var contact = renderSocialIcons(pi) + renderEmailIcon(pi);
         var joined = pi.joinedYear ? 'Joined ' + escapeHtml(pi.joinedYear) : '';
         return (
           '<article class="members-pi-card">' +
@@ -78,7 +77,6 @@
           renderResearchStatsLink(pi.name) +
           '    <div class="member-joined">' + joined + '</div>' +
           '    <div class="members-details">' + positionLines + '</div>' +
-          '    <div class="member-email">' + email + '</div>' +
           '    <div class="members-card-pills members-pi-pills">' + contact + '</div>' +
           '  </div>' +
           '</article>'
@@ -109,8 +107,14 @@
     }).join('');
   }
 
-  function displayEmail(email) {
-    return escapeHtml(String(email || '').replace('@', ' /at '));
+  function renderEmailIcon(member) {
+    var email = String(member.email || '').trim();
+    if (!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) return '';
+    var name = member.displayName || member.name;
+    var label = 'Email ' + name;
+    return '<a class="members-pill members-social-circle members-email-circle" href="mailto:' + escapeHtml(email) +
+      '" aria-label="' + escapeHtml(label) + '" title="' + escapeHtml(label) +
+      '"><span class="icon solid fa-envelope" aria-hidden="true"></span></a>';
   }
 
   function renderMemberCard(member, group) {
@@ -124,9 +128,8 @@
       escapeHtml(member.researchDisplay || member.research) : '';
     var loves = member.loves ? '<span class="members-loves-label">Loves/</span> ' +
       escapeHtml(member.lovesDisplay || member.loves) : '';
-    var email = displayEmail(member.email);
     var stats = renderResearchStatsLink(member.name);
-    var socials = renderSocialIcons(member);
+    var socials = renderSocialIcons(member) + renderEmailIcon(member);
     return (
       '<article class="members-card">' +
       renderPortrait(member, group) +
@@ -136,7 +139,6 @@
       '<div class="member-joined">' + joined + '</div>' +
       (department ? '<div class="member-department">' + escapeHtml(department) + '</div>' : '') +
       (stats || socials ? '<div class="member-stats">' + stats + socials + '</div>' : '') +
-      '<div class="member-email">' + email + '</div>' +
       (education ? '<div class="member-education" title="' + escapeHtml(member.affiliation) + '">' + education + '</div>' : '') +
       '<div class="member-research" title="' + escapeHtml(member.research) + '">' + research + '</div>' +
       (loves ? '<div class="member-loves" title="' + escapeHtml(member.loves) + '">' + loves + '</div>' : '') +
@@ -215,7 +217,7 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=member-profile-links-20261224').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=member-email-matte-20261224').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 

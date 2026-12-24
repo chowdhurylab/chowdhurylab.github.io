@@ -78,7 +78,7 @@ test('all student and postdoc portraits use separate source-bound foreground mat
   assert.doesNotMatch(containers['pi-container'].innerHTML,/members-portrait--isolated|members-portrait-backdrop/);
 });
 
-test('current cards use joining years, obfuscated email, and compact pills; alumni use known degrees', async () => {
+test('current cards use joining years, circular mail actions, and compact pills; alumni use known degrees', async () => {
   const containers = Object.fromEntries(['pi-container','postdocs-container','graduates-container','undergraduates-container','remoteinterns-container','alumni-container'].map(id => [id,{innerHTML:''}]));
   let start;
   vm.runInNewContext(component, {
@@ -90,14 +90,18 @@ test('current cards use joining years, obfuscated email, and compact pills; alum
   for (const group of ['postdocs','graduates','undergraduates']) {
     const html = containers[group+'-container'].innerHTML;
     assert.equal((html.match(/class="member-joined">Joined 20\d\d/g)||[]).length,members[group].length);
-    assert.equal((html.match(/class="member-email"/g)||[]).length,members[group].length);
+    assert.equal((html.match(/members-email-circle/g)||[]).length,members[group].filter(m=>m.email).length);
+    assert.doesNotMatch(html,/class="member-email"/);
     assert.equal((html.match(/members-pill members-stats-link/g)||[]).length,members[group].length);
-    assert.doesNotMatch(html,/mailto:|Graduate Research Assistant|Postdoctoral Fellow|Research<\/span> \/\//);
+    assert.doesNotMatch(html,/Graduate Research Assistant|Postdoctoral Fellow|Research<\/span> \/\//);
     for (const member of members[group]) {
-      if (member.email) assert.ok(html.includes(member.email.replace('@',' /at ')));
+      if (member.email) {
+        assert.ok(html.includes('href="mailto:'+member.email+'"'));
+        assert.ok(!html.includes(member.email.replace('@',' /at ')));
+      }
     }
   }
-  assert.match(containers['pi-container'].innerHTML,/ratul \/at iastate.edu/);
+  assert.match(containers['pi-container'].innerHTML,/href="mailto:ratul@iastate.edu"/);
   assert.match(containers['pi-container'].innerHTML,/Joined 2022/);
   assert.match(containers['alumni-container'].innerHTML,/Graduate \(MS\)/);
   assert.match(containers['alumni-container'].innerHTML,/Graduate \(PhD\)/);
@@ -114,7 +118,7 @@ test('member cards put joined, stats, email, education, research, hobbies and so
     assert.equal(cards.length, members[group].length);
     for (let i=0; i<cards.length; i++) {
       const card=cards[i], member=members[group][i];
-      const classes=['members-name','member-joined','member-department','member-stats','member-email','member-education','member-research','member-loves','members-card-pills'];
+      const classes=['members-name','member-joined','member-department','member-stats','member-education','member-research','member-loves','members-card-pills'];
       const indices=classes.map(c=>card.indexOf('class="'+c+'"')).filter(n=>n>=0);
       assert.deepEqual(indices,indices.slice().sort((a,b)=>a-b));
       assert.ok(card.includes('Research/'));
@@ -171,4 +175,35 @@ test('updated graduate research and concise title-case hobbies use current data'
   assert.match(members.graduates.find(m=>m.name==='Randy Aryee').affiliation,/University for Development Studies, Ghana/);
   assert.match(css,/\.member-loves \{\s*margin-top: 0;/);
   assert.match(css,/\.members-social-circle \{ opacity: \.76;/);
+});
+
+test('Scholar mapping is user-confirmed and email follows the social icons', async() => {
+  const expected = {"Athul Suresh":"https://scholar.google.com/citations?hl=en&user=Hbi-rb8AAAAJ","Sean Yang":"https://scholar.google.com/citations?hl=en&user=BhgzelMAAAAJ&view_op=list_works&sortby=pubdate","Randy Aryee":"https://scholar.google.com/citations?hl=en&user=w5K62CoAAAAJ","Mohammed Sakib Noor":"https://scholar.google.com/citations?hl=en&user=l5EMtG4AAAAJ","Ella Salehi":"https://scholar.google.com/citations?hl=en&user=rXVsQFIAAAAJ","Supantha Dey":"https://scholar.google.com/citations?hl=en&user=iQ90q6sAAAAJ","Mohammad Reza Zargar":"https://scholar.google.com/citations?hl=en&user=urUfzgwAAAAJ","Mahbuba Ferdaous":"https://scholar.google.com/citations?hl=en&user=TZrQmpcAAAAJ","Vaskur Kanti Roy":"https://scholar.google.com/citations?hl=en&user=SDgEr6kAAAAJ"};
+  for (const member of [...members.postdocs,...members.graduates,...members.undergraduates]) {
+    assert.equal(member.links?.scholar,expected[member.name],member.name);
+  }
+  assert.equal(members.graduates.find(m=>m.name==='Brandon Shurdhi').educationDisplay,'BS, Biochemistry\nUIUC');
+  const containers = Object.fromEntries(['pi-container','postdocs-container','graduates-container','undergraduates-container','remoteinterns-container','alumni-container'].map(id => [id,{innerHTML:''}]));
+  let start;
+  vm.runInNewContext(component,{window:{LabPeople},console,document:{getElementById:id=>containers[id],addEventListener:(name,fn)=>{start=fn;}},fetch:async path=>({json:async()=>path.includes('members.json')?members:{authors:[]}})});
+  await start();
+  for(const group of ['postdocs','graduates','undergraduates']){
+    const cards=containers[group+'-container'].innerHTML.split('<article class="members-card">').slice(1);
+    for(let i=0;i<cards.length;i++){
+      const member=members[group][i],card=cards[i];
+      assert.ok(card.indexOf('fa-linkedin-in')<card.indexOf('member-education')||!member.affiliation);
+      if(member.email) {
+        assert.ok(card.indexOf('fa-envelope')>card.indexOf('fa-linkedin-in'));
+        if(member.links?.scholar)assert.ok(card.indexOf('fa-envelope')>card.indexOf('fa-graduation-cap'));
+      }else assert.doesNotMatch(card,/fa-envelope/);
+    }
+  }
+  assert.match(css,/\.members-email-circle \{[\s\S]*?--member-pill-ink: #000;/);
+});
+
+
+test('refined masks are attached to all retrievable source portraits',()=>{
+  const portraits=[...members.postdocs,...members.graduates,...members.undergraduates].filter(m=>m.portrait?.foregroundMask);
+  assert.equal(portraits.filter(m=>m.portrait.foregroundMask.asset.endsWith('-edge-v2.png')).length,15);
+  assert.deepEqual(portraits.filter(m=>!m.portrait.foregroundMask.asset.endsWith('-edge-v2.png')).map(m=>m.name),['Sean Yang','Hannah Gates']);
 });
