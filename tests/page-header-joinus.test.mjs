@@ -46,13 +46,27 @@ test("Join Us keeps campus background, all opportunities and valid contact links
   assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /Co-authorship index|Median papers per member/);
   assert.match(mounts["joinus-stats"].innerHTML, /joinus-phase-plot/);
   assert.match(mounts["joinus-stats"].innerHTML, /<polygon class="joinus-phase-region"/);
+  const svg=mounts["joinus-stats"].innerHTML.match(/<svg class="joinus-phase-plot"[\s\S]*?<\/svg>/)[0];
+  assert.match(svg,/First-author papers, 0 to \d+; co-author papers, 0 to \d+/);
+  assert.match(svg,/clip-path="url\(#joinus-phase-bounds\)"/);
+  assert.match(svg,/fill="rgb\(0,127,255\)"/);
+  assert.doesNotMatch(svg,/fill-opacity=/);
+  assert.match(svg,/joinus-phase-site-light/);
+  assert.match(svg,/joinus-phase-site-blue/);
+  assert.match(svg,/r="3.8"><title>Members: [1-9]\d* \| First-author papers: \d+ \| Co-author papers: \d+/);
+  for(const match of svg.matchAll(/<polygon[^>]*points="([^"]+)"/g)){
+    for(const pair of match[1].split(" ")){
+      const [x,y]=pair.split(",").map(Number);
+      assert.ok(x>=48 && x<=468 && y>=10 && y<=166,"polygon remained within actual axes");
+    }
+  }
   assert.match(mounts["joinus-stats"].innerHTML, /First-author papers/);
   assert.match(mounts["joinus-stats"].innerHTML, /Co-author papers/);
   assert.match(mounts["joinus-stats"].innerHTML, /Members per location/);
-  assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /joinus-index-numberline|0 first-author, 0 co-author/);
+  assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /joinus-index-numberline|First-author papers: 0 \| Co-author papers: 0/);
   assert.match(mounts["joinus-stats"].innerHTML, /Research articles/);
   assert.match(mounts["joinus-stats"].innerHTML, /joinus-action-secondary joinus-publications-button" href="\/publications"/);
-  assert.match(mounts["joinus-stats"].innerHTML, /Collaborative index/);
+  assert.match(mounts["joinus-stats"].innerHTML, /Collaborative Score/);
   assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /How these numbers are calculated|latest listed year|n =/);
   assert.match(mounts["joinus-hero"].innerHTML, /co-affiliated with Iowa State University and Ames National Laboratory/);
   assert.match(mounts["joinus-hero"].innerHTML, /agentic AI for biological dataset curation/);
