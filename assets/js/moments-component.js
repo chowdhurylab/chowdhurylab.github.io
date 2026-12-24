@@ -1,44 +1,46 @@
 (function () {
   'use strict';
-  var categories = ['All', 'Conferences', 'Milestones', 'In the lab', 'Outreach', 'Lab life', 'In the news'];
+  var categories = ['We are', 'Having fun'];
   function esc(value) {
     return String(value == null ? '' : value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
-  function photos(data, category, date) {
+  function photos(data, category) {
     var seen = new Set();
     return (data.gallery || []).filter(function(p) {
       if (!p.src || seen.has(p.src) || /bibek/i.test(p.src)) return false;
       seen.add(p.src);
-      return (category === 'All' || category === p.category) && (!date || date === p.date);
+      return !category || category === p.group;
     });
   }
   function ratio(p) { return Math.max(.45, Math.min(3.2, Number(p.width) / Number(p.height) || 1.4)); }
-  // Group in display order into justified rows, choosing the closer fit to the preferred height.
+  // Justify each row; vary the target height for a clean editorial rhythm.
+  // Dynamic programming avoids awkward orphan photos and over-tall rows.
   function layout(items, width) {
-    var gap = 10, target = width < 540 ? 145 : width < 850 ? 180 : 225;
-    var rows = [], row = [], sum = 0;
-    function rowHeight(n, r) { return (width - Math.max(0, n-1)*gap) / r; }
-    function finish(last) {
-      if (!row.length) return;
-      var height = rowHeight(row.length, sum);
-      if (last) height = Math.min(height, target);
-      rows.push({items:row, height:Math.max(70,height)});
-      row = []; sum = 0;
-    }
-    items.forEach(function(p) {
-      var r = ratio(p);
-      if (row.length >= 2) {
-        var oldHeight = rowHeight(row.length,sum);
-        var nextHeight = rowHeight(row.length+1,sum+r);
-        if (nextHeight < target && Math.abs(oldHeight-target) < Math.abs(nextHeight-target)) finish(false);
+    var gap=10, n=items.length, maxCols=width<540?2:width<850?4:5;
+    var targets=width<540?[width*.46,width*.32]:width<850?[width*.30,width*.22]:[Math.min(345,width*.31),Math.min(230,width*.19),Math.min(280,width*.24)];
+    var memo=new Map();
+    function solve(i,phase) {
+      if(i===n) return {cost:0,rows:[]};
+      var key=i+':'+phase;
+      if(memo.has(key)) return memo.get(key);
+      var best=null, sum=0, target=targets[phase];
+      for(var k=1;k<=maxCols && i+k<=n;k++) {
+        sum+=ratio(items[i+k-1]);
+        var h=(width-(k-1)*gap)/sum;
+        if(k===1) h=Math.min(h,target*1.2);
+        // Avoid tiny cards on phones and favor filled multiphoto rows.
+        var smallest=Math.min.apply(null,items.slice(i,i+k).map(function(p){return ratio(p)*h;}));
+        var cost=Math.pow(Math.log(h/target),2) + (k===1?(i+k===n?.55:1.25):0);
+        if(smallest<115 && width>=300) cost+=Math.pow((115-smallest)/30,2);
+        var tail=solve(i+k,(phase+1)%targets.length);
+        cost+=tail.cost;
+        if(!best||cost<best.cost) best={cost:cost,rows:[{items:items.slice(i,i+k),height:h}].concat(tail.rows)};
       }
-      row.push(p); sum += r;
-      if (rowHeight(row.length,sum) <= target || row.length >= 5) finish(false);
-    });
-    finish(true);
-    return rows;
+      memo.set(key,best); return best;
+    }
+    return n?solve(0,0).rows:[];
   }
-  function buildGallery(items,width,activeDate) {
+  function buildGallery(items,width) {
     if (!items.length) return '<p class="moments-empty">No photos in this category.</p>';
     return layout(items,width).map(function(row){
       return '<div class="moments-row" style="--photo-height:'+row.height.toFixed(2)+'px">' + row.items.map(function(p) {
@@ -46,10 +48,10 @@
         var date = p.date || (p.year ? String(p.year) : 'Undated');
         var fullCaption = date + ' — ' + p.caption;
         var story = /^https:\/\//i.test(p.url || '') ? '<a class="moments-pill moments-story-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Read story</a>' : '';
-        return '<figure class="moments-photo" style="--photo-width:'+w.toFixed(2)+'px">' +
+        return '<figure class="moments-photo" data-group="'+esc(p.group)+'" style="--photo-width:'+w.toFixed(2)+'px">' +
           '<button type="button" class="moments-lightbox-trigger" data-src="'+esc(p.src)+'" data-caption="'+esc(fullCaption)+'" aria-label="View '+esc(fullCaption)+'">' +
           '<img loading="lazy" decoding="async" src="'+esc(p.src)+'" alt="'+esc(p.caption)+'" width="'+esc(p.width)+'" height="'+esc(p.height)+'"></button>' +
-          '<figcaption><button type="button" class="moments-date-stamp" data-date="'+esc(date)+'" aria-pressed="'+(activeDate===date)+'" title="Filter moments from '+esc(date)+'">'+esc(date)+'</button><span class="moments-caption">'+esc(p.caption)+'</span>'+story+'</figcaption></figure>';
+          '<figcaption><span class="moments-date-stamp">'+esc(date)+'</span><span class="moments-caption">'+esc(p.caption)+'</span>'+story+'</figcaption></figure>';
       }).join('') + '</div>';
     }).join('');
   }
@@ -88,34 +90,25 @@
     var mount=document.getElementById('moments-collage'), filters=document.getElementById('moments-filters'), count=document.getElementById('moments-count'), featured=document.getElementById('moments-featured');
     if(!mount || !filters || !count || !featured) return;
     try {
-      var res=await fetch('assets/data/moments.json?v=gallery-season-stamps-20261224');
+      var res=await fetch('assets/data/moments.json?v=gallery-two-views-20261224');
       if(!res.ok) throw Error('Photos unavailable');
-      var data=await res.json(), active='All', activeDate='', lastWidth=0;
-      var clearDate = document.getElementById('moments-clear-date');
+      var data=await res.json(), active='', lastWidth=0;
       featured.innerHTML=buildFeatured(data.featured);
       filters.innerHTML=categories.map(function(c){return '<button type="button" class="moments-pill" data-category="'+esc(c)+'" aria-pressed="'+(c===active)+'">'+esc(c)+'</button>';}).join('');
       function render(force) {
         var width=Math.floor(mount.clientWidth);
         if(!width || (!force && Math.abs(width-lastWidth)<8)) return;
         lastWidth=width;
-        var visible=photos(data,active,activeDate);
-        if(clearDate){clearDate.hidden=!activeDate;clearDate.textContent=activeDate ? 'Clear '+activeDate : ''; }
+        var visible=photos(data,active);
         count.textContent=visible.length+' '+(visible.length===1?'photo':'photos');
-        mount.innerHTML=buildGallery(visible,width,activeDate);
+        mount.innerHTML=buildGallery(visible,width);
       }
       filters.addEventListener('click',function(e){
         var button=e.target.closest('[data-category]'); if(!button) return;
-        active=button.dataset.category; activeDate='';
-        filters.querySelectorAll('[data-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
+        active=active===button.dataset.category?'':button.dataset.category;
+        filters.querySelectorAll('[data-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.category===active));});
         render(true);
       });
-      mount.addEventListener('click',function(e){
-        var stamp=e.target.closest('[data-date]'); if(!stamp) return;
-        activeDate=activeDate===stamp.dataset.date?'':stamp.dataset.date;
-        render(true);
-        if(clearDate && activeDate) clearDate.focus();
-      });
-      if(clearDate) clearDate.addEventListener('click',function(){activeDate='';render(true);filters.querySelector('[aria-pressed="true"]').focus();});
       featured.addEventListener('click',function(e){
         var button=e.target.closest('.moments-video-play'); if(!button) return;
         var frame=document.createElement('iframe');

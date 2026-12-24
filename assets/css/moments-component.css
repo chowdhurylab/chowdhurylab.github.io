@@ -61,3 +61,17 @@
 @media(hover:hover) and (pointer:fine) { .moments-photo:hover { transform:translateY(-2px) rotate(var(--tilt)); } }
 @media(max-width:600px) { .moments-photo{padding:3px;} .moments-photo figcaption{padding:.35rem .18rem .3rem;} .moments-caption{font-size:.77rem;} .moments-date-stamp{font-size:.72rem!important;padding:2px 6px!important;} }
 @media(prefers-reduced-motion:reduce) { .moments-photo,.moments-date-stamp { transition:none; } .moments-photo:hover,.moments-date-stamp:hover,.moments-date-stamp:active,.moments-date-stamp:focus-visible { transform:none; } }
+
+/* Two views, one palette; date stamps are decorative rather than extra filters. */
+#moments-filters .moments-pill { --filter-color:#007fff; color:var(--filter-color)!important; border-color:var(--filter-color)!important; }
+#moments-filters [data-category="Having fun"] { --filter-color:#ff8300; }
+#moments-filters .moments-pill:hover,#moments-filters .moments-pill:focus-visible,#moments-filters .moments-pill[aria-pressed="true"] { background:var(--filter-color)!important; color:#fff!important; }
+.moments-row { align-items:stretch; justify-content:center; }
+.moments-photo { --stamp-color:#007fff; --stamp-shadow:#005cb9; }
+.moments-photo:nth-child(even) { --stamp-color:#007fff; --stamp-shadow:#005cb9; }
+.moments-photo[data-group="Having fun"] { --stamp-color:#ff8300; --stamp-shadow:#bd5c00; }
+.moments-photo .moments-date-stamp { cursor:default; }
+@media(hover:hover) and (pointer:fine) {
+  .moments-photo:hover .moments-date-stamp { background:var(--stamp-color)!important; color:#fff!important; transform:rotate(-2deg); box-shadow:inset 0 3px 4px #0003!important; }
+}
+@media(prefers-reduced-motion:reduce) { .moments-photo:hover .moments-date-stamp { transform:none; } }

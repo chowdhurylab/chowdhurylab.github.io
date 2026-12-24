@@ -2,21 +2,23 @@
   "gallery": [
     {
       "src": "assets/images/moments/iowa-bio-panel.jpg",
-      "caption": "Chowdhury leads Iowa Bio panel, Ankeny",
+      "caption": "Ratul leads Iowa Bio panel, Ankeny",
       "category": "Conferences",
       "year": 2026,
       "width": 1200,
       "height": 800,
-      "date": "Spring 2026"
+      "date": "Spring 2026",
+      "group": "We are"
     },
     {
       "src": "assets/images/moments/acs-spring-atlanta.jpg",
-      "caption": "ACS, Atlanta",
+      "caption": "ACS Spring 2026, Atlanta",
       "category": "Conferences",
       "year": 2026,
       "width": 1200,
       "height": 656,
-      "date": "Spring 2026"
+      "date": "Spring 2026",
+      "group": "We are"
     },
     {
       "src": "assets/images/moments/cultivation-corridor-prrs.jpg",
@@ -26,7 +28,8 @@
       "year": 2026,
       "width": 1200,
       "height": 675,
-      "url": "https://www.cultivationcorridor.org/news-events/industry-news/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves"
+      "url": "https://www.cultivationcorridor.org/news-events/industry-news/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+      "group": "We are"
     },
     {
       "src": "assets/images/moments/karuna-arun-farewell.jpg",
@@ -35,7 +38,8 @@
       "category": "Milestones",
       "year": 2026,
       "width": 1172,
-      "height": 1000
+      "height": 1000,
+      "group": "Having fun"
     },
     {
       "src": "assets/images/moments/sakib-phd-defense.jpg",
@@ -44,7 +48,8 @@
       "width": 1200,
       "height": 1180,
       "year": 2025,
-      "date": "Spring 2025"
+      "date": "Spring 2025",
+      "group": "We are"
     },
     {
       "src": "assets/images/moments/aquaporin-model.jpg",
@@ -53,16 +58,28 @@
       "width": 933,
       "height": 1200,
       "year": 2025,
-      "date": "Summer 2025"
+      "date": "Summer 2025",
+      "group": "We are"
     },
     {
       "src": "assets/images/moments/doe-protein-design.jpg",
-      "caption": "Ratul represents AMES lab at AI+Expo, Washington DC",
+      "caption": "Ratul represents Ames National lab at the DOE Booth, AI+Expo 2025",
       "category": "Conferences",
       "width": 1200,
       "height": 900,
       "year": 2025,
-      "date": "June 2025"
+      "date": "June 2025",
+      "group": "We are"
+    },
+    {
+      "src": "assets/images/moments/uc-davis-summit-panel.jpg",
+      "caption": "Ratul speaks at the State of Science Summit Panel. UC Davis on Emerging feed additives for enteric methane reduction",
+      "category": "Conferences",
+      "group": "We are",
+      "width": 1168,
+      "height": 888,
+      "year": 2025,
+      "date": "Summer 2025"
     },
     {
       "src": "assets/images/moments/protein-model-workstation.jpg",
@@ -70,7 +87,9 @@
       "category": "In the lab",
       "width": 1200,
       "height": 900,
-      "date": "Undated"
+      "date": "Spring 2026",
+      "year": 2026,
+      "group": "We are"
     },
     {
       "src": "assets/images/moments/team-lunch.jpg",
@@ -79,7 +98,8 @@
       "width": 1200,
       "height": 671,
       "year": 2026,
-      "date": "Summer 2026"
+      "date": "Summer 2026",
+      "group": "Having fun"
     },
     {
       "src": "assets/images/moments/printed-protein.jpg",
@@ -88,7 +108,8 @@
       "width": 1078,
       "height": 1200,
       "year": 2025,
-      "date": "Summer 2025"
+      "date": "Summer 2025",
+      "group": "We are"
     },
     {
       "src": "assets/images/moments/molecular-dynamics-talk.jpg",
@@ -97,7 +118,8 @@
       "width": 1200,
       "height": 785,
       "year": 2026,
-      "date": "Fall 2026"
+      "date": "Fall 2026",
+      "group": "We are"
     },
     {
       "src": "assets/images/moments/ankeny-lab-lunch.jpg",
@@ -106,16 +128,18 @@
       "width": 1088,
       "height": 1088,
       "year": 2026,
-      "date": "Spring 2026"
+      "date": "Spring 2026",
+      "group": "Having fun"
     },
     {
-      "src": "assets/images/moments/catlog-talk.jpg",
+      "src": "assets/images/moments/ratul-childrens-mercy.jpg",
       "caption": "Ratul's talk at Children's Mercy Hospital",
       "category": "Conferences",
       "year": 2026,
       "width": 1200,
       "height": 900,
-      "date": "Fall 2026"
+      "date": "Fall 2026",
+      "group": "We are"
     },
     {
       "src": "assets/images/moments/atlanta-airport.jpg",
@@ -124,7 +148,8 @@
       "width": 1058,
       "height": 794,
       "year": 2026,
-      "date": "Spring 2026"
+      "date": "Spring 2026",
+      "group": "Having fun"
     },
     {
       "src": "images/carouselThumbnail/fall24.png",
@@ -133,7 +158,8 @@
       "year": 2024,
       "width": 2220,
       "height": 1662,
-      "date": "Fall 2024"
+      "date": "Fall 2024",
+      "group": "Having fun"
     },
     {
       "src": "assets/images/moments/brick-city-grill.jpg",
@@ -142,7 +168,8 @@
       "width": 1200,
       "height": 775,
       "year": 2024,
-      "date": "Summer 2024"
+      "date": "Summer 2024",
+      "group": "Having fun"
     },
     {
       "src": "images/carouselThumbnail/dublin.png",
@@ -151,7 +178,8 @@
       "year": 2024,
       "width": 2216,
       "height": 1638,
-      "date": "Spring 2024"
+      "date": "Spring 2024",
+      "group": "Having fun"
     },
     {
       "src": "assets/images/moments/yee-ms-celebration.jpg",
@@ -160,7 +188,8 @@
       "width": 1100,
       "height": 696,
       "year": 2024,
-      "date": "Spring 2024"
+      "date": "Spring 2024",
+      "group": "Having fun"
     },
     {
       "src": "assets/images/moments/yee-ms-defense.jpg",
@@ -169,7 +198,8 @@
       "year": 2024,
       "width": 1200,
       "height": 1128,
-      "date": "Spring 2024"
+      "date": "Spring 2024",
+      "group": "We are"
     },
     {
       "src": "assets/images/moments/noor-bowling.jpg",
@@ -178,7 +208,8 @@
       "width": 1154,
       "height": 760,
       "year": 2024,
-      "date": "Spring 2024"
+      "date": "Spring 2024",
+      "group": "Having fun"
     },
     {
       "src": "assets/images/moments/oviya-perfect-games.jpg",
@@ -187,7 +218,8 @@
       "width": 1040,
       "height": 774,
       "year": 2024,
-      "date": "Spring 2024"
+      "date": "Spring 2024",
+      "group": "Having fun"
     },
     {
       "src": "images/ScholarsDay2.jpg",
@@ -196,7 +228,8 @@
       "year": 2023,
       "width": 3157,
       "height": 1775,
-      "date": "Fall 2023"
+      "date": "Fall 2023",
+      "group": "We are"
     }
   ],
   "featured": {
