@@ -165,6 +165,16 @@
       "research": "Metalloproteins, Computational Protein Designing",
       "loves": "Plants, Bangla Folk Music, Travelling",
       "links": {}
+    },
+    {
+      "name": "Brandon Shurdhi",
+      "image": "images/brandon.jpg",
+      "email": "bshurdhi@iastate.edu",
+      "role": "Graduate Research Assistant (CBE)",
+      "affiliation": "BS, Biochemistry, University of Illinois Urbana-Champaign",
+      "research": "Machine Learning-guided Protein Design",
+      "loves": "soccer, tennis, movies",
+      "links": {}
     }
   ],
   "undergraduates": [
