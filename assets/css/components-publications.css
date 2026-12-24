@@ -16,14 +16,14 @@
 
 .publications-filters {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  column-gap: 0.8rem;
-  row-gap: 0.35rem;
+  grid-template-columns: minmax(6rem, auto) minmax(0, 1fr) auto;
+  column-gap: 0.65rem;
+  row-gap: 0.4rem;
   align-items: center;
   margin: 0.2rem 0 0.7rem;
-  padding: 0.55rem 0.7rem;
-  border-radius: 10px;
-  background: #f3f4f6;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e7e7e7;
+  background: #fff;
 }
 
 .publications-filter-item {
@@ -34,64 +34,89 @@
 
 .publications-filter-label {
   font-size: 0.66rem;
-  font-weight: 700;
+  font-weight: 500;
   color: #6b7280;
   text-transform: uppercase;
   letter-spacing: 0.03em;
   line-height: 1;
 }
 
-.publications-filter-select,
-.publications-filter-input {
-  border: 1px solid #c9d1dc;
-  border-radius: 10px;
-  padding: 0.46rem 0.72rem;
-  font-size: 0.9rem;
-  background: #fff;
-  min-height: 2.35rem;
+.publications-filters .publications-filter-select,
+.publications-filters .publications-filter-input {
+  border: 1px solid #c4c4c4;
+  border-radius: 5px;
+  padding: .26rem .55rem;
+  font-size: .84rem;
+  background-color: #fff;
+  color: #555;
+  min-height: 2rem;
+  height: 2rem;
+}
+.publications-filters .publications-filter-select {
+  padding-right: 1.8rem;
+  background-position: right .45rem center;
 }
 
 .publications-type-chips {
+  grid-column: 1 / 3;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   align-self: center;
-  gap: 0.4rem;
+  gap: .3rem;
 }
 
-.pub-type-chip {
-  border: 1px solid #bcc6d4;
-  border-radius: 999px;
-  background: #f3f4f6;
-  color: #111827;
-  padding: 0.4rem 0.78rem;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+.publications-filters button.pub-type-chip {
+  border: 1px solid #c4c4c4;
+  border-radius: 20px;
+  background: #fff;
+  color: #666 !important;
+  padding: 2px 8px;
+  font: 400 .76rem/1.5 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  line-height: 1;
+  height: auto;
+  min-height: 0;
+  box-shadow: none;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 
-.pub-type-chip.is-active {
-  background: #ff8300;
-  border-color: #ff8300;
-  color: #fff;
+.publications-filters button.pub-type-chip.is-active,
+.publications-filters button.pub-type-chip:hover,
+.publications-filters button.pub-type-chip:focus-visible {
+  background: #404040;
+  border-color: #404040;
+  color: #fff !important;
+}
+
+.publications-filters button.pub-type-chip:focus-visible {
+  outline: 2px solid #404040;
+  outline-offset: 2px;
+}
+
+.publication-count {
+  justify-self: end;
+  margin: 0;
+  color: #666;
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .publications-search-wrap {
-  min-width: 300px;
+  min-width: 0;
 }
 
 .publications-media-only {
   flex-direction: row;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.84rem;
-  color: #111827;
+  font-size: 0.8rem;
+  color: #666;
   margin: 0;
 }
 
@@ -134,7 +159,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 5px;
   font-family: system-ui, -apple-system, sans-serif;
   color: #252525;
 }
@@ -164,7 +189,7 @@
 .publication-person:visited {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
+  padding: 2px 7px;
   border: 1px solid #c4c4c4;
   border-radius: 20px;
   background: #ffffff;
@@ -195,7 +220,8 @@ a.publication-person:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .publication-person {
+  .publication-person,
+  .publications-filters button.pub-type-chip {
     transition: none;
   }
 }
@@ -266,18 +292,16 @@ a.publication-person:focus-visible {
   color: #6b7280;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 720px) {
   .publications-filters {
-    grid-template-columns: 1fr;
-    row-gap: 0.45rem;
-    padding: 0.5rem 0.6rem;
+    grid-template-columns: minmax(6rem, auto) minmax(0, 1fr);
+    row-gap: .55rem;
   }
-
-  .publications-search-wrap {
-    min-width: 100%;
-  }
-
-  .publications-media-only {
-    margin-bottom: 0;
-  }
+  .publications-media-only { grid-column: 1 / 3; }
+  .publications-type-chips { grid-column: 1 / 3; }
+  .publication-count { grid-column: 1 / 3; }
+}
+@media (max-width: 420px) {
+  .publications-filters { grid-template-columns: minmax(0,1fr); }
+  .publications-media-only, .publications-type-chips, .publication-count { grid-column: 1; }
 }

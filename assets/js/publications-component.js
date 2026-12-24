@@ -212,6 +212,12 @@
       return true;
     });
 
+    var count = document.getElementById('publication-count');
+    if (count) {
+      count.textContent = filtered.length === allPublications.length
+        ? allPublications.length + (allPublications.length === 1 ? ' publication' : ' publications')
+        : filtered.length + ' of ' + allPublications.length + ' publications';
+    }
     renderPublications(filtered, container);
   }
 
@@ -234,6 +240,7 @@
         var chips = typeWrap.querySelectorAll('[data-type]');
         chips.forEach(function (chip) {
           chip.classList.toggle('is-active', chip === btn);
+          chip.setAttribute('aria-pressed', String(chip === btn));
         });
 
         applyFilters();
