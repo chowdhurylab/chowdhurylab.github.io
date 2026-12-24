@@ -21,7 +21,8 @@ test("all five main pages use the same compact masthead", () => {
   const shared = read("assets/css/components-page-header.css");
   assert.match(read("assets/css/main-components.css"), /components-page-header\.css/);
   assert.match(shared, /font-size: clamp\(2\.4rem,4vw,3rem\)/);
-  assert.match(shared, /margin: 0 0 \.225rem/);
+  assert.match(shared, /margin: 0 0 \.1125rem/);
+  assert.match(shared, /header\.main\.lab-page-header > h1\s*\{[^}]*font-weight: 300/);
   assert.match(shared, /color: #111/);
   assert.match(shared, /color: #777/);
 });

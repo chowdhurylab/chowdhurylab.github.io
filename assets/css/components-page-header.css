@@ -12,10 +12,10 @@ header.main.lab-page-header > h1 {
   color: #111;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: clamp(2.4rem,4vw,3rem);
-  font-weight: 600;
+  font-weight: 300;
   letter-spacing: -.04em;
   line-height: 1.1;
-  margin: 0 0 .225rem;
+  margin: 0 0 .1125rem;
   overflow-wrap: anywhere;
 }
 header.main.lab-page-header > p {
