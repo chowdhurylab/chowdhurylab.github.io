@@ -2,167 +2,206 @@
   "gallery": [
     {
       "src": "assets/images/moments/iowa-bio-panel.jpg",
-      "caption": "IowaBio panel discussion",
+      "caption": "Chowdhury leads Iowa Bio panel, Ankeny",
       "category": "Conferences",
       "year": 2026,
       "width": 1200,
-      "height": 800
+      "height": 800,
+      "date": "Spring 2026"
     },
     {
       "src": "assets/images/moments/acs-spring-atlanta.jpg",
-      "caption": "ACS Spring 2026, Atlanta",
+      "caption": "ACS, Atlanta",
       "category": "Conferences",
       "year": 2026,
       "width": 1200,
-      "height": 656
+      "height": 656,
+      "date": "Spring 2026"
+    },
+    {
+      "src": "assets/images/moments/cultivation-corridor-prrs.jpg",
+      "date": "Spring 2026",
+      "caption": "Ratul featured by Iowa's Cultivation Corridor for work on PRRS virus vaccines using AI, structural biology, and serological testing.",
+      "category": "In the news",
+      "year": 2026,
+      "width": 1200,
+      "height": 675,
+      "url": "https://www.cultivationcorridor.org/news-events/industry-news/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves"
+    },
+    {
+      "src": "assets/images/moments/karuna-arun-farewell.jpg",
+      "date": "Summer 2026",
+      "caption": "Farewell to Karuna and Arun, the lab's first 2 postdocs. They start their independent faculty research careers in India.",
+      "category": "Milestones",
+      "year": 2026,
+      "width": 1172,
+      "height": 1000
     },
     {
       "src": "assets/images/moments/sakib-phd-defense.jpg",
-      "caption": "Sakib Ferdous’s PhD defense, Spring 2025",
+      "caption": "Sakib Ferdous’s PhD defense",
       "category": "Milestones",
       "width": 1200,
       "height": 1180,
-      "year": 2025
+      "year": 2025,
+      "date": "Spring 2025"
     },
     {
       "src": "assets/images/moments/aquaporin-model.jpg",
-      "caption": "Aquaporin in 3D, ai4ia outreach at Gilbert High School, Summer 2025",
+      "caption": "Aquaporin in 3D, ai4ia outreach at Gilbert High School",
       "category": "Outreach",
       "width": 933,
       "height": 1200,
-      "year": 2025
+      "year": 2025,
+      "date": "Summer 2025"
     },
     {
       "src": "assets/images/moments/doe-protein-design.jpg",
-      "caption": "Ratul represents AMES lab at AI+Expo, June 2025. Washington DC",
+      "caption": "Ratul represents AMES lab at AI+Expo, Washington DC",
       "category": "Conferences",
       "width": 1200,
       "height": 900,
-      "year": 2025
+      "year": 2025,
+      "date": "June 2025"
     },
     {
       "src": "assets/images/moments/protein-model-workstation.jpg",
       "caption": "Mahbuba compares 3D printed models with simulations",
       "category": "In the lab",
       "width": 1200,
-      "height": 900
+      "height": 900,
+      "date": "Undated"
     },
     {
       "src": "assets/images/moments/team-lunch.jpg",
-      "caption": "Lab lunch with REU Halcy and RET Erin at Jade Dragon, Summer 2026",
+      "caption": "Lab lunch with REU Halcy and RET Erin at Jade Dragon",
       "category": "Lab life",
       "width": 1200,
       "height": 671,
-      "year": 2026
+      "year": 2026,
+      "date": "Summer 2026"
     },
     {
       "src": "assets/images/moments/printed-protein.jpg",
-      "caption": "Protease in 3D, ai4ia outreach at Gilbert High School, Summer 2025",
+      "caption": "Protease in 3D, ai4ia outreach at Gilbert High School",
       "category": "Outreach",
       "width": 1078,
       "height": 1200,
-      "year": 2025
+      "year": 2025,
+      "date": "Summer 2025"
     },
     {
       "src": "assets/images/moments/molecular-dynamics-talk.jpg",
-      "caption": "Ella's talk on Parechovirus at Children's Mercy Hospital, Fall 2026",
+      "caption": "Ella's talk on Parechovirus at Children's Mercy Hospital",
       "category": "Conferences",
       "width": 1200,
       "height": 785,
-      "year": 2026
+      "year": 2026,
+      "date": "Fall 2026"
     },
     {
       "src": "assets/images/moments/ankeny-lab-lunch.jpg",
-      "caption": "Spring 2026, Lab Lunch at Spice Rasta.",
+      "caption": "Lab Lunch at Spice Rasta.",
       "category": "Lab life",
       "width": 1088,
       "height": 1088,
-      "year": 2026
+      "year": 2026,
+      "date": "Spring 2026"
     },
     {
       "src": "assets/images/moments/catlog-talk.jpg",
-      "caption": "Ratul's talk at Children's Mercy Hospital, Fall 2026",
+      "caption": "Ratul's talk at Children's Mercy Hospital",
       "category": "Conferences",
       "year": 2026,
       "width": 1200,
-      "height": 900
+      "height": 900,
+      "date": "Fall 2026"
     },
     {
       "src": "assets/images/moments/atlanta-airport.jpg",
-      "caption": "Making the most of an Atlanta airport delay (Spring 2026)",
+      "caption": "Making the most of an Atlanta airport delay",
       "category": "Lab life",
       "width": 1058,
       "height": 794,
-      "year": 2026
+      "year": 2026,
+      "date": "Spring 2026"
     },
     {
       "src": "images/carouselThumbnail/fall24.png",
-      "caption": "Celebrating quals and new members at The Cafe, Fall 2024",
+      "caption": "Celebrating quals and new members at The Cafe",
       "category": "Milestones",
       "year": 2024,
       "width": 2220,
-      "height": 1662
+      "height": 1662,
+      "date": "Fall 2024"
     },
     {
       "src": "assets/images/moments/brick-city-grill.jpg",
-      "caption": "Lab lunch at Brick City Grill celebrating Priyanshu's visit, Summer 2024",
+      "caption": "Lab lunch at Brick City Grill celebrating Priyanshu's visit",
       "category": "Lab life",
       "width": 1200,
       "height": 775,
-      "year": 2024
+      "year": 2024,
+      "date": "Summer 2024"
     },
     {
       "src": "images/carouselThumbnail/dublin.png",
-      "caption": "Lab Dinner at Dublin Bay, Spring 2024",
+      "caption": "Lab Dinner at Dublin Bay",
       "category": "Lab life",
       "year": 2024,
       "width": 2216,
-      "height": 1638
+      "height": 1638,
+      "date": "Spring 2024"
     },
     {
       "src": "assets/images/moments/yee-ms-celebration.jpg",
-      "caption": "Celebrating Yee’s MS graduation at Perfect Games, Spring 2024",
+      "caption": "Celebrating Yee’s MS graduation at Perfect Games",
       "category": "Milestones",
       "width": 1100,
       "height": 696,
-      "year": 2024
+      "year": 2024,
+      "date": "Spring 2024"
     },
     {
       "src": "assets/images/moments/yee-ms-defense.jpg",
-      "caption": "Yee's MS Thesis defense, Spring 2024",
+      "caption": "Yee's MS Thesis defense",
       "category": "Milestones",
       "year": 2024,
       "width": 1200,
-      "height": 1128
+      "height": 1128,
+      "date": "Spring 2024"
     },
     {
       "src": "assets/images/moments/noor-bowling.jpg",
-      "caption": "Noor finally breaking his streak of gutter balls, Perfect Games, Spring 2024",
+      "caption": "Noor finally breaking his streak of gutter balls, Perfect Games",
       "category": "Lab life",
       "width": 1154,
       "height": 760,
-      "year": 2024
+      "year": 2024,
+      "date": "Spring 2024"
     },
     {
       "src": "assets/images/moments/oviya-perfect-games.jpg",
-      "caption": "Lab's youngest member Oviya approves, Spring 2024",
+      "caption": "Lab's youngest member Oviya approves",
       "category": "Lab life",
       "width": 1040,
       "height": 774,
-      "year": 2024
+      "year": 2024,
+      "date": "Spring 2024"
     },
     {
       "src": "images/ScholarsDay2.jpg",
-      "caption": "Ratul uses origami to explain protein folding at BME Scholars' Day, Fall 2023",
+      "caption": "Ratul uses origami to explain protein folding at BME Scholars' Day",
       "category": "Outreach",
       "year": 2023,
       "width": 3157,
-      "height": 1775
+      "height": 1775,
+      "date": "Fall 2023"
     }
   ],
   "featured": {
     "title": "State of the Science Summit",
-    "subtitle": "UC Davis · 2025",
+    "subtitle": "2025 · UC Davis",
     "report": {
       "title": "State of the Science Report",
       "url": "https://clear.ucdavis.edu/sites/g/files/dgvnsk7876/files/inline-files/2025-State-of-the-Science-Report-UC%20Davis-CLEAR-Center.pdf#page=40"

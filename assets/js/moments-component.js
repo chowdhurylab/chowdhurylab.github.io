@@ -1,15 +1,15 @@
 (function () {
   'use strict';
-  var categories = ['All', 'Conferences', 'Milestones', 'In the lab', 'Outreach', 'Lab life'];
+  var categories = ['All', 'Conferences', 'Milestones', 'In the lab', 'Outreach', 'Lab life', 'In the news'];
   function esc(value) {
     return String(value == null ? '' : value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
-  function photos(data, category) {
+  function photos(data, category, date) {
     var seen = new Set();
     return (data.gallery || []).filter(function(p) {
       if (!p.src || seen.has(p.src) || /bibek/i.test(p.src)) return false;
       seen.add(p.src);
-      return category === 'All' || category === p.category;
+      return (category === 'All' || category === p.category) && (!date || date === p.date);
     });
   }
   function ratio(p) { return Math.max(.45, Math.min(3.2, Number(p.width) / Number(p.height) || 1.4)); }
@@ -38,22 +38,25 @@
     finish(true);
     return rows;
   }
-  function buildGallery(items,width) {
+  function buildGallery(items,width,activeDate) {
     if (!items.length) return '<p class="moments-empty">No photos in this category.</p>';
     return layout(items,width).map(function(row){
       return '<div class="moments-row" style="--photo-height:'+row.height.toFixed(2)+'px">' + row.items.map(function(p) {
         var w = Math.max(1,row.height*ratio(p));
+        var date = p.date || (p.year ? String(p.year) : 'Undated');
+        var fullCaption = date + ' — ' + p.caption;
+        var story = /^https:\/\//i.test(p.url || '') ? '<a class="moments-pill moments-story-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Read story</a>' : '';
         return '<figure class="moments-photo" style="--photo-width:'+w.toFixed(2)+'px">' +
-          '<button type="button" class="moments-lightbox-trigger" data-src="'+esc(p.src)+'" data-caption="'+esc(p.caption)+'" aria-label="View '+esc(p.caption)+'">' +
+          '<button type="button" class="moments-lightbox-trigger" data-src="'+esc(p.src)+'" data-caption="'+esc(fullCaption)+'" aria-label="View '+esc(fullCaption)+'">' +
           '<img loading="lazy" decoding="async" src="'+esc(p.src)+'" alt="'+esc(p.caption)+'" width="'+esc(p.width)+'" height="'+esc(p.height)+'"></button>' +
-          '<figcaption>'+esc(p.caption)+'</figcaption></figure>';
+          '<figcaption><button type="button" class="moments-date-stamp" data-date="'+esc(date)+'" aria-pressed="'+(activeDate===date)+'" title="Filter moments from '+esc(date)+'">'+esc(date)+'</button><span class="moments-caption">'+esc(p.caption)+'</span>'+story+'</figcaption></figure>';
       }).join('') + '</div>';
     }).join('');
   }
   function buildFeatured(f) {
     if (!f || !f.report || !f.video || !/^[\w-]{11}$/.test(f.video.id)) return '';
     return '<section class="moments-featured" aria-labelledby="moments-featured-title">' +
-      '<header><h2 id="moments-featured-title">'+esc(f.title)+'</h2><span>'+esc(f.subtitle)+'</span></header>' +
+      '<header><span class="moments-featured-date">'+esc(f.subtitle)+'</span><h2 id="moments-featured-title">'+esc(f.title)+'</h2></header>' +
       '<div class="moments-media-grid">' +
         '<article class="moments-media-card"><div class="moments-media-preview moments-report-preview">' +
           '<iframe loading="lazy" title="Preview of the State of the Science report, page 40" src="'+esc(f.report.url)+'&amp;view=FitH"></iframe>' +
@@ -85,25 +88,34 @@
     var mount=document.getElementById('moments-collage'), filters=document.getElementById('moments-filters'), count=document.getElementById('moments-count'), featured=document.getElementById('moments-featured');
     if(!mount || !filters || !count || !featured) return;
     try {
-      var res=await fetch('assets/data/moments.json?v=gallery-revised-20261224');
+      var res=await fetch('assets/data/moments.json?v=gallery-season-stamps-20261224');
       if(!res.ok) throw Error('Photos unavailable');
-      var data=await res.json(), active='All', lastWidth=0;
+      var data=await res.json(), active='All', activeDate='', lastWidth=0;
+      var clearDate = document.getElementById('moments-clear-date');
       featured.innerHTML=buildFeatured(data.featured);
       filters.innerHTML=categories.map(function(c){return '<button type="button" class="moments-pill" data-category="'+esc(c)+'" aria-pressed="'+(c===active)+'">'+esc(c)+'</button>';}).join('');
       function render(force) {
         var width=Math.floor(mount.clientWidth);
         if(!width || (!force && Math.abs(width-lastWidth)<8)) return;
         lastWidth=width;
-        var visible=photos(data,active);
+        var visible=photos(data,active,activeDate);
+        if(clearDate){clearDate.hidden=!activeDate;clearDate.textContent=activeDate ? 'Clear '+activeDate : ''; }
         count.textContent=visible.length+' '+(visible.length===1?'photo':'photos');
-        mount.innerHTML=buildGallery(visible,width);
+        mount.innerHTML=buildGallery(visible,width,activeDate);
       }
       filters.addEventListener('click',function(e){
         var button=e.target.closest('[data-category]'); if(!button) return;
-        active=button.dataset.category;
+        active=button.dataset.category; activeDate='';
         filters.querySelectorAll('[data-category]').forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
         render(true);
       });
+      mount.addEventListener('click',function(e){
+        var stamp=e.target.closest('[data-date]'); if(!stamp) return;
+        activeDate=activeDate===stamp.dataset.date?'':stamp.dataset.date;
+        render(true);
+        if(clearDate && activeDate) clearDate.focus();
+      });
+      if(clearDate) clearDate.addEventListener('click',function(){activeDate='';render(true);filters.querySelector('[aria-pressed="true"]').focus();});
       featured.addEventListener('click',function(e){
         var button=e.target.closest('.moments-video-play'); if(!button) return;
         var frame=document.createElement('iframe');

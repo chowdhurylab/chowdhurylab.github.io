@@ -40,3 +40,24 @@
 .moments-lightbox-close { position:absolute; top:.6rem; right:.6rem; z-index:1; width:2rem; height:2rem!important; display:grid!important; place-items:center; background:white!important; color:#111!important; border:0!important; border-radius:50%!important; padding:0!important; font:400 1.45rem/1 Arial,sans-serif!important; box-shadow:none!important; cursor:pointer; }
 @media(max-width:600px) { .moments-media-grid { grid-template-columns:1fr; } .moments-featured { padding:.7rem; } .moments-media-preview { height:180px; } .moments-photo figcaption { font-size:.76rem; } }
 @media(prefers-reduced-motion:reduce) { .moments-pill,.moments-lightbox-trigger img,.moments-play-symbol { transition:none; } .moments-pill:hover,.moments-pill:active,.moments-lightbox-trigger:hover img { transform:none; } }
+
+/* Photo-journal styling: restrained polaroid geometry and interactive date stamps. */
+.moments-gallery-status { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
+#moments-clear-date[hidden] { display:none!important; }
+.moments-featured > header { gap:.5rem .75rem; }
+.moments-featured > header .moments-featured-date { border:1px solid #aaa; border-radius:999px; padding:2px 9px; color:#555; font-weight:400; }
+.moments-row { margin-bottom: 13px; }
+.moments-photo { --stamp-color:#007fff; --stamp-shadow:#005cb9; --tilt:-.45deg; border:1px solid #e5e5e5; border-radius:7px; background:#fff; padding:4px; box-sizing:border-box; transition:border-color .18s,box-shadow .18s,transform .2s cubic-bezier(.2,.75,.3,1.25); }
+.moments-photo:nth-child(even) { --stamp-color:#ff8300; --stamp-shadow:#bd5c00; --tilt:.45deg; }
+.moments-photo:hover,.moments-photo:focus-within { border-color:var(--stamp-color); box-shadow:0 3px 0 color-mix(in srgb,var(--stamp-color) 20%,transparent); }
+.moments-photo .moments-lightbox-trigger { height:calc(var(--photo-height) - 10px)!important; border-radius:4px!important; }
+.moments-photo figcaption { display:flex; flex-direction:column; align-items:flex-start; gap:.35rem; padding:.48rem .35rem .45rem; }
+.moments-caption { color:#4f4f4f; font:400 .84rem/1.35 Helvetica,Arial,sans-serif; overflow-wrap:anywhere; }
+.moments-date-stamp { display:inline-flex!important; align-items:center; padding:2px 9px!important; border-radius:999px!important; border:1px solid var(--stamp-color)!important; background:white!important; color:var(--stamp-color)!important; height:auto!important; min-height:0!important; box-shadow:none!important; font:500 .76rem/1.35 Helvetica,Arial,sans-serif!important; letter-spacing:0!important; text-transform:none!important; cursor:pointer; transition:background .18s,color .18s,transform .18s cubic-bezier(.2,.8,.3,1.3),box-shadow .18s; white-space:nowrap; max-width:100%; }
+.moments-date-stamp:hover,.moments-date-stamp:focus-visible,.moments-date-stamp[aria-pressed="true"] { background:var(--stamp-color)!important; color:white!important; }
+.moments-date-stamp:hover,.moments-date-stamp:focus-visible { transform:translateY(2px) rotate(-2deg); box-shadow:inset 0 3px 4px #0003!important; }
+.moments-date-stamp:active { transform:translateY(3px) scale(.96); }
+.moments-story-link { margin:.1rem 0 0; }
+@media(hover:hover) and (pointer:fine) { .moments-photo:hover { transform:translateY(-2px) rotate(var(--tilt)); } }
+@media(max-width:600px) { .moments-photo{padding:3px;} .moments-photo figcaption{padding:.35rem .18rem .3rem;} .moments-caption{font-size:.77rem;} .moments-date-stamp{font-size:.72rem!important;padding:2px 6px!important;} }
+@media(prefers-reduced-motion:reduce) { .moments-photo,.moments-date-stamp { transition:none; } .moments-photo:hover,.moments-date-stamp:hover,.moments-date-stamp:active,.moments-date-stamp:focus-visible { transform:none; } }
