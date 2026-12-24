@@ -165,7 +165,7 @@
     return '';
   }
 
-  function renderAlumni(list) {
+  function renderAlumni(list, mode) {
     var container = document.getElementById('alumni-container');
     if (!container) return;
     if (!list || !list.length) {
@@ -187,14 +187,21 @@
     }
 
     var roles = { postdoc: 'Postdoc', graduate: 'Graduate', reu: 'Undergraduate / REU' };
+    var byRole = mode === 'role';
+    var roleOrder = { postdoc: 0, graduate: 1, reu: 2 };
     var groups = [];
     list.slice().sort(function (a, b) {
+      if (byRole) {
+        var rank = (roleOrder[a.category] ?? 3) - (roleOrder[b.category] ?? 3);
+        if (rank) return rank;
+      }
       return joiningTerm(b).key - joiningTerm(a).key || a.name.localeCompare(b.name);
     }).forEach(function (a) {
       var term = joiningTerm(a);
       var group = groups[groups.length - 1];
-      if (!group || group.key !== term.key) {
-        group = { key: term.key, label: term.label, items: [] };
+      var key = byRole ? a.category : term.key;
+      if (!group || group.key !== key) {
+        group = { key: key, label: byRole ? (roles[a.category] || a.category) : term.label, items: [] };
         groups.push(group);
       }
       group.items.push(a);
@@ -202,12 +209,12 @@
 
     container.innerHTML = groups.map(function (group) {
       return '<div class="members-alumni-group">' +
-        '<h3 class="members-alumni-title">' + escapeHtml(group.label) + '</h3>' +
+        '<h3 class="members-alumni-title' + (byRole && group.key === 'reu' ? ' members-alumni-title--reu' : '') + '">' + escapeHtml(group.label) + '</h3>' +
         '<ul class="members-alumni-list">' +
         group.items.map(function (a) {
           var desc = a.description ? ' (' + escapeHtml(a.description) + ')' : '';
           var now = descriptionNow(a);
-          return '<li><span class="members-alumni-role">' + escapeHtml(a.category === 'graduate' && a.degree ? 'Graduate (' + a.degree + ')' : (roles[a.category] || a.category)) + '</span> ' +
+          return '<li>' + (byRole ? '<span class="members-alumni-term">' + escapeHtml(joiningTerm(a).label) + '</span> ' : '') + '<span class="members-alumni-role members-alumni-role--' + escapeHtml(a.category) + '">' + escapeHtml(a.category === 'graduate' && a.degree ? 'Graduate (' + a.degree + ')' : (roles[a.category] || a.category)) + '</span> ' +
             '<span class="members-alumni-entry">' + escapeHtml(a.name) + desc + '</span>' +
             (now ? ' <span class="members-alumni-now">' + now + '</span>' : '') + '</li>';
         }).join('') + '</ul></div>';
@@ -217,7 +224,7 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=member-email-matte-20261224').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=member-alumni-sort-20261224').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
@@ -228,7 +235,17 @@
       sectionConfig.forEach(function (section) {
         renderSection(data[section.key] || [], section.containerId, section.key);
       });
-      renderAlumni(data.alumni || []);
+      var alumni = data.alumni || [];
+      var byYearButton = document.getElementById('alumni-sort-year');
+      var byRoleButton = document.getElementById('alumni-sort-role');
+      function setAlumniView(mode) {
+        if (byYearButton) byYearButton.setAttribute('aria-pressed', String(mode === 'year'));
+        if (byRoleButton) byRoleButton.setAttribute('aria-pressed', String(mode === 'role'));
+        renderAlumni(alumni, mode);
+      }
+      if (byYearButton) byYearButton.addEventListener('click', function () { setAlumniView('year'); });
+      if (byRoleButton) byRoleButton.addEventListener('click', function () { setAlumniView('role'); });
+      setAlumniView('year');
     } catch (err) {
       console.error('Members load error:', err);
     }

@@ -457,3 +457,13 @@
 .members-pill.members-social-circle.members-email-circle:hover,
 .members-pill.members-social-circle.members-email-circle:focus-visible,
 .members-pill.members-social-circle.members-email-circle:active { opacity: 1; }
+
+/* Alumni views: compact accessible deep-press selectors; REU labels stay demure. */
+.members-alumni-header { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; margin-bottom:.7rem; }
+.members-alumni-header .members-section-title { margin:0; }
+.members-alumni-sort { display:inline-flex; flex-wrap:wrap; gap:.3rem; align-items:center; }
+.members-pill.members-alumni-sort-button { --member-pill-ink:#222; --member-pill-hover:#000; height:auto; min-height:0; padding:2px 9px; cursor:pointer; font-size:.78rem; text-transform:none; }
+.members-alumni-sort-button[aria-pressed="true"] { background:#000; color:#fff !important; border-color:#000; }
+.members-alumni-role { color:#222; }
+.members-alumni-role--reu, .members-alumni-title--reu { color:#777; }
+.members-alumni-term { display:inline-block; color:#777; font-size:.8em; font-weight:400; min-width:6.4em; margin-right:.35rem; }

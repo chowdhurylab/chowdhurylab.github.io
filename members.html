@@ -30,7 +30,7 @@
     <title>Members — ChowdhuryLab</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="assets/css/main.css?v=member-email-matte-20261224" />
+    <link rel="stylesheet" href="assets/css/main.css?v=member-alumni-sort-20261224" />
     <link rel="icon" href="images/rz.png" />
   </head>
 
@@ -75,7 +75,13 @@
           </section>
 
           <section>
-            <h2 class="members-section-title">Alumni</h2>
+            <div class="members-alumni-header">
+              <h2 class="members-section-title">Alumni</h2>
+              <div class="members-alumni-sort" role="group" aria-label="Group alumni by">
+                <button type="button" class="members-pill members-alumni-sort-button" id="alumni-sort-year" aria-pressed="true" aria-controls="alumni-container">Joining year</button>
+                <button type="button" class="members-pill members-alumni-sort-button" id="alumni-sort-role" aria-pressed="false" aria-controls="alumni-container">Role</button>
+              </div>
+            </div>
             <div class="mini-posts" id="alumni-container"></div>
           </section>
         </div>
@@ -94,6 +100,6 @@
     <script src="assets/js/top-navbar.js"></script>
     <script src="assets/js/back-to-top.js"></script>
     <script src="assets/js/lab-people.js"></script>
-    <script src="assets/js/members-component.js?v=member-email-matte-20261224"></script>
+    <script src="assets/js/members-component.js?v=member-alumni-sort-20261224"></script>
   </body>
 </html>

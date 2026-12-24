@@ -207,3 +207,31 @@ test('refined masks are attached to all retrievable source portraits',()=>{
   assert.equal(portraits.filter(m=>m.portrait.foregroundMask.asset.endsWith('-edge-v2.png')).length,15);
   assert.deepEqual(portraits.filter(m=>!m.portrait.foregroundMask.asset.endsWith('-edge-v2.png')).map(m=>m.name),['Sean Yang','Hannah Gates']);
 });
+
+
+test('alumni can be grouped by role, with joining terms sorted newest first in every group', async()=>{
+  const containers=Object.fromEntries(['pi-container','postdocs-container','graduates-container','undergraduates-container','remoteinterns-container','alumni-container'].map(id=>[id,{innerHTML:''}]));
+  const buttons={};
+  for(const id of ['alumni-sort-year','alumni-sort-role']) buttons[id]={attrs:{},setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,fn){this[k]=fn;}};
+  let start;
+  vm.runInNewContext(component,{window:{LabPeople},console,document:{getElementById:id=>containers[id]||buttons[id],addEventListener:(name,fn)=>{start=fn;}},fetch:async path=>({json:async()=>path.includes('members.json')?members:{authors:[]}})});
+  await start();
+  assert.equal(buttons['alumni-sort-year'].attrs['aria-pressed'],'true');
+  buttons['alumni-sort-role'].click();
+  assert.equal(buttons['alumni-sort-role'].attrs['aria-pressed'],'true');
+  let html=containers['alumni-container'].innerHTML;
+  assert.equal((html.match(/members-alumni-entry/g)||[]).length,members.alumni.length);
+  const sections=html.split('<div class="members-alumni-group">').slice(1);
+  assert.equal(sections.length,3);
+  assert.match(sections[0],/>Postdoc<\/h3>/);
+  assert.match(sections[1],/>Graduate<\/h3>/);
+  assert.match(sections[2],/>Undergraduate \/ REU<\/h3>/);
+  for(const section of sections){
+    const terms=[...section.matchAll(/members-alumni-term">(Spring|Summer|Fall) (20\d\d)</g)].map(m=>Number(m[2])*4+({Spring:1,Summer:2,Fall:3}[m[1]]));
+    assert.ok(terms.length>0);assert.deepEqual(terms,terms.slice().sort((a,b)=>b-a));
+  }
+  assert.match(sections[2],/members-alumni-role--reu/);
+  buttons['alumni-sort-year'].click();
+  assert.equal(buttons['alumni-sort-year'].attrs['aria-pressed'],'true');
+  assert.match(containers['alumni-container'].innerHTML,/members-alumni-title">Fall 2025</);
+});
