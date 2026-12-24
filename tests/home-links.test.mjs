@@ -16,7 +16,7 @@ test("home affiliation links and StructF CTA retain real destinations and two-li
   assert.equal((html.match(/class="home-affiliation-link"/g)||[]).length,5);
   for(const item of data.hero.affiliations) assert.ok(html.includes(item.href));
   assert.match(html, /href="https:\/\/agrivax\.studio\/structf-tools" class="home-hero-cta"/);
-  assert.match(html, /class="home-hero-cta-label">StructF\.studio<\/span><span class="home-hero-cta-subtitle">\(structure function tools\)/);
+  assert.match(html, /class="home-hero-cta-label">StructF\.studio<\/span><span class="home-hero-cta-subtitle">structure function tools<\/span>/);
   assert.doesNotMatch(html, /<b>Nanovaccine Institute|AgriVax\.studio/);
   assert.match(html,/aria-roledescription="carousel"/);
   assert.equal((html.match(/class="home-external-logo-link"/g)||[]).length,5);
@@ -24,7 +24,8 @@ test("home affiliation links and StructF CTA retain real destinations and two-li
   const css=read("assets/css/components-home.css");
   assert.match(css,/\.home-hero-external-logos \{[^}]*flex-wrap: nowrap;[^}]*overflow-x: auto;/);
   assert.match(css,/\.home-external-logo-link:not\(:last-child\) \{ border-right: 1px solid #d0d0d0; \}/);
-  assert.match(css,/\.home-hero-affiliations \.home-affiliation-link \{[^}]*font-weight: 400;/);
+  assert.match(css,/\.home-hero-affiliations \.home-affiliation-link \{[^}]*font-weight: 700;/);
+  assert.match(css,/--affiliation-orange: #FF8000;/);
   assert.match(css,/a\.home-hero-cta:hover,[\s\S]*?background: #000;[\s\S]*?color: #fff !important;/);
   assert.match(css,/a\.home-hero-cta:active \{[^}]*translateY\(4px\)/);
 });
