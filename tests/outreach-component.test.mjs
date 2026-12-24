@@ -51,7 +51,7 @@ test("year archive defaults to latest year and retains coordinator appointments"
   assert.match(mount.children.tbody.innerHTML, /outreach-orange[^>]*>HONS 3210-4/);
   assert.match(mount.children.tbody.innerHTML, /outreach-blue[^>]*>CHE 4400\/5400/);
 });
-test("training archives show resources only when present and no school student avatar", () => {
+test("training archives show direct resources, portraits and initials", () => {
   const mount = archiveMount();
   component.renderTraining(data.training, mount);
   const html = mount.children.tbody.innerHTML;
@@ -63,13 +63,15 @@ test("training archives show resources only when present and no school student a
   assert.match(html, /Physics student at/);
   assert.match(html, /Wesleyan University/);
   assert.doesNotMatch(html, /wesleyan.edu\/physics/);
-  assert.match(html, /halcyon-botvinick-greenhouse-reu\.jpg/);
-  assert.match(html, /outreach-cropped-avatar/);
+  assert.match(html, /halcyon-pixel-duck\.png/);
+  assert.doesNotMatch(html, /halcyon-botvinick-greenhouse-reu\.jpg/);
+  assert.ok(fs.existsSync(new URL("../images/halcyon-pixel-duck.png", import.meta.url)));
   assert.match(html, /7485004202264424448/);
   assert.match(html, /https:\/\/www.cbe.iastate.edu\/biomap-reu\//);
   const aarna = html.split("<tr>").find(row => row.includes("Aarna Chary"));
   assert.ok(aarna);
-  assert.doesNotMatch(aarna, /outreach-avatar|outreach-initials|Show &amp; Tell/);
+  assert.match(aarna, /<span class="outreach-initials" aria-hidden="true">AC<\/span>/);
+  assert.doesNotMatch(aarna, /<img|Show &amp; Tell/);
   assert.equal(mount.children[".outreach-count"].textContent, "3 of 6 mentees");
   mount.collections["[data-year]"][1].click();
   assert.match(mount.children.tbody.innerHTML, /Ali Zahedi/);

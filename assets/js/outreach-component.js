@@ -83,7 +83,7 @@
       const program = p.program;
       const label = program.link ? link(program.link, program.program) : '<span class="outreach-independent">' + esc(program.program) + '</span>';
       const showPhoto = ["RET", "REU"].includes(program.type);
-      const photo = !showPhoto ? "" : p.image ?
+      const photo = showPhoto && p.image ?
         portrait(p) :
         '<span class="outreach-initials" aria-hidden="true">' + esc(p.initials || p.name.split(/\s+/).map(x => x[0]).slice(0, 2).join("")) + '</span>';
       const resources = p.resources || (p.notes ? [{ label: "Testimonial (PDF)", url: p.notes }] : []);
