@@ -146,8 +146,7 @@
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
-  width: max-content;
-  min-width: 205px;
+  width: 205px;
 }
 
 .top-nav-dropdown.is-open > .top-nav-dropdown-menu,
@@ -186,9 +185,7 @@
   letter-spacing: normal;
   text-decoration: none;
   white-space: nowrap;
-  font: inherit;
-  font-weight: 500;
-  line-height: 1.4;
+  font: 500 12px/1.4 system-ui, -apple-system, sans-serif;
   cursor: pointer;
   transition: background .15s, color .15s;
 }
@@ -292,16 +289,8 @@
   .top-nav-dropdown-menu {
     position: static;
     transform: none;
-    width: min(100%, 29rem);
-    min-width: 0;
+    width: 205px;
     margin-top: .4rem;
-  }
-
-  .top-nav-dropdown-menu a,
-  .top-nav-dropdown-menu .software-suite-toggle {
-    font-size: 2rem;
-    white-space: normal;
-    overflow-wrap: anywhere;
   }
 
   .software-submenu {
