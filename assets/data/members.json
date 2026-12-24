@@ -49,7 +49,9 @@
         }
       },
       "joinedYear": 2026,
-      "joinedYearSource": "Dated lab joining announcement"
+      "joinedYearSource": "Dated lab joining announcement",
+      "educationDisplay": "PhD, Chemistry · Kansas State University",
+      "researchDisplay": "MD simulations, computational biophysics"
     },
     {
       "name": "Sean Yang",
@@ -93,7 +95,9 @@
         }
       },
       "joinedYear": 2026,
-      "joinedYearSource": "Earliest documented active roster"
+      "joinedYearSource": "Earliest documented active roster",
+      "educationDisplay": "PhD, Physics · Drexel University",
+      "researchDisplay": "MD simulations, metal-binding peptides/proteins"
     }
   ],
   "graduates": [
@@ -143,7 +147,8 @@
       },
       "joinedYear": 2023,
       "joinedYearSource": "Dated lab joining announcement",
-      "department": "Chemical & Biological Engineering"
+      "department": "Chemical & Biological Engineering",
+      "educationDisplay": "BS, Chemical Engineering · BUET"
     },
     {
       "name": "Ella Salehi",
@@ -166,14 +171,16 @@
       },
       "joinedYear": 2023,
       "joinedYearSource": "Dated lab joining announcement",
-      "department": "Chemical & Biological Engineering"
+      "department": "Chemical & Biological Engineering",
+      "displayName": "Rahil Salehi (Ella)",
+      "educationDisplay": "BSc, Chem. Eng. · Shiraz University\nMSc, Chem./Biomedical Eng. · Tehran Univ."
     },
     {
       "name": "Hannah Gates",
       "image": "images/Hannah.png",
       "email": "hgates@iastate.edu",
       "role": "Graduate Research Assistant, BCB",
-      "affiliation": "",
+      "affiliation": "BS, Biochemistry, Fort Hays State University, Hays, KS",
       "research": "protein design, rare-earth separation",
       "loves": "rock climbing, hiking, biking, working out, softball, hockey, music",
       "links": {
@@ -191,7 +198,9 @@
       },
       "joinedYear": 2024,
       "joinedYearSource": "Earliest documented active roster",
-      "department": "Bioinformatics & Computational Biology"
+      "department": "Bioinformatics & Computational Biology",
+      "educationDisplay": "BS, Biochemistry\nFort Hays State University, Hays, KS",
+      "lovesDisplay": "Climbing, hiking, biking, gym, softball, hockey, music"
     },
     {
       "name": "Supantha Dey",
@@ -199,7 +208,7 @@
       "email": "supantha@iastate.edu",
       "role": "Graduate Research Assistant, IGG",
       "affiliation": "BS & MS: Genetic Engineering and Biotechnology, University of Dhaka, Bangladesh.",
-      "research": "Vaccine Design",
+      "research": "Vaccine design, Agentic AI workflows",
       "loves": "Blade Runner, Pearl Jam, Sunil",
       "links": {},
       "portrait": {
@@ -214,7 +223,8 @@
       },
       "joinedYear": 2023,
       "joinedYearSource": "Dated lab joining announcement",
-      "department": "Genetics & Genomics"
+      "department": "Genetics & Genomics",
+      "educationDisplay": "BS & MS, Genetic Eng. & Biotechnology\nUniversity of Dhaka"
     },
     {
       "name": "Vaishnavey SR",
@@ -239,7 +249,9 @@
       },
       "joinedYear": 2024,
       "joinedYearSource": "Dated lab joining announcement",
-      "department": "Chemical & Biological Engineering"
+      "department": "Chemical & Biological Engineering",
+      "educationDisplay": "BTech, Chemical & Electrochemical Eng.\nCSIR–CECRI, Karaikudi",
+      "researchDisplay": "Metabolic & molecular membrane transport modeling"
     },
     {
       "name": "Mohammad Reza Zargar",
@@ -264,7 +276,9 @@
       },
       "joinedYear": 2024,
       "joinedYearSource": "Dated lab joining announcement",
-      "department": "Chemical & Biological Engineering"
+      "department": "Chemical & Biological Engineering",
+      "educationDisplay": "BSc, Chemical & Petroleum Engineering\nSharif University of Technology",
+      "researchDisplay": "Metabolic modeling, de novo enzyme activity engineering"
     },
     {
       "name": "Madison Ellis",
@@ -289,7 +303,8 @@
       },
       "joinedYear": 2026,
       "joinedYearSource": "Earliest documented active roster",
-      "department": "Bioinformatics & Computational Biology"
+      "department": "Bioinformatics & Computational Biology",
+      "educationDisplay": "BS, Horticulture & Biochemistry\nTexas A&M University"
     },
     {
       "name": "Mahbuba Ferdaous",
@@ -312,7 +327,8 @@
       },
       "joinedYear": 2026,
       "joinedYearSource": "Earliest documented active roster",
-      "department": "Chemical & Biological Engineering"
+      "department": "Chemical & Biological Engineering",
+      "educationDisplay": "BS, Biomedical Engineering · BUET"
     },
     {
       "name": "Vashkur Kanti Roy",
@@ -320,7 +336,7 @@
       "email": "vkroy@iastate.edu",
       "role": "Graduate Research Assistant (CBE)",
       "affiliation": "BS, Chemical Engineering, Bangladesh University of Engineering and Technology (BUET), Bangladesh",
-      "research": "",
+      "research": "Protein interactions under electric fields, Agentic AI workflows",
       "loves": "",
       "links": {},
       "portrait": {
@@ -335,7 +351,10 @@
       },
       "joinedYear": 2026,
       "joinedYearSource": "Earliest documented active roster",
-      "department": "Chemical & Biological Engineering"
+      "department": "Chemical & Biological Engineering",
+      "displayName": "Vashkur Kanti Roy (VK)",
+      "educationDisplay": "BS, Chemical Engineering · BUET",
+      "researchDisplay": "Protein interactions under electric fields, Agentic AI workflows"
     },
     {
       "name": "Brandon Shurdhi",
@@ -358,7 +377,8 @@
       },
       "joinedYear": 2026,
       "joinedYearSource": "Earliest documented active roster",
-      "department": "Chemical & Biological Engineering"
+      "department": "Chemical & Biological Engineering",
+      "educationDisplay": "BS, Biochemistry\nUniversity of Illinois Urbana-Champaign"
     }
   ],
   "undergraduates": [
@@ -393,7 +413,7 @@
       "email": "lamarri@iastate.edu",
       "role": "Major: Chemical Engineering",
       "affiliation": "",
-      "research": "Biological Imaging, Enzyme Kinetics",
+      "research": "Enzyme kinetics",
       "loves": "Music, working out, sudoku",
       "links": {
         "linkedin": "https://www.linkedin.com/in/lauramari"

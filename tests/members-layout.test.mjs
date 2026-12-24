@@ -103,3 +103,28 @@ test('current cards use joining years, obfuscated email, and compact pills; alum
   assert.match(containers['alumni-container'].innerHTML,/Graduate \(PhD\)/);
   assert.match(containers['alumni-container'].innerHTML,/Freshman Honor&#39;s Research Program/);
 });
+
+test('member cards put joined, stats, email, education, research, hobbies and socials in order', async () => {
+  const containers = Object.fromEntries(['pi-container','postdocs-container','graduates-container','undergraduates-container','remoteinterns-container','alumni-container'].map(id => [id,{innerHTML:''}]));
+  let start;
+  vm.runInNewContext(component,{window:{LabPeople},console,document:{getElementById:id=>containers[id],addEventListener:(name,fn)=>{start=fn;}},fetch:async path=>({json:async()=>path.includes('members.json')?members:{authors:[]}})});
+  await start();
+  for (const group of ['postdocs','graduates','undergraduates']) {
+    const cards=containers[group+'-container'].innerHTML.split('<article class="members-card">').slice(1);
+    assert.equal(cards.length, members[group].length);
+    for (let i=0; i<cards.length; i++) {
+      const card=cards[i], member=members[group][i];
+      const classes=['members-name','member-joined','member-department','member-stats','member-email','member-education','member-research','member-loves','members-card-pills'];
+      const indices=classes.map(c=>card.indexOf('class="'+c+'"')).filter(n=>n>=0);
+      assert.deepEqual(indices,indices.slice().sort((a,b)=>a-b));
+      assert.ok(card.includes('Research/'));
+      assert.equal(card.includes('class="member-loves"'),Boolean(member.loves));
+      assert.ok(card.includes('author='+LabPeople.slugify(member.name)));
+      if (member.displayName) assert.ok(card.includes(member.displayName));
+    }
+  }
+  assert.match(containers['graduates-container'].innerHTML,/Rahil Salehi \(Ella\)/);
+  assert.match(containers['graduates-container'].innerHTML,/Vashkur Kanti Roy \(VK\)/);
+  assert.match(containers['graduates-container'].innerHTML,/Fort Hays State University/);
+  assert.equal(members.undergraduates.find(m=>m.name==='Laura Mariana Correa').research,'Enzyme kinetics');
+});
