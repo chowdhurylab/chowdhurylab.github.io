@@ -1,4 +1,12 @@
 {
+  "softwareReleases": [
+    {
+      "title": "openPTM",
+      "description": "Post-translational modification workbench",
+      "link": "/tools/openptm/",
+      "added": "2026-08-15"
+    }
+  ],
   "latestInLab": [
     {
       "date": "Oct' 26",

@@ -73,13 +73,21 @@
       <button type="button" id="latest-lab-toggle" class="latest-lab-toggle" aria-expanded="false" aria-controls="latest-lab-panel-body">Latest in Lab</button>
       <div id="latest-lab-panel-body" class="latest-lab-panel-body">
         <div class="latest-lab-panel-head">
-          <h3>Latest in Lab</h3>
-          <button type="button" class="latest-lab-close" id="latest-lab-close" aria-label="Close">✕</button>
+          <button type="button" class="latest-lab-close" id="latest-lab-close" aria-label="Close latest updates">×</button>
+          <section class="latest-feature" id="latest-feature" aria-label="Latest publication and software" aria-roledescription="carousel">
+            <div class="latest-feature-slide" id="latest-feature-slide" aria-live="off">Loading features…</div>
+            <div class="latest-feature-controls" id="latest-feature-controls" hidden>
+              <button type="button" data-feature="previous" aria-label="Previous feature">‹</button>
+              <span class="latest-feature-progress" id="latest-feature-progress" aria-hidden="true"></span>
+              <button type="button" data-feature="next" aria-label="Next feature">›</button>
+              <button type="button" data-feature="pause" aria-label="Pause automatic carousel" aria-pressed="false">Ⅱ</button>
+            </div>
+          </section>
         </div>
         <div class="latest-lab-filters" id="latest-lab-filters" role="group" aria-label="Filter latest updates">
-          <button type="button" class="latest-lab-filter is-active" data-filter="all">All</button>
-          <button type="button" class="latest-lab-filter" data-filter="achievements">Achievements</button>
-          <button type="button" class="latest-lab-filter" data-filter="members">New Members</button>
+          <button type="button" class="latest-lab-filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="latest-lab-filter" data-filter="achievements" aria-pressed="false">Achievements</button>
+          <button type="button" class="latest-lab-filter" data-filter="members" aria-pressed="false">New Members</button>
         </div>
         <div id="latest-lab-list" class="latest-lab-list">Loading updates…</div>
       </div>
