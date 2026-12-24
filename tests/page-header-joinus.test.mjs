@@ -70,7 +70,12 @@ test("Join Us keeps campus background, all opportunities and valid contact links
   assert.match(mounts["joinus-stats"].innerHTML, /Research articles/);
   assert.match(mounts["joinus-stats"].innerHTML, /joinus-action-secondary joinus-publications-button" href="\/publications"/);
   assert.match(mounts["joinus-stats"].innerHTML, /Collaborative Score/);
-  assert.match(mounts["joinus-stats"].innerHTML, /7\+<\/strong><span>Student conference presentations/);
+  assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /Student conference presentations|7\+<\/strong>/);
+  assert.match(mounts["joinus-stats"].innerHTML, /Conferences we attend/);
+  assert.equal((mounts["joinus-stats"].innerHTML.match(/class="joinus-pill joinus-conference-pill"/g)||[]).length, data.researchStats.conferences.length);
+  for (const name of data.researchStats.conferences) {
+    assert.ok(mounts["joinus-stats"].innerHTML.includes(name));
+  }
   assert.ok(mounts["joinus-stats"].innerHTML.includes('id="joinus-studio-tool-count">'+totalTools+'</strong><span>Databases &amp; tools built / maintained by undergrads'));
   assert.match(mounts["joinus-stats"].innerHTML, /href="https:\/\/agrivax\.studio\/pixf-tools"/);
   assert.match(mounts["joinus-stats"].innerHTML, /href="https:\/\/agrivax\.studio\/structf-tools"/);

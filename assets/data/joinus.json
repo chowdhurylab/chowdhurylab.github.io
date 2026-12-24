@@ -364,6 +364,17 @@
           "evidence": "https://proceedings.aiche.org/conferences/aiche-annual-meeting/2025/proceeding/paper/viral-escape-inspired-framework"
         }
       ]
-    }
+    },
+    "conferences": [
+      "American Institute of Chemical Engineers Annual Meeting",
+      "American Chemical Society Meetings",
+      "Conference of Research Workers in Animal Diseases",
+      "All Iowa Virology Symposium",
+      "Society for Industrial Microbiology and Biotechnology Annual Meeting",
+      "Critical Minerals Conference",
+      "Artificial Intelligence (AI+) Expo",
+      "Central US Synthetic Biology Workshop",
+      "Nanovax Conference"
+    ]
   }
 }

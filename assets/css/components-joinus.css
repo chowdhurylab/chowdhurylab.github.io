@@ -397,3 +397,32 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 }
 
 @media (max-width: 400px) { .joinus-metric-pair { grid-template-columns: 1fr; } }
+
+/* The full-width conference list leaves the metrics and plot compact. */
+.joinus-conferences {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border-top: 1px solid var(--join-line);
+  padding-top: .6rem;
+}
+.joinus-conference-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .35rem;
+  list-style: none;
+  padding: 0;
+  margin: .35rem 0 0;
+}
+.joinus-conference-pills > .joinus-conference-pill {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: .16rem .45rem;
+  border-color: #aaa;
+  background: rgba(255,255,255,.7);
+  color: var(--join-muted);
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}

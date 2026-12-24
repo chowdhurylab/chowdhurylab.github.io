@@ -170,18 +170,21 @@
       return '<div class="joinus-portfolio-row"><span>' + escapeHtml(topic) + '</span><span class="joinus-history-track" aria-hidden="true"><span style="width:' + percent + '%"></span></span><strong>' + Math.round(percent) + '%</strong></div>';
     }).join('');
     var phase = renderCollaborationPhase(s.collaborationPhase);
-    function displayCount(metric) { return metric.count+(metric.complete?'':'+'); }
+    var conferences = ((data.researchStats || {}).conferences || []).map(function(name) {
+      return '<li class="joinus-pill joinus-conference-pill">' + escapeHtml(name) + '</li>';
+    }).join('');
+    var conferenceSection = conferences ? '<div class="joinus-conferences"><h3 class="joinus-history-heading">Conferences we attend</h3><ul class="joinus-conference-pills">' + conferences + '</ul></div>' : '';
     mount.innerHTML = '<section class="joinus-section-block joinus-stats"><h2 class="joinus-block-title">Research productivity</h2>' +
       '<div class="joinus-history-grid"><div><h3 class="joinus-history-heading">Papers and preprints by year</h3><div class="joinus-history-chart" role="group" aria-label="Annual publication counts">' + chart +
       '</div></div><div><h3 class="joinus-history-heading">Research portfolio</h3><div class="joinus-history-chart" role="group" aria-label="Percentage of papers by research area">' + portfolio + '</div></div></div>' +
       '<div class="joinus-history-metrics"><div class="joinus-metric-pair">'+
       '<div class="joinus-metric-column"><div class="joinus-history-metric"><strong>' + s.total + '</strong><span>Research articles</span><a class="joinus-action joinus-action-secondary joinus-publications-button" href="/publications">Publications</a></div>'+
-      '<div class="joinus-history-metric"><strong>'+displayCount(s.studentConferencePresentations)+'</strong><span>Student conference presentations</span></div></div>'+
+      '</div>'+
       '<div class="joinus-metric-column"><div class="joinus-history-metric"><strong>' + s.undergraduateCoauthored + '</strong><span>Papers co-authored by undergrads / REUs</span></div>'+
       '<div class="joinus-history-metric"><strong id="joinus-studio-tool-count">'+(s.undergraduateTools.count===null?'—':s.undergraduateTools.count)+'</strong><span>Databases &amp; tools built / maintained by undergrads</span>'+
       '<div class="joinus-tool-buttons"><a class="joinus-action joinus-action-secondary joinus-publications-button" href="https://agrivax.studio/pixf-tools" target="_blank" rel="noopener noreferrer">PixF.studio</a>'+
       '<a class="joinus-action joinus-action-primary joinus-publications-button" href="https://agrivax.studio/structf-tools" target="_blank" rel="noopener noreferrer">StructF.studio</a></div></div></div></div>'+
-      '<div class="joinus-phase"><h3 class="joinus-history-heading">Collaborative Score</h3>' + phase + '</div></div></section>';
+      '<div class="joinus-phase"><h3 class="joinus-history-heading">Collaborative Score</h3>' + phase + '</div>' + conferenceSection + '</div></section>';
   }
 
   function renderResearchPreview(data) {
