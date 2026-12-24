@@ -8,17 +8,20 @@
       "imageCredit": "Sajeevan et al., PNAS Nexus (2026), Figure 2, CC BY 4.0",
       "title": "CatRange",
       "description": "Predict enzyme kinetic regimes from sequences and substrates",
-      "link": "https://doi.org/10.1093/pnasnexus/pgag309"
+      "link": "https://doi.org/10.1093/pnasnexus/pgag309",
+      "host": "StructF.studio"
     },
     {
-      "journal": "StructF.studio",
+      "journal": "CatLog",
       "category": "DATABASE",
       "image": "images/carousel/publication-cards/catlog.png",
       "imageAlt": "CatLog-27k seed dataset and kinetic landscape, Figure 1 of the PNAS Nexus paper",
       "imageCredit": "Sajeevan et al., PNAS Nexus (2026), Figure 1, CC BY 4.0",
       "title": "CatLog",
       "description": "Browse curated enzyme kinetics with traceable literature provenance",
-      "link": "https://catlog.structf.studio/"
+      "link": "https://catlog.structf.studio/",
+      "host": "StructF.studio",
+      "paperLink": "https://doi.org/10.1093/pnasnexus/pgag309"
     },
     {
       "journal": "JACS",
@@ -38,7 +41,8 @@
       "imageCredit": "Chowdhury et al., Bioinformatics (2026), Figure 1",
       "title": "EscaPRRS-ORF5",
       "description": "Track PRRSV variant evolution through structure-aware sequence analysis",
-      "link": "https://doi.org/10.1093/bioinformatics/btag529"
+      "link": "https://doi.org/10.1093/bioinformatics/btag529",
+      "host": "StructF.studio"
     },
     {
       "journal": "NAR Gen. & Bioinf.",
@@ -47,7 +51,8 @@
       "imageAlt": "Seq2Bind protein language model workflow",
       "title": "Seq2Bind",
       "description": "Predict binding affinity and hotspots from protein sequences",
-      "link": "https://academic.oup.com/nargab/article-abstract/7/4/lqaf154/8340159"
+      "link": "https://academic.oup.com/nargab/article-abstract/7/4/lqaf154/8340159",
+      "host": "StructF.studio"
     },
     {
       "journal": "Adv. Func Mater",
@@ -63,9 +68,12 @@
       "category": "DATABASE",
       "image": "images/carousel/publication-cards/cyclome930.png",
       "imageAlt": "Cyclome930 peptide structure logo",
-      "title": "Cyclome930.studio",
+      "title": "Cyclome930",
       "description": "Explore REMD simulations of all known cyclic peptides",
-      "link": "https://cyclome930.studio/"
+      "link": "https://cyclome930.structf.studio/",
+      "host": "StructF.studio",
+      "paperLink": "https://doi.org/10.21203/rs.3.rs-10013030/v1",
+      "paperType": "Preprint"
     }
   ]
 }

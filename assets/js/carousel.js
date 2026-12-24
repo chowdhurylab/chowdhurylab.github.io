@@ -13,6 +13,7 @@
   var autoplayPaused = false;
   var reducedMotion = null;
   var shell = null;
+  var choiceDialog = null;
 
   function escapeHtml(value) {
     return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
@@ -27,15 +28,19 @@
     }).join('');
   }
 
-  function renderCard(card, hidden) {
+  function renderCard(card, hidden, index) {
     var hiddenAttr = hidden ? ' aria-hidden="true" inert' : '';
     var title = escapeHtml(card.title);
+    var database = String(card.category || '').toUpperCase() === 'DATABASE';
+    var chooser = database && card.paperLink;
+    var titleLine = database ? '' : escapeHtml(card.journal);
+    var hostLine = card.host ? 'Hosted on ' + escapeHtml(card.host) : '';
     return `
       <div class="card-wrapper"${hiddenAttr}>
-        <a class="card-inner carousel-card-target" href="${escapeHtml(card.link || '#')}" target="_blank" rel="noopener noreferrer" aria-label="Open ${title}">
+        <a class="card-inner carousel-card-target" href="${escapeHtml(card.link || '#')}" target="_blank" rel="noopener noreferrer" aria-label="${chooser ? 'Choose paper or database for ' : 'Open '}${title}"${chooser ? ' data-database-choice="' + index + '" aria-haspopup="dialog"' : ''}>
           <header class="carousel-card-header">
             <div class="carousel-card-header-main">
-              <div class="journal-header">${escapeHtml(card.journal)}</div>
+              <div class="journal-header">${title}</div>
               <div class="journal-category">${escapeHtml(card.category)}</div>
             </div>
           </header>
@@ -45,8 +50,8 @@
           </div>
 
           <div class="carousel-card-body">
-            <p class="card-title">${title}</p>
             <p class="carousel-card-description">${captionLines(card.description)}</p>
+            ${titleLine || hostLine ? '<p class="carousel-card-host">' + [titleLine, hostLine].filter(Boolean).join('<span class="carousel-card-meta-separator"> · </span>') + '</p>' : ''}
           </div>
         </a>
       </div>
@@ -85,7 +90,7 @@
     if (autoplayTimer !== null) window.clearInterval(autoplayTimer);
     if (cards.length < 2) return;
     autoplayTimer = window.setInterval(function () {
-      if (autoplayPaused || (reducedMotion && reducedMotion.matches) || document.hidden ||
+      if (autoplayPaused || (choiceDialog && choiceDialog.open) || (reducedMotion && reducedMotion.matches) || document.hidden ||
           (shell && (shell.matches(':hover') || shell.contains(document.activeElement)))) return;
       window.scrollCarousel(1);
     }, 2000);
@@ -148,8 +153,8 @@
     var html = '';
     for (var copy = 0; copy < batchCopies; copy += 1) {
       var hidden = copy !== Math.floor(batchCopies / 2);
-      html += cards.map(function (card) {
-        return renderCard(card, hidden);
+      html += cards.map(function (card, index) {
+        return renderCard(card, hidden, index);
       }).join('');
     }
 
@@ -177,7 +182,7 @@
   }
 
   window.scrollCarousel = function (direction) {
-    if (!cards.length || !stepWidth || isAnimating) return;
+    if (!cards.length || !stepWidth || isAnimating || (choiceDialog && choiceDialog.open)) return;
 
     isAnimating = true;
     currentVirtualIndex += direction;
@@ -195,7 +200,34 @@
     }, scrollDuration + 30);
   };
 
+  function bindDatabaseChooser() {
+    choiceDialog = document.getElementById('highlight-database-choice');
+    if (!choiceDialog || typeof choiceDialog.showModal !== 'function') return;
+    var title = choiceDialog.querySelector('#highlight-choice-title');
+    var paper = choiceDialog.querySelector('[data-choice-paper]');
+    var database = choiceDialog.querySelector('[data-choice-database]');
+    var note = choiceDialog.querySelector('[data-choice-paper-type]');
+    wrapper.addEventListener('click', function(event) {
+      var cardLink = event.target.closest('[data-database-choice]');
+      if (!cardLink || event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var card = cards[Number(cardLink.getAttribute('data-database-choice'))];
+      if (!card || !card.paperLink || !card.link) return;
+      event.preventDefault();
+      title.textContent = card.title;
+      paper.href = card.paperLink;
+      database.href = card.link;
+      note.textContent = card.paperType || '';
+      note.hidden = !card.paperType;
+      choiceDialog.showModal();
+    });
+    choiceDialog.addEventListener('click', function(event) {
+      if (event.target === choiceDialog || event.target.closest('[data-choice-close]')) choiceDialog.close();
+      else if (event.target.closest('[data-choice-paper], [data-choice-database]')) choiceDialog.close();
+    });
+  }
+
   function bindControls() {
+    bindDatabaseChooser();
     var pause = document.querySelector('[data-highlight-pause]');
     if (pause) pause.addEventListener('click', function () {
       autoplayPaused = !autoplayPaused;
