@@ -39,7 +39,15 @@
     return person.section === 'undergraduates' ||
       (person.section === 'alumni' && /^(undergrad|undergraduate|reu)$/.test(category));
   }
-  function compute(publications, directory, config) {
+  // One card per tool in the two public studio directories.
+  function studioToolCount(inventory) {
+    var counts = ['pixf','structf'].map(function(suite) {
+      return inventory && inventory[suite] && inventory[suite].count;
+    });
+    return counts.every(function(n){return Number.isSafeInteger(n) && n>0;})
+      ? counts[0]+counts[1] : null;
+  }
+  function compute(publications, directory, config, inventory) {
     var papers = uniquePapers(publications);
     var latest = papers.reduce(function (year,p) {return Math.max(year,Number(p.year));},0);
     var annual = [];
@@ -85,11 +93,11 @@
     }
     return {year:latest,total:papers.length,annual:annual,topics:topics,
       studentConferencePresentations:documentedCount((config || {}).conferencePresentations),
-      undergraduateTools:documentedCount((config || {}).undergraduateTools),
+      undergraduateTools:{count:studioToolCount(inventory),complete:studioToolCount(inventory)!==null},
       undergraduateCoauthored:undergraduateCoauthored,
       collaborationPhase:{xMax:xMax>5?xMax+1:5,yMax:yMax>10?yMax+1:10,maxFrequency:maxFrequency,cells:cells}};
   }
-  var api={compute:compute,uniquePapers:uniquePapers};
+  var api={compute:compute,uniquePapers:uniquePapers,studioToolCount:studioToolCount};
   if(typeof module!=='undefined' && module.exports)module.exports=api;
   else root.JoinUsStats=api;
 })(typeof window!=='undefined'?window:this);

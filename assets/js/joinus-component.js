@@ -155,11 +155,11 @@
       '</svg></figure>';
   }
 
-  function renderResearchStats(data, publications, members, authors) {
+  function renderResearchStats(data, publications, members, authors, inventory) {
     var mount = document.getElementById('joinus-stats');
     if (!mount) return;
     var directory = window.LabPeople.build(members, (authors || {}).authors || []);
-    var s = window.JoinUsStats.compute(publications.publications || [], directory, data.researchStats);
+    var s = window.JoinUsStats.compute(publications.publications || [], directory, data.researchStats, inventory);
     if (!s.total) { mount.innerHTML = '<p class="joinus-empty">Research metrics are not available yet.</p>'; return; }
     var max = Math.max.apply(null, [1].concat(s.annual.map(function(row){return row.count;})));
     var chart = s.annual.map(function(row){
@@ -178,7 +178,7 @@
       '<div class="joinus-metric-column"><div class="joinus-history-metric"><strong>' + s.total + '</strong><span>Research articles</span><a class="joinus-action joinus-action-secondary joinus-publications-button" href="/publications">Publications</a></div>'+
       '<div class="joinus-history-metric"><strong>'+displayCount(s.studentConferencePresentations)+'</strong><span>Student conference presentations</span></div></div>'+
       '<div class="joinus-metric-column"><div class="joinus-history-metric"><strong>' + s.undergraduateCoauthored + '</strong><span>Papers co-authored by undergrads / REUs</span></div>'+
-      '<div class="joinus-history-metric"><strong>'+displayCount(s.undergraduateTools)+'</strong><span>Databases &amp; tools co-developed by undergrads</span>'+
+      '<div class="joinus-history-metric"><strong id="joinus-studio-tool-count">'+(s.undergraduateTools.count===null?'—':s.undergraduateTools.count)+'</strong><span>Databases &amp; tools built / maintained by undergrads</span>'+
       '<div class="joinus-tool-buttons"><a class="joinus-action joinus-action-secondary joinus-publications-button" href="https://agrivax.studio/pixf-tools" target="_blank" rel="noopener noreferrer">PixF.studio</a>'+
       '<a class="joinus-action joinus-action-primary joinus-publications-button" href="https://agrivax.studio/structf-tools" target="_blank" rel="noopener noreferrer">StructF.studio</a></div></div></div></div>'+
       '<div class="joinus-phase"><h3 class="joinus-history-heading">Collaborative Score</h3>' + phase + '</div></div></section>';
@@ -262,6 +262,28 @@
       '</div>';
   }
 
+  async function fetchStudioInventory(url, options) {
+    try {
+      var res = await fetch(url, options);
+      if (res.ok === false) return null;
+      var inventory = await res.json();
+      return window.JoinUsStats.studioToolCount(inventory) === null ? null : inventory;
+    } catch (_) { return null; }
+  }
+
+  async function refreshStudioCount() {
+    // The raw main-branch snapshot can update even when a bot commit does
+    // not trigger a GitHub Pages rebuild. Keep the bundled count on failure.
+    var options = {cache: 'no-store'};
+    if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+      options.signal = AbortSignal.timeout(4000);
+    }
+    var inventory = await fetchStudioInventory('https://raw.githubusercontent.com/chowdhurylab/chowdhurylab.github.io/main/assets/data/studio-inventory.json', options);
+    var count = window.JoinUsStats.studioToolCount(inventory);
+    var mount = document.getElementById('joinus-studio-tool-count');
+    if (count !== null && mount) mount.textContent = count;
+  }
+
   async function loadJoinUs() {
     var heroMount = document.getElementById('joinus-hero');
     var statsMount = document.getElementById('joinus-stats');
@@ -278,8 +300,9 @@
       renderOpportunities(data);
       renderApply(data);
       try {
-        var statsData = await Promise.all(['publications','members','authors'].map(function(name) { return fetch('assets/data/' + name + '.json').then(function(r) { return r.json(); }); }));
-        renderResearchStats(data, statsData[0], statsData[1], statsData[2]);
+        var statsData = await Promise.all(['publications','members','authors'].map(function(name) { return fetch('assets/data/' + name + '.json').then(function(r) { return r.json(); }); }).concat(fetchStudioInventory('assets/data/studio-inventory.json')));
+        renderResearchStats(data, statsData[0], statsData[1], statsData[2], statsData[3]);
+        await refreshStudioCount();
       } catch (statsError) {
         console.error('Join Us stats load error:', statsError);
         statsMount.innerHTML = '<p class="joinus-empty">Research metrics are temporarily unavailable.</p>';

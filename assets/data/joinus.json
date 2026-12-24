@@ -364,53 +364,6 @@
           "evidence": "https://proceedings.aiche.org/conferences/aiche-annual-meeting/2025/proceeding/paper/viral-escape-inspired-framework"
         }
       ]
-    },
-    "undergraduateTools": {
-      "complete": false,
-      "notes": "Conservative count of distinct public tools/databases with documented undergraduate software-development or dataset contribution or resource authorship. Does not count aggregate studio wrappers or every co-authored article.",
-      "records": [
-        {
-          "id": "pixf",
-          "year": 2025,
-          "name": "PixF",
-          "students": [
-            "Curwen Pei Hong Tan",
-            "Riza Danurdoro"
-          ],
-          "evidence": "https://doi.org/10.1038/s41598-025-28429-0 (software development author statement)"
-        },
-        {
-          "id": "catlog",
-          "year": 2026,
-          "name": "CatLog",
-          "students": [
-            "Shashank Koneru",
-            "Laura Mariana Correa",
-            "Brisa Lopez Calderon"
-          ],
-          "evidence": "https://doi.org/10.1093/pnasnexus/pgag309 (data curation contribution and CatLog data availability)"
-        },
-        {
-          "id": "escaprrs",
-          "year": 2026,
-          "name": "EscaPRRS",
-          "students": [
-            "Riza Danurdoro"
-          ],
-          "evidence": "https://doi.org/10.1093/bioinformatics/btag529 (software lead)"
-        },
-        {
-          "id": "cyclome930",
-          "year": 2026,
-          "name": "Cyclome930",
-          "students": [
-            "Curwen Pei Hong Tan",
-            "Riza Danurdoro",
-            "Julia Young"
-          ],
-          "evidence": "https://github.com/chowdhurylab-studio/Cyclome930 (database and software citation)"
-        }
-      ]
     }
   }
 }

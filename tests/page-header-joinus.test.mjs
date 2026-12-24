@@ -8,6 +8,8 @@ const LabPeople = require("../assets/js/lab-people.js");
 const JoinUsStats = require("../assets/js/joinus-stats.js");
 
 const read = path => fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const inventory = JSON.parse(read("assets/data/studio-inventory.json"));
+const totalTools = inventory.pixf.count + inventory.structf.count;
 
 test("all five main pages use the same compact masthead", () => {
   for (const [file, title] of Object.entries({
@@ -69,7 +71,7 @@ test("Join Us keeps campus background, all opportunities and valid contact links
   assert.match(mounts["joinus-stats"].innerHTML, /joinus-action-secondary joinus-publications-button" href="\/publications"/);
   assert.match(mounts["joinus-stats"].innerHTML, /Collaborative Score/);
   assert.match(mounts["joinus-stats"].innerHTML, /7\+<\/strong><span>Student conference presentations/);
-  assert.match(mounts["joinus-stats"].innerHTML, /4\+<\/strong><span>Databases &amp; tools co-developed by undergrads/);
+  assert.ok(mounts["joinus-stats"].innerHTML.includes('id="joinus-studio-tool-count">'+totalTools+'</strong><span>Databases &amp; tools built / maintained by undergrads'));
   assert.match(mounts["joinus-stats"].innerHTML, /href="https:\/\/agrivax\.studio\/pixf-tools"/);
   assert.match(mounts["joinus-stats"].innerHTML, /href="https:\/\/agrivax\.studio\/structf-tools"/);
   assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /How these numbers are calculated|latest listed year|n =/);
@@ -109,10 +111,10 @@ test("historical stats incorporate alumni roles and update with new publication 
   const authors = JSON.parse(read("assets/data/authors.json")).authors;
   const dir = LabPeople.build(members,authors);
   const cfg = JSON.parse(read("assets/data/joinus.json")).researchStats;
-  const s = JoinUsStats.compute(pubs,dir,cfg);
+  const s = JoinUsStats.compute(pubs,dir,cfg,inventory);
   assert.equal(s.total,JoinUsStats.uniquePapers(pubs).length);
   assert.deepEqual(s.studentConferencePresentations,{count:7,complete:false});
-  assert.deepEqual(s.undergraduateTools,{count:4,complete:false});
+  assert.deepEqual(s.undergraduateTools,{count:totalTools,complete:true});
   assert.equal(s.annual.reduce((n,r)=>n+r.count,0),s.total);
   assert.equal(Object.values(s.topics).reduce((n,v)=>n+v,0),s.total);
   const phase=s.collaborationPhase;
@@ -122,7 +124,7 @@ test("historical stats incorporate alumni roles and update with new publication 
   assert.equal(phase.maxFrequency,Math.max(0,...phase.cells.map(c=>c.count)));
   assert.ok(phase.cells.every(c=>Object.keys(c).sort().join(",")==="co,count,lead"));
   assert.ok(s.undergraduateCoauthored<=s.total);
-  const duplicate = JoinUsStats.compute(pubs.concat(pubs[0]),dir,cfg);
+  const duplicate = JoinUsStats.compute(pubs.concat(pubs[0]),dir,cfg,inventory);
   assert.deepEqual(duplicate,s);
   const newYear = s.year+1;
   const updated = JoinUsStats.compute(pubs.concat({year:newYear,title:"A new distinct research article",articleType:"Article",fullAuthors:[]}),dir);
