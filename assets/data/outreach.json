@@ -139,6 +139,26 @@
       ]
     },
     {
+      "program": "REU-TrACE",
+      "type": "REU",
+      "link": "https://research.iastate.edu/wp-content/uploads/sites/3/2025/07/FY25_federal-funding-overview_FINAL_071725.pdf#page=2",
+      "participants": [
+        {
+          "name": "Evan Ingmire",
+          "role": "Chemical Engineering, University of Alabama · Rumen microbiome metabolic modeling",
+          "year": "Summer 2025",
+          "image": "images/evan-ingmire-reu.jpg",
+          "imageSource": "https://eng.ua.edu/wp-content/uploads/2025/07/Evan-Ingmire.jpg",
+          "resources": [
+            {
+              "label": "REU announcement",
+              "url": "https://www.linkedin.com/posts/evaningmire_i-am-excited-to-share-that-i-have-accepted-ugcPost-7329235247953256448-27Eo/"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "program": "ai4ia",
       "type": "AI for Iowa Biotechnology",
       "link": "#ai4ia-section",

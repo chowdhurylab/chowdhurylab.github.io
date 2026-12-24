@@ -22,24 +22,7 @@
     if (!directory) return '';
     var person = directory.find(window.LabPeople.slugify(memberName));
     if (!person || !person.isActive || person.isPI) return '';
-    return '<p class="members-stats-link-wrap"><a class="members-stats-link" href="' + escapeHtml(directory.statsUrl(person, 'members')) + '">Research Stats</a></p>';
-  }
-
-  function renderProfileLinks(links) {
-    if (!links) return '';
-    var parts = [];
-
-    if (links.twitter) {
-      parts.push('<a href="' + links.twitter + '" target="_blank" rel="noopener noreferrer" class="icon brands fa-twitter" aria-label="Twitter"></a>');
-    }
-    if (links.scholar) {
-      parts.push('<a href="' + links.scholar + '" target="_blank" rel="noopener noreferrer" class="icon solid fa-graduation-cap" aria-label="Google Scholar"></a>');
-    }
-    if (links.linkedin) {
-      parts.push('<a href="' + links.linkedin + '" target="_blank" rel="noopener noreferrer" class="icon brands fa-linkedin" aria-label="LinkedIn"></a>');
-    }
-
-    return parts.join(' <span class="members-sep">|</span> ');
+    return '<a class="members-pill members-stats-link" href="' + escapeHtml(directory.statsUrl(person, 'members')) + '">Research Stats</a>';
   }
 
   // Crop offsets are percentages of the shared avatar frame. Clamp to avoid exposed edges.
@@ -84,21 +67,19 @@
           })
           .join('');
 
-        var contact = [
-          '<a href="mailto:' + escapeHtml(pi.email || '') + '"><b>Email</b></a>',
-          renderProfileLinks(pi.links)
-        ]
-          .filter(Boolean)
-          .join(' <span class="members-sep">|</span> ');
-
+        var contact = renderSocialPills(pi.links);
+        var email = displayEmail(pi.email);
+        var joined = pi.joinedYear ? 'Joined ' + escapeHtml(pi.joinedYear) : '';
         return (
           '<article class="members-pi-card">' +
           renderPortrait(pi, 'pi') +
           '  <div class="members-pi-content">' +
           '    <h2 class="members-name">' + escapeHtml(pi.name) + '</h2>' +
           renderResearchStatsLink(pi.name) +
+          '    <div class="member-joined">' + joined + '</div>' +
           '    <div class="members-details">' + positionLines + '</div>' +
-          '    <p class="members-links">' + contact + '</p>' +
+          '    <div class="member-email">' + email + '</div>' +
+          '    <div class="members-card-pills members-pi-pills">' + contact + '</div>' +
           '  </div>' +
           '</article>'
         );
@@ -106,31 +87,43 @@
       .join('');
   }
 
+  function renderSocialPills(links) {
+    var labels = { linkedin: 'LinkedIn', scholar: 'Google Scholar', twitter: 'Twitter' };
+    return Object.keys(labels).map(function (key) {
+      var url = links && links[key];
+      if (!url || !/^https?:\/\//i.test(url)) return '';
+      return '<a class="members-pill members-social-pill" href="' + escapeHtml(url) +
+        '" target="_blank" rel="noopener noreferrer">' + labels[key] + '</a>';
+    }).join('');
+  }
+
+  function displayEmail(email) {
+    return escapeHtml(String(email || '').replace('@', ' /at '));
+  }
+
   function renderMemberCard(member, group) {
-    var lines = [];
-
-    if (member.role || member.email || member.links) {
-      var top = [];
-      if (member.role) top.push(escapeHtml(member.role));
-      if (member.email) top.push('<a href="mailto:' + escapeHtml(member.email) + '"><b>Email</b></a>');
-      var linkIcons = renderProfileLinks(member.links);
-      if (linkIcons) top.push(linkIcons);
-      lines.push(top.join(' <span class="members-sep">|</span> '));
-    }
-
-    if (member.affiliation) lines.push(escapeHtml(member.affiliation));
-    if (member.research) lines.push('<span class="members-accent-label">Research</span> // ' + escapeHtml(member.research));
-    if (member.loves) lines.push('<span class="members-accent-label">Loves</span> // ' + escapeHtml(member.loves));
-
+    var department = group === 'postdocs' ? '' :
+      (member.department || String(member.role || '').replace(/^(Graduate Research Assistant|PhD candidate|Major:)\s*[,:(]?\s*/i, '').replace(/\)$/, ''));
+    var education = escapeHtml(member.affiliation);
+    var joined = member.joinedYear ? 'Joined ' + escapeHtml(member.joinedYear) : '';
+    var research = member.research ? '<span class="members-accent-label" aria-label="Research">/</span> ' + escapeHtml(member.research) : '';
+    var loves = member.loves ? '<span class="members-accent-label">Loves /</span> ' + escapeHtml(member.loves) : '';
+    var email = displayEmail(member.email);
+    var pills = renderSocialPills(member.links) + renderResearchStatsLink(member.name);
     return (
       '<article class="members-card">' +
       renderPortrait(member, group) +
-      '  <figcaption>' +
-      '    <h2 class="members-name">' + escapeHtml(member.name) + '</h2>' +
-      renderResearchStatsLink(member.name) +
-      '    <div class="members-details">' + lines.map(function (line) { return '<div>' + line + '</div>'; }).join('') + '</div>' +
-      '  </figcaption>' +
-      '</article>'
+      '<div class="members-card-caption">' +
+      '<h2 class="members-name">' + escapeHtml(member.name) + '</h2>' +
+      '<div class="members-details members-structured-details">' +
+      '<div class="member-joined">' + joined + '</div>' +
+      '<div class="member-department">' + (department ? escapeHtml(department) : education) + '</div>' +
+      '<div class="member-education">' + (department ? education : '') + '</div>' +
+      '<div class="member-research">' + research + '</div>' +
+      '<div class="member-loves">' + loves + '</div>' +
+      '<div class="member-email">' + email + '</div>' +
+      '</div><div class="members-card-pills">' + pills + '</div>' +
+      '</div></article>'
     );
   }
 
@@ -194,7 +187,7 @@
         group.items.map(function (a) {
           var desc = a.description ? ' (' + escapeHtml(a.description) + ')' : '';
           var now = descriptionNow(a);
-          return '<li><span class="members-alumni-role">' + escapeHtml(roles[a.category] || a.category) + '</span> ' +
+          return '<li><span class="members-alumni-role">' + escapeHtml(a.category === 'graduate' && a.degree ? 'Graduate (' + a.degree + ')' : (roles[a.category] || a.category)) + '</span> ' +
             '<span class="members-alumni-entry">' + escapeHtml(a.name) + desc + '</span>' +
             (now ? ' <span class="members-alumni-now">' + now + '</span>' : '') + '</li>';
         }).join('') + '</ul></div>';
@@ -204,7 +197,7 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=background-20261224').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=member-cards-20261224').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 

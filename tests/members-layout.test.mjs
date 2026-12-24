@@ -43,7 +43,7 @@ test('members renderer groups all alumni by descending joining term', async () =
   assert.match(alumni, /Avishek Bhattacharya/);
   assert.match(alumni, /PhD student, Computer Science, Iowa State/);
   const terms = [...alumni.matchAll(/members-alumni-title">([^<]+)</g)].map(m=>m[1]);
-  assert.deepEqual(terms, ['Fall 2025','Summer 2025','2025 (term unspecified)','Fall 2024','Summer 2024','Spring 2024','Fall 2023','Summer 2023','Spring 2023','Fall 2022','Summer 2022']);
+  assert.deepEqual(terms, ['Fall 2025','Summer 2025','Fall 2024','Summer 2024','Spring 2024','Fall 2023','Summer 2023','Spring 2023','Fall 2022','Summer 2022']);
   assert.equal((alumni.match(/members-alumni-entry/g)||[]).length,members.alumni.length);
   const directory = LabPeople.build(members, []);
   assert.equal(directory.match('Avishek Bhattacharya').isActive,false);
@@ -76,4 +76,30 @@ test('all student and postdoc portraits use separate source-bound foreground mat
     for (const member of members[group]) assert.ok(html.includes('alt="'+member.name+'"'));
   }
   assert.doesNotMatch(containers['pi-container'].innerHTML,/members-portrait--isolated|members-portrait-backdrop/);
+});
+
+test('current cards use joining years, obfuscated email, and compact pills; alumni use known degrees', async () => {
+  const containers = Object.fromEntries(['pi-container','postdocs-container','graduates-container','undergraduates-container','remoteinterns-container','alumni-container'].map(id => [id,{innerHTML:''}]));
+  let start;
+  vm.runInNewContext(component, {
+    window: { LabPeople }, console,
+    document: { getElementById: id => containers[id], addEventListener: (name,fn) => { start=fn; } },
+    fetch: async path => ({json: async () => path.includes('members.json') ? members : { authors: [] }})
+  });
+  await start();
+  for (const group of ['postdocs','graduates','undergraduates']) {
+    const html = containers[group+'-container'].innerHTML;
+    assert.equal((html.match(/class="member-joined">Joined 20\d\d/g)||[]).length,members[group].length);
+    assert.equal((html.match(/class="member-email"/g)||[]).length,members[group].length);
+    assert.equal((html.match(/members-pill members-stats-link/g)||[]).length,members[group].length);
+    assert.doesNotMatch(html,/mailto:|Graduate Research Assistant|Postdoctoral Fellow|Research<\/span> \/\//);
+    for (const member of members[group]) {
+      if (member.email) assert.ok(html.includes(member.email.replace('@',' /at ')));
+    }
+  }
+  assert.match(containers['pi-container'].innerHTML,/ratul \/at iastate.edu/);
+  assert.match(containers['pi-container'].innerHTML,/Joined 2022/);
+  assert.match(containers['alumni-container'].innerHTML,/Graduate \(MS\)/);
+  assert.match(containers['alumni-container'].innerHTML,/Graduate \(PhD\)/);
+  assert.match(containers['alumni-container'].innerHTML,/Freshman Honor&#39;s Research Program/);
 });

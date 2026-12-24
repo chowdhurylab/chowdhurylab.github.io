@@ -138,7 +138,7 @@
     const ai4ia = document.getElementById("ai4ia-section");
     if (!intro || !teaching || !training || !ai4ia) return;
     try {
-      const res = await fetch("assets/data/outreach.json");
+      const res = await fetch("assets/data/outreach.json?v=mentorship-20261224");
       if (!res.ok) throw new Error("Outreach data: HTTP " + res.status);
       const data = await res.json();
       renderIntro(intro);
