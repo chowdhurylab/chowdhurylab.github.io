@@ -66,7 +66,7 @@
       var own=entries.filter(function(e){return e.people.indexOf(p)>=0 && e.leadKnown;});
       var lead=own.filter(function(e){return e.lead===p;}).length;
       var co=own.filter(function(e){return e.lead!==p;}).length;
-      return {lead:lead,co:co,index:lead ? co/lead : null};
+      return {lead:lead,co:co,index:lead+co ? 10*co/(lead+co) : null};
     });
     var finite=contributions.filter(function(c){return c.index!==null;}).map(function(c){return c.index;});
     var undergraduateCoauthored = entries.filter(function(e){
@@ -75,7 +75,7 @@
     return {year:latest,total:papers.length,annual:annual,topics:topics,
       undergraduateCoauthored:undergraduateCoauthored,
       collaborationIndex:{min:finite.length?Math.min.apply(null,finite):null,
-        max:finite.length?Math.max.apply(null,finite):null,withoutLead:members.length-finite.length}};
+        max:finite.length?Math.max.apply(null,finite):null,withoutPapers:members.length-finite.length}};
   }
   var api={compute:compute,uniquePapers:uniquePapers};
   if(typeof module!=='undefined' && module.exports)module.exports=api;

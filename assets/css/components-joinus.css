@@ -323,7 +323,7 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
   font-variant-numeric: tabular-nums;
 }
 .joinus-portfolio-row > strong { text-align: right; font-weight: 600; }
-.joinus-portfolio-row .joinus-history-track > span { background: #ff8000; }
+.joinus-portfolio-row .joinus-history-track > span { background: var(--join-orange); }
 .joinus-index { flex: 3 1 18rem; min-width: 0; }
 .joinus-index-value {
   color: #222;
@@ -359,12 +359,20 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
   border: 1px solid white;
 }
 .joinus-index-ticks {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  height: 1.2em;
   color: var(--join-muted);
   font-size: .72rem;
   font-variant-numeric: tabular-nums;
   margin-top: .35rem;
+}
+.joinus-index-ticks > span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.joinus-content .joinus-publications-button {
+  font-size: .84rem;
+  margin: .45rem 0 .3rem;
 }
 .joinus-history-metrics {
   display: flex;

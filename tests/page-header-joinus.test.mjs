@@ -45,6 +45,9 @@ test("Join Us keeps campus background, all opportunities and valid contact links
   assert.match(mounts["joinus-stats"].innerHTML, /Papers co-authored by undergrads \/ REUs/);
   assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /Co-authorship index|Median papers per member/);
   assert.match(mounts["joinus-stats"].innerHTML, /joinus-index-numberline/);
+  assert.match(mounts["joinus-stats"].innerHTML, /on a scale of 0 to 10/);
+  assert.match(mounts["joinus-stats"].innerHTML, /Research articles/);
+  assert.match(mounts["joinus-stats"].innerHTML, /joinus-action-secondary joinus-publications-button" href="publications\.html"/);
   assert.match(mounts["joinus-stats"].innerHTML, /Collaborative index/);
   assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /How these numbers are calculated|latest listed year|n =/);
   assert.match(mounts["joinus-hero"].innerHTML, /co-affiliated with Iowa State University and Ames National Laboratory/);
@@ -87,7 +90,7 @@ test("historical stats incorporate alumni roles and update with new publication 
   assert.equal(s.total,JoinUsStats.uniquePapers(pubs).length);
   assert.equal(s.annual.reduce((n,r)=>n+r.count,0),s.total);
   assert.equal(Object.values(s.topics).reduce((n,v)=>n+v,0),s.total);
-  assert.ok(s.collaborationIndex.min>=0 && s.collaborationIndex.max>=s.collaborationIndex.min);
+  assert.ok(s.collaborationIndex.min>=0 && s.collaborationIndex.max>=s.collaborationIndex.min && s.collaborationIndex.max<=10);
   assert.ok(s.undergraduateCoauthored<=s.total);
   const duplicate = JoinUsStats.compute(pubs.concat(pubs[0]),dir,cfg);
   assert.deepEqual(duplicate,s);
@@ -99,14 +102,14 @@ test("historical stats incorporate alumni roles and update with new publication 
   const synthetic=[{year:2023,title:"Our distinct research publication",articleType:"Article",fullAuthors:["Past Postdoc","Past REU"]}];
   const out=JoinUsStats.compute(synthetic,historical);
   assert.equal(out.collaborationIndex.min,0);
-  assert.equal(out.collaborationIndex.max,0);
-  assert.equal(out.collaborationIndex.withoutLead,2);
+  assert.equal(out.collaborationIndex.max,10);
+  assert.equal(out.collaborationIndex.withoutPapers,1);
   assert.equal(out.undergraduateCoauthored,1);
   const next={year:2024,title:"Lanmodulin metal binding work",articleType:"Article",fullAuthors:["Past REU","Past Postdoc"],searchKeywords:["lanmodulin","rare earth"]};
   const after=JoinUsStats.compute([...synthetic,next,next],historical);
   assert.equal(after.total,2);
-  assert.equal(after.collaborationIndex.min,1);
-  assert.equal(after.collaborationIndex.max,1);
+  assert.equal(after.collaborationIndex.min,5);
+  assert.equal(after.collaborationIndex.max,5);
   assert.equal(after.undergraduateCoauthored,1);
   assert.equal(after.topics["Metals & enzyme design"],1);
 });

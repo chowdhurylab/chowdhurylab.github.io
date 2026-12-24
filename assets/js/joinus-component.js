@@ -60,18 +60,15 @@
       return '<div class="joinus-portfolio-row"><span>' + escapeHtml(topic) + '</span><span class="joinus-history-track" aria-hidden="true"><span style="width:' + percent + '%"></span></span><strong>' + Math.round(percent) + '%</strong></div>';
     }).join('');
     var index = s.collaborationIndex;
-    var range = '<p class="joinus-history-note">No lead-author papers recorded yet.</p>';
+    var range = '<p class="joinus-history-note">No authorship data available yet.</p>';
     if (index.min !== null) {
-      // A readable, zero-based number line, with four evenly spaced ticks.
-      var magnitude = Math.pow(10,Math.floor(Math.log10(Math.max(index.max/4,0.25))));
-      var step = [1,2,2.5,5,10].map(function(n){return n*magnitude;}).find(function(n){return n>=index.max/4;}) || magnitude*10;
-      var axisEnd = step*4;
-      var low = index.min/axisEnd*100, high = index.max/axisEnd*100;
-      var ticks = Array.from({length:5},function(_,i){
-        return '<span>' + fmt(i*step) + '</span>';
+      // The normalized index always spans the same 0–10 scale.
+      var low = index.min*10, high = index.max*10;
+      var ticks = Array.from({length:6},function(_,i){
+        return '<span style="left:' + (i*20) + '%">' + (i*2) + '</span>';
       }).join('');
       range = '<div class="joinus-index-value">' + fmt(index.min) + '–' + fmt(index.max) + '</div>' +
-        '<div class="joinus-index-numberline" role="img" aria-label="Collaborative index range: ' + fmt(index.min) + ' to ' + fmt(index.max) + ' co-author contributions per lead-author paper">' +
+        '<div class="joinus-index-numberline" role="img" aria-label="Collaborative index range: ' + fmt(index.min) + ' to ' + fmt(index.max) + ' on a scale of 0 to 10">' +
         '<div class="joinus-index-track"><span class="joinus-index-range" style="left:' + low + '%;width:' + (high-low) + '%"></span>' +
         '<span class="joinus-index-endpoint" style="left:' + low + '%"></span><span class="joinus-index-endpoint" style="left:' + high + '%"></span></div>' +
         '<div class="joinus-index-ticks">' + ticks + '</div></div>';
@@ -79,10 +76,10 @@
     mount.innerHTML = '<section class="joinus-section-block joinus-stats"><h2 class="joinus-block-title">Research productivity</h2>' +
       '<div class="joinus-history-grid"><div><h3 class="joinus-history-heading">Papers and preprints by year</h3><div class="joinus-history-chart" role="group" aria-label="Annual publication counts">' + chart +
       '</div></div><div><h3 class="joinus-history-heading">Research portfolio</h3><div class="joinus-history-chart" role="group" aria-label="Percentage of papers by research area">' + portfolio + '</div></div></div>' +
-      '<div class="joinus-history-metrics"><div class="joinus-history-metric"><strong>' + s.total + '</strong><span>Research outputs</span></div>' +
+      '<div class="joinus-history-metrics"><div class="joinus-history-metric"><strong>' + s.total + '</strong><span>Research articles</span><a class="joinus-action joinus-action-secondary joinus-publications-button" href="publications.html">Publications</a></div>' +
       '<div class="joinus-history-metric"><strong>' + s.undergraduateCoauthored + '</strong><span>Papers co-authored by undergrads / REUs</span></div>' +
       '<div class="joinus-index"><h3 class="joinus-history-heading">Collaborative index</h3>' + range +
-      '<p class="joinus-history-note">Non-first-author contributions per first-author paper, across current members and alumni (excluding PI). Members without first-author papers have no defined ratio.</p></div></div></section>';
+      '<p class="joinus-history-note">10 × non-first-author papers / total papers, across current members and alumni with publications (excluding PI).</p></div></div></section>';
   }
 
   function renderResearchPreview(data) {
