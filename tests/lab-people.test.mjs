@@ -46,7 +46,7 @@ test("members.json decides who is active: current members yes, alumni no", () =>
   assert.deepEqual(people.map((person) => person.id), ["karuna-anna-sajeevan", "nilusha-kariyawasam", "ratul-chowdhury"]);
   assert.deepEqual(people.map((person) => person.isActive), [false, true, true]);
   assert.equal(people[2].isPI, true);
-  assert.equal(directory.statsUrl(people[1], "publications"), "author.html?author=nilusha-kariyawasam&from=publications");
+  assert.equal(directory.statsUrl(people[1], "publications"), "/author?author=nilusha-kariyawasam&from=publications");
   assert.equal(directory.find("c-chen"), null);
 });
 
@@ -64,7 +64,7 @@ test("every hand-curated lab author on the site resolves to a member", async () 
     }
   }
 
-  // Stats links keep their existing addresses (author.html?author=<id>).
+  // Stats links keep their IDs and use clean author URLs.
   for (const entry of authors.filter((author) => author.memberName)) {
     assert.ok(directory.find(entry.id), `${entry.id} no longer resolves`);
   }

@@ -39,8 +39,8 @@ test("count and all existing filters work with real data and FastCREST displays 
   const matching=pubs.filter(p=>[p.title,p.authors,p.journal,p.articleType].join(" ").toLowerCase().includes("fastcrest")).length;
   assert.equal(count.textContent,matching+" of "+total+" publications");
   assert.match(content.innerHTML,/FastCREST: GPU-Accelerated CREST/);
-  assert.match(content.innerHTML,/author\.html\?author=supantha-dey&amp;from=publications">Supantha Dey<\/a>/);
-  assert.match(content.innerHTML,/author\.html\?author=nilusha-kariyawasam&amp;from=publications">Nilusha Kariyawasam<\/a>/);
+  assert.match(content.innerHTML,/\/author\?author=supantha-dey&amp;from=publications">Supantha Dey<\/a>/);
+  assert.match(content.innerHTML,/\/author\?author=nilusha-kariyawasam&amp;from=publications">Nilusha Kariyawasam<\/a>/);
   assert.doesNotMatch(content.innerHTML,/Dey, S\. et al\./);
   search.value="Karuna lanthanide";search.handlers.input();
   assert.equal(count.textContent,"2 of "+total+" publications");

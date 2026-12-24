@@ -16,7 +16,7 @@
       },
       {
         "label": "See Research",
-        "href": "research.html",
+        "href": "/research",
         "variant": "secondary"
       }
     ]

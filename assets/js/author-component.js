@@ -150,7 +150,7 @@
 
   function backLink() {
     var from = getQueryParam('from');
-    var backHref = from === 'members' ? 'members.html' : 'publications.html';
+    var backHref = from === 'members' ? '/members' : '/publications';
     var backLabel = from === 'members' ? 'Back to Members' : 'Back to Publications';
     return '<a class="author-back-link" href="' + backHref + '"><span class="icon solid fa-arrow-left"></span><span>' + backLabel + '</span></a>';
   }

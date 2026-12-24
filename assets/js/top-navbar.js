@@ -167,7 +167,8 @@
 
   syncViewportMode();
 
-  var currentPath = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var currentPath = window.location.pathname.replace(/\/+$/, '').replace(/\.html$/i, '').toLowerCase() || '/home';
+  if (currentPath === '/index') currentPath = '/home';
   $menu.find('a[href]').each(function () {
     var $a = $(this),
       href = ($a.attr('href') || '').toLowerCase();

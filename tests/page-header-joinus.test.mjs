@@ -47,7 +47,7 @@ test("Join Us keeps campus background, all opportunities and valid contact links
   assert.match(mounts["joinus-stats"].innerHTML, /joinus-index-numberline/);
   assert.match(mounts["joinus-stats"].innerHTML, /on a scale of 0 to 10/);
   assert.match(mounts["joinus-stats"].innerHTML, /Research articles/);
-  assert.match(mounts["joinus-stats"].innerHTML, /joinus-action-secondary joinus-publications-button" href="publications\.html"/);
+  assert.match(mounts["joinus-stats"].innerHTML, /joinus-action-secondary joinus-publications-button" href="\/publications"/);
   assert.match(mounts["joinus-stats"].innerHTML, /Collaborative index/);
   assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /How these numbers are calculated|latest listed year|n =/);
   assert.match(mounts["joinus-hero"].innerHTML, /co-affiliated with Iowa State University and Ames National Laboratory/);
@@ -56,7 +56,7 @@ test("Join Us keeps campus background, all opportunities and valid contact links
   assert.match(mounts["joinus-opportunities"].innerHTML, /Bioinformatics and Computational Biology/);
   assert.doesNotMatch(mounts["joinus-opportunities"].innerHTML, /Microbiology/);
   assert.match(mounts["joinus-hero"].innerHTML, /mailto:ratul@iastate\.edu/);
-  assert.match(mounts["joinus-hero"].innerHTML, /href="research\.html"/);
+  assert.match(mounts["joinus-hero"].innerHTML, /href="\/research"/);
   for (const opportunity of data.opportunities) {
     assert.ok(mounts["joinus-opportunities"].innerHTML.includes(opportunity.title));
     for (const link of Object.values(opportunity.links)) {

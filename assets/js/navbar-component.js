@@ -2,12 +2,21 @@
   Navigation markup injection only.
 */
 (function () {
+  // GitHub Pages serves root HTML files at their extensionless paths.
+  // Normalize old bookmarks in-place, preserving queries and fragments.
+  if (typeof window !== 'undefined' && window.location.hostname === 'chowdhurylab.github.io' &&
+      /^\/(?:home|members|research|publications|moments|outreach|joinus|author)\.html$/i.test(window.location.pathname)) {
+    try {
+      window.history.replaceState(window.history.state, '',
+        window.location.pathname.replace(/\.html$/i, '') + window.location.search + window.location.hash);
+    } catch (_) { /* Old HTML URLs remain functional if history is unavailable. */ }
+  }
   var links = `
     <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="members.html">Members</a></li>
-      <li><a href="research.html">Research</a></li>
-      <li><a href="publications.html">Publications</a></li>
+      <li><a href="/home">Home</a></li>
+      <li><a href="/members">Members</a></li>
+      <li><a href="/research">Research</a></li>
+      <li><a href="/publications">Publications</a></li>
       <li class="top-nav-dropdown">
         <button type="button" class="top-nav-dropdown-toggle" aria-expanded="false">Software</button>
         <div class="top-nav-dropdown-menu" aria-label="Software links">
@@ -35,9 +44,9 @@
           </div>
         </div>
       </li>
-      <li><a href="moments.html">Moments</a></li>
-      <li><a href="outreach.html">Outreach+</a></li>
-      <li><a href="joinus.html">Join Us</a></li>
+      <li><a href="/moments">Moments</a></li>
+      <li><a href="/outreach">Outreach+</a></li>
+      <li><a href="/joinus">Join Us</a></li>
     </ul>
   `;
 

@@ -139,7 +139,7 @@
     }
 
     function statsUrl(person, from) {
-      return 'author.html?author=' + encodeURIComponent(person.id) + (from ? '&from=' + encodeURIComponent(from) : '');
+      return '/author?author=' + encodeURIComponent(person.id) + (from ? '&from=' + encodeURIComponent(from) : '');
     }
 
     return {
