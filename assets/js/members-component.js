@@ -217,7 +217,7 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=member-research-hobbies-20261224').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=member-black-wash-20261224').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 

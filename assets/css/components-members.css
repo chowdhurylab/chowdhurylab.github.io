@@ -70,11 +70,14 @@
   filter: contrast(1.13) saturate(1.04);
 }
 
-/* Only the isolated background layer receives a role color. The original
-   foreground pixels retain their color, contrast, clothing and facial detail. */
-.members-portrait--postdocs { --portrait-background: #007fff; --portrait-background-opacity: .73; }
-.members-portrait--graduates { --portrait-background: #ff8300; --portrait-background-opacity: .73; }
-.members-portrait--undergraduates { --portrait-background: #000; --portrait-background-opacity: .57; }
+/* All current non-PI portraits use the same black background wash.
+   Natural foreground colors, detail and original photo crops remain intact. */
+.members-portrait--postdocs,
+.members-portrait--graduates,
+.members-portrait--undergraduates {
+  --portrait-background: #000;
+  --portrait-background-opacity: .57;
+}
 
 .members-portrait .members-portrait-backdrop {
   display: none;
@@ -87,12 +90,8 @@
 
   .members-portrait--isolated .members-portrait-backdrop {
     display: block;
-    filter: grayscale(.5) contrast(.95) brightness(.98) blur(.7px);
-    opacity: var(--portrait-background-opacity, .65);
-  }
-
-  .members-portrait--undergraduates.members-portrait--isolated .members-portrait-backdrop {
     filter: grayscale(.9) contrast(.95) brightness(.98) blur(.7px);
+    opacity: var(--portrait-background-opacity, .65);
   }
 
   .members-portrait--isolated .members-avatar {

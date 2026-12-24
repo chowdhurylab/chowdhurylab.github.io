@@ -20,9 +20,9 @@ test('roles and crop data are consistent', () => {
     }
   }
   assert.equal(members.pi[0].image, 'images/ratul-green-dp.jpeg');
-  assert.match(css, /postdocs \{ --portrait-background: #007fff/);
-  assert.match(css, /graduates \{ --portrait-background: #ff8300/);
-  assert.match(css, /undergraduates \{ --portrait-background: #000/);
+  assert.match(css, /\.members-portrait--postdocs,\s*\.members-portrait--graduates,\s*\.members-portrait--undergraduates\s*\{\s*--portrait-background: #000;\s*--portrait-background-opacity: \.57;/);
+  assert.doesNotMatch(css, /--portrait-background: #(007fff|ff8300)/i);
+  assert.match(css, /grayscale\(\.9\)/);
 });
 
 test('members renderer groups all alumni by descending joining term', async () => {
@@ -148,7 +148,7 @@ test('every current member has circular LinkedIn and Scholar actions, with hones
 });
 
 test('updated graduate research and concise title-case hobbies use current data',()=>{
-  const expected = {"Randy Aryee":"Enzyme engineering (Dry + Wet lab)","Mohammed Sakib Noor":"PTMs in protein interactions","Ella Salehi":"Metal- and drug-protein interactions","Hannah Gates":"Critical mineral separations","Supantha Dey":"Immuno-informatics, Agentic workflows","Vaishnavey SR":"Structural biology, Algorithms","Mohammad Reza Zargar":"Multi-omics metabolic modeling, Algorithms","Madison Ellis":"PTMs in protein complexes (Dry + Wet lab)","Mahbuba Ferdaous":"Transition metal-protein interactions","Vashkur Kanti Roy":"Protein interactions under electric fields, Agentic workflows","Brandon Shurdhi":"PTMs in protein interactions"};
+  const expected = {"Randy Aryee":"Enzyme engineering (Dry + Wet lab)","Mohammed Sakib Noor":"PTMs in protein interactions","Ella Salehi":"Metal- and drug-protein interactions","Hannah Gates":"Critical mineral separations","Supantha Dey":"Immuno-informatics, Agentic workflows","Vaishnavey SR":"Structural biology, Algorithms","Mohammad Reza Zargar":"Multi-omics metabolic modeling, Algorithms","Madison Ellis":"PTMs in protein complexes (Dry + Wet lab)","Mahbuba Ferdaous":"Transition metal-protein interactions","Vashkur Kanti Roy":"Proteins + electric fields, Agentic workflows","Brandon Shurdhi":"PTMs in protein interactions"};
   for(const member of members.graduates){
     assert.equal(member.research,expected[member.name],member.name);
     assert.equal(member.researchDisplay,undefined,member.name);
