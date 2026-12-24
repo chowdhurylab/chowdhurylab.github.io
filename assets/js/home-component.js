@@ -120,7 +120,9 @@
 
     if (typeof window !== 'undefined' && window.HomeWordmark) window.HomeWordmark.init(mount);
     initFundingCarousel(mount);
-    imageMount.innerHTML = '<img src="' + (image.src || '') + '" alt="' + (image.alt || '') + '" />';
+    imageMount.innerHTML = '<img class="home-protein-original" src="' + escapeHtml(image.src || '') + '" alt="' + escapeHtml(image.alt || '') + '" />' +
+      '<canvas class="home-protein-canvas" role="img" aria-label="Rotating protein structure morphing into binary code" hidden></canvas>';
+    if (typeof window !== 'undefined' && window.HomeProtein) window.HomeProtein.init(imageMount);
   }
 
   function renderResearchAreas(data) {
