@@ -58,7 +58,7 @@
       "image": "images/sean.jpg",
       "email": "seanyang@iastate.edu",
       "role": "Postdoc",
-      "affiliation": "",
+      "affiliation": "Previous postdoc, Aalto University",
       "research": "MD simulations, biomolecular condensates",
       "loves": "reading, hiking",
       "links": {},
@@ -73,7 +73,8 @@
         }
       },
       "joinedYear": 2025,
-      "joinedYearSource": "Earliest documented active roster"
+      "joinedYearSource": "Earliest documented active roster",
+      "educationDisplay": "Prior postdoc · Aalto University"
     },
     {
       "name": "Athul Suresh",
@@ -364,7 +365,9 @@
       "affiliation": "BS, Biochemistry, University of Illinois Urbana-Champaign",
       "research": "Machine Learning-guided Protein Design",
       "loves": "soccer, tennis, movies",
-      "links": {},
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/brandon-shurdhi-174329228"
+      },
       "portrait": {
         "zoom": 1.58,
         "shiftX": 2,

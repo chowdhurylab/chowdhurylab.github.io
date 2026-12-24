@@ -128,3 +128,21 @@ test('member cards put joined, stats, email, education, research, hobbies and so
   assert.match(containers['graduates-container'].innerHTML,/Fort Hays State University/);
   assert.equal(members.undergraduates.find(m=>m.name==='Laura Mariana Correa').research,'Enzyme kinetics');
 });
+
+test('every current member has circular LinkedIn and Scholar actions, with honest search fallbacks',async()=>{
+  const containers = Object.fromEntries(['pi-container','postdocs-container','graduates-container','undergraduates-container','remoteinterns-container','alumni-container'].map(id => [id,{innerHTML:''}]));
+  let start;
+  vm.runInNewContext(component,{window:{LabPeople},console,document:{getElementById:id=>containers[id],addEventListener:(name,fn)=>{start=fn;}},fetch:async path=>({json:async()=>path.includes('members.json')?members:{authors:[]}})});
+  await start();
+  for(const group of ['pi','postdocs','graduates','undergraduates']){
+    const html=containers[group+'-container'].innerHTML;
+    assert.equal((html.match(/fa-linkedin-in/g)||[]).length,members[group].length);
+    assert.equal((html.match(/fa-graduation-cap/g)||[]).length,members[group].length);
+    assert.doesNotMatch(html,/members-social-pill/);
+  }
+  assert.match(containers['postdocs-container'].innerHTML,/Prior postdoc · Aalto University/);
+  assert.match(containers['postdocs-container'].innerHTML,/Search Google Scholar for Sean Yang/);
+  assert.match(containers['graduates-container'].innerHTML,/brandon-shurdhi-174329228/);
+  assert.match(css,/\.member-research \{[\s\S]*?font-size: \.84rem;/);
+  assert.match(css,/\.member-loves \{[\s\S]*?font-size: \.84rem;/);
+});

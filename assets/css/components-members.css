@@ -346,6 +346,7 @@
 }
 .members-card .members-structured-details .member-research {
   margin-top: .35rem;
+  font-size: .84rem;
   min-height: 2.6em;
   line-height: 1.3;
   display: -webkit-box;
@@ -357,7 +358,7 @@
 }
 .members-card .members-structured-details .member-loves {
   margin-top: .28rem;
-  font-size: .72rem;
+  font-size: .84rem;
   line-height: 1.35;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -413,3 +414,22 @@
 .members-pi-content .member-email { color:#555; font:300 .85rem/1.4 "Courier New", Courier, monospace; margin:.3rem 0; }
 .members-pi-pills { display:flex; justify-content:flex-start; flex-wrap:wrap; gap:.3rem; }
 @media (max-width:900px) { .members-pi-pills { justify-content:center; } }
+
+/* Social links are circular, not elongated pills. The stats link is unchanged. */
+.members-pill.members-social-circle {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 1;
+  font-size: .86rem;
+}
+.members-social-circle .icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  border: 0;
+}
+.members-social-circle .icon::before { color: inherit; }

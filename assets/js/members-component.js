@@ -67,7 +67,7 @@
           })
           .join('');
 
-        var contact = renderSocialPills(pi.links);
+        var contact = renderSocialIcons(pi);
         var email = displayEmail(pi.email);
         var joined = pi.joinedYear ? 'Joined ' + escapeHtml(pi.joinedYear) : '';
         return (
@@ -87,13 +87,26 @@
       .join('');
   }
 
-  function renderSocialPills(links) {
-    var labels = { linkedin: 'LinkedIn', scholar: 'Google Scholar', twitter: 'Twitter' };
-    return Object.keys(labels).map(function (key) {
-      var url = links && links[key];
-      if (!url || !/^https?:\/\//i.test(url)) return '';
-      return '<a class="members-pill members-social-pill" href="' + escapeHtml(url) +
-        '" target="_blank" rel="noopener noreferrer">' + labels[key] + '</a>';
+  function renderSocialIcons(member) {
+    var links = member.links || {};
+    var name = String(member.displayName || member.name || '')
+      .replace(/,?\s*PhD\s*$/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+    var networks = [
+      { key: 'linkedin', label: 'LinkedIn', icon: 'brands fa-linkedin-in',
+        fallback: 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(name + ' Iowa State University') },
+      { key: 'scholar', label: 'Google Scholar', icon: 'solid fa-graduation-cap',
+        fallback: 'https://scholar.google.com/citations?view_op=search_authors&mauthors=' + encodeURIComponent(name) },
+      { key: 'twitter', label: 'Twitter', icon: 'brands fa-twitter' }
+    ];
+    return networks.map(function (network) {
+      var direct = /^https?:\/\//i.test(links[network.key] || '');
+      var url = direct ? links[network.key] : network.fallback;
+      if (!url) return '';
+      var label = direct ? name + ' on ' + network.label : 'Search ' + network.label + ' for ' + name;
+      return '<a class="members-pill members-social-circle" href="' + escapeHtml(url) +
+        '" data-profile-source="' + (direct ? 'direct' : 'search') + '" aria-label="' + escapeHtml(label) +
+        '" title="' + escapeHtml(label) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="icon ' + network.icon + '" aria-hidden="true"></span></a>';
     }).join('');
   }
 
@@ -114,7 +127,7 @@
       escapeHtml(member.lovesDisplay || member.loves) : '';
     var email = displayEmail(member.email);
     var stats = renderResearchStatsLink(member.name);
-    var socials = renderSocialPills(member.links);
+    var socials = renderSocialIcons(member);
     return (
       '<article class="members-card">' +
       renderPortrait(member, group) +
@@ -204,7 +217,7 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=member-cards-compact-20261224').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=member-social-circles-20261224').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
