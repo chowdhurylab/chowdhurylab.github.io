@@ -32,6 +32,8 @@ test("compact carousel features latest archive article and latest software link"
   const article=f.json["assets/data/publications.json"].publications[0];
   assert.ok(p.innerHTML.includes(article.title));
   assert.ok(p.innerHTML.includes(article.link));
+  assert.match(p.innerHTML,/class="latest-feature-journal"/);
+  assert.match(p.innerHTML,/class="latest-feature-year"/);
   assert.equal((p.innerHTML.match(/pixel-on|pixel-off/g)||[]).length,100);
   assert.match(f.element("latest-lab-list").innerHTML,/Ashmita Mainali/);
   assert.ok(f.isRotating());
@@ -55,6 +57,10 @@ test("shared markup and monochrome compact filter styles",()=>{
   assert.doesNotMatch(nav,/<h3>Latest in Lab<\/h3>/);
   assert.match(nav,/id="latest-feature"/);
   assert.match(css,/\.latest-lab-filters button\.latest-lab-filter\.is-active\s*\{[^}]*background: #fff;[^}]*color: #000 !important/);
-  assert.match(css,/padding: 2px 8px;\s*font: 400 \.76rem/);
+  assert.match(css,/padding: 2px 8px;\s*font: 400 var\(--latest-font-size\)/);
+  assert.match(css,/--latest-font-size: \.76rem;/);
+  assert.match(css,/--latest-lime: #7CFC00;/);
+  assert.match(css,/--latest-pixel-font: "Pixelify Sans"/);
+  assert.match(css,/\.latest-feature-journal \{ color: #fff; \}/);
   assert.match(css,/transform: translateY\(3px\)/);
 });

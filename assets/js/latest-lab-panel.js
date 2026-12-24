@@ -30,7 +30,7 @@
     var result = [];
     if (articles.length) {
       var p = articles[0];
-      result.push({type:'publication',label:'Latest publication',title:p.title,meta:[p.journal,p.year].filter(Boolean).join(' · '),link:p.link});
+      result.push({type:'publication',label:'Latest publication',title:p.title,journal:p.journal,year:p.year,link:p.link});
     }
     if (software.length) {
       var s = software[0];
@@ -56,11 +56,15 @@
     }
     var item = featured[featureIndex];
     mount.setAttribute('aria-live',announce?'polite':'off');
+    var meta = item.type === 'publication'
+      ? (item.journal ? '<span class="latest-feature-journal">' + escapeHtml(item.journal) + '</span>' : '') +
+        (item.journal && item.year ? ' · ' : '') + (item.year ? '<span class="latest-feature-year">' + escapeHtml(item.year) + '</span>' : '')
+      : escapeHtml(item.meta);
     mount.innerHTML = '<a class="latest-feature-card" href="' + escapeHtml(safeLink(item.link)) + '"' +
       (/^https?:/i.test(item.link)?' target="_blank" rel="noopener noreferrer"':'') + '>' +
       featurePixels(item.type) + '<span class="latest-feature-copy"><span class="latest-feature-label">' +
       escapeHtml(item.label) + '</span><span class="latest-feature-title">' + escapeHtml(item.title) +
-      '</span><span class="latest-feature-meta">' + escapeHtml(item.meta) + ' <span aria-hidden="true">↗</span></span></span></a>';
+      '</span><span class="latest-feature-meta">' + meta + ' <span aria-hidden="true">↗</span></span></span></a>';
     progress.innerHTML = featured.map(function(_,i){
       return '<span class="' + (i===featureIndex?'is-current':'') + '"></span>';
     }).join('');

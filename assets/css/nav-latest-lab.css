@@ -1,5 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400&display=swap");
+
 /* Global right floating Latest in Lab mini-panel */
 .latest-lab-panel {
+  --latest-pixel-font: "Pixelify Sans", "Courier New", monospace;
+  --latest-font-size: .76rem;
+  --latest-lime: #7CFC00;
+  font: 400 var(--latest-font-size)/1.45 var(--latest-pixel-font);
   position: fixed;
   right: 0;
   top: 0;
@@ -21,8 +27,7 @@
   background: #000000;
   color: #ffffff !important;
   padding: 1rem 0.55rem;
-  font: inherit;
-  font-size: 0.9rem;
+  font: 400 var(--latest-font-size)/1.1 var(--latest-pixel-font);
   letter-spacing: 0.06em;
   line-height: 1.1;
   cursor: pointer;
@@ -85,7 +90,7 @@
   min-height: 0;
   min-width: 0;
   line-height: 1;
-  font: 400 .9rem/1 monospace;
+  font: 400 var(--latest-font-size)/1 var(--latest-pixel-font);
   letter-spacing: 0;
   text-transform: none;
   box-shadow: none;
@@ -146,13 +151,21 @@
 }
 .latest-feature-label,
 .latest-feature-meta {
-  font: 400 .69rem/1.25 ui-monospace, SFMono-Regular, Consolas, monospace;
-  color: inherit;
+  font: 400 var(--latest-font-size)/1.35 var(--latest-pixel-font);
+  color: var(--latest-lime);
 }
 .latest-feature-label { text-transform: uppercase; letter-spacing: .045em; }
 .latest-feature-title {
-  font: 500 .83rem/1.25 system-ui, -apple-system, sans-serif;
+  font: 400 var(--latest-font-size)/1.35 var(--latest-pixel-font);
+  color: var(--latest-lime);
   overflow-wrap: anywhere;
+}
+.latest-feature-journal { color: #fff; }
+.latest-feature-card:hover .latest-feature-copy,
+.latest-feature-card:hover .latest-feature-copy *,
+.latest-feature-card:focus-visible .latest-feature-copy,
+.latest-feature-card:focus-visible .latest-feature-copy * {
+  color: #000 !important;
 }
 .latest-feature-controls {
   display: flex;
@@ -182,7 +195,7 @@
   color: #fff !important;
   border-radius: 20px;
   padding: 2px 8px;
-  font: 400 .76rem/1.5 system-ui, -apple-system, sans-serif;
+  font: 400 var(--latest-font-size)/1.5 var(--latest-pixel-font);
   letter-spacing: 0;
   text-transform: none;
   display: inline-flex;
@@ -255,15 +268,14 @@
 }
 
 .latest-lab-date {
-  color: #ffffff;
-  font-weight: 700;
+  color: var(--latest-lime);
+  font: 400 var(--latest-font-size)/1.45 var(--latest-pixel-font);
   margin-bottom: 0.1rem;
 }
 
 .latest-lab-text {
   color: #ffffff;
-  font-size: 0.92rem;
-  line-height: 1.35;
+  font: 400 var(--latest-font-size)/1.45 var(--latest-pixel-font);
 }
 
 .latest-lab-text a {
@@ -276,6 +288,10 @@
   color: #ff8300;
 }
 
+.latest-lab-panel .inline-audio-time,
+.latest-lab-panel .inline-audio-play {
+  font: 400 var(--latest-font-size)/1 var(--latest-pixel-font);
+}
 .latest-lab-icon {
   color: #818589;
   margin-left: 0.35rem;
@@ -290,7 +306,7 @@
     padding: 0.8rem 0.45rem;
     min-width: 2.5rem;
     min-height: 10rem;
-    font-size: 0.8rem;
+    font-size: var(--latest-font-size);
     letter-spacing: 0.05em;
     line-height: 1;
   }
