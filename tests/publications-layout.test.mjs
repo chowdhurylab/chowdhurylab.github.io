@@ -22,11 +22,11 @@ test("publications use the approved compact styles and accessible filter count",
 test("count and all existing filters work with real data and FastCREST displays full lab names", async () => {
   const mounts = Object.fromEntries(["publications-container","pub-filter-year","pub-filter-search","pub-filter-media","pub-filter-type","publication-count"].map(id=>[id,el()]));
   mounts["pub-filter-year"].value="all";
-  const chips = ["all","Article","Review Article","Patent"].map(type=>({type,attrs:{},classList:{toggle(){}},getAttribute(){return type;},setAttribute(n,v){this.attrs[n]=v;}}));
+  const chips = ["all","Article","Review Article"].map(type=>({type,attrs:{},classList:{toggle(){}},getAttribute(){return type;},setAttribute(n,v){this.attrs[n]=v;}}));
   mounts["pub-filter-type"].querySelectorAll=()=>chips;
   let boot;
   const document={getElementById:id=>mounts[id],addEventListener:(_,fn)=>{boot=fn;}};
-  vm.runInNewContext(read("assets/js/publications-component.js"),{document,window:{LabPeople,PublicationSearch},fetch:async url=>({json:async()=>data[url]}),console});
+  vm.runInNewContext(read("assets/js/publications-component.js"),{document,window:{LabPeople,PublicationSearch},fetch:async url=>({json:async()=>url==="assets/data/publications.json" ? {publications:data[url].publications.concat({articleType:"Patent",title:"Hidden patent test record",year:2026})} : data[url]}),console});
   await boot();
   const count=mounts["publication-count"];
   const content=mounts["publications-container"];
@@ -59,9 +59,12 @@ test("count and all existing filters work with real data and FastCREST displays 
   const media=mounts["pub-filter-media"];media.checked=true;media.handlers.change();
   assert.equal(count.textContent,pubs.filter(p=>p.extraLinks?.length).length+" of "+total+" publications");
   media.checked=false;media.handlers.change();
-  const patent=chips[3];mounts["pub-filter-type"].handlers.click({target:{closest:()=>patent}});
-  assert.equal(count.textContent,pubs.filter(p=>p.articleType==="Patent").length+" of "+total+" publications");
-  assert.equal(patent.attrs["aria-pressed"],"true");
+  assert.doesNotMatch(read("publications.html"), /data-type="Patent"/);
+  assert.ok(pubs.every(p=>p.articleType!=="Patent"));
+  assert.doesNotMatch(content.innerHTML,/Hidden patent test record/);
+  const review=chips[2];mounts["pub-filter-type"].handlers.click({target:{closest:()=>review}});
+  assert.equal(count.textContent,pubs.filter(p=>p.articleType==="Review Article").length+" of "+total+" publications");
+  assert.equal(review.attrs["aria-pressed"],"true");
   assert.equal(chips[0].attrs["aria-pressed"],"false");
 });
 

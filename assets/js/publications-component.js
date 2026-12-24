@@ -196,7 +196,9 @@
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
-      allPublications = window.PublicationSearch.dedupePublications(results[0].publications || []);
+      allPublications = window.PublicationSearch.dedupePublications((results[0].publications || []).filter(function (pub) {
+        return String(pub.articleType || '').trim().toLowerCase() !== 'patent';
+      }));
       directory = window.LabPeople.build(results[1], results[2].authors || []);
       allPublications.forEach(function (pub) {
         pub._labPeople = directory.labAuthors(pub);

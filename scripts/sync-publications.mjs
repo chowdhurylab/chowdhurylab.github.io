@@ -166,6 +166,7 @@ export function workToEntry(work, { directory, config }) {
   const doi = normalizeDoi(work.doi);
   const type = work.type || '';
 
+  if (String(type).toLowerCase() === 'patent') return { skip: 'patents are excluded from the publication list' };
   if (!(config.includeTypes || []).includes(type)) return { skip: `type "${type || 'unknown'}" is not listed` };
   if (!doi) return { skip: 'no DOI' };
   if (!title) return { skip: 'no title' };

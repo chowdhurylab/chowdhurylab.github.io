@@ -156,3 +156,9 @@ test("the sync settings and publication list stay valid", async () => {
     }
   }
 });
+
+test("patents are excluded even if inadvertently enabled in sync configuration", () => {
+  const plan = planSync({works:[work({type:"patent",title:"Distinct patent title",doi:"10.1000/patent"})],existing:[],directory,config:{...config,includeTypes:[...config.includeTypes,"patent"]}});
+  assert.equal(plan.additions.length,0);
+  assert.match(plan.skipped[0].reason,/patents are excluded/);
+});
