@@ -1,4 +1,12 @@
 (function () {
+  function escapeHtml(value) {
+    return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function affiliationLink(item) {
+    return '<a class="home-affiliation-link" href="' + escapeHtml(item.href) +
+      '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.label) + '</a>';
+  }
   function buildAffiliations(hero) {
     var affiliations = hero.affiliations || [];
     if (!affiliations.length) return '';
@@ -6,7 +14,7 @@
     var findLink = function (label) {
       var item = affiliations.find(function (entry) { return entry.label === label; });
       if (!item) return '';
-      return '<a href="' + item.href + '" target="_blank" rel="noopener noreferrer"><b>' + item.label + '</b></a>';
+      return affiliationLink(item);
     };
 
     var nanovaccine = findLink('Nanovaccine Institute');
@@ -23,7 +31,7 @@
     }
 
     var links = affiliations.map(function (item) {
-      return '<a href="' + item.href + '" target="_blank" rel="noopener noreferrer"><b>' + item.label + '</b></a>';
+      return affiliationLink(item);
     });
 
     if (links.length === 1) return links[0];
@@ -64,7 +72,9 @@
       '<p class="home-hero-description">' + description + '</p>' +
       '<p class="home-hero-affiliations">' + affiliationPrefix + affiliationBody + affiliationSuffix + '</p>' +
       '<ul class="actions">' +
-      '  <li><a href="' + (cta.href || '#') + '" class="button big home-hero-cta" target="_blank" rel="noopener noreferrer">' + (cta.label || 'Learn more') + '</a></li>' +
+      '  <li><a href="' + escapeHtml(cta.href || '#') + '" class="home-hero-cta" target="_blank" rel="noopener noreferrer">' +
+      '<span class="home-hero-cta-label">' + escapeHtml(cta.label || 'Learn more') + '</span>' +
+      (cta.subtitle ? '<span class="home-hero-cta-subtitle">' + escapeHtml(cta.subtitle) + '</span>' : '') + '</a></li>' +
       '</ul>' +
       '<div class="home-hero-external"><span class="home-hero-external-label">External Funding:</span><div class="home-hero-external-logos">' + externalLogosMarkup + '</div></div>';
 

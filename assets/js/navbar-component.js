@@ -26,14 +26,14 @@
           <div class="software-suite imaging">
             <button type="button" class="software-suite-toggle" aria-expanded="false">PixF.studio (Imaging) <span aria-hidden="true">›</span></button>
             <div class="software-submenu">
-              <a href="https://pixf.studio" target="_blank" rel="noopener noreferrer">PixF.studio</a>
+              <a href="https://agrivax.studio/pixf-tools" target="_blank" rel="noopener noreferrer">PixF.studio</a>
               <a href="https://agrivax.studio/pixf-tools/osteoclust/" target="_blank" rel="noopener noreferrer">OsteoClust</a>
             </div>
           </div>
           <div class="software-suite molecular">
             <button type="button" class="software-suite-toggle" aria-expanded="false">StructF.studio (Molecular) <span aria-hidden="true">›</span></button>
             <div class="software-submenu">
-              <a href="https://structf.studio" target="_blank" rel="noopener noreferrer">StructF.studio</a>
+              <a href="https://agrivax.studio/structf-tools" target="_blank" rel="noopener noreferrer">StructF.studio</a>
               <hr>
               <a href="https://anionpdb.structf.studio" target="_blank" rel="noopener noreferrer">anionPDB</a>
               <a href="https://bertose.structf.studio/" target="_blank" rel="noopener noreferrer">BERTose</a>

@@ -28,8 +28,9 @@
     ],
     "affiliationsSuffix": ".",
     "cta": {
-      "label": "AgriVax.studio",
-      "href": "https://agrivax.studio/"
+      "label": "StructF.studio",
+      "subtitle": "(structure function tools)",
+      "href": "https://agrivax.studio/structf-tools"
     },
     "image": {
       "src": "images/protein2.gif",
