@@ -1,199 +1,156 @@
 (function () {
-  function escapeHtml(text) {
-    return String(text || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/\"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  "use strict";
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
+  const termOrder = { Fall: 3, Summer: 2, Spring: 1 };
+  function parseTerm(value) {
+    const match = String(value || "").match(/^(Spring|Summer|Fall)\s+['’]?(\d{2}|\d{4})$/i);
+    if (!match) return null;
+    const term = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
+    const year = Number(match[2]) + (match[2].length === 2 ? 2000 : 0);
+    return { term, year };
   }
-
+  function groupByYear(rows) {
+    const groups = {};
+    rows.forEach(row => {
+      const parsed = parseTerm(row.date);
+      if (!parsed) return;
+      (groups[parsed.year] ||= []).push({ ...row, ...parsed });
+    });
+    Object.values(groups).forEach(items => items.sort((a, b) => termOrder[b.term] - termOrder[a.term]));
+    return groups;
+  }
+  function link(url, label, color = "orange", extra = "") {
+    if (!url) return esc(label);
+    const external = /^https?:\/\//i.test(url);
+    return '<a class="outreach-funky outreach-' + color + (extra ? ' ' + extra : '') +
+      '" href="' + esc(url) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + esc(label) + '</a>';
+  }
   function renderIntro(mount) {
-    if (!mount) return;
-
-    mount.innerHTML =
-      '<p class="outreach-intro-text">The chance to <span class="outreach-highlight outreach-highlight-teach">teach</span> and <span class="outreach-highlight outreach-highlight-train">train</span> young individuals is a big part of what motivates us.</p>';
+    mount.innerHTML = '<p class="outreach-intro-text">The opportunity to ' +
+      link("#teach", "teach", "blue") + ' and ' + link("#train", "train") +
+      ' the next generation of scientists is at the heart of what motivates us.</p>';
   }
-
+  function archive(container, groups, headings, rowRenderer, noun) {
+    const years = Object.keys(groups).sort((a, b) => Number(b) - Number(a));
+    if (!years.length) { container.innerHTML = '<p class="outreach-empty">No entries available yet.</p>'; return; }
+    const count = Object.values(groups).reduce((n, rows) => n + rows.length, 0);
+    container.innerHTML = '<div class="outreach-tabs" aria-label="Select year">' +
+      years.map(year => '<button type="button" class="outreach-pill" data-year="' + year + '" aria-pressed="false">' + year + '</button>').join("") +
+      '</div><div class="outreach-table-wrap"><table class="outreach-archive"><thead><tr>' +
+      headings.map(label => '<th scope="col">' + esc(label) + '</th>').join("") +
+      '</tr></thead><tbody></tbody></table></div><p class="outreach-count" aria-live="polite"></p>';
+    const buttons = [...container.querySelectorAll("[data-year]")];
+    function select(year) {
+      const rows = groups[year];
+      buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.year === year)));
+      container.querySelector("tbody").innerHTML = rows.map((row, i) => rowRenderer(row, i, rows)).join("");
+      container.querySelector(".outreach-count").textContent = rows.length + " of " + count + " " + noun;
+    }
+    buttons.forEach(button => button.addEventListener("click", () => select(button.dataset.year)));
+    select(years[0]);
+  }
   function renderTeaching(list, container) {
-    if (!container) return;
-
-    if (!list || !list.length) {
-      container.innerHTML = '<p class="outreach-empty">No teaching entries available yet.</p>';
-      return;
-    }
-
-    container.innerHTML =
-      '<div class="teaching-cards">' +
-      list
-        .map(function (item) {
-          return (
-            '<a class="teaching-card" href="' +
-            escapeHtml(item.link) +
-            '" target="_blank" rel="noopener noreferrer">' +
-            '  <span class="teaching-card-term">' + escapeHtml(item.term) + '</span>' +
-            '  <h3 class="teaching-card-course">' + escapeHtml(item.course) + '</h3>' +
-            '  <span class="teaching-card-link">View course ↗</span>' +
-            '</a>'
-          );
-        })
-        .join("") +
-      '</div>';
+    const groups = groupByYear((list || []).map(item => {
+      const [code, ...rest] = String(item.course || "").split(" // ");
+      return { ...item, date: item.term, code, title: rest.join(" // ") || code };
+    }));
+    archive(container, groups, ["Semester", "Course", "Title / Role"], (row, i, rows) =>
+      '<tr><td class="outreach-term">' + (i && rows[i - 1].term === row.term ? "" : esc(row.term)) +
+      '</td><td class="outreach-code">' + link(row.link, row.code, /^CHE(?:\b|\/)/i.test(row.code) ? "blue" : "orange") +
+      '</td><td>' + esc(row.title) + (row.role ? '<div class="outreach-meta">' + esc(row.role) + '</div>' : "") + '</td></tr>',
+      "teaching assignments");
   }
-
   function renderTraining(list, container) {
-    if (!container) return;
-
-    if (!list || !list.length) {
-      container.innerHTML = '<p class="outreach-empty">No training entries available yet.</p>';
-      return;
+    const groups = groupByYear((list || []).flatMap(program =>
+      (program.participants || []).map(p => ({ ...p, program, date: p.year || program.year }))));
+    // Keep programs together in each year, maintaining the configured program order.
+    Object.values(groups).forEach(rows => rows.sort((a, b) => list.indexOf(a.program) - list.indexOf(b.program) || termOrder[b.term] - termOrder[a.term]));
+    archive(container, groups, ["Program", "Mentee", "Term"], (p, i, rows) => {
+      const program = p.program;
+      const label = program.link ? link(program.link, program.program) : '<span class="outreach-independent">' + esc(program.program) + '</span>';
+      const showPhoto = ["RET", "REU"].includes(program.type);
+      const photo = !showPhoto ? "" : p.image ?
+        '<img class="outreach-avatar" src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' :
+        '<span class="outreach-initials" aria-hidden="true">' + esc(p.initials || p.name.split(/\s+/).map(x => x[0]).slice(0, 2).join("")) + '</span>';
+      const resources = p.resources || (p.notes ? [{ label: "Testimonial (PDF)", url: p.notes }] : []);
+      const showTell = resources.length ? '<details class="outreach-show-tell"><summary class="outreach-funky outreach-orange">Show &amp; Tell <span class="outreach-chevron" aria-hidden="true">⌄</span></summary><div class="outreach-resources">' +
+        resources.map(r => link(r.url, r.label + " ↗")).join("") + '</div></details>' : "";
+      return '<tr><td class="outreach-program">' +
+        (i && rows[i - 1].program === program ? "" : label + (program.type ? '<div class="outreach-meta">' + esc(program.type) + '</div>' : "")) +
+        '</td><td><div class="outreach-person">' + photo + '<div><div class="outreach-name">' + esc(p.name) + '</div>' +
+        (p.role ? '<div class="outreach-meta">' + esc(p.role) + '</div>' : "") + showTell +
+        '</div></div></td><td class="outreach-term">' + esc(p.term) + '</td></tr>';
+    }, "mentees");
+  }
+  function renderAi4ia(program, container) {
+    if (!program) { container.innerHTML = '<p class="outreach-empty">No ai4ia details available yet.</p>'; return; }
+    const contact = program.contact;
+    const mail = contact ? "mailto:" + contact.email + "?subject=" + encodeURIComponent(contact.subject) : "";
+    container.innerHTML = '<section class="outreach-highlights"><h2>Training highlights</h2><div class="outreach-ai-heading">' +
+      (program.logo ? '<img class="outreach-ai-logo" src="' + esc(program.logo) + '" alt="ai4ia logo">' : "") +
+      '<div><h3 class="outreach-ai-title">' + link("#ai4ia-section", program.name) + ' — ' + esc(program.title) + '</h3>' +
+      '<p class="outreach-meta">' + esc(program.credit) + '</p></div></div>' +
+      '<p class="outreach-ai-summary">' + esc(program.summary) + '</p><div class="outreach-ai-actions">' +
+      (contact ? link(mail, contact.label, "orange", "outreach-invite") : "") +
+      (program.awardLink ? link(program.awardLink, program.awardLabel, "blue") : "") +
+      '</div><div class="outreach-feed-header"><div class="outreach-tabs" aria-label="Filter ai4ia feed">' +
+      ["all", "update", "activity"].map((key, i) => '<button type="button" class="outreach-pill" data-filter="' + key + '" aria-pressed="false">' + ["All", "Updates", "Activities"][i] + '</button>').join("") +
+      '</div><div class="outreach-feed-controls"><span class="outreach-feed-count" aria-live="polite"></span><button type="button" class="outreach-arrow" data-direction="-1" aria-label="Previous cards">‹</button><button type="button" class="outreach-arrow" data-direction="1" aria-label="Next cards">›</button></div></div>' +
+      '<div class="outreach-carousel" tabindex="0" aria-label="ai4ia updates and activities"></div><p class="outreach-empty outreach-feed-empty" hidden>No entries in this category yet.</p></section>';
+    const feed = container.querySelector(".outreach-carousel");
+    const filters = [...container.querySelectorAll("[data-filter]")];
+    const arrows = [...container.querySelectorAll("[data-direction]")];
+    const entries = program.feed || [];
+    function controlState() {
+      arrows[0].disabled = feed.scrollLeft <= 2;
+      arrows[1].disabled = feed.scrollLeft >= feed.scrollWidth - feed.clientWidth - 2;
     }
-
-    var sections = list
-      .filter(function (section) {
-        return section.participants;
-      })
-      .map(function (section) {
-        return (
-          '<section class="training-card">' +
-          '  <div class="training-card-header">' +
-          (section.year ? '    <span class="training-card-year">' + escapeHtml(section.year) + '</span>' : '') +
-          '    <h3 class="training-card-title">' + escapeHtml(section.program) + '</h3>' +
-          '  </div>' +
-          '  <div class="training-participants">' +
-          (section.participants || [])
-            .map(function (participant) {
-              return (
-                '<article class="training-participant">' +
-                '  <img class="training-participant-image" src="' + escapeHtml(participant.image) + '" alt="' + escapeHtml(participant.name) + '">' +
-                '  <div class="training-participant-copy">' +
-                '    <h4>' + escapeHtml(participant.name) + '</h4>' +
-                '    <p>' + escapeHtml(participant.role) + '</p>' +
-                (participant.year ? '    <p class="training-participant-year">' + escapeHtml(participant.year) + '</p>' : '') +
-                (participant.notes
-                  ? '    <a class="training-participant-notes" href="' + escapeHtml(participant.notes) + '" target="_blank" rel="noopener noreferrer">Notes ↗</a>'
-                  : '') +
-                '  </div>' +
-                '</article>'
-              );
-            })
-            .join("") +
-          '  </div>' +
-          '</section>'
-        );
-      })
-      .join("");
-
-    container.innerHTML = sections || '<p class="outreach-empty">No training entries available yet.</p>';
-  }
-
-  function externalLink(url, text, className) {
-    return (
-      '<a class="' + className + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
-      escapeHtml(text) + ' ↗</a>'
-    );
-  }
-
-  function renderAi4iaAward(award) {
-    if (!award) return '';
-
-    return (
-      '<aside class="ai4ia-award">' +
-      '  <img class="ai4ia-award-seal" src="' + escapeHtml(award.image) + '" alt="' + escapeHtml(award.imageAlt || award.label) + '">' +
-      '  <div class="ai4ia-award-copy">' +
-      '    <span class="ai4ia-eyebrow">Awarded</span>' +
-      '    <h3 class="ai4ia-award-title">' + escapeHtml(award.label) + '</h3>' +
-      '    <p>' + escapeHtml(award.description) + '</p>' +
-      (award.link ? externalLink(award.link, award.linkText || 'Read more', 'ai4ia-link') : '') +
-      '  </div>' +
-      '</aside>'
-    );
-  }
-
-  function renderAi4iaEvents(events) {
-    if (!events || !events.length) return '';
-
-    return events
-      .map(function (event) {
-        return (
-          '<article class="ai4ia-event">' +
-          (event.image
-            ? '  <img class="ai4ia-event-image" src="' + escapeHtml(event.image) + '" alt="' + escapeHtml(event.imageAlt || event.title) + '" loading="lazy">'
-            : '') +
-          '  <div class="ai4ia-event-copy">' +
-          '    <span class="ai4ia-eyebrow">' + escapeHtml(event.date) + '</span>' +
-          '    <h3 class="ai4ia-event-title">' + escapeHtml(event.title) + '</h3>' +
-          '    <p>' + escapeHtml(event.description) + '</p>' +
-          (event.link ? externalLink(event.link, event.linkText || 'View session', 'ai4ia-link') : '') +
-          '  </div>' +
-          '</article>'
-        );
-      })
-      .join("");
-  }
-
-  function renderAi4iaSection(program, container) {
-    if (!container) return;
-
-    if (!program) {
-      container.innerHTML = '<p class="outreach-empty">No AI4IA details available yet.</p>';
-      return;
+    function filter(category) {
+      const items = entries.filter(item => category === "all" || item.category === category);
+      filters.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.filter === category)));
+      feed.innerHTML = items.map(item =>
+        '<article class="outreach-feed-card' + (item.image ? "" : " outreach-feed-no-image") + '">' +
+        (item.image ? '<img class="outreach-feed-image' + (item.fit === "contain" ? " outreach-contain" : "") + '" src="' + esc(item.image) + '" alt="' + esc(item.imageAlt || item.title) + '" loading="lazy">' : "") +
+        '<div><p class="outreach-feed-date">' + (item.category === "update" ? "Update" : "Activity") + ' · ' + esc(item.date) + '</p><h4>' + esc(item.title) + '</h4><p class="outreach-feed-description">' + esc(item.description) + '</p>' +
+        (item.link ? link(item.link, (item.linkText || "Read more") + " ↗", item.category === "update" ? "blue" : "orange") : "") + '</div></article>'
+      ).join("");
+      feed.scrollLeft = 0;
+      container.querySelector(".outreach-feed-count").textContent = items.length + (items.length === 1 ? " item" : " items");
+      container.querySelector(".outreach-feed-empty").hidden = items.length > 0;
+      requestAnimationFrame(controlState);
     }
-
-    var highlights = program.highlights && program.highlights.length
-      ? '<ul class="ai4ia-list">' +
-        program.highlights
-          .map(function (line) {
-            return '<li>' + escapeHtml(line) + '</li>';
-          })
-          .join("") +
-        '</ul>'
-      : '';
-
-    container.innerHTML =
-      '<section class="ai4ia-section">' +
-      '  <div class="ai4ia-section-header">' +
-      '    <span class="outreach-section-kicker ai4ia-kicker">' + escapeHtml(program.name) + '</span>' +
-      '    <h2 class="ai4ia-section-title">' + escapeHtml(program.title) + '</h2>' +
-      '  </div>' +
-      '  <div class="ai4ia-shell">' +
-      '    <div class="ai4ia-hero">' +
-      '      <div class="ai4ia-hero-copy">' +
-      '        <span class="ai4ia-eyebrow">Program overview</span>' +
-      '        <p class="ai4ia-summary">' + escapeHtml(program.summary) + '</p>' +
-      highlights +
-      '      </div>' +
-      renderAi4iaAward(program.award) +
-      '    </div>' +
-      renderAi4iaEvents(program.events) +
-      '  </div>' +
-      '</section>';
+    filters.forEach(btn => btn.addEventListener("click", () => filter(btn.dataset.filter)));
+    arrows.forEach(btn => btn.addEventListener("click", () => {
+      const card = feed.querySelector(".outreach-feed-card");
+      if (card) feed.scrollBy({ left: Number(btn.dataset.direction) * (card.offsetWidth + 10), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }));
+    feed.addEventListener("scroll", controlState, { passive: true });
+    window.addEventListener("resize", controlState);
+    filter("all");
   }
-
   async function loadOutreach() {
-    var introMount = document.getElementById("outreach-intro");
-    var teachingContainer = document.getElementById("teaching-container");
-    var trainingContainer = document.getElementById("training-container");
-    var ai4iaContainer = document.getElementById("ai4ia-section");
-
-    if (!introMount || !teachingContainer || !trainingContainer || !ai4iaContainer) return;
-
+    const intro = document.getElementById("outreach-intro");
+    const teaching = document.getElementById("teaching-container");
+    const training = document.getElementById("training-container");
+    const ai4ia = document.getElementById("ai4ia-section");
+    if (!intro || !teaching || !training || !ai4ia) return;
     try {
-      var res = await fetch("assets/data/outreach.json");
-      var data = await res.json();
-
-      renderIntro(introMount);
-      renderTeaching(data.teaching, teachingContainer);
-      renderTraining(data.training, trainingContainer);
-      renderAi4iaSection(data.ai4ia, ai4iaContainer);
+      const res = await fetch("assets/data/outreach.json");
+      if (!res.ok) throw new Error("Outreach data: HTTP " + res.status);
+      const data = await res.json();
+      renderIntro(intro);
+      renderTeaching(data.teaching, teaching);
+      renderTraining(data.training, training);
+      renderAi4ia(data.ai4ia, ai4ia);
     } catch (err) {
       console.error("Outreach load error:", err);
-      introMount.innerHTML = '<p class="outreach-empty">Could not load outreach overview.</p>';
-      teachingContainer.innerHTML = '<p class="outreach-empty">Could not load teaching.</p>';
-      trainingContainer.innerHTML = '<p class="outreach-empty">Could not load training.</p>';
-      ai4iaContainer.innerHTML = '<p class="outreach-empty">Could not load the AI4IA section.</p>';
+      [intro, teaching, training, ai4ia].forEach(mount => {
+        mount.innerHTML = '<p class="outreach-empty">Could not load outreach information.</p>';
+      });
     }
   }
-
-  document.addEventListener("DOMContentLoaded", loadOutreach);
+  if (typeof module === "object" && module.exports) module.exports = { parseTerm, groupByYear, renderIntro, renderTeaching, renderTraining, renderAi4ia, link };
+  if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", loadOutreach);
 })();

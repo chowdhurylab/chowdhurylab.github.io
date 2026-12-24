@@ -1,0 +1,98 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const component = require("../assets/js/outreach-component.js");
+const data = JSON.parse(fs.readFileSync(new URL("../assets/data/outreach.json", import.meta.url), "utf8"));
+
+class FakeElement {
+  constructor(data = {}) {
+    this.dataset = data;
+    this.attrs = {};
+    this.handlers = {};
+    this.innerHTML = "";
+    this.textContent = "";
+    this.scrollLeft = 0;
+    this.scrollWidth = 800;
+    this.clientWidth = 400;
+  }
+  setAttribute(k, v) { this.attrs[k] = v; }
+  addEventListener(name, fn) { this.handlers[name] = fn; }
+  click() { this.handlers.click?.(); }
+  querySelector(selector) { return this.children?.[selector]; }
+  querySelectorAll(selector) { return this.collections?.[selector] || []; }
+}
+function archiveMount() {
+  const mount = new FakeElement();
+  mount.children = { tbody: new FakeElement(), ".outreach-count": new FakeElement() };
+  mount.collections = {};
+  let markup = "";
+  Object.defineProperty(mount, "innerHTML", {
+    get: () => markup, set: value => {
+      markup = value;
+      mount.collections["[data-year]"] = [...value.matchAll(/data-year="(\d+)"/g)].map(m => new FakeElement({ year: m[1] }));
+    }
+  });
+  return mount;
+}
+test("year archive defaults to latest year and retains coordinator appointments", () => {
+  const mount = archiveMount();
+  component.renderTeaching(data.teaching, mount);
+  assert.match(mount.children.tbody.innerHTML, /CHE\/BME 4400/);
+  assert.match(mount.children.tbody.innerHTML, /Graduate Seminar Coordinator/);
+  assert.equal(mount.children[".outreach-count"].textContent, "2 of 9 teaching assignments");
+  const buttons = mount.collections["[data-year]"];
+  assert.deepEqual(buttons.map(x => x.dataset.year), ["2026", "2025", "2024", "2023", "2022"]);
+  buttons[1].click();
+  assert.match(mount.children.tbody.innerHTML, /Graduate Seminar Coordinator/);
+  buttons[2].click();
+  assert.match(mount.children.tbody.innerHTML, /outreach-orange[^>]*>HONS 3210-4/);
+  assert.match(mount.children.tbody.innerHTML, /outreach-blue[^>]*>CHE 4400\/5400/);
+});
+test("training archives show resources only when present and no school student avatar", () => {
+  const mount = archiveMount();
+  component.renderTraining(data.training, mount);
+  const html = mount.children.tbody.innerHTML;
+  assert.match(html, /href="#ai4ia-section">ai4ia/);
+  assert.match(html, /Show &amp; Tell/);
+  assert.match(html, /Erin%20McBroom%20Reflection\.pdf/);
+  const aarna = html.split("<tr>").find(row => row.includes("Aarna Chary"));
+  assert.ok(aarna);
+  assert.doesNotMatch(aarna, /outreach-avatar|outreach-initials/);
+  assert.equal(mount.children[".outreach-count"].textContent, "3 of 6 mentees");
+  mount.collections["[data-year]"][1].click();
+  assert.match(mount.children.tbody.innerHTML, /Ali Zahedi/);
+  assert.doesNotMatch(mount.children.tbody.innerHTML, /Show &amp; Tell/);
+});
+test("ai4ia feed filters, invitation, seal link and logo", () => {
+  const mount = new FakeElement();
+  mount.children = {
+    ".outreach-carousel": new FakeElement(),
+    ".outreach-feed-count": new FakeElement(),
+    ".outreach-feed-empty": new FakeElement()
+  };
+  mount.collections = {
+    "[data-filter]": ["all", "update", "activity"].map(filter => new FakeElement({ filter })),
+    "[data-direction]": ["-1", "1"].map(direction => new FakeElement({ direction }))
+  };
+  globalThis.requestAnimationFrame = fn => fn();
+  globalThis.window = { addEventListener() {} };
+  try {
+    component.renderAi4ia(data.ai4ia, mount);
+    assert.match(mount.innerHTML, /mailto:ratul@iastate\.edu\?subject=Interested%20in%20participating%20in%20ai4ia%20initiative/);
+    assert.match(mount.innerHTML, /outreach-blue[^>]*href="https:\/\/educate\.iowa\.gov\/iowa-stem\/stem-seal-approval\/recipients"/);
+    assert.match(mount.innerHTML, /images\/ai4ia-logo\.png/);
+    assert.match(mount.children[".outreach-carousel"].innerHTML, /Iowa STEM Seal of Approval/);
+    assert.match(mount.children[".outreach-carousel"].innerHTML, /Iowa STEM Summit/);
+    mount.collections["[data-filter]"][2].click();
+    assert.doesNotMatch(mount.children[".outreach-carousel"].innerHTML, /Iowa STEM Seal of Approval/);
+    assert.match(mount.children[".outreach-carousel"].innerHTML, /Iowa STEM Summit/);
+    assert.equal(mount.children[".outreach-feed-count"].textContent, "1 item");
+    mount.collections["[data-filter]"][1].click();
+    assert.match(mount.children[".outreach-carousel"].innerHTML, /Iowa STEM Seal of Approval/);
+    assert.doesNotMatch(mount.children[".outreach-carousel"].innerHTML, /Iowa STEM Summit/);
+    assert.ok(fs.existsSync(new URL("../images/ai4ia-logo.png", import.meta.url)));
+  } finally { delete globalThis.requestAnimationFrame; delete globalThis.window; }
+});
