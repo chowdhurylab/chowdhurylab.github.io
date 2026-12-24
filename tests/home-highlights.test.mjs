@@ -57,3 +57,14 @@ test("LinkedIn full-card link preserves orange feedback and external links omit 
     assert.doesNotMatch(read("assets/js/"+name+".js"),/\u2197/);
   }
 });
+
+test("new highlight lineup uses local published artwork and verified targets",()=>{
+  const cards=JSON.parse(read("assets/data/carousel.json")).cards;
+  assert.deepEqual(cards.map(c=>c.title),["CatRange","CatLog","Lanmodulin pH Effects","EscaPRRS-ORF5","Seq2Bind","Rare Earth Recovery","Cyclome930.studio"]);
+  const targets=["https://doi.org/10.1093/pnasnexus/pgag309","https://catlog.structf.studio/","https://doi.org/10.1021/jacs.6c13194","https://doi.org/10.1093/bioinformatics/btag529"];
+  cards.slice(0,4).forEach((card,i)=>{
+    assert.equal(card.link,targets[i]);
+    assert.ok(card.imageCredit);
+    assert.ok(fs.existsSync(new URL("../"+card.image,import.meta.url)));
+  });
+});

@@ -109,6 +109,11 @@ test("ai4ia feed filters, invitation, seal link and logo", () => {
     assert.match(mount.innerHTML, /images\/ai4ia-logo\.png/);
     assert.match(mount.children[".outreach-carousel"].innerHTML, /Iowa STEM Seal of Approval/);
     assert.match(mount.children[".outreach-carousel"].innerHTML, /Iowa STEM Summit/);
+    assert.equal((mount.children[".outreach-carousel"].innerHTML.match(/class="outreach-feed-media"/g)||[]).length,2);
+    assert.equal((mount.children[".outreach-carousel"].innerHTML.match(/class="outreach-feed-body"/g)||[]).length,2);
+    const css=fs.readFileSync(new URL("../assets/css/outreach-component.css",import.meta.url),"utf8");
+    assert.match(css,/\.outreach-feed-media \{[^}]*aspect-ratio:3 \/ 2/);
+    assert.match(css,/@media\(min-width:1024px\) \{ \.outreach-feed-card \{ flex:0 0 390px/);
     mount.collections["[data-filter]"][2].click();
     assert.doesNotMatch(mount.children[".outreach-carousel"].innerHTML, /Iowa STEM Seal of Approval/);
     assert.match(mount.children[".outreach-carousel"].innerHTML, /Iowa STEM Summit/);

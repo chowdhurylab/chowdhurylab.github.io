@@ -41,7 +41,7 @@
           </header>
 
           <div class="carousel-card-media">
-            <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.imageAlt || card.title || 'carousel image')}" draggable="false">
+            <img src="${escapeHtml(card.image)}" alt="${escapeHtml(card.imageAlt || card.title || 'carousel image')}"${card.imageCredit ? ' title="' + escapeHtml(card.imageCredit) + '"' : ''} draggable="false">
           </div>
 
           <div class="carousel-card-body">

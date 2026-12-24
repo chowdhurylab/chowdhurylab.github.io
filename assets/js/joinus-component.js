@@ -170,7 +170,7 @@
       return '<div class="joinus-portfolio-row"><span>' + escapeHtml(topic) + '</span><span class="joinus-history-track" aria-hidden="true"><span style="width:' + percent + '%"></span></span><strong>' + Math.round(percent) + '%</strong></div>';
     }).join('');
     var phase = renderCollaborationPhase(s.collaborationPhase);
-    var conferences = ((data.researchStats || {}).conferences || []).map(function(name) {
+    var conferences = ((data.researchStats || {}).conferences || []).slice().sort(function(a,b){ return a.localeCompare(b,'en',{sensitivity:'base'}); }).map(function(name) {
       return '<li class="joinus-pill joinus-conference-pill">' + escapeHtml(name) + '</li>';
     }).join('');
     var conferenceSection = conferences ? '<div class="joinus-conferences"><h3 class="joinus-history-heading">Conferences we attend</h3><ul class="joinus-conference-pills">' + conferences + '</ul></div>' : '';

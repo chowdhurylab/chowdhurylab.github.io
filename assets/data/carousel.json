@@ -1,13 +1,44 @@
 {
   "cards": [
     {
-      "journal": "JCIM",
+      "journal": "PNAS Nexus",
       "category": "RESEARCH",
-      "image": "images/carousel/publication-cards/astra-mev.png",
-      "imageAlt": "AstraMEV protein design graphic",
-      "title": "AstraMEV",
-      "description": "Design multi-epitope vaccines with structural models and optimization",
-      "link": "https://pubs.acs.org/doi/abs/10.1021/acs.jcim.5c01809"
+      "image": "images/carousel/publication-cards/catrange.png",
+      "imageAlt": "CatRange architecture, Figure 2 of the PNAS Nexus paper",
+      "imageCredit": "Sajeevan et al., PNAS Nexus (2026), Figure 2, CC BY 4.0",
+      "title": "CatRange",
+      "description": "Predict enzyme kinetic regimes from sequences and substrates",
+      "link": "https://doi.org/10.1093/pnasnexus/pgag309"
+    },
+    {
+      "journal": "StructF.studio",
+      "category": "DATABASE",
+      "image": "images/carousel/publication-cards/catlog.png",
+      "imageAlt": "CatLog-27k seed dataset and kinetic landscape, Figure 1 of the PNAS Nexus paper",
+      "imageCredit": "Sajeevan et al., PNAS Nexus (2026), Figure 1, CC BY 4.0",
+      "title": "CatLog",
+      "description": "Browse curated enzyme kinetics with traceable literature provenance",
+      "link": "https://catlog.structf.studio/"
+    },
+    {
+      "journal": "JACS",
+      "category": "RESEARCH",
+      "image": "images/carousel/publication-cards/lanmodulin-ph.png",
+      "imageAlt": "Published graphical abstract showing buffered elution and lanmodulin rare-earth separation",
+      "imageCredit": "Seidel et al., Journal of the American Chemical Society (2026), visual abstract, CC BY 4.0",
+      "title": "Lanmodulin pH Effects",
+      "description": "Tune lanmodulin metal selectivity through buffered low-pH elution",
+      "link": "https://doi.org/10.1021/jacs.6c13194"
+    },
+    {
+      "journal": "Bioinformatics",
+      "category": "RESEARCH",
+      "image": "images/carousel/publication-cards/escaprrs-orf5.png",
+      "imageAlt": "Published EscaPRRS-ORF5 overview, Figure 1 of the Bioinformatics paper",
+      "imageCredit": "Chowdhury et al., Bioinformatics (2026), Figure 1",
+      "title": "EscaPRRS-ORF5",
+      "description": "Track PRRSV variant evolution through structure-aware sequence analysis",
+      "link": "https://doi.org/10.1093/bioinformatics/btag529"
     },
     {
       "journal": "NAR Gen. & Bioinf.",

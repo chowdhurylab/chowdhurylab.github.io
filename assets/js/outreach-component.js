@@ -125,8 +125,8 @@
       filters.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.filter === category)));
       feed.innerHTML = items.map(item =>
         '<article class="outreach-feed-card' + (item.image ? "" : " outreach-feed-no-image") + '">' +
-        (item.image ? '<img class="outreach-feed-image' + (item.fit === "contain" ? " outreach-contain" : "") + '" src="' + esc(item.image) + '" alt="' + esc(item.imageAlt || item.title) + '" loading="lazy">' : "") +
-        '<div><p class="outreach-feed-date">' + (item.category === "update" ? "Update" : "Activity") + ' · ' + esc(item.date) + '</p><h4>' + esc(item.title) + '</h4><p class="outreach-feed-description">' + esc(item.description) + '</p>' +
+        '<div class="outreach-feed-media">' + (item.image ? '<img class="outreach-feed-image' + (item.fit === "contain" ? " outreach-contain" : "") + '" src="' + esc(item.image) + '" alt="' + esc(item.imageAlt || item.title) + '" loading="lazy">' : "") + '</div>' +
+        '<div class="outreach-feed-body"><p class="outreach-feed-date">' + (item.category === "update" ? "Update" : "Activity") + ' · ' + esc(item.date) + '</p><h4>' + esc(item.title) + '</h4><p class="outreach-feed-description">' + esc(item.description) + '</p>' +
         (item.link ? link(item.link, (item.linkText || "Read more"), item.category === "update" ? "blue" : "orange") : "") + '</div></article>'
       ).join("");
       feed.scrollLeft = 0;
@@ -137,7 +137,7 @@
     filters.forEach(btn => btn.addEventListener("click", () => filter(btn.dataset.filter)));
     arrows.forEach(btn => btn.addEventListener("click", () => {
       const card = feed.querySelector(".outreach-feed-card");
-      if (card) feed.scrollBy({ left: Number(btn.dataset.direction) * (card.offsetWidth + 10), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      if (card) feed.scrollBy({ left: Number(btn.dataset.direction) * (card.offsetWidth + 14), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }));
     feed.addEventListener("scroll", controlState, { passive: true });
     window.addEventListener("resize", controlState);

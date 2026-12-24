@@ -73,6 +73,8 @@ test("Join Us keeps campus background, all opportunities and valid contact links
   assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /Student conference presentations|7\+<\/strong>/);
   assert.match(mounts["joinus-stats"].innerHTML, /Conferences we attend/);
   assert.equal((mounts["joinus-stats"].innerHTML.match(/class="joinus-pill joinus-conference-pill"/g)||[]).length, data.researchStats.conferences.length);
+  const shownConferences=[...mounts["joinus-stats"].innerHTML.matchAll(/class="joinus-pill joinus-conference-pill">([^<]+)<\/li>/g)].map(m=>m[1]);
+  assert.deepEqual(shownConferences,[...data.researchStats.conferences].sort((a,b)=>a.localeCompare(b,"en",{sensitivity:"base"})));
   for (const name of data.researchStats.conferences) {
     assert.ok(mounts["joinus-stats"].innerHTML.includes(name));
   }
