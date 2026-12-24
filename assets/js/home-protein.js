@@ -9,17 +9,26 @@
   function rank(x,y,salt){
     return ((Math.imul(x+1,73856093)^Math.imul(y+1,19349663)^Math.imul(salt+1,83492791))>>>0)%2048/2048;
   }
-  function phaseAt(fraction) {
-    // Two identical morph windows centered at 25% and 75% of the rotation.
-    // The intervening views retain the unmodified protein.
-    var p=(((fraction*2)%1)+1)%1;
+  // Each half-turn contains a 3-second uninterrupted original-protein
+  // interval (1.5s at either edge). Keep the source timing unless its
+  // rotation is too short to provide both that interval and a 3s morph.
+  var CLEAR_MS=3000, MIN_MORPH_MS=3000;
+  function rotationDuration(sourceDuration){
+    return Math.max(sourceDuration,2*(CLEAR_MS+MIN_MORPH_MS));
+  }
+  function phaseAt(fraction,sourceDuration) {
+    var half=rotationDuration(sourceDuration)/2;
+    var p=(((fraction*2)%1)+1)%1*half;
+    var edge=CLEAR_MS/2;
     function ease(v){v=Math.min(1,Math.max(0,v));return v*v*(3-2*v);}
-    if(p<.28 || p>=.72)return {pixels:0,binary:0};
-    if(p<.38)return {pixels:ease((p-.28)/.10),binary:0};
-    if(p<.45)return {pixels:1,binary:ease((p-.38)/.07)};
-    if(p<.55)return {pixels:1,binary:1};
-    if(p<.62)return {pixels:1,binary:1-ease((p-.55)/.07)};
-    return {pixels:1-ease((p-.62)/.10),binary:0};
+    if(p<=edge || p>=half-edge)return {pixels:0,binary:0};
+    // Stretch all five stages over the morph window, with a longer binary hold.
+    var u=(p-edge)/(half-CLEAR_MS);
+    if(u<.22)return {pixels:ease(u/.22),binary:0};
+    if(u<.36)return {pixels:1,binary:ease((u-.22)/.14)};
+    if(u<.64)return {pixels:1,binary:1};
+    if(u<.78)return {pixels:1,binary:1-ease((u-.64)/.14)};
+    return {pixels:1-ease((u-.78)/.22),binary:0};
   }
 
   // Parse only the GIF's existing frame rectangles, palettes and timing.
@@ -195,6 +204,7 @@
       var response=await root.fetch(fallback.getAttribute('src'));
       if(!response.ok)throw Error('Protein animation unavailable');
       var bytes=await response.arrayBuffer(),gif=parseGif(bytes);
+      var playbackDuration=rotationDuration(gif.duration),playbackScale=playbackDuration/gif.duration;
       canvas.width=gif.width;canvas.height=gif.height;
       var source=root.document.createElement('canvas');
       source.width=gif.width;source.height=gif.height;
@@ -240,10 +250,10 @@
           var started=root.performance.now();
           await draw(index);
           if(token!==version||failed)return;
-          paint(animate?phaseAt(gif.frames[index].at/gif.duration):{pixels:0,binary:0});
+          paint(animate?phaseAt(gif.frames[index].at/gif.duration,gif.duration):{pixels:0,binary:0});
           canvas.hidden=false;fallback.classList.add('home-protein-covered');
           if(animate){
-            var delay=Math.max(0,gif.frames[index].delay-(root.performance.now()-started));
+            var delay=Math.max(0,gif.frames[index].delay*playbackScale-(root.performance.now()-started));
             timer=root.setTimeout(function(){render((index+1)%gif.frames.length,token,true);},delay);
           }
         }).catch(fail);
@@ -266,7 +276,7 @@
       console.warn('Protein morph unavailable; original retained:',error);
     }
   }
-  var api={parseGif:parseGif,decodeLzw:decodeLzw,createCompositor:createCompositor,phaseAt:phaseAt,rank:rank,init:init};
+  var api={parseGif:parseGif,decodeLzw:decodeLzw,createCompositor:createCompositor,phaseAt:phaseAt,rotationDuration:rotationDuration,rank:rank,init:init};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.HomeProtein=api;
 })(typeof window!=='undefined'?window:this);

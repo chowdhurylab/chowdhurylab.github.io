@@ -19,23 +19,31 @@ test("original GIF frames decode pixel for pixel, preserve timing, and loop",()=
   const c=protein.createCompositor(gif,{createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(img){pixels=img.data;}});
   for(let loop=0;loop<2;loop++)gif.frames.forEach((_,i)=>{c.draw(i);assert.equal(createHash("sha256").update(pixels).digest("hex"),hashes[i]);});
 });
-test("two opposite views per rotation enter pixels, binary, and return to the original",()=>{
-  for(const offset of [0,.5]){
-    const phase=v=>protein.phaseAt(offset+v/2);
-    assert.deepEqual(phase(0),{pixels:0,binary:0});
-    assert.deepEqual(phase(.20),{pixels:0,binary:0});
-    assert.ok(phase(.33).pixels>0&&phase(.33).pixels<1);
-    assert.ok(Math.abs(phase(.38).pixels-1)<1e-8);
-    assert.ok(phase(.41).binary>0&&phase(.41).binary<1);
-    assert.deepEqual(phase(.50),{pixels:1,binary:1});
-    assert.ok(Math.abs(phase(.41).binary-phase(.59).binary)<1e-8);
-    assert.ok(Math.abs(phase(.33).pixels-phase(.67).pixels)<1e-8);
-    assert.deepEqual(phase(.8),{pixels:0,binary:0});
+test("two extended morphs are separated by 3 seconds of clear structure per half turn",()=>{
+  for(const source of [6000,12000,16000,24000]){
+    const duration=protein.rotationDuration(source);
+    assert.ok(duration>=source);
+    assert.ok(duration>=12000);
+    const half=duration/2, morph=half-3000;
+    for(const offset of [0,half]){
+      const phase=ms=>protein.phaseAt((offset+ms)/duration,source);
+      assert.deepEqual(phase(0),{pixels:0,binary:0});
+      assert.deepEqual(phase(1499),{pixels:0,binary:0});
+      assert.ok(phase(1500+morph*.11).pixels>0&&phase(1500+morph*.11).pixels<1);
+      assert.ok(phase(1500+morph*.29).binary>0&&phase(1500+morph*.29).binary<1);
+      assert.deepEqual(phase(half/2),{pixels:1,binary:1});
+      assert.ok(Math.abs(phase(1500+morph*.29).binary-phase(1500+morph*.71).binary)<1e-8);
+      assert.ok(Math.abs(phase(1500+morph*.11).pixels-phase(1500+morph*.89).pixels)<1e-8);
+      assert.deepEqual(phase(half-1499),{pixels:0,binary:0});
+      assert.deepEqual(phase(half),{pixels:0,binary:0});
+    }
+    assert.deepEqual(protein.phaseAt(.25,source),{pixels:1,binary:1});
+    assert.deepEqual(protein.phaseAt(.50,source),{pixels:0,binary:0});
+    assert.deepEqual(protein.phaseAt(.75,source),{pixels:1,binary:1});
+    assert.deepEqual(protein.phaseAt(1,source),{pixels:0,binary:0});
   }
-  assert.deepEqual(protein.phaseAt(.25),{pixels:1,binary:1});
-  assert.deepEqual(protein.phaseAt(.50),{pixels:0,binary:0});
-  assert.deepEqual(protein.phaseAt(.75),{pixels:1,binary:1});
-  assert.deepEqual(protein.phaseAt(1),{pixels:0,binary:0});
+  assert.equal(protein.rotationDuration(6000),12000);
+  assert.equal(protein.rotationDuration(16000),16000);
   assert.equal(protein.rank(8,9,2),protein.rank(8,9,2));
 });
 test("original image remains intact and canvas shares image framing without controls",()=>{
