@@ -8,6 +8,10 @@
   var isAnimating = false;
   var recenterTimer = null;
   var lastKnownScrollLeft = 0;
+  var autoplayTimer = null;
+  var autoplayPaused = false;
+  var reducedMotion = null;
+  var shell = null;
 
   function renderCard(card, hidden) {
     var hiddenAttr = hidden ? ' aria-hidden="true"' : '';
@@ -44,7 +48,7 @@
             <p class="card-title">${card.title || ''}</p>
             <p class="carousel-card-description">${card.description || ''}</p>
             <div class="carousel-card-actions">
-              <a href="${card.link || '#'}" target="_blank" rel="noopener noreferrer" class="carousel-card-link"><span class="carousel-card-link-label">Read</span><span class="carousel-card-link-arrow" aria-hidden="true">→</span></a>
+              <a href="${card.link || '#'}" target="_blank" rel="noopener noreferrer" class="carousel-card-link">Read</a>
             </div>
           </div>
         </article>
@@ -65,12 +69,38 @@
     return cards.length * Math.floor(batchCopies / 2);
   }
 
+  function syncVisibleCards() {
+    if (!track || !stepWidth) return;
+    var visibleCount = Math.max(1, Math.ceil(wrapper.clientWidth / stepWidth));
+    track.querySelectorAll('.card-wrapper').forEach(function(card, i) {
+      var visible = i >= currentVirtualIndex && i < currentVirtualIndex + visibleCount;
+      if (visible) {
+        card.removeAttribute('aria-hidden');
+        card.removeAttribute('inert');
+      } else {
+        card.setAttribute('aria-hidden', 'true');
+        card.setAttribute('inert', '');
+      }
+    });
+  }
+
+  function startAutoplay() {
+    if (autoplayTimer !== null) window.clearInterval(autoplayTimer);
+    if (cards.length < 2) return;
+    autoplayTimer = window.setInterval(function () {
+      if (autoplayPaused || (reducedMotion && reducedMotion.matches) || document.hidden ||
+          (shell && (shell.matches(':hover') || shell.contains(document.activeElement)))) return;
+      window.scrollCarousel(1);
+    }, 2000);
+  }
+
   function setPositionForVirtualIndex(index, behavior) {
     if (!track || !stepWidth) return;
     currentVirtualIndex = index;
     lastKnownScrollLeft = currentVirtualIndex * stepWidth;
     track.style.transition = behavior === 'smooth' ? 'transform 0.4s ease' : 'none';
     track.style.transform = 'translate3d(' + (-lastKnownScrollLeft) + 'px, 0, 0)';
+    syncVisibleCards();
   }
 
   function getVisibleIndex() {
@@ -132,6 +162,7 @@
     window.requestAnimationFrame(function () {
       updateMeasurements();
       setPositionForVirtualIndex(getMiddleBatchStart(), 'auto');
+      startAutoplay();
     });
   }
 
@@ -153,6 +184,12 @@
 
     isAnimating = true;
     currentVirtualIndex += direction;
+    if (reducedMotion && reducedMotion.matches) {
+      setPositionForVirtualIndex(currentVirtualIndex, 'auto');
+      isAnimating = false;
+      recenterIfNeeded();
+      return;
+    }
     setPositionForVirtualIndex(currentVirtualIndex, 'smooth');
 
     window.setTimeout(function () {
@@ -162,6 +199,13 @@
   };
 
   function bindControls() {
+    var pause = document.querySelector('[data-highlight-pause]');
+    if (pause) pause.addEventListener('click', function () {
+      autoplayPaused = !autoplayPaused;
+      pause.setAttribute('aria-pressed', String(autoplayPaused));
+      pause.setAttribute('aria-label', autoplayPaused ? 'Resume Lab Highlights carousel' : 'Pause Lab Highlights carousel');
+      pause.textContent = autoplayPaused ? '▶' : 'Ⅱ';
+    });
     var controls = document.querySelectorAll('[data-carousel-direction]');
     controls.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -180,6 +224,7 @@
 
       window.addEventListener('resize', function () {
         updateMeasurements();
+        setPositionForVirtualIndex(currentVirtualIndex, 'auto');
         recenterIfNeeded();
       });
     }
@@ -188,6 +233,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     wrapper = document.getElementById('carouselWrapper');
     if (!wrapper) return;
+    shell = wrapper.parentElement;
+    reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     bindControls();
     loadCarouselData();
   });
