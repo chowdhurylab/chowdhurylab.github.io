@@ -74,7 +74,8 @@
       },
       "joinedYear": 2025,
       "joinedYearSource": "Earliest documented active roster",
-      "educationDisplay": "Prior postdoc · Aalto University"
+      "educationDisplay": "Prior postdoc · Aalto University",
+      "lovesDisplay": "Reading, Hiking"
     },
     {
       "name": "Athul Suresh",
@@ -107,8 +108,8 @@
       "image": "images/Randy.jpeg",
       "email": "raryee5@iastate.edu",
       "role": "PhD candidate, CBE",
-      "affiliation": "",
-      "research": "Enzyme engineering, Generative AI",
+      "affiliation": "BSc, Biotechnology and Molecular Biology, University for Development Studies, Ghana",
+      "research": "Enzyme engineering (Dry + Wet lab)",
       "loves": "",
       "links": {
         "linkedin": "https://www.linkedin.com/in/randy-aryee-074a88114/"
@@ -125,7 +126,8 @@
       },
       "joinedYear": 2023,
       "joinedYearSource": "Earliest documented active roster",
-      "department": "Chemical & Biological Engineering"
+      "department": "Chemical & Biological Engineering",
+      "educationDisplay": "BSc, Biotech & Molecular Bio\nUniv. for Development Studies, Ghana"
     },
     {
       "name": "Mohammed Sakib Noor",
@@ -133,7 +135,7 @@
       "email": "msnoor23@iastate.edu",
       "role": "Graduate Research Assistant, CBE",
       "affiliation": "BS, Chemical Engineering, Bangladesh University of Engineering and Technology (BUET), Bangladesh",
-      "research": "Design of therapeutic proteins",
+      "research": "PTMs in protein interactions",
       "loves": "soccer, movies, lord of the rings",
       "links": {},
       "portrait": {
@@ -149,7 +151,8 @@
       "joinedYear": 2023,
       "joinedYearSource": "Dated lab joining announcement",
       "department": "Chemical & Biological Engineering",
-      "educationDisplay": "BS, Chemical Engineering · BUET"
+      "educationDisplay": "BS, Chemical Engineering · BUET",
+      "lovesDisplay": "Soccer, Movies (LOTR)"
     },
     {
       "name": "Ella Salehi",
@@ -157,7 +160,7 @@
       "email": "rsalehi@iastate.edu",
       "role": "Graduate Research Assistant, CBE",
       "affiliation": "BSc: Chemical Engineering, University of Shiraz, Iran. MSc: Chemical/Biomedical engineering, University of Tehran, Iran.",
-      "research": "Computational Protein Design and REE Separation",
+      "research": "Metal- and drug-protein interactions",
       "loves": "cooking, movies",
       "links": {},
       "portrait": {
@@ -174,15 +177,16 @@
       "joinedYearSource": "Dated lab joining announcement",
       "department": "Chemical & Biological Engineering",
       "displayName": "Rahil Salehi (Ella)",
-      "educationDisplay": "BSc, Chem. Eng. · Shiraz University\nMSc, Chem./Biomedical Eng. · Tehran Univ."
+      "educationDisplay": "BSc, Chem. Eng. · Shiraz University\nMSc, Chem./Biomedical Eng. · Tehran Univ.",
+      "lovesDisplay": "Cooking, Movies"
     },
     {
       "name": "Hannah Gates",
       "image": "images/Hannah.png",
       "email": "hgates@iastate.edu",
       "role": "Graduate Research Assistant, BCB",
-      "affiliation": "BS, Biochemistry, Fort Hays State University, Hays, KS",
-      "research": "protein design, rare-earth separation",
+      "affiliation": "BS, Biochemistry, Fort Hays State University",
+      "research": "Critical mineral separations",
       "loves": "rock climbing, hiking, biking, working out, softball, hockey, music",
       "links": {
         "linkedin": "http://www.linkedin.com/in/hannah-gates-80736a245"
@@ -200,8 +204,8 @@
       "joinedYear": 2024,
       "joinedYearSource": "Earliest documented active roster",
       "department": "Bioinformatics & Computational Biology",
-      "educationDisplay": "BS, Biochemistry\nFort Hays State University, Hays, KS",
-      "lovesDisplay": "Climbing, hiking, biking, gym, softball, hockey, music"
+      "educationDisplay": "BS, Biochemistry\nFort Hays State University",
+      "lovesDisplay": "Climbing, Hiking, Cycling, Gym, Sports, Music"
     },
     {
       "name": "Supantha Dey",
@@ -209,7 +213,7 @@
       "email": "supantha@iastate.edu",
       "role": "Graduate Research Assistant, IGG",
       "affiliation": "BS & MS: Genetic Engineering and Biotechnology, University of Dhaka, Bangladesh.",
-      "research": "Vaccine design, Agentic AI workflows",
+      "research": "Immuno-informatics, Agentic workflows",
       "loves": "Blade Runner, Pearl Jam, Sunil",
       "links": {},
       "portrait": {
@@ -225,7 +229,8 @@
       "joinedYear": 2023,
       "joinedYearSource": "Dated lab joining announcement",
       "department": "Genetics & Genomics",
-      "educationDisplay": "BS & MS, Genetic Eng. & Biotechnology\nUniversity of Dhaka"
+      "educationDisplay": "BS & MS, Genetic Eng. & Biotechnology\nUniversity of Dhaka",
+      "lovesDisplay": "Blade Runner, Pearl Jam, Sunil"
     },
     {
       "name": "Vaishnavey SR",
@@ -233,7 +238,7 @@
       "email": "vaish@iastate.edu",
       "role": "Graduate Research Assistant, CBE",
       "affiliation": "B.Tech: Chemical and Electrochemical Engineering, CSIR-Central Electrochemical Research Institute, Karaikudi, India.",
-      "research": "Metabolic modeling and molecular modeling of membrane transport",
+      "research": "Structural biology, Algorithms",
       "loves": "Carnatic Music, Cooking, Non-Fiction",
       "links": {
         "linkedin": "https://in.linkedin.com/in/vaishnavey-s-r"
@@ -252,7 +257,7 @@
       "joinedYearSource": "Dated lab joining announcement",
       "department": "Chemical & Biological Engineering",
       "educationDisplay": "BTech, Chemical & Electrochemical Eng.\nCSIR–CECRI, Karaikudi",
-      "researchDisplay": "Metabolic & molecular membrane transport modeling"
+      "lovesDisplay": "Carnatic Music, Cooking, Non-Fiction"
     },
     {
       "name": "Mohammad Reza Zargar",
@@ -260,7 +265,7 @@
       "email": "zargar@iastate.edu",
       "role": "Graduate Research Assistant, CBE",
       "affiliation": "BSc: Chemical and petroleum Engineering, Sharif University of Technology, Tehran, Iran.",
-      "research": "Metabolic modeling and de novo enzyme activity engineering",
+      "research": "Multi-omics metabolic modeling, Algorithms",
       "loves": "Cooking, Volleyball, Soccer",
       "links": {
         "linkedin": "https://www.linkedin.com/in/mohammadrezazargar12"
@@ -279,7 +284,7 @@
       "joinedYearSource": "Dated lab joining announcement",
       "department": "Chemical & Biological Engineering",
       "educationDisplay": "BSc, Chemical & Petroleum Engineering\nSharif University of Technology",
-      "researchDisplay": "Metabolic modeling, de novo enzyme activity engineering"
+      "lovesDisplay": "Cooking, Volleyball, Soccer"
     },
     {
       "name": "Madison Ellis",
@@ -287,7 +292,7 @@
       "email": "mellis10@iastate.edu",
       "role": "Graduate Research Assistant, BCB",
       "affiliation": "BS, Horticulture and Biochemistry, Texas A&M University",
-      "research": "Protein Complexes",
+      "research": "PTMs in protein complexes (Dry + Wet lab)",
       "loves": "Knitting, reading, cooking",
       "links": {
         "linkedin": ""
@@ -305,7 +310,8 @@
       "joinedYear": 2026,
       "joinedYearSource": "Earliest documented active roster",
       "department": "Bioinformatics & Computational Biology",
-      "educationDisplay": "BS, Horticulture & Biochemistry\nTexas A&M University"
+      "educationDisplay": "BS, Horticulture & Biochemistry\nTexas A&M University",
+      "lovesDisplay": "Knitting, Reading, Cooking"
     },
     {
       "name": "Mahbuba Ferdaous",
@@ -313,7 +319,7 @@
       "email": "mahbuba@iastate.edu",
       "role": "Graduate Research Assistant, CBE",
       "affiliation": "BS, Biomedical Engineering, Bangladesh University of Engineering and Technology (BUET), Bangladesh",
-      "research": "Metalloproteins, Computational Protein Designing",
+      "research": "Transition metal-protein interactions",
       "loves": "Plants, Bangla Folk Music, Travelling",
       "links": {},
       "portrait": {
@@ -329,7 +335,8 @@
       "joinedYear": 2026,
       "joinedYearSource": "Earliest documented active roster",
       "department": "Chemical & Biological Engineering",
-      "educationDisplay": "BS, Biomedical Engineering · BUET"
+      "educationDisplay": "BS, Biomedical Engineering · BUET",
+      "lovesDisplay": "Plants, Bangla Folk Music, Travelling"
     },
     {
       "name": "Vashkur Kanti Roy",
@@ -337,7 +344,7 @@
       "email": "vkroy@iastate.edu",
       "role": "Graduate Research Assistant (CBE)",
       "affiliation": "BS, Chemical Engineering, Bangladesh University of Engineering and Technology (BUET), Bangladesh",
-      "research": "Protein interactions under electric fields, Agentic AI workflows",
+      "research": "Protein interactions under electric fields, Agentic workflows",
       "loves": "",
       "links": {},
       "portrait": {
@@ -354,8 +361,7 @@
       "joinedYearSource": "Earliest documented active roster",
       "department": "Chemical & Biological Engineering",
       "displayName": "Vashkur Kanti Roy (VK)",
-      "educationDisplay": "BS, Chemical Engineering · BUET",
-      "researchDisplay": "Protein interactions under electric fields, Agentic AI workflows"
+      "educationDisplay": "BS, Chemical Engineering · BUET"
     },
     {
       "name": "Brandon Shurdhi",
@@ -363,7 +369,7 @@
       "email": "bshurdhi@iastate.edu",
       "role": "Graduate Research Assistant (CBE)",
       "affiliation": "BS, Biochemistry, University of Illinois Urbana-Champaign",
-      "research": "Machine Learning-guided Protein Design",
+      "research": "PTMs in protein interactions",
       "loves": "soccer, tennis, movies",
       "links": {
         "linkedin": "https://www.linkedin.com/in/brandon-shurdhi-174329228"
@@ -381,7 +387,8 @@
       "joinedYear": 2026,
       "joinedYearSource": "Earliest documented active roster",
       "department": "Chemical & Biological Engineering",
-      "educationDisplay": "BS, Biochemistry\nUniversity of Illinois Urbana-Champaign"
+      "educationDisplay": "BS, Biochemistry\nUniversity of Illinois Urbana-Champaign",
+      "lovesDisplay": "Soccer, Tennis, Movies"
     }
   ],
   "undergraduates": [
@@ -408,7 +415,8 @@
       },
       "joinedYear": 2024,
       "joinedYearSource": "Earliest documented active roster",
-      "department": "Computer Science"
+      "department": "Computer Science",
+      "lovesDisplay": "Music, Baking"
     },
     {
       "name": "Laura Mariana Correa",
@@ -433,7 +441,8 @@
       },
       "joinedYear": 2024,
       "joinedYearSource": "Earliest documented active roster",
-      "department": "Chemical Engineering"
+      "department": "Chemical Engineering",
+      "lovesDisplay": "Music, Gym, Sudoku"
     },
     {
       "name": "Riza Danurdoro",
@@ -458,7 +467,8 @@
       },
       "joinedYear": 2024,
       "joinedYearSource": "Dated lab joining announcement",
-      "department": "Computer Science"
+      "department": "Computer Science",
+      "lovesDisplay": "Gym, Hanging Out, Games"
     }
   ],
   "remoteInterns": [],

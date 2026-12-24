@@ -146,3 +146,22 @@ test('every current member has circular LinkedIn and Scholar actions, with hones
   assert.match(css,/\.member-research \{[\s\S]*?font-size: \.84rem;/);
   assert.match(css,/\.member-loves \{[\s\S]*?font-size: \.84rem;/);
 });
+
+test('updated graduate research and concise title-case hobbies use current data',()=>{
+  const expected = {"Randy Aryee":"Enzyme engineering (Dry + Wet lab)","Mohammed Sakib Noor":"PTMs in protein interactions","Ella Salehi":"Metal- and drug-protein interactions","Hannah Gates":"Critical mineral separations","Supantha Dey":"Immuno-informatics, Agentic workflows","Vaishnavey SR":"Structural biology, Algorithms","Mohammad Reza Zargar":"Multi-omics metabolic modeling, Algorithms","Madison Ellis":"PTMs in protein complexes (Dry + Wet lab)","Mahbuba Ferdaous":"Transition metal-protein interactions","Vashkur Kanti Roy":"Protein interactions under electric fields, Agentic workflows","Brandon Shurdhi":"PTMs in protein interactions"};
+  for(const member of members.graduates){
+    assert.equal(member.research,expected[member.name],member.name);
+    assert.equal(member.researchDisplay,undefined,member.name);
+  }
+  for(const member of [...members.postdocs,...members.graduates,...members.undergraduates]){
+    if(!member.loves)continue;
+    const words=member.lovesDisplay.match(/[A-Za-z]+/g)||[];
+    assert.ok(words.length<=6,member.name);
+    assert.ok(words.every(w=>/^[A-Z]/.test(w)),member.name);
+  }
+  assert.equal(members.graduates.find(m=>m.name==='Mohammed Sakib Noor').lovesDisplay,'Soccer, Movies (LOTR)');
+  assert.equal(members.graduates.find(m=>m.name==='Hannah Gates').educationDisplay,'BS, Biochemistry\nFort Hays State University');
+  assert.match(members.graduates.find(m=>m.name==='Randy Aryee').affiliation,/University for Development Studies, Ghana/);
+  assert.match(css,/\.member-loves \{\s*margin-top: 0;/);
+  assert.match(css,/\.members-social-circle \{ opacity: \.76;/);
+});
