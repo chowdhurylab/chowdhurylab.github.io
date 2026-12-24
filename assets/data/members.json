@@ -41,6 +41,16 @@
       "research": "MD simulations, biomolecular condensates",
       "loves": "reading, hiking",
       "links": {}
+    },
+    {
+      "name": "Athul Suresh",
+      "image": "images/athul.png",
+      "email": "asuresh@iastate.edu",
+      "role": "Postdoctoral Fellow",
+      "affiliation": "PhD, Physics, Drexel University",
+      "research": "Molecular dynamics simulations, and metal binding peptides/proteins",
+      "loves": "",
+      "links": {}
     }
   ],
   "graduates": [
