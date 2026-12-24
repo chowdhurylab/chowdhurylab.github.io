@@ -18,6 +18,10 @@
   var touchOrigin = null;
   var touchCooldown = 0;
   var suppressTouchClickUntil = 0;
+  var mobileViewport = null;
+  var nativeScroll = false;
+  var animationTimer = null;
+  var visibleFirst = -1, visibleEnd = -1;
 
   function escapeHtml(value) {
     return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
@@ -91,9 +95,13 @@
 
   function syncVisibleCards() {
     if (!track || !stepWidth) return;
-    var visibleCount = Math.max(1, Math.ceil(wrapper.clientWidth / stepWidth));
+    var first = nativeScroll ? Math.floor(wrapper.scrollLeft / stepWidth) : currentVirtualIndex;
+    var end = nativeScroll ? Math.ceil((wrapper.scrollLeft + wrapper.clientWidth) / stepWidth) :
+      first + Math.max(1, Math.ceil(wrapper.clientWidth / stepWidth));
+    if (first === visibleFirst && end === visibleEnd) return;
+    visibleFirst = first; visibleEnd = end;
     track.querySelectorAll('.card-wrapper').forEach(function(card, i) {
-      var visible = i >= currentVirtualIndex && i < currentVirtualIndex + visibleCount;
+      var visible = i >= first && i < end;
       if (visible) {
         card.removeAttribute('aria-hidden');
         card.removeAttribute('inert');
@@ -109,7 +117,7 @@
     if (cards.length < 2) return;
     autoplayTimer = window.setInterval(function () {
       if (autoplayPaused || activeChoice || touchOrigin || Date.now() < touchCooldown || (reducedMotion && reducedMotion.matches) || document.hidden ||
-          (shell && (shell.matches(':hover') || shell.contains(document.activeElement)))) return;
+          (shell && ((!nativeScroll && shell.matches(':hover')) || shell.contains(document.activeElement)))) return;
       window.scrollCarousel(1);
     }, 2000);
   }
@@ -118,18 +126,25 @@
     if (!track || !stepWidth) return;
     currentVirtualIndex = index;
     lastKnownScrollLeft = currentVirtualIndex * stepWidth;
-    track.style.transition = behavior === 'smooth' ? 'transform ' + scrollDuration + 'ms cubic-bezier(.32,.04,.19,1)' : 'none';
-    track.style.transform = 'translate3d(' + (-lastKnownScrollLeft) + 'px, 0, 0)';
+    if (nativeScroll) {
+      track.style.transition = 'none';
+      track.style.transform = 'none';
+      if (behavior === 'smooth') wrapper.scrollTo({left:lastKnownScrollLeft,behavior:'smooth'});
+      else wrapper.scrollLeft = lastKnownScrollLeft;
+    } else {
+      track.style.transition = behavior === 'smooth' ? 'transform ' + scrollDuration + 'ms cubic-bezier(.32,.04,.19,1)' : 'none';
+      track.style.transform = 'translate3d(' + (-lastKnownScrollLeft) + 'px, 0, 0)';
+    }
     syncVisibleCards();
   }
 
   function getVisibleIndex() {
     if (!stepWidth) return currentVirtualIndex;
-    return Math.round(lastKnownScrollLeft / stepWidth);
+    return Math.round((nativeScroll ? wrapper.scrollLeft : lastKnownScrollLeft) / stepWidth);
   }
 
   function recenterIfNeeded() {
-    if (!cards.length || !stepWidth || activeChoice) return;
+    if (!cards.length || !stepWidth || activeChoice || (nativeScroll && (touchOrigin || isAnimating))) return;
 
     var visibleIndex = getVisibleIndex();
     var middleBatchStart = getMiddleBatchStart();
@@ -141,7 +156,12 @@
     if (visibleIndex < safeMin || visibleIndex > safeMax) {
       var offsetWithinBatch = ((visibleIndex % cards.length) + cards.length) % cards.length;
       var normalizedIndex = middleBatchStart + offsetWithinBatch;
-      setPositionForVirtualIndex(normalizedIndex, 'auto');
+      if (nativeScroll) {
+        // Preserve the exact fractional scroll offset when recycling batches.
+        wrapper.scrollLeft += (normalizedIndex - visibleIndex) * stepWidth;
+        currentVirtualIndex = normalizedIndex;
+        syncVisibleCards();
+      } else setPositionForVirtualIndex(normalizedIndex, 'auto');
     }
   }
 
@@ -152,13 +172,14 @@
     recenterTimer = window.setTimeout(function () {
       recenterTimer = null;
       recenterIfNeeded();
-    }, 40);
+    }, nativeScroll ? 180 : 40);
   }
 
   function renderCards(nextCards) {
     if (!wrapper) return;
 
     cards = nextCards || [];
+    visibleFirst = -1; visibleEnd = -1;
     currentVirtualIndex = getMiddleBatchStart();
     stepWidth = 0;
     lastKnownScrollLeft = 0;
@@ -204,7 +225,7 @@
     closeChoice(false);
 
     isAnimating = true;
-    currentVirtualIndex += direction;
+    currentVirtualIndex = getVisibleIndex() + direction;
     if (reducedMotion && reducedMotion.matches) {
       setPositionForVirtualIndex(currentVirtualIndex, 'auto');
       isAnimating = false;
@@ -213,7 +234,8 @@
     }
     setPositionForVirtualIndex(currentVirtualIndex, 'smooth');
 
-    window.setTimeout(function () {
+    animationTimer = window.setTimeout(function () {
+      animationTimer = null;
       isAnimating = false;
       queueRecentering();
     }, scrollDuration + 30);
@@ -277,29 +299,48 @@
     if (wrapper) {
       // Ignore vertical scroll; horizontal trackpad or deliberate Shift-wheel advances a card.
       wrapper.addEventListener('wheel', function (event) {
+        if (nativeScroll) return;
         var dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
         var dy = event.shiftKey ? 0 : event.deltaY;
         if (event.ctrlKey || Math.abs(dx) < 4 || Math.abs(dx) <= Math.abs(dy)) return;
         if (event.cancelable !== false) event.preventDefault();
         window.scrollCarousel(dx > 0 ? 1 : -1);
       }, { passive: false });
+      wrapper.addEventListener('scroll', function() {
+        if (!nativeScroll || !stepWidth) return;
+        lastKnownScrollLeft = wrapper.scrollLeft;
+        currentVirtualIndex = getVisibleIndex();
+        syncVisibleCards();
+        if (!isAnimating) {
+          touchCooldown = Date.now() + 1200;
+          queueRecentering();
+        }
+      }, {passive:true});
       wrapper.addEventListener('touchstart', function(event) {
         if (event.touches.length !== 1) { touchOrigin = null; return; }
         touchOrigin = {x:event.touches[0].clientX,y:event.touches[0].clientY};
         suppressTouchClickUntil = 0;
+        if (nativeScroll && isAnimating) {
+          // Cancel scripted momentum so the track immediately follows a finger.
+          wrapper.scrollTo({left:wrapper.scrollLeft,behavior:'auto'});
+          if (animationTimer !== null) window.clearTimeout(animationTimer);
+          animationTimer = null;
+          isAnimating = false;
+        }
       }, {passive:true});
       wrapper.addEventListener('touchend', function(event) {
         var origin = touchOrigin;
         touchOrigin = null;
         touchCooldown = Date.now() + 1200;
+        if (nativeScroll) queueRecentering();
         if (!origin || !event.changedTouches.length) return;
         var dx = event.changedTouches[0].clientX - origin.x;
         var dy = event.changedTouches[0].clientY - origin.y;
         if (Math.abs(dx) < 35 || Math.abs(dx) <= Math.abs(dy) * 1.25) return;
         suppressTouchClickUntil = Date.now() + 500;
-        window.scrollCarousel(dx < 0 ? 1 : -1);
+        if (!nativeScroll) window.scrollCarousel(dx < 0 ? 1 : -1);
       }, {passive:true});
-      wrapper.addEventListener('touchcancel', function() { touchOrigin = null; touchCooldown = Date.now() + 1200; }, {passive:true});
+      wrapper.addEventListener('touchcancel', function() { touchOrigin = null; touchCooldown = Date.now() + 1200; if(nativeScroll)queueRecentering(); }, {passive:true});
       wrapper.addEventListener('keydown', function(event) {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
@@ -307,8 +348,16 @@
       });
 
       window.addEventListener('resize', function () {
+        var index = getVisibleIndex();
+        var previousMode = nativeScroll;
+        nativeScroll = mobileViewport.matches;
+        if (previousMode !== nativeScroll) {
+          if (animationTimer !== null) window.clearTimeout(animationTimer);
+          animationTimer = null; isAnimating = false;
+          if (!nativeScroll) wrapper.scrollLeft = 0;
+        }
         updateMeasurements();
-        setPositionForVirtualIndex(currentVirtualIndex, 'auto');
+        setPositionForVirtualIndex(index, 'auto');
         recenterIfNeeded();
       });
     }
@@ -319,6 +368,8 @@
     if (!wrapper) return;
     shell = wrapper.parentElement;
     reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    mobileViewport = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+    nativeScroll = mobileViewport.matches;
     bindControls();
     loadCarouselData();
   });

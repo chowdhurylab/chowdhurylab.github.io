@@ -148,6 +148,13 @@
     return {draw:draw};
   }
 
+  // Retain the aspect ratio and source frames, but avoid unnecessary large
+  // display buffers on phones. A 960px long edge still covers typical mobile
+  // screens at roughly 2x their CSS resolution.
+  function renderSize(width,height,compact){
+    var ratio=compact?Math.min(1,960/Math.max(width,height)):1;
+    return {width:Math.max(1,Math.round(width*ratio)),height:Math.max(1,Math.round(height*ratio))};
+  }
   function makePainter(canvas,source){
     var ctx=canvas.getContext('2d'),sample=root.document.createElement('canvas');
     var sampleCtx=sample.getContext('2d',{willReadFrequently:true});
@@ -155,7 +162,7 @@
     if(!ctx||!sampleCtx)throw Error('Canvas unavailable');
     return function paint(phase){
       ctx.clearRect(0,0,width,height);
-      ctx.drawImage(source,0,0);
+      ctx.drawImage(source,0,0,width,height);
       if(phase.pixels<=0)return;
       var scale=Math.max(canvas.clientWidth/width,canvas.clientHeight/height) || .45;
       var cell=Math.max(12,Math.min(44,Math.round(9/scale)));
@@ -200,12 +207,16 @@
     if(!fallback||!canvas||!root.fetch)return;
     var timer=null,version=0,decoder=null,failed=false;
     var motion=root.matchMedia('(prefers-reduced-motion: reduce)');
+    var compact=root.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+    var originalSrc=fallback.getAttribute('src'),releasedOriginal=false;
     try{
-      var response=await root.fetch(fallback.getAttribute('src'));
+      var response=await root.fetch(originalSrc);
       if(!response.ok)throw Error('Protein animation unavailable');
       var bytes=await response.arrayBuffer(),gif=parseGif(bytes);
       var playbackDuration=rotationDuration(gif.duration),playbackScale=playbackDuration/gif.duration;
-      canvas.width=gif.width;canvas.height=gif.height;
+      var size=renderSize(gif.width,gif.height,compact);
+      canvas.width=size.width;canvas.height=size.height;
+      fallback.setAttribute('width',String(gif.width));fallback.setAttribute('height',String(gif.height));
       var source=root.document.createElement('canvas');
       source.width=gif.width;source.height=gif.height;
       var sourceCtx=source.getContext('2d');
@@ -235,11 +246,15 @@
         }
         compositor.draw(index);
       }
+      function restoreOriginal(){
+        if(releasedOriginal){fallback.setAttribute('src',originalSrc);releasedOriginal=false;}
+        canvas.hidden=true;fallback.classList.remove('home-protein-covered');
+      }
       function fail(error){
         failed=true;
         if(timer!==null)root.clearTimeout(timer);
         if(decoder){try{decoder.close();}catch(_){}}
-        canvas.hidden=true;fallback.classList.remove('home-protein-covered');
+        restoreOriginal();
         console.warn('Protein morph unavailable; original retained:',error);
       }
       // Serialize decoding, even when motion or visibility changes mid-frame.
@@ -252,6 +267,13 @@
           if(token!==version||failed)return;
           paint(animate?phaseAt(gif.frames[index].at/gif.duration,gif.duration):{pixels:0,binary:0});
           canvas.hidden=false;fallback.classList.add('home-protein-covered');
+          // The hidden original GIF otherwise keeps a second large animation
+          // decoder running on phones. Retain its dimensions and restore the
+          // original URL if decoding ever fails.
+          if(compact&&!releasedOriginal){
+            fallback.removeAttribute('src');
+            releasedOriginal=true;
+          }
           if(animate){
             var delay=Math.max(0,gif.frames[index].delay*playbackScale-(root.performance.now()-started));
             timer=root.setTimeout(function(){render((index+1)%gif.frames.length,token,true);},delay);
@@ -272,11 +294,12 @@
       sync();
     }catch(error){
       if(decoder){try{decoder.close();}catch(_){}}
+      if(releasedOriginal)fallback.setAttribute('src',originalSrc);
       canvas.hidden=true;fallback.classList.remove('home-protein-covered');
       console.warn('Protein morph unavailable; original retained:',error);
     }
   }
-  var api={parseGif:parseGif,decodeLzw:decodeLzw,createCompositor:createCompositor,phaseAt:phaseAt,rotationDuration:rotationDuration,rank:rank,init:init};
+  var api={parseGif:parseGif,decodeLzw:decodeLzw,createCompositor:createCompositor,phaseAt:phaseAt,rotationDuration:rotationDuration,renderSize:renderSize,rank:rank,init:init};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else root.HomeProtein=api;
 })(typeof window!=='undefined'?window:this);

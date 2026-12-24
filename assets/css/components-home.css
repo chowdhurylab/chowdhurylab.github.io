@@ -773,3 +773,23 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
   pointer-events: none;
 }
 #home-hero-image .home-protein-canvas[hidden] { display: none; }
+
+/* Touch devices use the browser's inertial scroll just like LinkedIn updates.
+   No transform-driven swipe capture, and vertical page scrolling stays native. */
+@media (max-width: 767px), (pointer: coarse) {
+  header.major.home-highlight-header > .home-highlight-title { color: #000; }
+  .home-highlight-brush { display: none; animation: none; }
+  .carousel-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    touch-action: auto;
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .carousel-wrapper .carousel-track {
+    will-change: auto;
+    transform: none;
+    transition: none;
+  }
+}

@@ -145,3 +145,38 @@ test("Research carousel uses native horizontal scrolling and retains dot navigat
   assert.equal(viewport.scrollLeft,0);
   assert.equal(dotNodes[0].classList.active,true);
 });
+
+test("mobile highlights use native fractional scrolling, leave vertical gestures alone, and recycle seamlessly",async()=>{
+  const data=JSON.parse(read("assets/data/carousel.json"));
+  const count=data.cards.length,step=334,handlers={};
+  const nodes=Array.from({length:count*5},()=>({offsetWidth:320,attrs:{},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];}}));
+  const track={style:{},querySelector:()=>nodes[0],querySelectorAll:()=>nodes};
+  const shell={matches:()=>false,contains:()=>false};
+  const wrapper={parentElement:shell,clientWidth:320,scrollLeft:0,innerHTML:"",querySelector:()=>track,scrollTo(opts){this.scrollLeft=opts.left;},addEventListener(name,fn,opts){handlers[name]=fn;handlers[name+":opts"]=opts;}};
+  const document={hidden:false,getElementById:()=>wrapper,querySelector:()=>null,addEventListener:(n,fn)=>handlers["doc:"+n]=fn};
+  let timer;
+  const window={getComputedStyle:()=>({gap:"14px"}),requestAnimationFrame:fn=>fn(),setTimeout:fn=>{fn();return 1;},clearTimeout(){},setInterval:fn=>{timer=fn;return 1;},clearInterval(){},addEventListener(){},matchMedia:q=>({matches:q.includes("pointer: coarse")})};
+  vm.runInNewContext(read("assets/js/carousel.js"),{document,window,fetch:async()=>({json:async()=>data}),console});
+  handlers["doc:DOMContentLoaded"]();await new Promise(r=>setImmediate(r));
+  const middle=count*2*step;
+  assert.equal(wrapper.scrollLeft,middle);assert.equal(track.style.transform,"none");
+  assert.equal(handlers["touchstart:opts"].passive,true);assert.equal(handlers["scroll:opts"].passive,true);
+  timer();assert.equal(wrapper.scrollLeft,middle+step);
+  handlers.touchstart({touches:[{clientX:220,clientY:100}]});
+  wrapper.scrollLeft+=81.5;handlers.scroll();
+  const partial=wrapper.scrollLeft;
+  handlers.touchend({changedTouches:[{clientX:100,clientY:101}]});
+  assert.equal(wrapper.scrollLeft,partial); // no forced single-card jump
+  assert.equal(track.style.transform,"none");
+  timer();assert.equal(wrapper.scrollLeft,partial); // no automatic movement during momentum
+  let canceled=false;
+  handlers.wheel({deltaX:50,deltaY:2,preventDefault(){canceled=true;}});
+  handlers.wheel({deltaX:0,deltaY:80,preventDefault(){canceled=true;}});
+  assert.equal(canceled,false);
+  wrapper.scrollLeft=27.5;handlers.scroll();
+  assert.equal(wrapper.scrollLeft,middle+27.5);
+  assert.ok(!("inert" in nodes[count*2].attrs));
+  const css=read("assets/css/components-home.css");
+  assert.match(css,/@media \(max-width: 767px\), \(pointer: coarse\) \{\s*header\.major\.home-highlight-header > \.home-highlight-title \{ color: #000; \}/);
+  assert.match(css,/\.carousel-wrapper \{[^}]*overflow-x: auto;[^}]*touch-action: auto;/);
+});
