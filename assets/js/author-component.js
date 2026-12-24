@@ -143,7 +143,7 @@
         '  <h3 class="author-paper-title">' + escapeHtml(pub.title) + '</h3>' +
         '  <div class="author-paper-meta">' + escapeHtml(authorLine) + '</div>' +
         labLine +
-        '  <a class="author-paper-link" href="' + escapeHtml(pub.link) + '" target="_blank" rel="noopener noreferrer">View publication ↗</a>' +
+        '  <a class="author-paper-link" href="' + escapeHtml(pub.link) + '" target="_blank" rel="noopener noreferrer">View publication</a>' +
         '</article>';
     }).join('') + '</div>';
   }

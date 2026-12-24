@@ -21,7 +21,7 @@ test("highlights loop forward every two seconds, with manual pause, hover, and r
   const virtual=()=>Math.round(Math.abs(Number(track.style.transform.match(/translate3d\((-?[0-9.]+)px/)[1]))/step);
   const idx=()=>virtual()%count;
   assert.equal(idx(),0);
-  for(let i=1;i<=count*4;i++){timer();assert.equal(idx(),i%count);}
+  for(let i=1;i<=count*4;i++){timer();assert.equal(idx(),i%count); if(i===1) assert.match(track.style.transition,/950ms cubic-bezier/);}
   handlers.pause();const before=virtual();timer();assert.equal(virtual(),before);
   handlers.pause();shell.hover=true;timer();assert.equal(virtual(),before);
   shell.hover=false;reduced.matches=true;timer();assert.equal(virtual(),before);
@@ -36,4 +36,14 @@ test("heading brush is noninteractive and repeats every two seconds; Read uses c
   assert.match(css,/\.home-highlight-brush \{[^}]*pointer-events: none;[^}]*animation: home-highlight-sweep 2s/);
   assert.match(css,/\.carousel-card-link \{[^}]*padding: 4px 12px;[^}]*background: #fff;[^}]*border-radius: 5px;[^}]*border: 1px solid var\(--highlight-blue\)/);
   assert.match(css,/\.carousel-card-link:active \{[^}]*translateY\(4px\)/);
+});
+
+test("LinkedIn View post uses the compact orange deep press and external links omit unsupported glyphs",()=>{
+  const css=read("assets/css/components-home.css");
+  assert.match(read("assets/js/linkedin-component.js"),/class="linkedin-post-link"/);
+  assert.match(css,/\.linkedin-loop-content \.linkedin-post-link \{[^}]*#FF8000;[^}]*padding: 4px 12px/);
+  assert.match(css,/\.linkedin-loop-content \.linkedin-post-link:active \{[^}]*translateY\(4px\)/);
+  for(const name of ["author-component","latest-lab-panel","outreach-component"]){
+    assert.doesNotMatch(read("assets/js/"+name+".js"),/\u2197/);
+  }
 });

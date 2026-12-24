@@ -18,7 +18,7 @@
       '  <div class="linkedin-loop-content">' +
       '    <h3>' + (item.title || '') + '</h3>' +
       '    <p>' + (item.description || '') + '</p>' +
-      '    <a href="' + (item.href || '#') + '" target="_blank" rel="noopener noreferrer">View post</a>' +
+      '    <a class="linkedin-post-link" href="' + (item.href || '#') + '" target="_blank" rel="noopener noreferrer">View post</a>' +
       '  </div>' +
       '</article>';
   }

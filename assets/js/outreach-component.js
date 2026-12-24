@@ -89,7 +89,7 @@
       const resources = p.resources || (p.notes ? [{ label: "Testimonial (PDF)", url: p.notes }] : []);
       const primaryResource = resources.find(r => r.url);
       const showTell = primaryResource ? '<div class="outreach-show-tell">' +
-        link(primaryResource.url, "Show & Tell ↗") + '</div>' : "";
+        link(primaryResource.url, "Show & Tell") + '</div>' : "";
       return '<tr><td class="outreach-program">' +
         (i && rows[i - 1].program === program ? "" : label + (program.type ? '<div class="outreach-meta">' + esc(program.type) + '</div>' : "")) +
         '</td><td><div class="outreach-person">' + photo + '<div><div class="outreach-name">' + esc(p.name) + '</div>' +
@@ -127,7 +127,7 @@
         '<article class="outreach-feed-card' + (item.image ? "" : " outreach-feed-no-image") + '">' +
         (item.image ? '<img class="outreach-feed-image' + (item.fit === "contain" ? " outreach-contain" : "") + '" src="' + esc(item.image) + '" alt="' + esc(item.imageAlt || item.title) + '" loading="lazy">' : "") +
         '<div><p class="outreach-feed-date">' + (item.category === "update" ? "Update" : "Activity") + ' · ' + esc(item.date) + '</p><h4>' + esc(item.title) + '</h4><p class="outreach-feed-description">' + esc(item.description) + '</p>' +
-        (item.link ? link(item.link, (item.linkText || "Read more") + " ↗", item.category === "update" ? "blue" : "orange") : "") + '</div></article>'
+        (item.link ? link(item.link, (item.linkText || "Read more"), item.category === "update" ? "blue" : "orange") : "") + '</div></article>'
       ).join("");
       feed.scrollLeft = 0;
       container.querySelector(".outreach-feed-count").textContent = items.length + (items.length === 1 ? " item" : " items");

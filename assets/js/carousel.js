@@ -3,6 +3,7 @@
   var track = null;
   var cards = [];
   var batchCopies = 5;
+  var scrollDuration = 950;
   var stepWidth = 0;
   var currentVirtualIndex = 0;
   var isAnimating = false;
@@ -98,7 +99,7 @@
     if (!track || !stepWidth) return;
     currentVirtualIndex = index;
     lastKnownScrollLeft = currentVirtualIndex * stepWidth;
-    track.style.transition = behavior === 'smooth' ? 'transform 0.4s ease' : 'none';
+    track.style.transition = behavior === 'smooth' ? 'transform ' + scrollDuration + 'ms cubic-bezier(.32,.04,.19,1)' : 'none';
     track.style.transform = 'translate3d(' + (-lastKnownScrollLeft) + 'px, 0, 0)';
     syncVisibleCards();
   }
@@ -195,7 +196,7 @@
     window.setTimeout(function () {
       isAnimating = false;
       queueRecentering();
-    }, 420);
+    }, scrollDuration + 30);
   };
 
   function bindControls() {

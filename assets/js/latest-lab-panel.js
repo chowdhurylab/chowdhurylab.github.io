@@ -64,7 +64,7 @@
       (/^https?:/i.test(item.link)?' target="_blank" rel="noopener noreferrer"':'') + '>' +
       featurePixels(item.type) + '<span class="latest-feature-copy"><span class="latest-feature-label">' +
       escapeHtml(item.label) + '</span><span class="latest-feature-title">' + escapeHtml(item.title) +
-      '</span><span class="latest-feature-meta">' + meta + ' <span aria-hidden="true">↗</span></span></span></a>';
+      '</span><span class="latest-feature-meta">' + meta + '</span></span></a>';
     progress.innerHTML = featured.map(function(_,i){
       return '<span class="' + (i===featureIndex?'is-current':'') + '"></span>';
     }).join('');
