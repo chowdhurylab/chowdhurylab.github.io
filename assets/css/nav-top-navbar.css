@@ -128,47 +128,93 @@
   align-items: center;
 }
 
-.top-nav-dropdown-menu {
+.top-nav-dropdown-menu,
+.software-submenu {
+  box-sizing: border-box;
   position: absolute;
-  top: calc(100% + 0.5rem);
+  display: none;
+  padding: 4px;
+  border: 1px solid #e6e6e6;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 5px 15px #0000000d;
+  z-index: 10020;
+  text-align: left;
+}
+
+.top-nav-dropdown-menu {
+  top: 100%;
   left: 50%;
   transform: translateX(-50%);
-  display: none;
-  min-width: 12rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.85rem;
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.14);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  z-index: 10020;
+  width: 205px;
 }
 
-.top-nav-dropdown.is-open .top-nav-dropdown-menu {
-  display: grid;
-  gap: 0.45rem;
+.top-nav-dropdown.is-open > .top-nav-dropdown-menu,
+.software-suite.is-open > .software-submenu {
+  display: block;
 }
 
-.top-nav-dropdown-menu a {
-  color: #111111 !important;
-  border-bottom: 0;
-  padding: 0.15rem 0;
+.software-suite { position: relative; }
+.software-submenu {
+  top: 0;
+  left: 100%;
+  min-width: 125px;
+  z-index: 10021;
+}
+
+.top-nav-dropdown-menu a,
+.top-nav-dropdown-menu .software-suite-toggle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  background: transparent;
+  color: #444 !important;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: none;
   white-space: nowrap;
-  font-weight: 400;
+  font: 500 12px/1.4 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  transition: background .15s, color .15s;
 }
-
-.top-nav-dropdown-menu a:hover,
-.top-nav-dropdown-menu a:focus,
-.top-nav-dropdown-menu a:visited {
-  color: #111111 !important;
-  font-weight: 400;
+.top-nav-dropdown-menu > a:hover,
+.top-nav-dropdown-menu > a:focus-visible { background: #f1f1f1; }
+.software-suite.imaging { --suite-color: #007FFF; --suite-hover: #0062c4; }
+.software-suite.molecular { --suite-color: #FF8000; --suite-hover: #b84e00; }
+.top-nav-dropdown-menu .software-suite .software-suite-toggle,
+.top-nav-dropdown-menu .software-suite a { color: var(--suite-color) !important; }
+.top-nav-dropdown-menu .software-suite.is-open > .software-suite-toggle,
+.top-nav-dropdown-menu .software-suite .software-suite-toggle:hover,
+.top-nav-dropdown-menu .software-suite .software-suite-toggle:focus-visible,
+.top-nav-dropdown-menu .software-suite a:hover,
+.top-nav-dropdown-menu .software-suite a:focus-visible {
+  background: var(--suite-hover);
+  color: #fff !important;
 }
-
-.top-nav-dropdown-menu a.top-nav-dropdown-featured,
-.top-nav-dropdown-menu a.top-nav-dropdown-featured:hover,
-.top-nav-dropdown-menu a.top-nav-dropdown-featured:focus,
-.top-nav-dropdown-menu a.top-nav-dropdown-featured:visited {
-  color: #ff8300 !important;
-  font-weight: 700;
+.top-nav-dropdown-menu hr {
+  border: 0;
+  border-top: 1px solid #eee;
+  margin: 3px 6px;
+}
+.top-nav-dropdown-menu :focus-visible {
+  outline: 2px solid #555;
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-nav-dropdown-menu a,
+  .top-nav-dropdown-menu .software-suite-toggle { transition: none; }
 }
 
 @media screen and (max-width: 900px) {
@@ -243,23 +289,20 @@
   .top-nav-dropdown-menu {
     position: static;
     transform: none;
-    width: auto;
+    width: 205px;
+    margin-top: .4rem;
+  }
+
+  .software-submenu {
+    position: static;
     min-width: 0;
-    margin-top: 0.75rem;
-    padding: 0;
+    margin: 2px 0 2px 9px;
+    padding: 0 3px;
     border: 0;
+    border-left: 1px solid #ddd;
     border-radius: 0;
-    background: transparent;
     box-shadow: none;
   }
 
-  .top-nav-dropdown.is-open .top-nav-dropdown-menu {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .top-nav-dropdown-menu a {
-    font-size: 1.2rem;
-    text-align: center;
-  }
+  .software-suite.is-open > .software-suite-toggle span { transform: rotate(90deg); }
 }

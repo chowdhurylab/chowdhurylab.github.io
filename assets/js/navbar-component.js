@@ -9,17 +9,30 @@
       <li><a href="research.html">Research</a></li>
       <li><a href="publications.html">Publications</a></li>
       <li class="top-nav-dropdown">
-        <button type="button" class="top-nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">Software</button>
-        <div class="top-nav-dropdown-menu" role="menu" aria-label="Software links">
-          <a href="https://github.com/chowdhurylab" target="_blank" rel="noopener noreferrer" role="menuitem">GitHub</a>
-          <a href="https://huggingface.co/chowdhury-lab/protein-binding-affinity" target="_blank" rel="noopener noreferrer" role="menuitem">HuggingFace</a>
-          <a href="https://agrivax.studio/" target="_blank" rel="noopener noreferrer" role="menuitem" class="top-nav-dropdown-featured">agrivax.studio</a>
-          <a href="https://agrivax.studio/pixf-tools/osteoclust/" target="_blank" rel="noopener noreferrer" role="menuitem" class="top-nav-dropdown-featured">PixF-OsteoClust</a>
-          <a href="https://catlog.structf.studio/" target="_blank" rel="noopener noreferrer" role="menuitem" class="top-nav-dropdown-featured">CatLog</a>
-          <a href="/tools/openptm/" role="menuitem" class="top-nav-dropdown-featured">openPTM</a>
-          <a href="https://cyclome930.structf.studio" target="_blank" rel="noopener noreferrer" role="menuitem" class="top-nav-dropdown-featured">cyclome930</a>
-          <a href="https://bertose.structf.studio/" target="_blank" rel="noopener noreferrer" role="menuitem" class="top-nav-dropdown-featured">BERTose</a>
-          <a href="https://anionpdb.structf.studio" target="_blank" rel="noopener noreferrer" role="menuitem" class="top-nav-dropdown-featured">anionPDB</a>
+        <button type="button" class="top-nav-dropdown-toggle" aria-expanded="false">Software</button>
+        <div class="top-nav-dropdown-menu" aria-label="Software links">
+          <a href="https://github.com/orgs/chowdhurylab-studio/repositories" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/chowdhury-lab/protein-binding-affinity" target="_blank" rel="noopener noreferrer">HuggingFace</a>
+          <hr>
+          <div class="software-suite imaging">
+            <button type="button" class="software-suite-toggle" aria-expanded="false">PixF.studio (Imaging) <span aria-hidden="true">›</span></button>
+            <div class="software-submenu">
+              <a href="https://pixf.studio" target="_blank" rel="noopener noreferrer">PixF.studio</a>
+              <a href="https://agrivax.studio/pixf-tools/osteoclust/" target="_blank" rel="noopener noreferrer">OsteoClust</a>
+            </div>
+          </div>
+          <div class="software-suite molecular">
+            <button type="button" class="software-suite-toggle" aria-expanded="false">StructF.studio (Molecular) <span aria-hidden="true">›</span></button>
+            <div class="software-submenu">
+              <a href="https://structf.studio" target="_blank" rel="noopener noreferrer">StructF.studio</a>
+              <hr>
+              <a href="https://anionpdb.structf.studio" target="_blank" rel="noopener noreferrer">anionPDB</a>
+              <a href="https://bertose.structf.studio/" target="_blank" rel="noopener noreferrer">BERTose</a>
+              <a href="https://catlog.structf.studio/" target="_blank" rel="noopener noreferrer">CatLog</a>
+              <a href="https://cyclome930.structf.studio" target="_blank" rel="noopener noreferrer">cyclome930</a>
+              <a href="/tools/openptm/">openPTM</a>
+            </div>
+          </div>
         </div>
       </li>
       <li><a href="moments.html">Moments</a></li>

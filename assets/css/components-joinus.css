@@ -257,16 +257,7 @@ body.joinus-page #mobile-nav-toggle:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
-body.joinus-page #top-navbar .top-nav-dropdown-menu {
-  background: rgba(24,24,24,.97);
-  border-color: rgba(255,255,255,.18);
-}
-body.joinus-page #top-navbar .top-nav-dropdown-menu a {
-  color: #fff !important;
-}
-body.joinus-page #top-navbar .top-nav-dropdown-menu a.top-nav-dropdown-featured {
-  color: #ffad60 !important;
-}
+/* The compact Software menu retains its shared white surface and studio colors. */
 body.joinus-page #mobile-nav-toggle {
   background: rgba(0,0,0,.72);
   border-color: rgba(255,255,255,.65);
