@@ -182,7 +182,7 @@ test('Scholar mapping is user-confirmed and email follows the social icons', asy
   for (const member of [...members.postdocs,...members.graduates,...members.undergraduates]) {
     assert.equal(member.links?.scholar,expected[member.name],member.name);
   }
-  assert.equal(members.graduates.find(m=>m.name==='Brandon Shurdhi').educationDisplay,'BS, Biochemistry\nUIUC');
+  assert.equal(members.graduates.find(m=>m.name==='Brandon Shurdhi').educationDisplay,'BS, Biochemistry · UIUC');
   const containers = Object.fromEntries(['pi-container','postdocs-container','graduates-container','undergraduates-container','remoteinterns-container','alumni-container'].map(id => [id,{innerHTML:''}]));
   let start;
   vm.runInNewContext(component,{window:{LabPeople},console,document:{getElementById:id=>containers[id],addEventListener:(name,fn)=>{start=fn;}},fetch:async path=>({json:async()=>path.includes('members.json')?members:{authors:[]}})});
@@ -234,4 +234,10 @@ test('alumni can be grouped by role, with joining terms sorted newest first in e
   buttons['alumni-sort-year'].click();
   assert.equal(buttons['alumni-sort-year'].attrs['aria-pressed'],'true');
   assert.match(containers['alumni-container'].innerHTML,/members-alumni-title">Fall 2025</);
+});
+
+
+test('Research Stats pill orange is consistent across link states',()=>{
+  assert.match(css,/\.members-pill\.members-stats-link \{ --member-pill-ink: #ff8300; --member-pill-hover: #ff8300; \}/);
+  assert.doesNotMatch(css,/\.members-stats-link:visited/);
 });
