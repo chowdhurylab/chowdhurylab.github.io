@@ -10,8 +10,8 @@
   Google Scholar has no API and blocks automated requests, so it is not used
   directly; OpenAlex indexes the same papers.
 
-  The script only ever adds entries. Existing entries (and hand-added fields
-  such as extraLinks) are never changed or removed.
+  New entries are added without overwriting hand-curated metadata. Exact DOI,
+  URL and normalized-title duplicates are merged, retaining useful fields.
 
   Usage:
     node scripts/sync-publications.mjs           # preview what would be added
@@ -29,6 +29,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // The same lab-member directory the website uses (members.json + name variants).
 const LabPeople = createRequire(import.meta.url)('../assets/js/lab-people.js');
+const PublicationSearch = createRequire(import.meta.url)('../assets/js/publication-search.js');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILES = {
@@ -41,7 +42,7 @@ const FILES = {
 const OPENALEX = 'https://api.openalex.org';
 const ORCID = 'https://pub.orcid.org/v3.0';
 const USER_AGENT = 'chowdhurylab-publications-sync (+https://chowdhurylab.github.io)';
-const WORK_FIELDS = 'id,doi,title,publication_year,publication_date,type,primary_location,authorships';
+const WORK_FIELDS = 'id,doi,title,publication_year,publication_date,type,primary_location,authorships,topics,keywords';
 // Two preprints of one paper ("Cyclome930: ... likelihood" / "Cyclome: ... behavior") score 0.78.
 const SAME_WORK_SIMILARITY = 0.75;
 const PUBLISHED_TYPES = new Set(['article', 'review', 'letter', 'book-chapter', 'book']);
@@ -176,6 +177,10 @@ export function workToEntry(work, { directory, config }) {
     .map((authorship) => cleanText((authorship.author || {}).display_name || authorship.raw_author_name))
     .filter(Boolean);
 
+  const keywordLabels = (items) => [...new Set((items || []).map((item) => cleanText(item.display_name)).filter(Boolean))];
+  const searchTopics = keywordLabels(work.topics);
+  const searchKeywords = keywordLabels(work.keywords);
+
   return {
     entry: {
       year: work.publication_year,
@@ -187,6 +192,8 @@ export function workToEntry(work, { directory, config }) {
       fullAuthors,
       labMemberAuthors: findLabMembers(fullAuthors, directory),
       doi,
+      ...(searchTopics.length ? { searchTopics } : {}),
+      ...(searchKeywords.length ? { searchKeywords } : {}),
     },
   };
 }
@@ -211,7 +218,7 @@ export function planSync({ works, existing, directory, config }) {
   const ignored = new Set((config.ignore || []).map((item) => normalizeDoi(item.doi)).filter(Boolean));
   const existingDois = new Set();
   (existing || []).forEach((pub) => {
-    [pub.doi, doiFromLink(pub.link)].map(normalizeDoi).filter(Boolean).forEach((doi) => existingDois.add(doi));
+    [pub.doi, PublicationSearch.linkDoi(pub.link)].map(PublicationSearch.canonicalDoi).filter(Boolean).forEach((doi) => existingDois.add(doi));
   });
 
   const skipped = [];
@@ -223,11 +230,12 @@ export function planSync({ works, existing, directory, config }) {
     const title = cleanText(work.title || work.display_name);
     const note = (reason) => skipped.push({ title, doi, year: work.publication_year, reason });
 
-    if (doi && seenDois.has(doi)) return;
-    if (doi) seenDois.add(doi);
+    const canonical = PublicationSearch.canonicalDoi(doi);
+    if (canonical && seenDois.has(canonical)) return;
+    if (canonical) seenDois.add(canonical);
     if ((work.publication_year || 0) < fromYear) return;
     if (doi && ignored.has(doi)) return note('on the ignore list');
-    if (doi && existingDois.has(doi)) return;
+    if (canonical && existingDois.has(canonical)) return;
 
     const { entry, skip } = workToEntry(work, { directory, config });
     if (skip) return note(skip);
@@ -272,7 +280,7 @@ export function mergePublications(existing, additions) {
       if (index === -1) merged.push(entry);
       else merged.splice(index, 0, entry);
     });
-  return merged;
+  return PublicationSearch.dedupePublications(merged);
 }
 
 // ---------- Network ----------
@@ -384,18 +392,21 @@ async function main(argv) {
   const [publicationsData, membersData, authorsData, config] = await Promise.all(
     [FILES.publications, FILES.members, FILES.authors, FILES.config].map(async (file) => JSON.parse(await readFile(file, 'utf8'))),
   );
-  const existing = publicationsData.publications || [];
+  const original = publicationsData.publications || [];
+  const existing = PublicationSearch.dedupePublications(original);
+  const duplicatesRemoved = original.length - existing.length;
   const directory = buildDirectory(membersData, authorsData.authors || []);
   const { works, notInOpenAlex } = await collectWorks(config);
   const { additions, skipped } = planSync({ works, existing, directory, config });
 
-  if (write && additions.length) {
+  if (write && (additions.length || duplicatesRemoved)) {
     publicationsData.publications = mergePublications(existing, additions);
     await writeFile(FILES.publications, `${JSON.stringify(publicationsData, null, 2)}\n`);
   }
 
   console.log(summarize({ additions, skipped, notInOpenAlex, wrote: write }));
-  if (check && additions.length) process.exitCode = 1;
+  if (duplicatesRemoved) console.log('Exact duplicate records ' + (write ? 'merged: ' : 'found: ') + duplicatesRemoved);
+  if (check && (additions.length || duplicatesRemoved)) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

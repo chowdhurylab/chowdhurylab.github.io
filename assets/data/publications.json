@@ -21,7 +21,14 @@
         "Mohammad Reza Zargar",
         "Ratul Chowdhury"
       ],
-      "doi": "10.3390/v18121403"
+      "doi": "10.3390/v18121403",
+      "searchKeywords": [
+        "RVFV",
+        "viral infection",
+        "antiviral drug repurposing",
+        "host signaling",
+        "cell assays"
+      ]
     },
     {
       "year": 2026,
@@ -46,7 +53,17 @@
         "Hannah Gates",
         "Ratul Chowdhury"
       ],
-      "doi": "10.1021/jacs.6c13194"
+      "doi": "10.1021/jacs.6c13194",
+      "searchKeywords": [
+        "lanthanides",
+        "rare earth elements",
+        "metal binding",
+        "metal selectivity",
+        "protein engineering",
+        "coordination chemistry",
+        "thermodynamics",
+        "separation"
+      ]
     },
     {
       "year": 2026,
@@ -65,7 +82,16 @@
         "Nilusha L. Kariyawasam",
         "Ratul Chowdhury"
       ],
-      "doi": "10.48550/arxiv.2611.28599"
+      "doi": "10.48550/arxiv.2611.28599",
+      "searchKeywords": [
+        "quantum chemistry",
+        "semiempirical electronic structure",
+        "conformational sampling",
+        "GFN2-xTB",
+        "GPU computing",
+        "high performance computing",
+        "metal peptide complexes"
+      ]
     },
     {
       "year": 2026,
@@ -84,7 +110,16 @@
         "Rahil Salehi",
         "Ratul Chowdhury"
       ],
-      "doi": "10.64898/2026.11.11.765989"
+      "doi": "10.64898/2026.11.11.765989",
+      "searchKeywords": [
+        "parechovirus",
+        "PeV-A3",
+        "antiviral drug",
+        "capsid dynamics",
+        "molecular dynamics",
+        "cell assays",
+        "protein ligand interaction"
+      ]
     },
     {
       "year": 2026,
@@ -101,7 +136,15 @@
         "Mohammad Reza Zargar",
         "Ratul Chowdhury"
       ],
-      "doi": "10.64898/2026.10.24.761567"
+      "doi": "10.64898/2026.10.24.761567",
+      "searchKeywords": [
+        "single cell",
+        "metabolic networks",
+        "flux balance analysis",
+        "angiogenesis",
+        "zebrafish",
+        "systems biology"
+      ]
     },
     {
       "year": 2026,
@@ -141,7 +184,18 @@
         "Vaishnavey Srinivasan Raghunath",
         "Ratul Chowdhury"
       ],
-      "doi": "10.64898/2026.09.25.751968"
+      "doi": "10.64898/2026.09.25.751968",
+      "searchKeywords": [
+        "enzyme kinetics",
+        "kinetic parameters",
+        "Michaelis Menten",
+        "kcat",
+        "Km",
+        "CatLog",
+        "OpenKinetics",
+        "data resource",
+        "machine learning"
+      ]
     },
     {
       "year": 2026,
@@ -181,7 +235,18 @@
         "Supantha Dey",
         "Ratul Chowdhury"
       ],
-      "doi": "10.1093/pnasnexus/pgag309"
+      "doi": "10.1093/pnasnexus/pgag309",
+      "searchKeywords": [
+        "enzyme kinetics",
+        "kinetic parameters",
+        "enzyme engineering",
+        "kcat",
+        "Km",
+        "machine learning",
+        "mutagenesis",
+        "CatLog",
+        "sequence modeling"
+      ]
     },
     {
       "year": 2026,
@@ -205,7 +270,16 @@
         "Sakib Ferdous",
         "Riza Danurdoro"
       ],
-      "doi": "10.1093/bioinformatics/btag529"
+      "doi": "10.1093/bioinformatics/btag529",
+      "searchKeywords": [
+        "PRRSV",
+        "swine virus",
+        "viral evolution",
+        "immune escape",
+        "protein language models",
+        "surveillance",
+        "machine learning"
+      ]
     },
     {
       "year": 2026,
@@ -232,7 +306,16 @@
         "Riza Danurdoro",
         "Julia Young"
       ],
-      "doi": "10.21203/rs.3.rs-10013030/v1"
+      "doi": "10.21203/rs.3.rs-10013030/v1",
+      "searchKeywords": [
+        "cyclic peptides",
+        "macrocycles",
+        "molecular dynamics",
+        "replica exchange",
+        "thermostability",
+        "metal binding",
+        "computational biophysics"
+      ]
     },
     {
       "year": 2026,
@@ -251,7 +334,14 @@
         "Mohammad Reza Zargar",
         "Ratul Chowdhury"
       ],
-      "doi": "10.64898/2026.06.25.734531"
+      "doi": "10.64898/2026.06.25.734531",
+      "searchKeywords": [
+        "spatial metabolism",
+        "flux balance analysis",
+        "thermodynamics",
+        "systems biology",
+        "cancer metabolism"
+      ]
     },
     {
       "year": 2026,
@@ -276,7 +366,14 @@
         "Jack R. Girton",
         "Ratul Chowdhury"
       ],
-      "doi": "10.1021/acsami.5c25021"
+      "doi": "10.1021/acsami.5c25021",
+      "searchKeywords": [
+        "drug delivery",
+        "nanomedicine",
+        "microRNA",
+        "pancreatic cancer",
+        "polymer therapeutics"
+      ]
     },
     {
       "year": 2026,
@@ -299,7 +396,16 @@
         "Vaishnavey SR",
         "Ratul Chowdhury"
       ],
-      "doi": "10.1093/protein/gzag034"
+      "doi": "10.1093/protein/gzag034",
+      "searchKeywords": [
+        "membrane proteins",
+        "porins",
+        "nanoreactors",
+        "permeability",
+        "protein engineering",
+        "molecular dynamics",
+        "transport"
+      ]
     },
     {
       "year": 2026,
@@ -327,7 +433,19 @@
         "Karuna Anna Sajeevan",
         "Ratul Chowdhury"
       ],
-      "doi": "10.1002/adfm.202526281"
+      "doi": "10.1002/adfm.202526281",
+      "searchKeywords": [
+        "lanthanides",
+        "rare earth elements",
+        "Dy",
+        "Nd",
+        "metal coordination",
+        "adsorption",
+        "metal separation",
+        "nanocellulose",
+        "critical minerals",
+        "materials chemistry"
+      ]
     },
     {
       "year": 2026,
@@ -353,6 +471,15 @@
       "labMemberAuthors": [
         "Karuna Anna Sajeevan",
         "Ratul Chowdhury"
+      ],
+      "searchKeywords": [
+        "kinases",
+        "kinome",
+        "drug targets",
+        "small molecules",
+        "drug repurposing",
+        "polypharmacology",
+        "binding selectivity"
       ]
     },
     {
@@ -382,6 +509,17 @@
         "Supantha Dey",
         "Karuna Anna Sajeevan",
         "Ratul Chowdhury"
+      ],
+      "searchKeywords": [
+        "methane mitigation",
+        "methanogenesis",
+        "metalloenzymes",
+        "methyl coenzyme reductase",
+        "F430",
+        "nickel",
+        "quantum chemistry",
+        "metabolic modeling",
+        "fermentation"
       ]
     },
     {
@@ -408,6 +546,15 @@
         "Curwen Pei Hong Tan",
         "Riza Danudoro",
         "Ratul Chowdhury"
+      ],
+      "searchKeywords": [
+        "bovine",
+        "viral tropism",
+        "respiratory viruses",
+        "image analysis",
+        "histology",
+        "receptor mapping",
+        "computer vision"
       ]
     },
     {
@@ -429,6 +576,14 @@
         "Supantha Dey",
         "Vaishnavey SR",
         "Ratul Chowdhury"
+      ],
+      "searchKeywords": [
+        "protein language model",
+        "protein binding",
+        "binding site prediction",
+        "sequence modeling",
+        "machine learning",
+        "webserver"
       ]
     },
     {
@@ -466,6 +621,14 @@
         "Riza Danurdoro",
         "Sakib Ferdous",
         "Ratul Chowdhury"
+      ],
+      "searchKeywords": [
+        "vaccine design",
+        "multi epitope",
+        "avian coronavirus",
+        "infectious bronchitis",
+        "immunoinformatics",
+        "structure guided design"
       ]
     },
     {
@@ -503,6 +666,14 @@
         "Sakib Ferdous",
         "Riza Danurdoro",
         "Ratul Chowdhury"
+      ],
+      "searchKeywords": [
+        "viral evolution",
+        "PRRSV",
+        "swine virus",
+        "immune escape",
+        "variant surveillance",
+        "computational virology"
       ]
     },
     {
@@ -519,6 +690,13 @@
       "labMemberAuthors": [
         "Supantha Dey",
         "Ratul Chowdhury"
+      ],
+      "searchKeywords": [
+        "protein protein interactions",
+        "binding affinity",
+        "mutational effects",
+        "protein language model",
+        "deep learning"
       ]
     },
     {
@@ -555,6 +733,13 @@
         "Mohammed Sakib Noor",
         "Jack Girton",
         "Ratul Chowdhury"
+      ],
+      "searchKeywords": [
+        "protein biosensors",
+        "viral escape",
+        "protein design",
+        "binding specificity",
+        "diagnostics"
       ]
     },
     {
@@ -581,7 +766,14 @@
         "Mohammad Reza Zargar",
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1016/j.copbio.2025.103259"
+      "doi": "10.1016/j.copbio.2025.103259",
+      "searchKeywords": [
+        "metabolic networks",
+        "systems biology",
+        "molecular simulations",
+        "multiscale modeling",
+        "flux balance analysis"
+      ]
     },
     {
       "year": 2025,
@@ -604,6 +796,17 @@
         "Sakib Ferdous",
         "Ratul Chowdhury"
       ],
+      "searchKeywords": [
+        "lanthanides",
+        "rare earth elements",
+        "metal binding",
+        "metal selectivity",
+        "lanmodulin",
+        "molecular dynamics",
+        "coordination chemistry",
+        "critical minerals",
+        "protein engineering"
+      ],
       "doi": "10.1016/j.csbj.2025.02.005"
     },
     {
@@ -625,7 +828,14 @@
         "Ratul Chowdhury, PhD",
         "Supantha Dey"
       ],
-      "doi": "10.1093/plphys/kiaf103"
+      "doi": "10.1093/plphys/kiaf103",
+      "searchKeywords": [
+        "metabolic engineering",
+        "photosynthesis",
+        "process optimization",
+        "systems biology",
+        "gene targets"
+      ]
     },
     {
       "year": 2025,
@@ -660,6 +870,14 @@
         "Rahil Salehi",
         "Brisa Calderon-Lopez",
         "Ratul Chowdhury"
+      ],
+      "searchKeywords": [
+        "enzyme kinetics",
+        "kcat",
+        "Km",
+        "enzyme engineering",
+        "sequence modeling",
+        "machine learning"
       ]
     },
     {
@@ -686,6 +904,14 @@
         "Karuna Anna Sajeevan",
         "SR Vaishnavey",
         "Ratul Chowdhury"
+      ],
+      "searchKeywords": [
+        "hydrolases",
+        "enzyme classification",
+        "catalysis",
+        "reaction cores",
+        "structural similarity",
+        "biochemistry"
       ]
     },
     {
@@ -705,28 +931,13 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1093/af/vfae025"
-    },
-    {
-      "year": 2025,
-      "journal": "Computational and Structural Biotechnology Journal",
-      "authors": "Sajeevan, K. A. et al.",
-      "title": "Computationally derived structural insights into Rare Earth selectivity in lanmodulin and its variants",
-      "link": "https://www.sciencedirect.com/science/article/pii/S2001037025000315",
-      "articleType": "Article",
-      "fullAuthors": [
-        "Karuna Anna Sajeevan",
-        "Bibek Acharya",
-        "Sakib Ferdous",
-        "Dan M. Park",
-        "Joseph A. Cotruvo Jr.",
-        "Ratul Chowdhury"
-      ],
-      "labMemberAuthors": [
-        "Karuna Anna Sajeevan",
-        "Bibek Acharya",
-        "Sakib Ferdous",
-        "Ratul Chowdhury"
+      "doi": "10.1093/af/vfae025",
+      "searchKeywords": [
+        "methanogenesis",
+        "ruminant methane",
+        "greenhouse gas",
+        "machine learning",
+        "metabolic modeling"
       ]
     },
     {
@@ -747,7 +958,14 @@
         "Karuna Anna Sajeevan, PhD",
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1038/s41598-024-81253-w"
+      "doi": "10.1038/s41598-024-81253-w",
+      "searchKeywords": [
+        "macrophages",
+        "immunometabolism",
+        "systems biology",
+        "metabolic networks",
+        "alveolar cells"
+      ]
     },
     {
       "year": 2024,
@@ -769,7 +987,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1021/acs.chemrev.4c00241"
+      "doi": "10.1021/acs.chemrev.4c00241",
+      "searchKeywords": [
+        "synthetic cells",
+        "biomimetics",
+        "membranes",
+        "materials",
+        "artificial compartments"
+      ]
     },
     {
       "year": 2024,
@@ -789,7 +1014,15 @@
         "Supantha Dey",
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1016/j.csbj.2024.08.029"
+      "doi": "10.1016/j.csbj.2024.08.029",
+      "searchKeywords": [
+        "PRRSV",
+        "swine virus",
+        "epitope mapping",
+        "antibody binding",
+        "immunoinformatics",
+        "computational virology"
+      ]
     },
     {
       "year": 2024,
@@ -802,7 +1035,15 @@
         "Sakib Ferdous"
       ],
       "labMemberAuthors": [],
-      "doi": "10.31274/td-20240329-629"
+      "doi": "10.31274/td-20240329-629",
+      "searchKeywords": [
+        "CAR T cells",
+        "cell therapy",
+        "reinforcement learning",
+        "optimal control",
+        "immunology",
+        "bioprocess"
+      ]
     },
     {
       "year": 2024,
@@ -831,7 +1072,15 @@
         "Karuna Anna Sajeevan",
         "Ratul Chowdhury"
       ],
-      "doi": "10.1021/acsnano.3c11257.s001"
+      "doi": "10.1021/acsnano.3c11257.s001",
+      "searchKeywords": [
+        "inflammatory bowel disease",
+        "ulcerative colitis",
+        "cGAS STING",
+        "nanomedicine",
+        "drug delivery",
+        "immune signaling"
+      ]
     },
     {
       "year": 2024,
@@ -851,7 +1100,14 @@
         "Karuna Anna Sajeevan, PhD",
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1109/icassp48485.2024.10447230"
+      "doi": "10.1109/icassp48485.2024.10447230",
+      "searchKeywords": [
+        "contextual bandits",
+        "reinforcement learning",
+        "protein ligand interactions",
+        "drug discovery",
+        "machine learning"
+      ]
     },
     {
       "year": 2023,
@@ -878,7 +1134,15 @@
         "Karuna Anna Sajeevan, PhD",
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1016/j.isci.2023.108400"
+      "doi": "10.1016/j.isci.2023.108400",
+      "searchKeywords": [
+        "plant metabolism",
+        "maize",
+        "temperature stress",
+        "metabolic modeling",
+        "energy metabolism",
+        "systems biology"
+      ]
     },
     {
       "year": 2023,
@@ -898,7 +1162,16 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1016/j.cels.2023.07.004"
+      "doi": "10.1016/j.cels.2023.07.004",
+      "searchKeywords": [
+        "porins",
+        "membrane proteins",
+        "nanopores",
+        "protein design",
+        "transport",
+        "separation",
+        "biosensors"
+      ]
     },
     {
       "year": 2023,
@@ -919,7 +1192,15 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1093/jxb/erad255"
+      "doi": "10.1093/jxb/erad255",
+      "searchKeywords": [
+        "plant biology",
+        "switchgrass",
+        "flowering",
+        "protein structure",
+        "mutagenesis",
+        "genetic regulation"
+      ]
     },
     {
       "year": 2023,
@@ -940,7 +1221,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1016/j.ymben.2023.02.012"
+      "doi": "10.1016/j.ymben.2023.02.012",
+      "searchKeywords": [
+        "fatty acids",
+        "metabolic engineering",
+        "microbial biosynthesis",
+        "chain length",
+        "biomanufacturing"
+      ]
     },
     {
       "year": 2023,
@@ -955,7 +1243,13 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.3389/fbioe.2022.1108962"
+      "doi": "10.3389/fbioe.2022.1108962",
+      "searchKeywords": [
+        "protein structure",
+        "protein function",
+        "protein engineering",
+        "computational biology"
+      ]
     },
     {
       "year": 2021,
@@ -990,7 +1284,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1101/2021.08.02.454840"
+      "doi": "10.1101/2021.08.02.454840",
+      "searchKeywords": [
+        "RGN2",
+        "protein folding",
+        "protein structure prediction",
+        "protein language models",
+        "deep learning"
+      ]
     },
     {
       "year": 2022,
@@ -1011,7 +1312,15 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1002/prot.26422"
+      "doi": "10.1002/prot.26422",
+      "searchKeywords": [
+        "antibody design",
+        "SARS-CoV-2",
+        "spike",
+        "receptor binding domain",
+        "Rosetta",
+        "protein engineering"
+      ]
     },
     {
       "year": 2022,
@@ -1041,7 +1350,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1038/s41545-022-00170-5"
+      "doi": "10.1038/s41545-022-00170-5",
+      "searchKeywords": [
+        "water treatment",
+        "filtration",
+        "pathogen removal",
+        "natural fibers",
+        "environmental engineering"
+      ]
     },
     {
       "year": 2022,
@@ -1061,7 +1377,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1128/aem.02247-21"
+      "doi": "10.1128/aem.02247-21",
+      "searchKeywords": [
+        "norovirus",
+        "antiviral",
+        "food safety",
+        "viral inactivation",
+        "plant extracts"
+      ]
     },
     {
       "year": 2021,
@@ -1088,7 +1411,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1186/s13073-021-00943-6"
+      "doi": "10.1186/s13073-021-00943-6",
+      "searchKeywords": [
+        "SARS-CoV-2",
+        "viral evolution",
+        "recombination",
+        "mutations",
+        "coronavirus"
+      ]
     },
     {
       "year": 2021,
@@ -1124,7 +1454,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1038/s41565-021-00915-2"
+      "doi": "10.1038/s41565-021-00915-2",
+      "searchKeywords": [
+        "membranes",
+        "artificial water channels",
+        "water transport",
+        "selectivity",
+        "foldamers"
+      ]
     },
     {
       "year": 2021,
@@ -1160,7 +1497,15 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1073/pnas.2106480118"
+      "doi": "10.1073/pnas.2106480118",
+      "searchKeywords": [
+        "SARS-CoV-2",
+        "spike",
+        "receptor binding domain",
+        "ACE2",
+        "binding affinity",
+        "mutagenesis"
+      ]
     },
     {
       "year": 2020,
@@ -1183,7 +1528,15 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1016/j.csbj.2020.09.019"
+      "doi": "10.1016/j.csbj.2020.09.019",
+      "searchKeywords": [
+        "SARS-CoV-2",
+        "spike",
+        "ACE2",
+        "molecular binding",
+        "biophysics",
+        "infectivity"
+      ]
     },
     {
       "year": 2020,
@@ -1203,7 +1556,15 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1016/j.str.2020.08.003"
+      "doi": "10.1016/j.str.2020.08.003",
+      "searchKeywords": [
+        "IPRO",
+        "protein engineering",
+        "computational design",
+        "sequence optimization",
+        "insertions",
+        "deletions"
+      ]
     },
     {
       "year": 2020,
@@ -1248,7 +1609,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1038/s41565-019-0586-8"
+      "doi": "10.1038/s41565-019-0586-8",
+      "searchKeywords": [
+        "water channels",
+        "membrane transport",
+        "water permeation",
+        "selectivity",
+        "water wires"
+      ]
     },
     {
       "year": 2020,
@@ -1268,7 +1636,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1093/protein/gzaa027"
+      "doi": "10.1093/protein/gzaa027",
+      "searchKeywords": [
+        "AraC",
+        "transcriptional biosensors",
+        "synthetic biology",
+        "ligand specificity",
+        "protein engineering"
+      ]
     },
     {
       "year": 2020,
@@ -1316,7 +1691,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1038/s41563-019-0577-z"
+      "doi": "10.1038/s41563-019-0577-z",
+      "searchKeywords": [
+        "membrane proteins",
+        "nanofiltration",
+        "protein nanosheets",
+        "biomimetic membranes",
+        "fabrication"
+      ]
     },
     {
       "year": 2019,
@@ -1338,7 +1720,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1021/acschembio.9b00532"
+      "doi": "10.1021/acschembio.9b00532",
+      "searchKeywords": [
+        "enzyme engineering",
+        "directed evolution",
+        "adenylation domain",
+        "substrate specificity",
+        "sequence function"
+      ]
     },
     {
       "year": 2019,
@@ -1360,7 +1749,13 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1002/aic.16847"
+      "doi": "10.1002/aic.16847",
+      "searchKeywords": [
+        "enzyme engineering",
+        "directed evolution",
+        "computational protein design",
+        "biocatalysis"
+      ]
     },
     {
       "year": 2019,
@@ -1392,7 +1787,13 @@
       "labMemberAuthors": [
         "Ratul Chowdhury"
       ],
-      "doi": "10.1021/acs.est.9b03734.s004"
+      "doi": "10.1021/acs.est.9b03734.s004",
+      "searchKeywords": [
+        "water treatment",
+        "virus removal",
+        "filtration",
+        "environmental engineering"
+      ]
     },
     {
       "year": 2019,
@@ -1410,6 +1811,13 @@
       ],
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
+      ],
+      "searchKeywords": [
+        "membranes",
+        "separation",
+        "biomimetic materials",
+        "nanofiltration",
+        "selectivity"
       ]
     },
     {
@@ -1427,7 +1835,13 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.3390/antib7030023"
+      "doi": "10.3390/antib7030023",
+      "searchKeywords": [
+        "antibody engineering",
+        "variable domains",
+        "epitope targeting",
+        "computational protein design"
+      ]
     },
     {
       "year": 2018,
@@ -1446,7 +1860,13 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1016/j.bpj.2017.11.2005"
+      "doi": "10.1016/j.bpj.2017.11.2005",
+      "searchKeywords": [
+        "biomimetic membranes",
+        "separations",
+        "angstrom scale",
+        "membrane design"
+      ]
     },
     {
       "year": 2018,
@@ -1467,7 +1887,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury"
       ],
-      "doi": "10.1021/acssynbio.8b00215.s001"
+      "doi": "10.1021/acssynbio.8b00215.s001",
+      "searchKeywords": [
+        "thioesterase",
+        "enzyme evolution",
+        "fatty acid biosynthesis",
+        "metabolic engineering",
+        "enzyme activity"
+      ]
     },
     {
       "year": 2018,
@@ -1502,7 +1929,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1038/s41467-018-06097-1"
+      "doi": "10.1038/s41467-018-06097-1",
+      "searchKeywords": [
+        "porin design",
+        "membrane proteins",
+        "selective permeability",
+        "nanopores",
+        "protein engineering"
+      ]
     },
     {
       "year": 2017,
@@ -1523,7 +1957,13 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.3389/fimmu.2017.00986"
+      "doi": "10.3389/fimmu.2017.00986",
+      "searchKeywords": [
+        "antibody engineering",
+        "affinity maturation",
+        "mutagenesis",
+        "protein binding"
+      ]
     },
     {
       "year": 2015,
@@ -1540,7 +1980,15 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.3390/metabo5040536"
+      "doi": "10.3390/metabo5040536",
+      "searchKeywords": [
+        "genome scale metabolic models",
+        "yeast",
+        "CHO cells",
+        "gene essentiality",
+        "synthetic lethality",
+        "systems biology"
+      ]
     },
     {
       "year": 2014,
@@ -1560,7 +2008,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1039/c4ra00389f"
+      "doi": "10.1039/c4ra00389f",
+      "searchKeywords": [
+        "ANFIS",
+        "machine learning",
+        "photocatalysis",
+        "water treatment",
+        "optimization"
+      ]
     },
     {
       "year": 2014,
@@ -1577,7 +2032,14 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1016/j.rser.2013.08.082"
+      "doi": "10.1016/j.rser.2013.08.082",
+      "searchKeywords": [
+        "biodiesel",
+        "biomass conversion",
+        "animal fat",
+        "renewable fuels",
+        "process optimization"
+      ]
     },
     {
       "year": 2013,
@@ -1593,7 +2055,13 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1007/s10773-012-1353-x"
+      "doi": "10.1007/s10773-012-1353-x",
+      "searchKeywords": [
+        "cosmology",
+        "loop quantum cosmology",
+        "Chaplygin gas",
+        "gravitation"
+      ]
     },
     {
       "year": 2011,
@@ -1611,7 +2079,13 @@
       "labMemberAuthors": [
         "Ratul Chowdhury, PhD"
       ],
-      "doi": "10.1007/s10773-011-0672-7"
+      "doi": "10.1007/s10773-011-0672-7",
+      "searchKeywords": [
+        "black holes",
+        "thermodynamics",
+        "Gauss Bonnet gravity",
+        "Einstein Yang Mills"
+      ]
     }
   ]
 }

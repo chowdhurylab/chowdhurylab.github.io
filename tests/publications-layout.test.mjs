@@ -5,6 +5,7 @@ import vm from "node:vm";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const LabPeople = require("../assets/js/lab-people.js");
+const PublicationSearch = require("../assets/js/publication-search.js");
 const read = path => fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const data = Object.fromEntries(["publications","members","authors"].map(name=>["assets/data/"+name+".json",JSON.parse(read("assets/data/"+name+".json"))]));
 function el() {
@@ -25,7 +26,7 @@ test("count and all existing filters work with real data and FastCREST displays 
   mounts["pub-filter-type"].querySelectorAll=()=>chips;
   let boot;
   const document={getElementById:id=>mounts[id],addEventListener:(_,fn)=>{boot=fn;}};
-  vm.runInNewContext(read("assets/js/publications-component.js"),{document,window:{LabPeople},fetch:async url=>({json:async()=>data[url]}),console});
+  vm.runInNewContext(read("assets/js/publications-component.js"),{document,window:{LabPeople,PublicationSearch},fetch:async url=>({json:async()=>data[url]}),console});
   await boot();
   const count=mounts["publication-count"];
   const content=mounts["publications-container"];
@@ -41,6 +42,13 @@ test("count and all existing filters work with real data and FastCREST displays 
   assert.match(content.innerHTML,/author\.html\?author=supantha-dey&amp;from=publications">Supantha Dey<\/a>/);
   assert.match(content.innerHTML,/author\.html\?author=nilusha-kariyawasam&amp;from=publications">Nilusha Kariyawasam<\/a>/);
   assert.doesNotMatch(content.innerHTML,/Dey, S\. et al\./);
+  search.value="Karuna lanthanide";search.handlers.input();
+  assert.equal(count.textContent,"2 of "+total+" publications");
+  assert.match(content.innerHTML,/Computationally derived structural insights into Rare Earth selectivity in lanmodulin and its variants/);
+  assert.match(content.innerHTML,/Selective Separation of the Rare Earth Elements Dysprosium and Neodymium/);
+  assert.doesNotMatch(content.innerHTML,/pH Effects in Lanmodulin/);
+  search.value="lanthanides Sajeevan";search.handlers.input();
+  assert.equal(count.textContent,"2 of "+total+" publications");
   search.value="Not a real publication name xyzzy";search.handlers.input();
   assert.equal(count.textContent,"0 of "+total+" publications");
   assert.match(content.innerHTML,/No publications match/);
@@ -55,4 +63,19 @@ test("count and all existing filters work with real data and FastCREST displays 
   assert.equal(count.textContent,pubs.filter(p=>p.articleType==="Patent").length+" of "+total+" publications");
   assert.equal(patent.attrs["aria-pressed"],"true");
   assert.equal(chips[0].attrs["aria-pressed"],"false");
+});
+
+test("deduplication preserves DOI metadata, author order, media links and distinct papers", () => {
+  const pubs=data["assets/data/publications.json"].publications;
+  assert.equal(PublicationSearch.dedupePublications(pubs).length,pubs.length);
+  assert.ok(pubs.every(p=>p.searchKeywords?.length));
+  const merged=PublicationSearch.dedupePublications([
+    {title:"Metal chemistry and design",doi:"https://doi.org/10.1000/test",fullAuthors:["A","B"],searchKeywords:["lanthanide"]},
+    {title:"Metal chemistry: and design!",link:"https://doi.org/10.1000/TEST",extraLinks:[{url:"https://example.org/media",label:"News"}],searchKeywords:["rare earth"]},
+    {title:"Metal chemistry and design in a different enzyme",doi:"10.1000/test2"}
+  ]);
+  assert.equal(merged.length,2);
+  assert.deepEqual(merged[0].fullAuthors,["A","B"]);
+  assert.deepEqual(merged[0].searchKeywords,["lanthanide","rare earth"]);
+  assert.equal(merged[0].extraLinks[0].url,"https://example.org/media");
 });
