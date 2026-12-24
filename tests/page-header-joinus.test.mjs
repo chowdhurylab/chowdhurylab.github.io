@@ -38,10 +38,16 @@ test("Join Us keeps campus background, all opportunities and valid contact links
   assert.match(read("joinus.html"), /<header class="main lab-page-header joinus-page-header">[\s\S]*?Join Us<\/h1>[\s\S]*?<\/header>\s*<div class="joinus-content">/);
   assert.doesNotMatch(mounts["joinus-hero"].innerHTML, /<h1/);
   assert.match(mounts["joinus-hero"].innerHTML, /We are always interested in hiring creative graduate students/);
-  assert.match(mounts["joinus-stats"].innerHTML, /Research opportunities in numbers/);
-  assert.equal((mounts["joinus-stats"].innerHTML.match(/<article class="joinus-stat">/g)||[]).length,6);
-  assert.match(mounts["joinus-stats"].innerHTML, /Experiment-backed/);
-  assert.match(mounts["joinus-stats"].innerHTML, /How these numbers are calculated/);
+  assert.match(mounts["joinus-stats"].innerHTML, /Research productivity/);
+  assert.match(mounts["joinus-stats"].innerHTML, /Papers and preprints by year/);
+  assert.match(mounts["joinus-stats"].innerHTML, /Co-authorship index/);
+  assert.match(mounts["joinus-stats"].innerHTML, /Collaborative index/);
+  assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /How these numbers are calculated|latest listed year|n =/);
+  assert.match(mounts["joinus-hero"].innerHTML, /co-affiliated with Iowa State University and Ames National Laboratory/);
+  assert.match(mounts["joinus-hero"].innerHTML, /agentic AI for biological dataset curation/);
+  assert.match(mounts["joinus-opportunities"].innerHTML, /MS \(self-funded\)/);
+  assert.match(mounts["joinus-opportunities"].innerHTML, /Bioinformatics and Computational Biology/);
+  assert.doesNotMatch(mounts["joinus-opportunities"].innerHTML, /Microbiology/);
   assert.match(mounts["joinus-hero"].innerHTML, /mailto:ratul@iastate\.edu/);
   assert.match(mounts["joinus-hero"].innerHTML, /href="research\.html"/);
   for (const opportunity of data.opportunities) {
@@ -62,24 +68,31 @@ test("Join Us uses an edge-to-edge fixed photo and a formal button press", () =>
   assert.match(css, /body\.joinus-page::before\s*\{[^}]*position: fixed;[^}]*inset: 0;[^}]*isucampus2\.jpg/);
   assert.match(css, /\.joinus-action:active\s*\{[^}]*translateY\(4px\)[^}]*box-shadow: inset/);
   assert.doesNotMatch(css, /rotate\(/);
+  assert.match(css, /body\.joinus-page #top-navbar #top-menu\s*\{[^}]*isucampus2\.jpg[^}]*background-attachment: fixed/);
+  assert.match(css, /body\.joinus-page #top-navbar #top-menu > ul > li > \.top-nav-dropdown-toggle\s*\{[^}]*color: #fff !important/);
+  assert.match(css, /\.joinus-lead strong\s*\{[^}]*color: var\(--join-orange\)/);
 });
 
-test("research stats count unique papers, include zero-paper members, and retain unreviewed records", () => {
+test("historical stats incorporate alumni roles and update with new publication data", () => {
   const pubs = JSON.parse(read("assets/data/publications.json")).publications;
   const members = JSON.parse(read("assets/data/members.json"));
   const authors = JSON.parse(read("assets/data/authors.json")).authors;
-  const config = JSON.parse(read("assets/data/joinus.json")).researchStats;
   const dir = LabPeople.build(members,authors);
-  const s = JoinUsStats.compute(pubs,dir,config);
-  assert.equal(s.total,JoinUsStats.uniquePapers(pubs).filter(p=>Number(p.year)===s.year).length);
-  assert.equal(s.cohorts.reduce((n,r)=>n+r.n,0),members.postdocs.length+members.graduates.length+members.undergraduates.length);
-  assert.equal(s.modes.experiment+s.modes.model+s.modes.unclassified,s.portfolioTotal);
-  assert.equal(Object.values(s.topics).reduce((a,b)=>a+b,0),s.portfolioTotal);
-  assert.equal(dir.match("R. Aryee").name,"Randy Aryee");
-  const known = JoinUsStats.compute(pubs.concat({year:config.portfolioYear,title:"New unreviewed research output",articleType:"Article",fullAuthors:[]}),dir,config);
-  assert.equal(known.modes.unclassified,s.modes.unclassified+1);
-  const duplicate = JoinUsStats.compute(pubs.concat(pubs[0]),dir,config);
+  const s = JoinUsStats.compute(pubs,dir);
+  assert.equal(s.total,JoinUsStats.uniquePapers(pubs).length);
+  assert.equal(s.annual.reduce((n,r)=>n+r.count,0),s.total);
+  assert.ok(s.collaborationIndex>=0 && s.collaborationIndex<=1);
+  const duplicate = JoinUsStats.compute(pubs.concat(pubs[0]),dir);
   assert.equal(duplicate.total,s.total);
-  assert.ok(s.multi<=s.total);
-  assert.ok(s.first<=s.total);
+  const newYear = s.year+1;
+  const updated = JoinUsStats.compute(pubs.concat({year:newYear,title:"A new distinct research article",articleType:"Article",fullAuthors:[]}),dir);
+  assert.equal(updated.total,s.total+1);
+  assert.deepEqual(updated.annual.at(-1),{year:newYear,count:1});
+  const historical = LabPeople.build({postdocs:[{name:"New Postdoc"}],graduates:[],undergraduates:[],alumni:[{name:"Past Postdoc",category:"postdoc"},{name:"Past REU",category:"reu"}]},[]);
+  const synthetic=[{year:2023,title:"Our distinct research publication",articleType:"Article",fullAuthors:["Past Postdoc","Past REU"]}];
+  const out=JoinUsStats.compute(synthetic,historical);
+  assert.equal(out.cohorts[0].median,0.5);
+  assert.equal(out.cohorts[2].median,1);
+  assert.equal(out.cohorts[2].medianCo,1);
+  assert.equal(out.collaborationIndex,1);
 });

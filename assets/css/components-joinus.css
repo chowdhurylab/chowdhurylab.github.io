@@ -11,7 +11,7 @@ body.joinus-page::before {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.46) 24%, rgba(0,0,0,.19) 65%, rgba(0,0,0,.35) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.84) 0%, rgba(0,0,0,.56) 24%, rgba(0,0,0,.19) 65%, rgba(0,0,0,.35) 100%),
     radial-gradient(ellipse at center, transparent 28%, rgba(0,0,0,.36) 100%),
     url('../../images/isucampus2.jpg') center / cover no-repeat;
   pointer-events: none;
@@ -55,9 +55,9 @@ body.joinus-page::before {
 .joinus-intro-paragraph, .joinus-lead {
   margin: 0 0 .55rem;
 }
-.joinus-lead {
+.joinus-lead, .joinus-lead strong {
   font-weight: 600;
-  color: var(--join-ink);
+  color: var(--join-orange);
 }
 .joinus-actions {
   display: flex;
@@ -227,110 +227,150 @@ body.joinus-page::before {
   .joinus-content .joinus-action:hover, .joinus-content .joinus-action:focus-visible, .joinus-content .joinus-action:active { transform: none; }
 }
 
-/* Compact, reproducible applicant-facing research dashboard. */
-.joinus-stat-intro, .joinus-stat-caption {
-  color: var(--join-muted);
-  font-size: .76rem;
-  line-height: 1.45;
-  margin: 0 0 .5rem;
+/* Only Join Us carries the campus background through the fixed menubar. */
+body.joinus-page #top-navbar #top-menu {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.84) 0%, rgba(0,0,0,.56) 24%, rgba(0,0,0,.19) 65%, rgba(0,0,0,.35) 100%),
+    radial-gradient(ellipse at center, transparent 28%, rgba(0,0,0,.36) 100%),
+    url('../../images/isucampus2.jpg') center / cover no-repeat;
+  background-attachment: fixed;
+  box-shadow: none;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: none;
 }
-.joinus-stats-grid {
+body.joinus-page #top-navbar #top-menu > ul > li > a,
+body.joinus-page #top-navbar #top-menu > ul > li > .top-nav-dropdown-toggle {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,.55);
+}
+body.joinus-page #top-navbar #top-menu > ul > li > a:hover,
+body.joinus-page #top-navbar #top-menu > ul > li > .top-nav-dropdown-toggle:hover {
+  box-shadow: inset 0 -2px 0 #fff;
+}
+body.joinus-page #top-navbar #top-menu > ul > li > a.active,
+body.joinus-page #top-navbar #top-menu > ul > li > a[aria-current="page"] {
+  box-shadow: inset 0 -2px 0 #ff8300;
+}
+body.joinus-page #top-navbar #top-menu > ul > li > a:focus-visible,
+body.joinus-page #top-navbar .top-nav-dropdown-toggle:focus-visible,
+body.joinus-page #mobile-nav-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+body.joinus-page #top-navbar .top-nav-dropdown-menu {
+  background: rgba(24,24,24,.97);
+  border-color: rgba(255,255,255,.18);
+}
+body.joinus-page #top-navbar .top-nav-dropdown-menu a {
+  color: #fff !important;
+}
+body.joinus-page #top-navbar .top-nav-dropdown-menu a.top-nav-dropdown-featured {
+  color: #ffad60 !important;
+}
+body.joinus-page #mobile-nav-toggle {
+  background: rgba(0,0,0,.72);
+  border-color: rgba(255,255,255,.65);
+}
+body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
+@media (max-width: 900px) {
+  body.joinus-page #top-navbar #top-menu {
+    background: linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.82)), url('../../images/isucampus2.jpg') center / cover no-repeat;
+  }
+}
+
+/* Historical productivity: one compact chart and a role-median table. */
+.joinus-history-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: .45rem;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  gap: .8rem 1.5rem;
+  align-items: start;
 }
-.joinus-stat {
-  min-width: 0;
-  padding: .65rem .75rem;
-  border: 1px solid var(--join-line);
-  border-radius: 5px;
-  background: rgba(255,255,255,.58);
-}
-.joinus-stat h3 {
-  color: var(--join-ink);
+.joinus-history-heading {
   font-family: inherit;
-  font-size: .82rem;
-  font-weight: 600;
+  color: var(--join-ink);
+  font-size: .84rem;
   line-height: 1.35;
+  font-weight: 600;
   margin: 0 0 .45rem;
 }
-.joinus-stat-value {
-  display: block;
-  color: #222;
-  font-size: 1.95rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -.035em;
+.joinus-history-chart {
+  display: grid;
+  gap: .35rem;
+}
+.joinus-history-row {
+  display: grid;
+  grid-template-columns: 3.1em minmax(0,1fr) 2.4em;
+  align-items: center;
+  gap: .45rem;
+  color: var(--join-ink);
+  font-size: .8rem;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
-  margin: 0 0 .2rem;
 }
-.joinus-stat-caption { margin: .25rem 0 0; }
-.joinus-year-counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .15rem .6rem;
-  font-size: .72rem;
-  color: var(--join-muted);
-  margin: .4rem 0 .2rem;
+.joinus-history-track {
+  display: block;
+  height: .66rem;
+  border-radius: 2px;
+  background: rgba(0,0,0,.09);
+  overflow: hidden;
 }
-.joinus-year-counts b { font-weight: 600; color: #222; }
+.joinus-history-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #0076dd;
+}
+.joinus-history-row > strong { text-align: right; font-weight: 600; color: var(--join-ink); }
 .joinus-content table.joinus-stat-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: .69rem;
+  font-size: .78rem;
   margin: 0;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 .joinus-content table.joinus-stat-table th,
 .joinus-content table.joinus-stat-table td {
-  padding: .2rem .13rem;
+  padding: .28rem .35rem;
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--join-line);
-  color: #414141;
+  color: var(--join-ink);
   font-weight: 400;
   text-align: right;
-  white-space: nowrap;
 }
 .joinus-content table.joinus-stat-table th:first-child { text-align: left; }
-.joinus-content table.joinus-stat-table thead th { font-weight: 600; font-size: .66rem; }
-.joinus-stat-bar {
-  display: grid;
-  grid-template-columns: minmax(0,1.5fr) minmax(1.5rem,1fr) auto;
-  align-items: center;
-  gap: .35rem;
-  font-size: .71rem;
-  color: var(--join-ink);
-  line-height: 1.3;
-  margin: .35rem 0;
+.joinus-content table.joinus-stat-table thead th { font-weight: 600; font-size: .72rem; }
+.joinus-history-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.8rem;
+  border-top: 1px solid var(--join-line);
+  padding-top: .65rem;
+  margin-top: .8rem;
 }
-.joinus-stat-bar-track {
-  height: 5px;
-  border-radius: 3px;
-  background: #ddd;
-  overflow: hidden;
-}
-.joinus-stat-bar-track > span {
+.joinus-history-metric { flex: 1 1 11rem; min-width: 0; }
+.joinus-history-metric strong {
   display: block;
-  height: 100%;
-  border-radius: 3px;
-  background: #0076dd;
+  color: #222;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
-.joinus-stat-bar > span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.joinus-stat-method {
+.joinus-history-metric span {
+  display: block;
   color: var(--join-muted);
-  font-size: .74rem;
-  line-height: 1.5;
-  margin: .5rem 0 0;
+  font-size: .77rem;
+  line-height: 1.4;
 }
-.joinus-stat-method summary { cursor: pointer; color: #414141; font-weight: 500; }
-.joinus-stat-method p { margin: .45rem 0; }
-.joinus-stat-evidence { margin: .5rem 0 0; padding-left: 1rem; list-style: disc; }
-.joinus-stat-evidence li { padding: 0; margin: .2rem 0; }
-@media (max-width: 1100px) {
-  .joinus-stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.joinus-history-note {
+  color: var(--join-muted);
+  font-size: .69rem;
+  line-height: 1.4;
+  margin: .6rem 0 0;
 }
-@media (max-width: 680px) {
-  .joinus-stats-grid { grid-template-columns: minmax(0,1fr); }
+@media (max-width: 720px) {
+  .joinus-history-grid { grid-template-columns: 1fr; }
+  .joinus-history-metrics { gap: .5rem 1rem; }
 }

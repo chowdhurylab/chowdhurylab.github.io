@@ -2,11 +2,11 @@
   "hero": {
     "title": "Join Us",
     "subtitle": "Build biology with us",
-    "lead": "Protein design, AI-driven optimization, and biological discovery in one collaborative lab.",
+    "lead": "Protein design, fundamental metal–protein chemistry, and agentic AI for structural and data-driven biology.",
     "heading": "We are always interested in hiring creative graduate students, postdoc candidates, and undergrads",
     "intro": [
-      "We investigate fundamental metal–protein chemistry in collaboration with national laboratories, combining quantum characterization of coordination number, ligand identity, electronic structure and reaction energetics with molecular simulations and experimental measurements. These insights guide the design of reactive metalloenzymes and selective metal-binding proteins for catalysis and critical mineral recovery.",
-      "We also study the structural and data-driven biology of post-translational modifications: how site-specific modifications alter protein conformations, interactions and function. We develop machine learning and physics-based models using curated biochemical and structural data, and work with university, national laboratory and industry collaborators to test predictions and build reproducible tools."
+      "Trainees will be co-affiliated with Iowa State University and Ames National Laboratory, with collaborations across other national laboratories, healthcare companies and hospitals. We investigate the coordination numbers, ligand identities, electronic structure and reaction energetics of metal–protein complexes using quantum characterization, molecular simulations and experimental measurements to design reactive metalloenzymes and selective metal binders for catalysis and critical mineral recovery.",
+      "We study the structural and data-driven biology of post-translational modifications, linking site-specific chemistry to protein conformations, interactions and function. We develop agentic AI for biological dataset curation and agentic biological image processing, and build semi-autonomous scientific AI workflows for structural biology that integrate computational toolchains with multimodal project assets—including sequences, structures, simulations, images and experimental data—to generate scientifically defensible, testable hypotheses."
     ],
     "actions": [
       {
@@ -34,9 +34,9 @@
   "opportunities": [
     {
       "title": "Graduate students",
-      "tag": "PhD / MS",
-      "summary": "Great for students who want depth in biological engineering, computational design, and quantitative research.",
-      "body": "If you are already in a graduate program (PhD/MS) at {iastate}, feel free to {email} Prof. Chowdhury directly. If you are planning to apply for a PhD program at Iowa State, we recommend the {cbe} / {microbiology} / {cs} PhD tracks.",
+      "tag": "PhD / MS (self-funded)",
+      "summary": "For PhD students interested in biological engineering, computational design and quantitative research.",
+      "body": "If you are already in a PhD program at {iastate}, feel free to {email} Prof. Chowdhury directly. If you are planning to apply for a PhD program at Iowa State, we recommend the {cbe} / {bcb} / {cs} PhD tracks.",
       "links": {
         "iastate": {
           "label": "Iowa State",
@@ -50,13 +50,13 @@
           "label": "Chemical & Biological Engineering",
           "href": "https://www.cbe.iastate.edu/prospective-students/graduate-programs/"
         },
-        "microbiology": {
-          "label": "Microbiology",
-          "href": "https://www.micrograd.iastate.edu/"
-        },
         "cs": {
           "label": "Computer Science",
           "href": "https://www.cs.iastate.edu/graduate-program"
+        },
+        "bcb": {
+          "label": "Bioinformatics and Computational Biology",
+          "href": "https://www.bcb.iastate.edu/academics/application-and-admission"
         }
       }
     },
