@@ -63,7 +63,10 @@ test("shared markup and monochrome compact filter styles",()=>{
   assert.match(css,/--latest-font: system-ui/);
   assert.doesNotMatch(css,/Pixelify Sans|Pixelify\+Sans/);
   assert.match(css,/\.latest-feature-label \{ color: var\(--latest-lime\)/);
-  assert.match(css,/\.latest-lab-date \{\s*color: #fff;/);
+  assert.match(css,/\.latest-lab-date \{\s*color: var\(--latest-lime\);/);
+  assert.match(css,/\.latest-feature-year \{ color: var\(--latest-lime\); \}/);
+  assert.match(css,/box-shadow: 0 1px 0 var\(--latest-lime\);/);
+  assert.match(css,/box-shadow: inset 0 2px 3px var\(--latest-lime\);/);
   assert.match(css,/\.latest-feature-journal \{ color: #fff; \}/);
   assert.match(css,/transform: translateY\(3px\)/);
 });

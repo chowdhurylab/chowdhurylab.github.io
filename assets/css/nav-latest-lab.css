@@ -159,6 +159,7 @@
   overflow-wrap: anywhere;
 }
 .latest-feature-journal { color: #fff; }
+.latest-feature-year { color: var(--latest-lime); }
 .latest-feature-card:hover .latest-feature-copy,
 .latest-feature-card:hover .latest-feature-copy *,
 .latest-feature-card:focus-visible .latest-feature-copy,
@@ -214,11 +215,13 @@
 .latest-lab-filters button.latest-lab-filter:hover,
 .latest-lab-filters button.latest-lab-filter:focus-visible {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #333;
+  border-color: var(--latest-lime);
+  box-shadow: 0 1px 0 var(--latest-lime);
 }
 .latest-lab-filters button.latest-lab-filter:active {
   transform: translateY(3px);
-  box-shadow: inset 0 2px 3px #555;
+  border-color: var(--latest-lime);
+  box-shadow: inset 0 2px 3px var(--latest-lime);
 }
 .latest-lab-filters button.latest-lab-filter:focus-visible,
 .latest-feature-card:focus-visible,
@@ -266,7 +269,7 @@
 }
 
 .latest-lab-date {
-  color: #fff;
+  color: var(--latest-lime);
   font: 400 var(--latest-font-size)/1.45 var(--latest-font);
   margin-bottom: 0.1rem;
 }
