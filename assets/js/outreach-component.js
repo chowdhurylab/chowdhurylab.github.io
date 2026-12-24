@@ -80,7 +80,7 @@
       return '<tr><td class="outreach-program">' +
         (i && rows[i - 1].program === program ? "" : label + (program.type ? '<div class="outreach-meta">' + esc(program.type) + '</div>' : "")) +
         '</td><td><div class="outreach-person">' + photo + '<div><div class="outreach-name">' + esc(p.name) + '</div>' +
-        (p.role ? '<div class="outreach-meta">' + esc(p.role) + '</div>' : "") + showTell +
+        (p.role ? '<div class="outreach-meta">' + (p.rolePrefix ? esc(p.rolePrefix) + " " : "") + (p.roleLink ? link(p.roleLink, p.role, "blue") : esc(p.role)) + '</div>' : "") + showTell +
         '</div></div></td><td class="outreach-term">' + esc(p.term) + '</td></tr>';
     }, "mentees");
   }

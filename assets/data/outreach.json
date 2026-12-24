@@ -56,7 +56,13 @@
           "name": "Matt Cain",
           "role": "STEM Instructor, West Branch Community Schools",
           "year": "Summer 2025",
-          "image": "images/Matt.jpg"
+          "image": "images/Matt.jpg",
+          "resources": [
+            {
+              "label": "2025 RET participants",
+              "url": "https://boec.biotech.iastate.edu/research-experience-for-teachers-ret/2025-ret-participants/"
+            }
+          ]
         },
         {
           "name": "Erin McBroom",
@@ -77,23 +83,49 @@
     {
       "program": "BioMAP",
       "type": "REU",
-      "link": "https://www.rise.hs.iastate.edu/biological-materials-and-processes-biomap-research-experiences-for-undergraduates/",
+      "link": "https://www.cbe.iastate.edu/biomap-reu/",
       "participants": [
         {
           "name": "Brooklyn Mills",
-          "year": "Summer 2024",
-          "initials": "BM"
+          "year": "Summer 2023",
+          "initials": "BM",
+          "role": "Grand View University",
+          "resources": [
+            {
+              "label": "2023 BioMAP cohort",
+              "url": "https://www.cbe.iastate.edu/biomap-reu/biomap-reus/2023-biomap-reus/"
+            },
+            {
+              "label": "Cohort announcement",
+              "url": "https://jarboe.cbe.iastate.edu/2023/06/05/engineering/chemical-biological-engineering/biomap-undergrad-research-program-underway/"
+            }
+          ]
         },
         {
           "name": "Ali Zahedi",
           "year": "Summer 2025",
-          "initials": "AZ"
+          "initials": "AZ",
+          "role": "Biological and medical preparatory studies, University of California, Irvine",
+          "resources": [
+            {
+              "label": "BioMAP cohort spotlight",
+              "url": "https://www.linkedin.com/posts/meet-our-2025-biomap-reu-cohort-ali-zahedi-share-7342975826025467904-PBaV/"
+            }
+          ]
         },
         {
-          "name": "Halcyon",
+          "name": "Halcyon Botvinick-Greenhouse",
           "role": "Wesleyan University",
           "year": "Summer 2026",
-          "initials": "H"
+          "initials": "HB",
+          "rolePrefix": "Physics student at",
+          "roleLink": "https://www.wesleyan.edu/physics/Student%20Events%20-%20Fun%20Stuff/index.html",
+          "resources": [
+            {
+              "label": "BioMAP cohort spotlight",
+              "url": "https://www.linkedin.com/posts/meet-our-2026-biomap-reu-cohort-halcyon-share-7485004202264424448-RJJl/"
+            }
+          ]
         }
       ]
     },
