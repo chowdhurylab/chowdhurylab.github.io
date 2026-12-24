@@ -1,5 +1,5 @@
 /* Live, deduplicated archive statistics for the first full lab year onward.
-   Authorship frequency includes current members and alumni with publications. */
+   Authorship frequency includes current members and alumni with publications, excluding PI. */
 (function (root) {
   'use strict';
   var Search = typeof module !== 'undefined' && module.exports
@@ -63,7 +63,7 @@
     });
     // Aggregate anonymously, keeping either zero axis but omitting (0, 0).
     var bins = new Map(), xMax = 0, yMax = 0, maxFrequency = 0;
-    directory.people.forEach(function(p){
+    directory.people.filter(function(p){return !p.isPI;}).forEach(function(p){
       var own=entries.filter(function(e){return e.people.indexOf(p)>=0 && e.leadKnown;});
       var lead=own.filter(function(e){return e.lead===p;}).length;
       var co=own.length-lead;
@@ -81,7 +81,7 @@
     }).length;
     return {year:latest,total:papers.length,annual:annual,topics:topics,
       undergraduateCoauthored:undergraduateCoauthored,
-      collaborationPhase:{xMax:xMax+1,yMax:yMax+1,maxFrequency:maxFrequency,cells:cells}};
+      collaborationPhase:{xMax:xMax>6?xMax+1:6,yMax:yMax>10?yMax+1:10,maxFrequency:maxFrequency,cells:cells}};
   }
   var api={compute:compute,uniquePapers:uniquePapers};
   if(typeof module!=='undefined' && module.exports)module.exports=api;

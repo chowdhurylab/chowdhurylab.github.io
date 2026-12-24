@@ -45,10 +45,10 @@ test("Join Us keeps campus background, all opportunities and valid contact links
   assert.match(mounts["joinus-stats"].innerHTML, /Papers co-authored by undergrads \/ REUs/);
   assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /Co-authorship index|Median papers per member/);
   assert.match(mounts["joinus-stats"].innerHTML, /joinus-phase-plot/);
-  assert.match(mounts["joinus-stats"].innerHTML, /<rect class="joinus-phase-cell"/);
+  assert.match(mounts["joinus-stats"].innerHTML, /<polygon class="joinus-phase-region"/);
   assert.match(mounts["joinus-stats"].innerHTML, /First-author papers/);
   assert.match(mounts["joinus-stats"].innerHTML, /Co-author papers/);
-  assert.match(mounts["joinus-stats"].innerHTML, /Members per cell/);
+  assert.match(mounts["joinus-stats"].innerHTML, /Members per location/);
   assert.doesNotMatch(mounts["joinus-stats"].innerHTML, /joinus-index-numberline|0 first-author, 0 co-author/);
   assert.match(mounts["joinus-stats"].innerHTML, /Research articles/);
   assert.match(mounts["joinus-stats"].innerHTML, /joinus-action-secondary joinus-publications-button" href="\/publications"/);
@@ -96,8 +96,8 @@ test("historical stats incorporate alumni roles and update with new publication 
   assert.equal(Object.values(s.topics).reduce((n,v)=>n+v,0),s.total);
   const phase=s.collaborationPhase;
   assert.ok(phase.cells.every(c=>c.lead+c.co>0 && c.count>0));
-  assert.equal(phase.xMax,Math.max(0,...phase.cells.map(c=>c.lead))+1);
-  assert.equal(phase.yMax,Math.max(0,...phase.cells.map(c=>c.co))+1);
+  assert.equal(phase.xMax,Math.max(6,...phase.cells.map(c=>c.lead>6?c.lead+1:c.lead)));
+  assert.equal(phase.yMax,Math.max(10,...phase.cells.map(c=>c.co>10?c.co+1:c.co)));
   assert.equal(phase.maxFrequency,Math.max(0,...phase.cells.map(c=>c.count)));
   assert.ok(phase.cells.every(c=>Object.keys(c).sort().join(",")==="co,count,lead"));
   assert.ok(s.undergraduateCoauthored<=s.total);
@@ -110,19 +110,27 @@ test("historical stats incorporate alumni roles and update with new publication 
   const historical = LabPeople.build({postdocs:[{name:"New Postdoc"}],graduates:[],undergraduates:[],alumni:[{name:"Past Postdoc",category:"postdoc"},{name:"Past REU",category:"reu"}]},[]);
   const synthetic=[{year:2023,title:"Our distinct research publication",articleType:"Article",fullAuthors:["Past Postdoc","Past REU"]}];
   const out=JoinUsStats.compute(synthetic,historical);
-  assert.deepEqual(out.collaborationPhase,{xMax:2,yMax:2,maxFrequency:1,cells:[{lead:0,co:1,count:1},{lead:1,co:0,count:1}]});
+  assert.deepEqual(out.collaborationPhase,{xMax:6,yMax:10,maxFrequency:1,cells:[{lead:0,co:1,count:1},{lead:1,co:0,count:1}]});
   assert.equal(out.undergraduateCoauthored,1);
   const next={year:2024,title:"Lanmodulin metal binding work",articleType:"Article",fullAuthors:["Past REU","Past Postdoc"],searchKeywords:["lanmodulin","rare earth"]};
   const after=JoinUsStats.compute([...synthetic,next,next],historical);
   assert.equal(after.total,2);
-  assert.deepEqual(after.collaborationPhase,{xMax:2,yMax:2,maxFrequency:2,cells:[{lead:1,co:1,count:2}]});
+  assert.deepEqual(after.collaborationPhase,{xMax:6,yMax:10,maxFrequency:2,cells:[{lead:1,co:1,count:2}]});
   assert.equal(after.undergraduateCoauthored,1);
   assert.equal(after.topics["Metals & enzyme design"],1);
 });
 
-test("phase includes PI and alumni with papers, not zero/zero members",()=>{
+test("phase excludes PI and zero/zero members, includes alumni",()=>{
   const dir=LabPeople.build({pi:[{name:"Lab Director"}],postdocs:[{name:"No Papers"}],alumni:[{name:"Past Author"}]},[]);
   const result=JoinUsStats.compute([{year:2023,title:"A test contribution",articleType:"Article",fullAuthors:["Past Author","Lab Director"]}],dir);
-  assert.deepEqual(result.collaborationPhase,{xMax:2,yMax:2,maxFrequency:1,cells:[{lead:0,co:1,count:1},{lead:1,co:0,count:1}]});
-  assert.deepEqual(JoinUsStats.compute([],dir).collaborationPhase,{xMax:1,yMax:1,maxFrequency:0,cells:[]});
+  assert.deepEqual(result.collaborationPhase,{xMax:6,yMax:10,maxFrequency:1,cells:[{lead:1,co:0,count:1}]});
+  assert.deepEqual(JoinUsStats.compute([],dir).collaborationPhase,{xMax:6,yMax:10,maxFrequency:0,cells:[]});
+});
+
+test("axes expand only when the default range is exceeded",()=>{
+  const dir=LabPeople.build({postdocs:[{name:"Lead Author"},{name:"Other Author"}]},[]);
+  const papers=Array.from({length:11},(_,i)=>({year:2024,title:"Research paper number "+i,articleType:"Article",fullAuthors:["Lead Author","Other Author"]}));
+  const p=JoinUsStats.compute(papers,dir).collaborationPhase;
+  assert.equal(p.xMax,12); assert.equal(p.yMax,12);
+  assert.deepEqual(p.cells,[{lead:0,co:11,count:1},{lead:11,co:0,count:1}]);
 });

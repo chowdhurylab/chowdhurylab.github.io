@@ -44,43 +44,101 @@
       '</div>';
   }
 
+  // Convex support around the observed integer coordinates. Voronoi clipping
+  // gives each measured frequency its own polygon, rather than a uniform grid.
+  function phaseHull(points) {
+    var sorted=points.slice().sort(function(a,b){return a.x-b.x || a.y-b.y;});
+    function cross(a,b,c){return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);}
+    function half(list){
+      var out=[];
+      list.forEach(function(p){
+        while(out.length>1 && cross(out[out.length-2],out[out.length-1],p)<=0) out.pop();
+        out.push(p);
+      });
+      return out;
+    }
+    var lo=half(sorted), hi=half(sorted.slice().reverse());
+    return lo.slice(0,-1).concat(hi.slice(0,-1));
+  }
+
+  function clipPhasePolygon(poly,a,b,c) {
+    var result=[];
+    if(!poly.length) return result;
+    var prev=poly[poly.length-1], dp=a*prev.x+b*prev.y-c;
+    poly.forEach(function(p){
+      var d=a*p.x+b*p.y-c;
+      if((dp<=0)!==(d<=0)){
+        var t=dp/(dp-d);
+        result.push({x:prev.x+t*(p.x-prev.x),y:prev.y+t*(p.y-prev.y)});
+      }
+      if(d<=0) result.push(p);
+      prev=p; dp=d;
+    });
+    return result;
+  }
+
   function renderCollaborationPhase(phase) {
     if (!phase.cells.length) return '<p class="joinus-history-note">No authorship data available yet.</p>';
-    var left=48, right=400, top=12, bottom=302;
-    var sx=(right-left)/(phase.xMax+1), sy=(bottom-top)/(phase.yMax+1);
-    var px=function(n){return left+(n+.5)*sx;}, py=function(n){return bottom-(n+.5)*sy;};
+    // Fixed landscape dimensions; only the scales change when data exceed the bounds.
+    var left=48, right=468, top=10, bottom=166;
+    var sx=(right-left)/phase.xMax, sy=(bottom-top)/phase.yMax;
+    var px=function(n){return left+n*sx;}, py=function(n){return bottom-n*sy;};
     function ticks(max) {
-      var step=Math.max(1,Math.ceil(max/8)), values=[0];
-      for(var i=step;i<max;i+=step) if(max-i>=step*.65) values.push(i);
-      values.push(max);
-      return values;
+      if(max<=10) return Array.from({length:max},function(_,i){return i+1;});
+      var step=Math.ceil(max/8), values=[1];
+      for(var i=step;i<max;i+=step) if(i>1 && max-i>=step*.65) values.push(i);
+      values.push(max); return values;
     }
-    var grid=Array.from({length:phase.xMax+2},function(_,i){
-      var x=left+i*sx; return '<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+bottom+'"/>';
-    }).join('')+Array.from({length:phase.yMax+2},function(_,i){
-      var y=bottom-i*sy; return '<line x1="'+left+'" y1="'+y+'" x2="'+right+'" y2="'+y+'"/>';
-    }).join('')+ticks(phase.xMax).map(function(n){
-      return '<text x="'+px(n)+'" y="'+(bottom+17)+'" text-anchor="middle">'+n+'</text>';
+    var grid=ticks(phase.xMax).map(function(n){
+      return '<line x1="'+px(n)+'" y1="'+top+'" x2="'+px(n)+'" y2="'+py(1)+'"/>'+
+        '<text x="'+px(n)+'" y="'+(bottom+16)+'" text-anchor="middle">'+n+'</text>';
     }).join('')+ticks(phase.yMax).map(function(n){
-      return '<text x="'+(left-8)+'" y="'+(py(n)+4)+'" text-anchor="end">'+n+'</text>';
+      return '<line x1="'+px(1)+'" y1="'+py(n)+'" x2="'+right+'" y2="'+py(n)+'"/>'+
+        '<text x="'+(left-8)+'" y="'+(py(n)+3)+'" text-anchor="end">'+n+'</text>';
     }).join('');
-    var cells=phase.cells.map(function(cell){
-      return '<rect class="joinus-phase-cell" x="'+(left+cell.lead*sx)+'" y="'+(bottom-(cell.co+1)*sy)+'" width="'+sx+'" height="'+sy+'" fill-opacity="'+(cell.count/phase.maxFrequency)+'">'+
-        '<title>'+cell.lead+' first-author, '+cell.co+' co-author: '+cell.count+' '+(cell.count===1?'member':'members')+'</title></rect>';
+    var sites=phase.cells.map(function(cell){
+      return {x:px(cell.lead),y:py(cell.co),lead:cell.lead,co:cell.co,count:cell.count};
+    });
+    var pad=Math.min(6,sx*.3,sy*.35), extended=[];
+    sites.forEach(function(p){
+      [-pad,pad].forEach(function(dx){
+        [-pad,pad].forEach(function(dy){
+          extended.push({x:Math.max(left-4,Math.min(right+4,p.x+dx)),y:Math.max(top-4,Math.min(bottom+4,p.y+dy))});
+        });
+      });
+    });
+    var hull=phaseHull(extended);
+    function pointsAttr(poly){return poly.map(function(p){return p.x.toFixed(2)+','+p.y.toFixed(2);}).join(' ');}
+    var polygons=sites.map(function(p){
+      var poly=hull.slice();
+      sites.forEach(function(q){
+        if(p===q || !poly.length) return;
+        poly=clipPhasePolygon(poly,2*(q.x-p.x),2*(q.y-p.y),q.x*q.x+q.y*q.y-p.x*p.x-p.y*p.y);
+      });
+      return '<polygon class="joinus-phase-region" points="'+pointsAttr(poly)+'" fill-opacity="'+(p.count/phase.maxFrequency)+'">'+
+        '<title>'+p.lead+' first-author, '+p.co+' co-author: '+p.count+' '+(p.count===1?'member':'members')+'</title></polygon>';
+    }).join('');
+    var dots=sites.map(function(p){
+      return '<circle class="joinus-phase-site" cx="'+p.x+'" cy="'+p.y+'" r="2.2"><title>'+
+        p.lead+' first-author, '+p.co+' co-author: '+p.count+' '+(p.count===1?'member':'members')+'</title></circle>';
     }).join('');
     var legendValues=Array.from(new Set([1,Math.ceil(phase.maxFrequency/2),phase.maxFrequency]));
     var legend=legendValues.map(function(n){
       return '<span><i aria-hidden="true" style="opacity:'+(n/phase.maxFrequency)+'"></i>'+n+'</span>';
     }).join('');
     return '<figure class="joinus-phase-figure">'+
-      '<svg class="joinus-phase-plot" viewBox="0 0 412 347" role="img" aria-labelledby="joinus-phase-title joinus-phase-desc">'+
-      '<title id="joinus-phase-title">Collaborative authorship heatmap</title>'+
-      '<desc id="joinus-phase-desc">First-author papers, 0 to '+phase.xMax+'; co-author papers, 0 to '+phase.yMax+'. Blue opacity represents members per cell. Current members and alumni with at least one publication are included, including the PI.</desc>'+
-      '<g class="joinus-phase-grid">'+grid+'</g>'+cells+
-      '<rect class="joinus-phase-axes" x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'"/>'+
-      '<text class="joinus-phase-label" x="'+((left+right)/2)+'" y="342" text-anchor="middle">First-author papers</text>'+
+      '<svg class="joinus-phase-plot" viewBox="0 0 480 205" role="img" aria-labelledby="joinus-phase-title joinus-phase-desc">'+
+      '<title id="joinus-phase-title">Collaborative authorship distribution</title>'+
+      '<desc id="joinus-phase-desc">First-author papers, 1 to '+phase.xMax+'; co-author papers, 1 to '+phase.yMax+'. Zero counts are shown on the margins, except the zero-zero origin. The shaded polygon uses the frequency at the nearest observed location. Current and former members with publications, excluding PI.</desc>'+
+      '<g class="joinus-phase-grid">'+grid+'</g>'+
+      '<path class="joinus-phase-axes" d="M'+px(1)+' '+top+'V'+py(1)+'H'+right+'"/>'+
+      '<g class="joinus-phase-zero"><path d="M'+left+' '+top+'V'+bottom+'H'+right+'"/>'+
+      '<text x="'+left+'" y="'+(bottom+16)+'" text-anchor="middle">0</text>'+
+      '<text x="'+(left-8)+'" y="'+(bottom+3)+'" text-anchor="end">0</text></g>'+
+      polygons+'<polygon class="joinus-phase-outline" points="'+pointsAttr(hull)+'"/>'+dots+
+      '<text class="joinus-phase-label" x="'+((left+right)/2)+'" y="201" text-anchor="middle">First-author papers</text>'+
       '<text class="joinus-phase-label" x="0" y="0" text-anchor="middle" transform="translate(12 '+((top+bottom)/2)+') rotate(-90)">Co-author papers</text>'+
-      '</svg><figcaption class="joinus-phase-legend">Members per cell '+legend+'</figcaption></figure>';
+      '</svg><figcaption class="joinus-phase-legend">Members per location '+legend+'</figcaption></figure>';
   }
 
   function renderResearchStats(data, publications, members, authors) {

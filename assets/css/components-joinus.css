@@ -269,7 +269,7 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
   }
 }
 
-/* Historical productivity, research portfolio, and collaborative authorship heatmap. */
+/* Historical productivity, research portfolio, and collaborative authorship distribution. */
 .joinus-history-grid {
   display: grid;
   grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
@@ -324,11 +324,11 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 }
 .joinus-portfolio-row > strong { text-align: right; font-weight: 600; color: var(--join-orange); }
 .joinus-portfolio-row .joinus-history-track > span { background: var(--join-orange); }
-.joinus-phase { flex: 3 1 19rem; min-width: 0; }
-.joinus-phase-figure { margin: 0; max-width: 29rem; }
+.joinus-phase { flex: 3 1 20rem; min-width: 0; }
+.joinus-phase-figure { margin: 0; width: 100%; max-width: 33rem; }
 .joinus-phase-plot { display: block; width: 100%; height: auto; }
 .joinus-phase-grid line { stroke: rgba(65,65,65,.14); stroke-width: .6; }
-.joinus-phase-grid text, .joinus-phase-label {
+.joinus-phase-grid text, .joinus-phase-zero text, .joinus-phase-label {
   font-family: inherit;
   fill: var(--join-ink);
   font-size: 12px;
@@ -336,7 +336,11 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 }
 .joinus-phase-label { font-weight: 500; }
 .joinus-phase-axes { fill: none; stroke: var(--join-muted); stroke-width: .7; pointer-events: none; }
-.joinus-phase-cell { fill: #007fff; stroke: rgba(255,255,255,.55); stroke-width: .5; }
+.joinus-phase-zero path { fill: none; stroke: var(--join-muted); stroke-width: .6; stroke-dasharray: 2 3; opacity: .55; }
+.joinus-phase-zero text { opacity: .65; }
+.joinus-phase-region { fill: #007fff; stroke: rgba(255,255,255,.48); stroke-width: .55; }
+.joinus-phase-outline { fill: none; stroke: #007fff; stroke-opacity: .55; stroke-width: .8; pointer-events: none; }
+.joinus-phase-site { fill: #007fff; stroke: white; stroke-width: .95; }
 .joinus-phase-legend {
   display: flex;
   align-items: center;
