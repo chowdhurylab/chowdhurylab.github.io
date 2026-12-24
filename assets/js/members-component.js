@@ -42,6 +42,18 @@
     return parts.join(' <span class="members-sep">|</span> ');
   }
 
+  // Crop offsets are percentages of the shared avatar frame. Clamp to avoid exposed edges.
+  function renderPortrait(member, group) {
+    var crop = member.portrait || {};
+    var zoom = Math.max(1, Math.min(5, Number(crop.zoom) || 1));
+    var limit = (zoom - 1) * 50;
+    function shift(value) { return Math.max(-limit, Math.min(limit, Number(value) || 0)); }
+    var style = '--portrait-zoom:' + zoom + ';--portrait-x:' + shift(crop.shiftX) + '%;--portrait-y:' + shift(crop.shiftY) + '%';
+    return '<span class="members-portrait members-portrait--' + escapeHtml(group) + '" style="' + style + '">' +
+      '<img class="' + (group === 'pi' ? 'members-pi-avatar' : 'members-avatar') + '" src="' + escapeHtml(member.image) + '" alt="' + escapeHtml(member.name) + '" />' +
+      '</span>';
+  }
+
   function renderPI(piList) {
     var container = document.getElementById('pi-container');
     if (!container) return;
@@ -67,7 +79,7 @@
 
         return (
           '<article class="members-pi-card">' +
-          '  <img class="members-pi-avatar" src="' + escapeHtml(pi.image) + '" alt="' + escapeHtml(pi.name) + '" />' +
+          renderPortrait(pi, 'pi') +
           '  <div class="members-pi-content">' +
           '    <h2 class="members-name">' + escapeHtml(pi.name) + '</h2>' +
           renderResearchStatsLink(pi.name) +
@@ -80,7 +92,7 @@
       .join('');
   }
 
-  function renderMemberCard(member) {
+  function renderMemberCard(member, group) {
     var lines = [];
 
     if (member.role || member.email || member.links) {
@@ -98,7 +110,7 @@
 
     return (
       '<article class="members-card">' +
-      '  <img class="members-avatar" src="' + escapeHtml(member.image) + '" alt="' + escapeHtml(member.name) + '" />' +
+      renderPortrait(member, group) +
       '  <figcaption>' +
       '    <h2 class="members-name">' + escapeHtml(member.name) + '</h2>' +
       renderResearchStatsLink(member.name) +
@@ -108,7 +120,7 @@
     );
   }
 
-  function renderSection(list, containerId) {
+  function renderSection(list, containerId, group) {
     var container = document.getElementById(containerId);
     if (!container) return;
     if (!list || !list.length) {
@@ -116,7 +128,7 @@
       return;
     }
 
-    container.innerHTML = list.map(renderMemberCard).join('');
+    container.innerHTML = list.map(function (member) { return renderMemberCard(member, group); }).join('');
   }
 
   function descriptionNow(item) {
@@ -134,29 +146,45 @@
       return;
     }
 
-    function renderCategory(category, title) {
-      var items = list.filter(function (a) {
-        return a.category === category;
-      });
-      if (!items.length) return '';
-
-      return (
-        '<div class="members-alumni-group">' +
-        '  <h3 class="members-alumni-title">' + title + '</h3>' +
-        '  <ul class="members-alumni-list">' +
-        items
-          .map(function (a) {
-            var desc = a.description ? ' (' + escapeHtml(a.description) + ')' : '';
-            var now = descriptionNow(a);
-            return '<li><span class="members-alumni-entry">' + escapeHtml(a.period) + ' - ' + escapeHtml(a.name) + desc + '</span>' + (now ? ' <span class="members-alumni-now">' + now + '</span>' : '') + '</li>';
-          })
-          .join('') +
-        '  </ul>' +
-        '</div>'
-      );
+    // Sort by joining term, not by departure date. Unknown semesters stay at the end of their year.
+    function joiningTerm(item) {
+      var value = item.joined || item.period || '';
+      var match = value.match(/^(Spring|Summer|Fall)\s+(\d{4}|\d{2})/i);
+      if (match) {
+        var year = Number(match[2]) + (match[2].length === 2 ? 2000 : 0);
+        var semester = match[1].toLowerCase();
+        return { key: year * 4 + { spring: 1, summer: 2, fall: 3 }[semester], label: semester[0].toUpperCase() + semester.slice(1) + ' ' + year };
+      }
+      var yearOnly = value.match(/\b(20\d{2})\b/);
+      return yearOnly ? { key: Number(yearOnly[1]) * 4, label: yearOnly[1] + ' (term unspecified)' } : { key: 0, label: 'Joining term unspecified' };
     }
 
-    container.innerHTML = renderCategory('postdoc', 'Postdoctoral Scholars') + renderCategory('graduate', 'Graduate Students') + renderCategory('reu', 'REUs');
+    var roles = { postdoc: 'Postdoc', graduate: 'Graduate', reu: 'Undergraduate / REU' };
+    var groups = [];
+    list.slice().sort(function (a, b) {
+      return joiningTerm(b).key - joiningTerm(a).key || a.name.localeCompare(b.name);
+    }).forEach(function (a) {
+      var term = joiningTerm(a);
+      var group = groups[groups.length - 1];
+      if (!group || group.key !== term.key) {
+        group = { key: term.key, label: term.label, items: [] };
+        groups.push(group);
+      }
+      group.items.push(a);
+    });
+
+    container.innerHTML = groups.map(function (group) {
+      return '<div class="members-alumni-group">' +
+        '<h3 class="members-alumni-title">' + escapeHtml(group.label) + '</h3>' +
+        '<ul class="members-alumni-list">' +
+        group.items.map(function (a) {
+          var desc = a.description ? ' (' + escapeHtml(a.description) + ')' : '';
+          var now = descriptionNow(a);
+          return '<li><span class="members-alumni-role">' + escapeHtml(roles[a.category] || a.category) + '</span> ' +
+            '<span class="members-alumni-entry">' + escapeHtml(a.name) + desc + '</span>' +
+            (now ? ' <span class="members-alumni-now">' + now + '</span>' : '') + '</li>';
+        }).join('') + '</ul></div>';
+    }).join('');
   }
 
   async function loadMembers() {
@@ -171,7 +199,7 @@
 
       renderPI(data.pi || []);
       sectionConfig.forEach(function (section) {
-        renderSection(data[section.key] || [], section.containerId);
+        renderSection(data[section.key] || [], section.containerId, section.key);
       });
       renderAlumni(data.alumni || []);
     } catch (err) {

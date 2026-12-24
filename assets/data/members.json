@@ -2,7 +2,7 @@
   "pi": [
     {
       "name": "Ratul Chowdhury, PhD",
-      "image": "images/DP_RC.png",
+      "image": "images/ratul-green-dp.jpeg",
       "email": "ratul@iastate.edu",
       "positionLines": [
         "Assistant Professor",
@@ -16,6 +16,11 @@
         "twitter": "https://twitter.com/mrprotein24",
         "scholar": "https://scholar.google.com/citations?user=3lQ1SSsAAAAJ&hl=en&oi=ao",
         "linkedin": "https://www.linkedin.com/in/mrprotein/"
+      },
+      "portrait": {
+        "zoom": 1.36,
+        "shiftX": 12,
+        "shiftY": 13
       }
     }
   ],
@@ -30,6 +35,11 @@
       "loves": "",
       "links": {
         "linkedin": "https://www.linkedin.com/in/nilusha-kariyawasam-a1750a138"
+      },
+      "portrait": {
+        "zoom": 2.3,
+        "shiftX": -13,
+        "shiftY": 41
       }
     },
     {
@@ -40,7 +50,12 @@
       "affiliation": "",
       "research": "MD simulations, biomolecular condensates",
       "loves": "reading, hiking",
-      "links": {}
+      "links": {},
+      "portrait": {
+        "zoom": 4,
+        "shiftX": 15,
+        "shiftY": 16
+      }
     },
     {
       "name": "Athul Suresh",
@@ -50,22 +65,15 @@
       "affiliation": "PhD, Physics, Drexel University",
       "research": "Molecular dynamics simulations, and metal binding peptides/proteins",
       "loves": "",
-      "links": {}
+      "links": {},
+      "portrait": {
+        "zoom": 1.7,
+        "shiftX": 5,
+        "shiftY": -11
+      }
     }
   ],
   "graduates": [
-    {
-      "name": "Avishek Bhattacharya",
-      "image": "images/avishek.jpg",
-      "email": "avibhatt@iastate.edu",
-      "role": "Graduate Research Assistant (MS), COMS",
-      "affiliation": "",
-      "research": "Transformers for MD trajectories",
-      "loves": "",
-      "links": {
-        "linkedin": "https://www.linkedin.com/in/avishek-bhattacharya-a7b51397"
-      }
-    },
     {
       "name": "Randy Aryee",
       "image": "images/Randy.jpeg",
@@ -76,6 +84,11 @@
       "loves": "",
       "links": {
         "linkedin": "https://www.linkedin.com/in/randy-aryee-074a88114/"
+      },
+      "portrait": {
+        "zoom": 1.6,
+        "shiftX": -8,
+        "shiftY": 28
       }
     },
     {
@@ -86,7 +99,12 @@
       "affiliation": "BS, Chemical Engineering, Bangladesh University of Engineering and Technology (BUET), Bangladesh",
       "research": "Design of therapeutic proteins",
       "loves": "soccer, movies, lord of the rings",
-      "links": {}
+      "links": {},
+      "portrait": {
+        "zoom": 1.55,
+        "shiftX": -2,
+        "shiftY": 27
+      }
     },
     {
       "name": "Ella Salehi",
@@ -96,7 +114,12 @@
       "affiliation": "BSc: Chemical Engineering, University of Shiraz, Iran. MSc: Chemical/Biomedical engineering, University of Tehran, Iran.",
       "research": "Computational Protein Design and REE Separation",
       "loves": "cooking, movies",
-      "links": {}
+      "links": {},
+      "portrait": {
+        "zoom": 1.5,
+        "shiftX": -3,
+        "shiftY": 20
+      }
     },
     {
       "name": "Hannah Gates",
@@ -108,6 +131,11 @@
       "loves": "rock climbing, hiking, biking, working out, softball, hockey, music",
       "links": {
         "linkedin": "http://www.linkedin.com/in/hannah-gates-80736a245"
+      },
+      "portrait": {
+        "zoom": 1.5,
+        "shiftX": 2,
+        "shiftY": 5
       }
     },
     {
@@ -118,7 +146,12 @@
       "affiliation": "BS & MS: Genetic Engineering and Biotechnology, University of Dhaka, Bangladesh.",
       "research": "Vaccine Design",
       "loves": "Blade Runner, Pearl Jam, Sunil",
-      "links": {}
+      "links": {},
+      "portrait": {
+        "zoom": 2,
+        "shiftX": 10,
+        "shiftY": 21
+      }
     },
     {
       "name": "Vaishnavey SR",
@@ -130,6 +163,11 @@
       "loves": "Carnatic Music, Cooking, Non-Fiction",
       "links": {
         "linkedin": "https://in.linkedin.com/in/vaishnavey-s-r"
+      },
+      "portrait": {
+        "zoom": 1,
+        "shiftX": 0,
+        "shiftY": 0
       }
     },
     {
@@ -142,6 +180,11 @@
       "loves": "Cooking, Volleyball, Soccer",
       "links": {
         "linkedin": "https://www.linkedin.com/in/mohammadrezazargar12"
+      },
+      "portrait": {
+        "zoom": 3.95,
+        "shiftX": 7,
+        "shiftY": -24
       }
     },
     {
@@ -154,6 +197,11 @@
       "loves": "Knitting, reading, cooking",
       "links": {
         "linkedin": ""
+      },
+      "portrait": {
+        "zoom": 1,
+        "shiftX": 0,
+        "shiftY": 0
       }
     },
     {
@@ -164,7 +212,12 @@
       "affiliation": "BS, Biomedical Engineering, Bangladesh University of Engineering and Technology (BUET), Bangladesh",
       "research": "Metalloproteins, Computational Protein Designing",
       "loves": "Plants, Bangla Folk Music, Travelling",
-      "links": {}
+      "links": {},
+      "portrait": {
+        "zoom": 2.18,
+        "shiftX": 6,
+        "shiftY": 3
+      }
     },
     {
       "name": "Vashkur Kanti Roy",
@@ -174,7 +227,12 @@
       "affiliation": "BS, Chemical Engineering, Bangladesh University of Engineering and Technology (BUET), Bangladesh",
       "research": "",
       "loves": "",
-      "links": {}
+      "links": {},
+      "portrait": {
+        "zoom": 1.08,
+        "shiftX": 0,
+        "shiftY": 4
+      }
     },
     {
       "name": "Brandon Shurdhi",
@@ -184,7 +242,12 @@
       "affiliation": "BS, Biochemistry, University of Illinois Urbana-Champaign",
       "research": "Machine Learning-guided Protein Design",
       "loves": "soccer, tennis, movies",
-      "links": {}
+      "links": {},
+      "portrait": {
+        "zoom": 1.58,
+        "shiftX": 2,
+        "shiftY": 28
+      }
     }
   ],
   "undergraduates": [
@@ -198,6 +261,11 @@
       "loves": "Listen to music/songs, baking",
       "links": {
         "linkedin": "https://www.linkedin.com/in/curwen-tan-8227a2300/"
+      },
+      "portrait": {
+        "zoom": 1.02,
+        "shiftX": 0,
+        "shiftY": 0
       }
     },
     {
@@ -210,6 +278,11 @@
       "loves": "Music, working out, sudoku",
       "links": {
         "linkedin": "https://www.linkedin.com/in/lauramari"
+      },
+      "portrait": {
+        "zoom": 1,
+        "shiftX": 0,
+        "shiftY": 0
       }
     },
     {
@@ -222,220 +295,294 @@
       "loves": "Gym, Hanging out, Games",
       "links": {
         "linkedin": "https://www.linkedin.com/in/riza-danurdoro/"
+      },
+      "portrait": {
+        "zoom": 2.25,
+        "shiftX": -3,
+        "shiftY": 22
       }
     }
   ],
   "remoteInterns": [],
   "alumni": [
     {
-      "name": "Karuna Anna Sajeevan, PhD",
-      "category": "postdoc",
-      "period": "Summer 26",
-      "description": "Senior Research Scientist",
-      "now": "Faculty Scientist, SRIBS Research, KSCSTE, India"
-    },
-    {
-      "name": "Arunraj B, PhD",
-      "category": "postdoc",
-      "period": "Summer 26",
-      "description": "Postdoctoral Scholar",
-      "now": "Faculty, SR University, Telangana, India"
-    },
-    {
-      "name": "Priyanshu Gupta",
-      "category": "graduate",
-      "period": "Summer 24",
-      "description": "Visiting graduate student, Environmental Engineering - University of Texas at Austin",
-      "now": ""
-    },
-    {
-      "name": "Biswaroop Maiti",
-      "category": "graduate",
-      "period": "Fall 26",
-      "description": "Visiting Researcher",
-      "now": ""
-    },
-    {
-      "name": "Sakib Ferdous",
+      "name": "Avishek Bhattacharya",
       "category": "graduate",
       "period": "Fall 25",
-      "description": "",
-      "now": "Bioinformatics Scientist, Corteva"
-    },
-    {
-      "name": "Adele Haghighat Hoseini",
-      "category": "graduate",
-      "period": "Summer 23",
-      "description": "Research Assistant, PhD in CS",
-      "now": "Boehringer Ingelheim (Data Scientist)"
-    },
-    {
-      "name": "Yee Chuen Teoh",
-      "category": "graduate",
-      "period": "Spring 24",
-      "description": "MS in Computer Science",
-      "now": "Software Engineer at Amazon"
-    },
-    {
-      "name": "Bibek Acharya",
-      "category": "graduate",
-      "period": "Fall 24",
-      "description": "MS in CBE",
-      "now": "PhD Student at Lehigh University"
-    },
-    {
-      "name": "Naimisha Venkatesh",
-      "category": "graduate",
-      "period": "Spring 24",
-      "description": "MS in BCB",
-      "now": "MS Bioinformatics, Northeastern University"
-    },
-    {
-      "name": "Rachana Krishnamurthy",
-      "category": "graduate",
-      "period": "Spring 24",
-      "description": "BCB",
-      "now": "MS Bioinformatics, Johns Hopkins University"
-    },
-    {
-      "name": "Jack Girton",
-      "category": "reu",
-      "period": "Spring 23 - Spring 25",
-      "description": "CBE Griswold Fellow in Alumni",
-      "now": "PhD student, UMinnesota - Twin Cities"
-    },
-    {
-      "name": "Maria Brown",
-      "category": "reu",
-      "period": "Spring 24",
-      "description": "CBE",
-      "now": "FIRE Rotational Program Engineer at HWI"
-    },
-    {
-      "name": "Jennifer Bruner",
-      "category": "reu",
-      "period": "Spring 24",
-      "description": "CBE",
-      "now": ""
-    },
-    {
-      "name": "Zachary L Wallace",
-      "category": "reu",
-      "period": "Spring 24",
-      "description": "CBE",
-      "now": ""
-    },
-    {
-      "name": "Brisa Lopez Calderon",
-      "category": "reu",
-      "period": "Fall 24",
-      "description": "REU IINSPIRE-LSAMP",
-      "now": ""
-    },
-    {
-      "name": "Aaron Kammlah",
-      "category": "reu",
-      "period": "Fall 24",
-      "description": "FHP Iowa State, CPRE",
-      "now": ""
-    },
-    {
-      "name": "Nikhita Nallu",
-      "category": "reu",
-      "period": "Fall 24",
-      "description": "FHP Iowa State, COM S",
-      "now": ""
-    },
-    {
-      "name": "Cris Matthews",
-      "category": "reu",
-      "period": "Fall 24",
-      "description": "FHP Iowa State, BCB",
-      "now": ""
-    },
-    {
-      "name": "Andrew Slaughter",
-      "category": "reu",
-      "period": "Fall 24",
-      "description": "FHP Iowa State, ME",
-      "now": ""
-    },
-    {
-      "name": "Naomi Mauss",
-      "category": "reu",
-      "period": "Summer 23",
-      "description": "Research Intern, CBE",
-      "now": ""
-    },
-    {
-      "name": "Jack Sloyan",
-      "category": "reu",
-      "period": "Summer 23",
-      "description": "Research Intern, CBE",
-      "now": ""
-    },
-    {
-      "name": "Brooklyn Mills",
-      "category": "reu",
-      "period": "Summer 23",
-      "description": "BioMAP REU",
-      "now": "PhD Biochemistry, Washington Univ. St. Louis"
-    },
-    {
-      "name": "Jerome Chow",
-      "category": "reu",
-      "period": "Fall 22",
-      "description": "Research Intern, CBE",
-      "now": "BS, National University of Singapore"
-    },
-    {
-      "name": "Sophie Faga",
-      "category": "reu",
-      "period": "Spring 22",
-      "description": "FHP Iowa State, CBE",
-      "now": ""
-    },
-    {
-      "name": "Kaelie Hainlin",
-      "category": "reu",
-      "period": "Spring 22",
-      "description": "CHE 490",
-      "now": ""
-    },
-    {
-      "name": "Evan Ingmire",
-      "category": "reu",
-      "period": "2025",
-      "description": "TrACE REU, University of Alabama",
-      "now": ""
+      "joined": "Fall 25",
+      "joiningDateSource": "Earliest documented active roster",
+      "description": "MS, Computer Science",
+      "now": "PhD student, Computer Science, Iowa State"
     },
     {
       "name": "Ali Zahedi",
       "category": "reu",
       "period": "2025",
       "description": "BioMAP REU, University of California, Irvine",
-      "now": ""
+      "now": "",
+      "joined": "Summer 25",
+      "joiningDateSource": "Dated joining announcement or program record"
+    },
+    {
+      "name": "Evan Ingmire",
+      "category": "reu",
+      "period": "2025",
+      "description": "TrACE REU, University of Alabama",
+      "now": "",
+      "joined": "2025",
+      "joiningDateSource": "Existing roster records year only"
     },
     {
       "name": "Joel",
       "category": "reu",
       "period": "2025",
       "description": "IIINSPIRE LSAMP REU, DMACC",
-      "now": ""
+      "now": "",
+      "joined": "2025",
+      "joiningDateSource": "Existing roster records year only"
     },
     {
-      "name": "Julia Young",
+      "name": "Aaron Kammlah",
       "category": "reu",
-      "period": "Spring 26",
-      "description": "Major: Software Engineering",
-      "now": ""
+      "period": "Fall 24",
+      "description": "FHP Iowa State, CPRE",
+      "now": "",
+      "joined": "Fall 24",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Andrew Slaughter",
+      "category": "reu",
+      "period": "Fall 24",
+      "description": "FHP Iowa State, ME",
+      "now": "",
+      "joined": "Fall 24",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Cris Matthews",
+      "category": "reu",
+      "period": "Fall 24",
+      "description": "FHP Iowa State, BCB",
+      "now": "",
+      "joined": "Fall 24",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Nikhita Nallu",
+      "category": "reu",
+      "period": "Fall 24",
+      "description": "FHP Iowa State, COM S",
+      "now": "",
+      "joined": "Fall 24",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Brisa Lopez Calderon",
+      "category": "reu",
+      "period": "Fall 24",
+      "description": "REU IINSPIRE-LSAMP",
+      "now": "",
+      "joined": "Summer 24",
+      "joiningDateSource": "Dated joining announcement or program record"
+    },
+    {
+      "name": "Priyanshu Gupta",
+      "category": "graduate",
+      "period": "Summer 24",
+      "description": "Visiting graduate student, Environmental Engineering - University of Texas at Austin",
+      "now": "",
+      "joined": "Summer 24",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Jennifer Bruner",
+      "category": "reu",
+      "period": "Spring 24",
+      "description": "CBE",
+      "now": "",
+      "joined": "Spring 24",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Maria Brown",
+      "category": "reu",
+      "period": "Spring 24",
+      "description": "CBE",
+      "now": "FIRE Rotational Program Engineer at HWI",
+      "joined": "Spring 24",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Naimisha Venkatesh",
+      "category": "graduate",
+      "period": "Spring 24",
+      "description": "MS in BCB",
+      "now": "MS Bioinformatics, Northeastern University",
+      "joined": "Spring 24",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Rachana Krishnamurthy",
+      "category": "graduate",
+      "period": "Spring 24",
+      "description": "BCB",
+      "now": "MS Bioinformatics, Johns Hopkins University",
+      "joined": "Spring 24",
+      "joiningDateSource": "Existing roster term"
     },
     {
       "name": "Shashank Koneru",
       "category": "reu",
       "period": "Spring 26",
       "description": "Major: Computer Science",
-      "now": ""
+      "now": "",
+      "joined": "Spring 24",
+      "joiningDateSource": "Earliest documented active roster"
+    },
+    {
+      "name": "Zachary L Wallace",
+      "category": "reu",
+      "period": "Spring 24",
+      "description": "CBE",
+      "now": "",
+      "joined": "Spring 24",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Arunraj B, PhD",
+      "category": "postdoc",
+      "period": "Summer 26",
+      "description": "Postdoctoral Scholar",
+      "now": "Faculty, SR University, Telangana, India",
+      "joined": "Fall 23",
+      "joiningDateSource": "Earliest documented active roster"
+    },
+    {
+      "name": "Biswaroop Maiti",
+      "category": "graduate",
+      "period": "Fall 26",
+      "description": "Visiting Researcher",
+      "now": "",
+      "joined": "Fall 23",
+      "joiningDateSource": "Earliest documented active roster"
+    },
+    {
+      "name": "Brooklyn Mills",
+      "category": "reu",
+      "period": "Summer 23",
+      "description": "BioMAP REU",
+      "now": "PhD Biochemistry, Washington Univ. St. Louis",
+      "joined": "Summer 23",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Jack Sloyan",
+      "category": "reu",
+      "period": "Summer 23",
+      "description": "Research Intern, CBE",
+      "now": "",
+      "joined": "Summer 23",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Julia Young",
+      "category": "reu",
+      "period": "Spring 26",
+      "description": "Major: Software Engineering",
+      "now": "",
+      "joined": "Spring 23",
+      "joiningDateSource": "Dated joining announcement or program record"
+    },
+    {
+      "name": "Kaelie Hainlin",
+      "category": "reu",
+      "period": "Spring 22",
+      "description": "CHE 490",
+      "now": "",
+      "joined": "Spring 23",
+      "joiningDateSource": "Dated joining announcement or program record"
+    },
+    {
+      "name": "Karuna Anna Sajeevan, PhD",
+      "category": "postdoc",
+      "period": "Summer 26",
+      "description": "Senior Research Scientist",
+      "now": "Faculty Scientist, SRIBS Research, KSCSTE, India",
+      "joined": "Spring 23",
+      "joiningDateSource": "Earliest documented active roster"
+    },
+    {
+      "name": "Naomi Mauss",
+      "category": "reu",
+      "period": "Summer 23",
+      "description": "Research Intern, CBE",
+      "now": "",
+      "joined": "Spring 23",
+      "joiningDateSource": "Dated joining announcement or program record"
+    },
+    {
+      "name": "Sophie Faga",
+      "category": "reu",
+      "period": "Spring 22",
+      "description": "FHP Iowa State, CBE",
+      "now": "",
+      "joined": "Spring 23",
+      "joiningDateSource": "Dated joining announcement or program record"
+    },
+    {
+      "name": "Adele Haghighat Hoseini",
+      "category": "graduate",
+      "period": "Summer 23",
+      "description": "Research Assistant, PhD in CS",
+      "now": "Boehringer Ingelheim (Data Scientist)",
+      "joined": "Fall 22",
+      "joiningDateSource": "Dated joining announcement or program record"
+    },
+    {
+      "name": "Jerome Chow",
+      "category": "reu",
+      "period": "Fall 22",
+      "description": "Research Intern, CBE",
+      "now": "BS, National University of Singapore",
+      "joined": "Fall 22",
+      "joiningDateSource": "Existing roster term"
+    },
+    {
+      "name": "Yee Chuen Teoh",
+      "category": "graduate",
+      "period": "Spring 24",
+      "description": "MS in Computer Science",
+      "now": "Software Engineer at Amazon",
+      "joined": "Fall 22",
+      "joiningDateSource": "Dated joining announcement or program record"
+    },
+    {
+      "name": "Bibek Acharya",
+      "category": "graduate",
+      "period": "Fall 24",
+      "description": "MS in CBE",
+      "now": "PhD Student at Lehigh University",
+      "joined": "Summer 22",
+      "joiningDateSource": "Dated joining announcement or program record"
+    },
+    {
+      "name": "Jack Girton",
+      "category": "reu",
+      "period": "Spring 23 - Spring 25",
+      "description": "CBE Griswold Fellow in Alumni",
+      "now": "PhD student, UMinnesota - Twin Cities",
+      "joined": "Summer 22",
+      "joiningDateSource": "Dated joining announcement or program record"
+    },
+    {
+      "name": "Sakib Ferdous",
+      "category": "graduate",
+      "period": "Fall 25",
+      "description": "",
+      "now": "Bioinformatics Scientist, Corteva",
+      "joined": "Summer 22",
+      "joiningDateSource": "Dated joining announcement or program record"
     }
   ]
 }

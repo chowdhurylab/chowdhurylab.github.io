@@ -34,18 +34,52 @@
   flex: 1;
 }
 
-.members-pi-avatar {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.members-avatar {
+/* One portrait frame, independently calibrated crop; originals remain untouched. */
+.members-portrait {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 175px;
   height: 175px;
   border-radius: 50%;
+  flex: 0 0 175px;
+  vertical-align: middle;
+  background: #fff;
+  margin-bottom: .35rem;
+}
+
+.members-portrait .members-avatar,
+.members-portrait .members-pi-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: 0;
   object-fit: cover;
+  object-position: center;
+  transform: translate(var(--portrait-x, 0%), var(--portrait-y, 0%)) scale(var(--portrait-zoom, 1));
+  filter: contrast(1.13) saturate(1.04);
+}
+
+/* Soft background wash: leave the central face naturally colored. */
+.members-portrait--postdocs { --portrait-wash: 0, 127, 255; }
+.members-portrait--graduates { --portrait-wash: 255, 131, 0; }
+.members-portrait--undergraduates { --portrait-wash: 0, 0, 0; }
+
+.members-portrait--postdocs::after,
+.members-portrait--graduates::after,
+.members-portrait--undergraduates::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse 43% 55% at 50% 45%,
+    rgba(var(--portrait-wash), 0) 55%,
+    rgba(var(--portrait-wash), .12) 70%,
+    rgba(var(--portrait-wash), .65) 100%,
+    rgba(var(--portrait-wash), .83) 125%);
 }
 
 .members-name {
@@ -161,6 +195,14 @@
 
 .members-alumni-list li {
   margin-bottom: 0.5rem;
+}
+
+.members-alumni-role {
+  display: inline-block;
+  color: #686868;
+  font-size: .85em;
+  font-weight: 400;
+  margin-right: .35rem;
 }
 
 .members-now-label {
