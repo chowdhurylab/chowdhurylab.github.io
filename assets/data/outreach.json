@@ -6,9 +6,16 @@
       "link": "https://catalog.iastate.edu/search/?search=che+4400&search-submit=Submit"
     },
     {
+      "term": "Spring '26",
+      "course": "CHE 6010 // Chemical Engineering Graduate Seminar",
+      "link": "https://catalog.iastate.edu/azcourses/ch_e/",
+      "role": "Graduate Seminar Coordinator"
+    },
+    {
       "term": "Fall '25",
       "course": "CHE 6010 // Chemical Engineering Graduate Seminar",
-      "link": "https://catalog.iastate.edu/azcourses/ch_e/"
+      "link": "https://catalog.iastate.edu/azcourses/ch_e/",
+      "role": "Graduate Seminar Coordinator"
     },
     {
       "term": "Spring '25",
@@ -41,7 +48,6 @@
       "link": "https://catalog.iastate.edu/search/?P=CH%20E%20310"
     }
   ],
-
   "training": [
     {
       "program": "Research Experience for Teachers",
@@ -57,31 +63,77 @@
           "role": "High School Science Teacher, Pleasantville Community School District",
           "year": "Summer 2026",
           "image": "images/erin-mcbroom.jpg",
-          "notes": "https://chemurgy.vpresearch.iastate.edu/files/inline-files/Erin%20McBroom%20Reflection.pdf"
+          "resources": [
+            {
+              "label": "Testimonial (PDF)",
+              "url": "https://chemurgy.vpresearch.iastate.edu/files/inline-files/Erin%20McBroom%20Reflection.pdf"
+            }
+          ]
+        }
+      ],
+      "type": "RET",
+      "link": "https://boec.biotech.iastate.edu/research-experience-for-teachers-ret/"
+    },
+    {
+      "program": "BioMAP",
+      "type": "REU",
+      "link": "https://www.rise.hs.iastate.edu/biological-materials-and-processes-biomap-research-experiences-for-undergraduates/",
+      "participants": [
+        {
+          "name": "Brooklyn Mills",
+          "year": "Summer 2024",
+          "initials": "BM"
+        },
+        {
+          "name": "Ali Zahedi",
+          "year": "Summer 2025",
+          "initials": "AZ"
+        },
+        {
+          "name": "Halcyon",
+          "role": "Wesleyan University",
+          "year": "Summer 2026",
+          "initials": "H"
+        }
+      ]
+    },
+    {
+      "program": "ai4ia",
+      "type": "AI for Iowa Biotechnology",
+      "link": "#ai4ia-section",
+      "participants": [
+        {
+          "name": "Aarna Chary",
+          "role": "Ames Middle School",
+          "year": "Fall 2026"
         }
       ]
     }
   ],
-
   "ai4ia": {
-    "name": "AI4IA",
+    "name": "ai4ia",
     "title": "AI for Iowa Biotechnology",
-    "summary": "AI4IA brings artificial intelligence and 3D printing into Iowa high school classrooms. Students use AI tools to predict and explore protein structures, study how proteins bind metals, and turn those digital models into 3D-printed pieces they can hold.",
+    "summary": "ai4ia brings artificial intelligence and 3D printing into Iowa high school classrooms. Students use AI tools to predict and explore protein structures, study how proteins bind metals, and turn those digital models into 3D-printed pieces they can hold.",
     "highlights": [
       "Guided AI-based protein visualization with freely available tools.",
       "Interpreting molecular function, such as how proteins hold on to metals.",
       "Hands-on work with 3D-printed protein models.",
       "Built to be low-cost and scalable, so schools across Iowa can adopt it."
     ],
-    "award": {
-      "label": "2026 Iowa STEM Seal of Approval",
-      "description": "AI4IA received the 2026 Seal of Approval from the Iowa Governor's STEM Advisory Council.",
-      "image": "images/ai4ia-stem-seal-of-approval-2026.png",
-      "imageAlt": "Governor's STEM Advisory Council Seal of Approval",
-      "link": "https://educate.iowa.gov/iowa-stem/stem-seal-approval/recipients",
-      "linkText": "See the 2026 recipients"
-    },
-    "events": [
+    "logo": "images/ai4ia-logo.png",
+    "credit": "Led by Dr. Ratul Chowdhury",
+    "feed": [
+      {
+        "category": "update",
+        "date": "2026",
+        "title": "2026 Iowa STEM Seal of Approval",
+        "description": "ai4ia received the 2026 Seal of Approval from the Iowa Governor's STEM Advisory Council.",
+        "image": "images/ai4ia-stem-seal-of-approval-2026.png",
+        "imageAlt": "Governor's STEM Advisory Council Seal of Approval",
+        "fit": "contain",
+        "link": "https://educate.iowa.gov/iowa-stem/stem-seal-approval/recipients",
+        "linkText": "See the 2026 recipients"
+      },
       {
         "date": "November 6, 2026",
         "title": "Iowa STEM Summit 2026, Des Moines",
@@ -89,8 +141,16 @@
         "image": "images/ai4ia-iowa-stem-summit-2026.jpg",
         "imageAlt": "Prof. Chowdhury presenting AI4IA at the Iowa STEM Summit 2026",
         "link": "https://iowastemsummit2026.sched.com/event/2WFVA/enabling-stem-learning-through-ai-and-3d-printing",
-        "linkText": "Enabling STEM learning through AI and 3D printing"
+        "linkText": "Enabling STEM learning through AI and 3D printing",
+        "category": "activity"
       }
-    ]
+    ],
+    "awardLink": "https://educate.iowa.gov/iowa-stem/stem-seal-approval/recipients",
+    "awardLabel": "2026 Iowa STEM Seal of Approval",
+    "contact": {
+      "email": "ratul@iastate.edu",
+      "subject": "Interested in participating in ai4ia initiative",
+      "label": "Join the ai4ia team"
+    }
   }
 }
