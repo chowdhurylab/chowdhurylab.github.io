@@ -183,16 +183,6 @@
       }
     },
     {
-      "name": "Casey Zielinski",
-      "image": "images/casey.jpg",
-      "email": "czie@iastate.edu",
-      "role": "Major: Chemical Engineering",
-      "affiliation": "",
-      "research": "Machine learning, Protein interactions, and image based recognition",
-      "loves": "Snowboarding, coding my own games, hiking, and baking with fruit",
-      "links": {}
-    },
-    {
       "name": "Riza Danurdoro",
       "image": "images/riza.jpg",
       "email": "rizapd@iastate.edu",
@@ -202,30 +192,6 @@
       "loves": "Gym, Hanging out, Games",
       "links": {
         "linkedin": "https://www.linkedin.com/in/riza-danurdoro/"
-      }
-    },
-    {
-      "name": "Nathan Thomas",
-      "image": "images/nathan.jpg",
-      "email": "natethom@iastate.edu",
-      "role": "Boeing Fellow",
-      "affiliation": "",
-      "research": "Software/web development",
-      "loves": "All things sports, meeting new people, and learning anything about anything",
-      "links": {
-        "linkedin": "https://www.linkedin.com/in/nathaniel-thomas-21300a272"
-      }
-    },
-    {
-      "name": "Rohan Ghosh Dastidar",
-      "image": "images/Rohan.jpg",
-      "email": "rgdastidar2069@kgpian.iitkgp.ac.in",
-      "role": "IIT Kharagpur (Remote)",
-      "affiliation": "",
-      "research": "Computational Protein Engineering, Computational Oncology, Structural Bioinformatics, ML",
-      "loves": "",
-      "links": {
-        "linkedin": "https://www.linkedin.com/in/rohan-ghosh-dastidar-984577255/"
       }
     }
   ],
