@@ -246,3 +246,17 @@ test('social and email circles have the same diameter as the Research Stats pill
   assert.match(css,/\.members-pill\.members-stats-link \{ height: var\(--member-action-size\); \}/);
   assert.match(css,/\.members-pill\.members-social-circle \{\s*width: var\(--member-action-size\);\s*height: var\(--member-action-size\);\s*flex: 0 0 var\(--member-action-size\);/);
 });
+
+
+test('alumni names are independent, prominent, and current positions remain readable', async()=>{
+  const containers=Object.fromEntries(['pi-container','postdocs-container','graduates-container','undergraduates-container','remoteinterns-container','alumni-container'].map(id=>[id,{innerHTML:''}]));
+  let start;
+  vm.runInNewContext(component,{window:{LabPeople},console,document:{getElementById:id=>containers[id],addEventListener:(name,fn)=>{start=fn;}},fetch:async path=>({json:async()=>path.includes('members.json')?members:{authors:[]}})});
+  await start();
+  const html=containers['alumni-container'].innerHTML;
+  assert.match(html,/<strong class="members-alumni-entry">Avishek Bhattacharya<\/strong> <span class="members-alumni-program">\(MS, Computer Science\)<\/span> <span class="members-alumni-now"><span class="members-now-label">Now:<\/span> PhD student, Computer Science, Iowa State<\/span>/);
+  assert.equal((html.match(/<strong class="members-alumni-entry">/g)||[]).length,members.alumni.length);
+  assert.equal((html.match(/class="members-alumni-now"/g)||[]).length,members.alumni.filter(m=>m.now).length);
+  assert.match(css,/\.members-alumni-entry \{ color: #000; font-weight: 650;/);
+  assert.match(css,/\.members-alumni-role, \.members-alumni-term \{ font-size: 1em; font-weight: 400; \}/);
+});

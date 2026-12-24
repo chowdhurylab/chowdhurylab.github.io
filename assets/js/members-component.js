@@ -201,10 +201,10 @@
         '<h3 class="members-alumni-title' + (byRole && group.key === 'reu' ? ' members-alumni-title--reu' : '') + '">' + escapeHtml(group.label) + '</h3>' +
         '<ul class="members-alumni-list">' +
         group.items.map(function (a) {
-          var desc = a.description ? ' (' + escapeHtml(a.description) + ')' : '';
+          var desc = a.description ? ' <span class="members-alumni-program">(' + escapeHtml(a.description) + ')</span>' : '';
           var now = descriptionNow(a);
           return '<li>' + (byRole ? '<span class="members-alumni-term">' + escapeHtml(joiningTerm(a).label) + '</span> ' : '') + '<span class="members-alumni-role members-alumni-role--' + escapeHtml(a.category) + '">' + escapeHtml(a.category === 'graduate' && a.degree ? 'Graduate (' + a.degree + ')' : (roles[a.category] || a.category)) + '</span> ' +
-            '<span class="members-alumni-entry">' + escapeHtml(a.name) + desc + '</span>' +
+            '<strong class="members-alumni-entry">' + escapeHtml(a.name) + '</strong>' + desc +
             (now ? ' <span class="members-alumni-now">' + now + '</span>' : '') + '</li>';
         }).join('') + '</ul></div>';
     }).join('');
@@ -213,7 +213,7 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=member-natural-portraits-20261224').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=member-alumni-hierarchy-20261224').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 

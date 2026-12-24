@@ -423,6 +423,16 @@
 .members-alumni-sort { display:inline-flex; flex-wrap:wrap; gap:.3rem; align-items:center; }
 .members-pill.members-alumni-sort-button { --member-pill-ink:#222; --member-pill-hover:#000; height:auto; min-height:0; padding:2px 9px; cursor:pointer; font-size:.78rem; text-transform:none; }
 .members-alumni-sort-button[aria-pressed="true"] { background:#000; color:#fff !important; border-color:#000; }
-.members-alumni-role { color:#222; }
-.members-alumni-role--reu, .members-alumni-title--reu { color:#777; }
-.members-alumni-term { display:inline-block; color:#777; font-size:.8em; font-weight:400; min-width:6.4em; margin-right:.35rem; }
+/* Alumni: names have the strongest contrast and weight; metadata stays readable. */
+.members-alumni-list li { line-height: 1.5; margin-bottom: .38rem; }
+.members-alumni-list li::marker { color: #888; }
+.members-alumni-entry { color: #000; font-weight: 650; font-size: 1.04em; }
+.members-alumni-role, .members-alumni-term { font-size: 1em; font-weight: 400; }
+.members-alumni-role { color: #555; }
+.members-alumni-role--graduate { color: #626262; }
+.members-alumni-role--reu, .members-alumni-title--reu { color: #737373; }
+.members-alumni-term { display: inline-block; color: #626262; min-width: 6.4em; margin-right: .35rem; }
+.members-alumni-program { color: #6d6d6d; font-weight: 400; }
+.members-alumni-now { color: #454545; font-weight: 400; }
+.members-alumni-now::before { content: "—"; color: #868686; margin: 0 .25em; }
+.members-alumni-now .members-now-label { color: #333; font-weight: 600; }
