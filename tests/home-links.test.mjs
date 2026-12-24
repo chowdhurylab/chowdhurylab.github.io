@@ -19,6 +19,7 @@ test("home affiliation links and StructF CTA retain real destinations and two-li
   assert.match(html, /class="home-hero-cta-label">StructF\.studio<\/span><span class="home-hero-cta-subtitle">structure function tools<\/span>/);
   assert.doesNotMatch(html, /<b>Nanovaccine Institute|AgriVax\.studio/);
   assert.match(html,/aria-roledescription="carousel"/);
+  assert.doesNotMatch(html,/data-funding-action="(?:previous|next)"/);
   assert.equal((html.match(/class="home-external-logo-link"/g)||[]).length,5);
   assert.match(html,/images\/iowa-economic-development\.png/);
   const css=read("assets/css/components-home.css");
@@ -44,7 +45,7 @@ test("Join Us portfolio percentage labels match the dark-orange bars",()=>{
 
 test("funding carousel advances, wraps, pauses and respects reduced motion",async()=>{
   const data=JSON.parse(read("assets/data/home.json"));
-  const handlers={},buttons=["previous","next","pause"].map(action=>({getAttribute:()=>action,addEventListener:(_,cb)=>handlers[action]=cb,setAttribute(){}}));
+  const handlers={},buttons=["pause"].map(action=>({getAttribute:()=>action,addEventListener:(_,cb)=>handlers[action]=cb,setAttribute(){}}));
   let timer;
   const viewport={scrollWidth:900,clientWidth:300,scrollLeft:0,scrollTo(opts){this.scrollLeft=opts.left;}};
   const shell={querySelectorAll:()=>buttons,matches:()=>false,contains:()=>false};
@@ -54,10 +55,10 @@ test("funding carousel advances, wraps, pauses and respects reduced motion",asyn
   vm.runInNewContext(read("assets/js/home-component.js"),{document:doc,window:{matchMedia:()=>reduced,setInterval:cb=>timer=cb},fetch:async()=>({json:async()=>data}),console});
   await load();
   timer();assert.equal(viewport.scrollLeft,225);
-  handlers.previous();assert.equal(viewport.scrollLeft,0);
+  viewport.scrollLeft=0; // native horizontal scroll
   handlers.pause();timer();assert.equal(viewport.scrollLeft,0);
   handlers.pause();timer();assert.equal(viewport.scrollLeft,225);
   reduced.matches=true;timer();assert.equal(viewport.scrollLeft,225);
-  handlers.next();assert.equal(viewport.scrollLeft,450);
-  viewport.scrollLeft=600;handlers.next();assert.equal(viewport.scrollLeft,0);
+  reduced.matches=false;timer();assert.equal(viewport.scrollLeft,450);
+  viewport.scrollLeft=600;timer();assert.equal(viewport.scrollLeft,0);
 });

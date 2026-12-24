@@ -28,7 +28,8 @@ function fixture(reduced=false) {
     return null;
   }}});
   const open=async()=>{click("#latest-lab-toggle");await new Promise(r=>setImmediate(r));};
-  return {element,click,open,auto:()=>runTimer(carouselDelay()),finishSwipe:()=>runTimer(300),carouselDelay,isRotating:()=>!!carouselDelay(),stopped:()=>stopped,json};
+  const wheel=(dx,dy)=>{let canceled=false;listeners.wheel({target:{closest:s=>s==="#latest-feature-slide"?{}:null},deltaX:dx,deltaY:dy,preventDefault(){canceled=true;}});return canceled;};
+  return {element,click,wheel,open,auto:()=>runTimer(carouselDelay()),finishSwipe:()=>runTimer(300),carouselDelay,isRotating:()=>!!carouselDelay(),stopped:()=>stopped,json};
 }
 test("compact carousel features latest archive article and latest software link",async()=>{
   const f=fixture();
@@ -52,7 +53,9 @@ test("compact carousel features latest archive article and latest software link"
   f.finishSwipe();
   assert.doesNotMatch(p.innerHTML,/is-outgoing/);
   assert.match(p.innerHTML,/openPTM/);
-  f.click("[data-feature]",{getAttribute:()=> "previous",closest:()=>true});
+  assert.equal(f.wheel(0,100),false);
+  assert.match(p.innerHTML,/openPTM/);
+  assert.equal(f.wheel(-80,2),true);
   assert.ok(p.innerHTML.includes(article.title));
   assert.match(p.innerHTML,/is-incoming is-backward/);
   f.click("#latest-lab-close");
@@ -62,7 +65,7 @@ test("reduced motion leaves carousel manually operable",async()=>{
   const f=fixture(true);
   await f.open();
   assert.ok(!f.isRotating());
-  f.click("[data-feature]",{getAttribute:()=> "next",closest:()=>true});
+  assert.equal(f.wheel(60,4),true);
   assert.match(f.element("latest-feature-slide").innerHTML,/openPTM/);
   assert.doesNotMatch(f.element("latest-feature-slide").innerHTML,/is-incoming|is-outgoing/);
 });
@@ -70,6 +73,7 @@ test("shared markup and monochrome compact filter styles",()=>{
   const nav=read("assets/js/navbar-component.js"),css=read("assets/css/nav-latest-lab.css");
   assert.doesNotMatch(nav,/<h3>Latest in Lab<\/h3>/);
   assert.match(nav,/id="latest-feature"/);
+  assert.doesNotMatch(nav,/data-feature="(?:previous|next)"/);
   assert.match(css,/\.latest-lab-filters button\.latest-lab-filter\.is-active\s*\{[^}]*background: #fff;[^}]*color: #000 !important/);
   assert.match(css,/padding: 2px 8px;\s*font: 400 var\(--latest-font-size\)/);
   assert.match(css,/--latest-font-size: \.76rem;/);

@@ -84,11 +84,9 @@
         <div class="latest-lab-panel-head">
           <button type="button" class="latest-lab-close" id="latest-lab-close" aria-label="Close latest updates">×</button>
           <section class="latest-feature" id="latest-feature" aria-label="Latest publication and software" aria-roledescription="carousel">
-            <div class="latest-feature-slide" id="latest-feature-slide" aria-live="off">Loading features…</div>
+            <div class="latest-feature-slide" id="latest-feature-slide" tabindex="0" aria-label="Swipe or use arrow keys for featured updates" aria-live="off">Loading features…</div>
             <div class="latest-feature-controls" id="latest-feature-controls" hidden>
-              <button type="button" data-feature="previous" aria-label="Previous feature">‹</button>
               <span class="latest-feature-progress" id="latest-feature-progress" aria-hidden="true"></span>
-              <button type="button" data-feature="next" aria-label="Next feature">›</button>
               <button type="button" data-feature="pause" aria-label="Pause automatic carousel" aria-pressed="false">Ⅱ</button>
             </div>
           </section>

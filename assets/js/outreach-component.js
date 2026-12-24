@@ -110,16 +110,11 @@
       (program.awardLink ? link(program.awardLink, program.awardLabel, "blue") : "") +
       '</div><div class="outreach-feed-header"><div class="outreach-tabs" aria-label="Filter ai4ia feed">' +
       ["all", "update", "activity"].map((key, i) => '<button type="button" class="outreach-pill" data-filter="' + key + '" aria-pressed="false">' + ["All", "Updates", "Activities"][i] + '</button>').join("") +
-      '</div><div class="outreach-feed-controls"><span class="outreach-feed-count" aria-live="polite"></span><button type="button" class="outreach-arrow" data-direction="-1" aria-label="Previous cards">‹</button><button type="button" class="outreach-arrow" data-direction="1" aria-label="Next cards">›</button></div></div>' +
+      '</div><div class="outreach-feed-controls"><span class="outreach-feed-count" aria-live="polite"></span></div></div>' +
       '<div class="outreach-carousel" tabindex="0" aria-label="ai4ia updates and activities"></div><p class="outreach-empty outreach-feed-empty" hidden>No entries in this category yet.</p></section>';
     const feed = container.querySelector(".outreach-carousel");
     const filters = [...container.querySelectorAll("[data-filter]")];
-    const arrows = [...container.querySelectorAll("[data-direction]")];
     const entries = program.feed || [];
-    function controlState() {
-      arrows[0].disabled = feed.scrollLeft <= 2;
-      arrows[1].disabled = feed.scrollLeft >= feed.scrollWidth - feed.clientWidth - 2;
-    }
     function filter(category) {
       const items = entries.filter(item => category === "all" || item.category === category);
       filters.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.filter === category)));
@@ -132,15 +127,8 @@
       feed.scrollLeft = 0;
       container.querySelector(".outreach-feed-count").textContent = items.length + (items.length === 1 ? " item" : " items");
       container.querySelector(".outreach-feed-empty").hidden = items.length > 0;
-      requestAnimationFrame(controlState);
     }
     filters.forEach(btn => btn.addEventListener("click", () => filter(btn.dataset.filter)));
-    arrows.forEach(btn => btn.addEventListener("click", () => {
-      const card = feed.querySelector(".outreach-feed-card");
-      if (card) feed.scrollBy({ left: Number(btn.dataset.direction) * (card.offsetWidth + 14), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    }));
-    feed.addEventListener("scroll", controlState, { passive: true });
-    window.addEventListener("resize", controlState);
     filter("all");
   }
   async function loadOutreach() {

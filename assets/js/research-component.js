@@ -15,23 +15,17 @@
     var track = document.getElementById('carousel-track');
     if (!track) return;
 
-    track.style.transform = 'translateX(-' + currentSlide * 100 + '%)';
-
     var dots = document.querySelectorAll('.carousel-dot');
     dots.forEach(function (dot, idx) {
       dot.classList.toggle('active', idx === currentSlide);
     });
   }
 
-  function moveCarousel(direction) {
-    if (!totalSlides) return;
-    currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
-    updateCarousel();
-  }
-
   function goToSlide(index) {
     if (!totalSlides) return;
     currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+    var viewport = document.getElementById('research-scroll');
+    if (viewport) viewport.scrollTo({left:currentSlide * viewport.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     updateCarousel();
   }
 
@@ -86,22 +80,22 @@
 
     container.innerHTML =
       '<div class="carousel-container">' +
-      '  <button type="button" class="carousel-btn left" id="research-prev" aria-label="Previous research area">&#8592;</button>' +
-      '  <div class="carousel-track-wrapper">' +
+      '  <div class="carousel-track-wrapper" id="research-scroll" tabindex="0" role="region" aria-label="Research areas">' +
       '    <div class="carousel-track" id="carousel-track">' +
       slidesHTML +
       '    </div>' +
       '  </div>' +
-      '  <button type="button" class="carousel-btn right" id="research-next" aria-label="Next research area">&#8594;</button>' +
       '</div>' +
       '<div class="carousel-dots" id="research-dots">' + dotsHTML + '</div>';
 
-    var prevBtn = document.getElementById('research-prev');
-    var nextBtn = document.getElementById('research-next');
+    var viewport = document.getElementById('research-scroll');
     var dots = document.getElementById('research-dots');
-
-    if (prevBtn) prevBtn.addEventListener('click', function () { moveCarousel(-1); });
-    if (nextBtn) nextBtn.addEventListener('click', function () { moveCarousel(1); });
+    if (viewport) {
+      viewport.addEventListener('scroll', function () {
+        currentSlide = Math.max(0, Math.min(totalSlides - 1, Math.round(viewport.scrollLeft / (viewport.clientWidth || 1))));
+        updateCarousel();
+      }, {passive:true});
+    }
     if (dots) {
       dots.addEventListener('click', function (event) {
         var btn = event.target.closest('[data-dot-index]');

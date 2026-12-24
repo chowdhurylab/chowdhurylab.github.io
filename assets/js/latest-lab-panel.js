@@ -113,6 +113,42 @@
   }
 
 
+  var featureTouch = null, lastFeatureGesture = 0, suppressFeatureClickUntil = 0;
+  document.addEventListener('wheel', function(event) {
+    if (!event.target.closest('#latest-feature-slide')) return;
+    var dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+    var dy = event.shiftKey ? 0 : event.deltaY;
+    if (event.ctrlKey || Math.abs(dx) < 4 || Math.abs(dx) <= Math.abs(dy)) return;
+    if (event.cancelable !== false) event.preventDefault();
+    if (Date.now() - lastFeatureGesture < FEATURE_SWIPE_MS) return;
+    lastFeatureGesture = Date.now();
+    changeFeature(dx > 0 ? 1 : -1);
+  }, {passive:false});
+  document.addEventListener('touchstart', function(event) {
+    if (!event.target.closest('#latest-feature-slide') || event.touches.length !== 1) return;
+    featureTouch = {x:event.touches[0].clientX,y:event.touches[0].clientY};
+    suppressFeatureClickUntil = 0;
+    stopFeatureTimer();
+  }, {passive:true});
+  document.addEventListener('touchend', function(event) {
+    if (!featureTouch) return;
+    var origin = featureTouch;
+    featureTouch = null;
+    var end = event.changedTouches[0];
+    if (end) {
+      var dx = end.clientX - origin.x, dy = end.clientY - origin.y;
+      if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        suppressFeatureClickUntil = Date.now() + 500;
+        changeFeature(dx < 0 ? 1 : -1);
+        return;
+      }
+    }
+    startFeatureTimer(false);
+  }, {passive:true});
+  document.addEventListener('touchcancel', function() {
+    if (featureTouch) { featureTouch = null; startFeatureTimer(false); }
+  }, {passive:true});
+
   function inferCategory(item) {
     if (item && item.category) return String(item.category).toLowerCase();
 
@@ -240,6 +276,9 @@
 
   if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', function(){ renderFeature(false); startFeatureTimer(false); });
   document.addEventListener('keydown', function(event){
+    if (['ArrowLeft','ArrowRight'].includes(event.key) && event.target.closest('#latest-feature-slide')) {
+      event.preventDefault(); changeFeature(event.key === 'ArrowRight' ? 1 : -1); return;
+    }
     if (event.key === 'Escape' && panelOpen) {
       setPanelOpen(false);
       var toggle = document.getElementById('latest-lab-toggle');
@@ -248,6 +287,7 @@
   });
 
   document.addEventListener('click', function (event) {
+    if (Date.now() < suppressFeatureClickUntil && event.target.closest('#latest-feature-slide')) { event.preventDefault(); return; }
     if (event.target.closest('#latest-lab-toggle')) {
       var panel = document.getElementById('latest-lab-panel');
       var willOpen = panel && panel.classList.contains('is-collapsed');
@@ -263,8 +303,6 @@
     var featureBtn = event.target.closest('[data-feature]');
     if (featureBtn && featureBtn.closest('#latest-feature')) {
       var action = featureBtn.getAttribute('data-feature');
-      if (action === 'previous') changeFeature(-1);
-      if (action === 'next') changeFeature(1);
       if (action === 'pause') {
         featurePaused = !featurePaused;
         featureBtn.setAttribute('aria-pressed',String(featurePaused));

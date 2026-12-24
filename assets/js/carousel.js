@@ -15,6 +15,9 @@
   var shell = null;
   var activeChoice = null;
   var activeTrigger = null;
+  var touchOrigin = null;
+  var touchCooldown = 0;
+  var suppressTouchClickUntil = 0;
 
   function escapeHtml(value) {
     return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
@@ -33,11 +36,12 @@
     var hiddenAttr = hidden ? ' aria-hidden="true" inert' : '';
     var title = escapeHtml(card.title);
     var chooser = card.paperLink && card.link;
+    var choiceLabel = card.choiceLabel || 'Database';
     var journalLine = card.journal ? '<p class="carousel-card-journal"><strong>' + escapeHtml(card.journal) + (card.year ? ' ' + escapeHtml(card.year) : '') + '</strong></p>' : '';
     var hostLine = card.host ? 'Hosted on ' + escapeHtml(card.host) : '';
     return `
       <div class="card-wrapper"${hiddenAttr}>
-        <a class="card-inner carousel-card-target" href="${escapeHtml(card.link || '#')}" target="_blank" rel="noopener noreferrer" aria-label="${chooser ? 'Choose paper or database for ' : 'Open '}${title}"${chooser ? ' data-database-choice="' + index + '" aria-expanded="false"' : ''}>
+        <a class="card-inner carousel-card-target" href="${escapeHtml(card.link || '#')}" target="_blank" rel="noopener noreferrer" aria-label="${chooser ? 'Choose paper or ' + choiceLabel.toLowerCase() + ' for ' : 'Open '}${title}"${chooser ? ' data-database-choice="' + index + '" aria-expanded="false"' : ''}>
           <header class="carousel-card-header">
             <div class="carousel-card-header-main">
               <div class="journal-header">${title}</div>
@@ -63,10 +67,9 @@
   function renderChoice(card) {
     return `<div class="highlight-database-choice" role="group" aria-label="Choose a destination for ${escapeHtml(card.title)}" hidden>
       <div class="highlight-choice-panel">
-        <button type="button" class="highlight-choice-close" data-choice-close aria-label="Close choices">×</button>
         <div class="highlight-choice-links">
           <a data-choice-paper href="${escapeHtml(card.paperLink)}" target="_blank" rel="noopener noreferrer">Paper</a>
-          <a data-choice-database href="${escapeHtml(card.link)}" target="_blank" rel="noopener noreferrer">Database</a>
+          <a data-choice-database href="${escapeHtml(card.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(card.choiceLabel || "Database")}</a>
           ${card.paperType ? '<span class="highlight-choice-note">' + escapeHtml(card.paperType) + '</span>' : ''}
         </div>
       </div>
@@ -105,7 +108,7 @@
     if (autoplayTimer !== null) window.clearInterval(autoplayTimer);
     if (cards.length < 2) return;
     autoplayTimer = window.setInterval(function () {
-      if (autoplayPaused || activeChoice || (reducedMotion && reducedMotion.matches) || document.hidden ||
+      if (autoplayPaused || activeChoice || touchOrigin || Date.now() < touchCooldown || (reducedMotion && reducedMotion.matches) || document.hidden ||
           (shell && (shell.matches(':hover') || shell.contains(document.activeElement)))) return;
       window.scrollCarousel(1);
     }, 2000);
@@ -228,7 +231,8 @@
   function bindDatabaseChooser() {
     wrapper.addEventListener('click', function(event) {
       var target = event.target;
-      if (target.closest('[data-choice-close]') || target === activeChoice) {
+      if (Date.now() < suppressTouchClickUntil) { event.preventDefault(); return; }
+      if (target === activeChoice) {
         closeChoice(true);
         return;
       }
@@ -270,21 +274,37 @@
       pause.setAttribute('aria-label', autoplayPaused ? 'Resume Lab Highlights carousel' : 'Pause Lab Highlights carousel');
       pause.textContent = autoplayPaused ? '▶' : 'Ⅱ';
     });
-    var controls = document.querySelectorAll('[data-carousel-direction]');
-    controls.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var dir = Number(btn.getAttribute('data-carousel-direction') || '0');
-        if (dir) window.scrollCarousel(dir);
-      });
-    });
-
     if (wrapper) {
+      // Ignore vertical scroll; horizontal trackpad or deliberate Shift-wheel advances a card.
       wrapper.addEventListener('wheel', function (event) {
-        event.preventDefault();
-        if (isAnimating) return;
-        if (Math.abs(event.deltaY) < 4) return;
-        window.scrollCarousel(event.deltaY > 0 ? 1 : -1);
+        var dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+        var dy = event.shiftKey ? 0 : event.deltaY;
+        if (event.ctrlKey || Math.abs(dx) < 4 || Math.abs(dx) <= Math.abs(dy)) return;
+        if (event.cancelable !== false) event.preventDefault();
+        window.scrollCarousel(dx > 0 ? 1 : -1);
       }, { passive: false });
+      wrapper.addEventListener('touchstart', function(event) {
+        if (event.touches.length !== 1) { touchOrigin = null; return; }
+        touchOrigin = {x:event.touches[0].clientX,y:event.touches[0].clientY};
+        suppressTouchClickUntil = 0;
+      }, {passive:true});
+      wrapper.addEventListener('touchend', function(event) {
+        var origin = touchOrigin;
+        touchOrigin = null;
+        touchCooldown = Date.now() + 1200;
+        if (!origin || !event.changedTouches.length) return;
+        var dx = event.changedTouches[0].clientX - origin.x;
+        var dy = event.changedTouches[0].clientY - origin.y;
+        if (Math.abs(dx) < 35 || Math.abs(dx) <= Math.abs(dy) * 1.25) return;
+        suppressTouchClickUntil = Date.now() + 500;
+        window.scrollCarousel(dx < 0 ? 1 : -1);
+      }, {passive:true});
+      wrapper.addEventListener('touchcancel', function() { touchOrigin = null; touchCooldown = Date.now() + 1200; }, {passive:true});
+      wrapper.addEventListener('keydown', function(event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        window.scrollCarousel(event.key === 'ArrowRight' ? 1 : -1);
+      });
 
       window.addEventListener('resize', function () {
         updateMeasurements();

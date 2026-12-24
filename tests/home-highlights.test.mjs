@@ -34,7 +34,7 @@ test("highlights loop forward every two seconds, with manual pause, hover, and r
     assert.equal(card.description.trim().split(/\s+/).length,8);
   }
   assert.match(wrapper.innerHTML,/<p class="carousel-card-description"><span>Predict binding affinity and<\/span><span>hotspots from protein sequences<\/span><\/p>/);
-  assert.doesNotMatch(wrapper.innerHTML,/carousel-card-link|carousel-card-actions|>Read</);
+  assert.doesNotMatch(wrapper.innerHTML,/carousel-card-link|carousel-card-actions|>Read<|data-choice-close/);
   for(const card of data.cards) assert.ok(wrapper.innerHTML.includes('<div class="journal-header">'+card.title+'</div>'));
   assert.doesNotMatch(wrapper.innerHTML,/<div class="journal-header">[^<]*(?:StructF|PixF)\.studio/);
   for(const card of data.cards) assert.ok(wrapper.innerHTML.includes('<strong>'+card.journal.replace(/&/g,"&amp;")+' '+card.year+'</strong>'));
@@ -62,6 +62,21 @@ test("highlights loop forward every two seconds, with manual pause, hover, and r
   assert.equal(cyclome.choice.hidden,true);
   cyclome.click();window.scrollCarousel(1);assert.equal(cyclome.choice.hidden,true);
   assert.match(wrapper.innerHTML,/<span class="highlight-choice-note">Preprint<\/span>/);
+  makeChoice("EscaPRRS-ORF5");makeChoice("Seq2Bind");
+  assert.match(wrapper.innerHTML,/data-choice-database href="https:\/\/esca\.structf\.studio\/"[^>]*>Tool<\/a>/);
+  handlers["document:keydown"]({key:"Escape",preventDefault(){}});
+  let canceled=false,position=virtual();
+  handlers.wheel({deltaX:0,deltaY:80,preventDefault(){canceled=true;}});
+  assert.equal(canceled,false);assert.equal(virtual(),position);
+  handlers.wheel({deltaX:60,deltaY:4,preventDefault(){canceled=true;}});
+  assert.equal(canceled,true);assert.equal(idx(),(position+1)%count);
+  position=virtual();
+  handlers.touchstart({touches:[{clientX:100,clientY:100}]});
+  handlers.touchend({changedTouches:[{clientX:96,clientY:10}]});
+  assert.equal(virtual(),position);
+  handlers.touchstart({touches:[{clientX:100,clientY:100}]});
+  handlers.touchend({changedTouches:[{clientX:20,clientY:96}]});
+  assert.equal(idx(),(position+1)%count);
 });
 test("heading brush is noninteractive and repeats every two seconds; whole highlight card is linked",()=>{
   const html=read("home.html"),css=read("assets/css/components-home.css");
@@ -73,7 +88,7 @@ test("heading brush is noninteractive and repeats every two seconds; whole highl
   assert.match(css,/\.carousel-card-target:active \{[^}]*box-shadow: inset/);
   assert.match(css,/\.carousel-card-media img \{[^}]*padding: clamp\(12px, 5%, 22px\)/);
   assert.match(css,/\.carousel-card-description \{[^}]*color: #666;[^}]*font-weight: 300;/);
-  assert.doesNotMatch(html,/<dialog id="highlight-database-choice"/);
+  assert.doesNotMatch(html,/<dialog id="highlight-database-choice"|data-carousel-direction/);
   assert.match(css,/\.highlight-database-choice \{[^}]*position: absolute;/);
   assert.match(css,/\.carousel-card-journal strong \{ color: #000; font-weight: 700; \}/);
 });
@@ -94,14 +109,39 @@ test("new highlight lineup uses local published artwork and verified targets",()
   const cards=JSON.parse(read("assets/data/carousel.json")).cards;
   assert.deepEqual(cards.map(c=>c.title),["CatRange / CatLog","Lanmodulin pH Effects","EscaPRRS-ORF5","Seq2Bind","Rare Earth Recovery","Cyclome930"]);
   assert.equal(cards.find(c=>c.title==="CatRange / CatLog").paperLink,"https://doi.org/10.1093/pnasnexus/pgag309");
+  assert.equal(cards.find(c=>c.title==="EscaPRRS-ORF5").paperLink,"https://doi.org/10.1093/bioinformatics/btag529");
+  assert.equal(cards.find(c=>c.title==="Seq2Bind").link,"https://agrivax.studio/seq2bind/scan");
   const cyclome=cards.find(c=>c.title==="Cyclome930");
   assert.equal(cyclome.link,"https://cyclome930.structf.studio/");
   assert.equal(cyclome.paperLink,"https://doi.org/10.21203/rs.3.rs-10013030/v1");
   assert.equal(cyclome.paperType,"Preprint");
-  const targets=["https://catlog.structf.studio/","https://doi.org/10.1021/jacs.6c13194","https://doi.org/10.1093/bioinformatics/btag529"];
+  const targets=["https://catlog.structf.studio/","https://doi.org/10.1021/jacs.6c13194","https://esca.structf.studio/"];
   cards.slice(0,3).forEach((card,i)=>{
     assert.equal(card.link,targets[i]);
     assert.ok(card.imageCredit);
     assert.ok(fs.existsSync(new URL("../"+card.image,import.meta.url)));
   });
+});
+
+test("Research carousel uses native horizontal scrolling and retains dot navigation without arrow buttons",async()=>{
+  const data=JSON.parse(read("assets/data/research.json"));
+  const listeners={};
+  const areaMount={innerHTML:""};
+  const introMount={innerHTML:""};
+  const viewport={scrollLeft:0,clientWidth:320,addEventListener(name,fn){listeners[name]=fn;},scrollTo(options){this.scrollLeft=options.left;listeners.scroll();}};
+  const dots={addEventListener(name,fn){listeners.dot=fn;}};
+  const dotNodes=data.researchAreas.map(()=>({active:false,classList:{toggle(_,on){this.active=on;}}}));
+  let load;
+  const ids={"research-intro":introMount,"research-areas":areaMount,"research-scroll":viewport,"carousel-track":{},"research-dots":dots};
+  const document={getElementById:id=>ids[id],querySelectorAll:()=>dotNodes,addEventListener:(_,fn)=>load=fn};
+  vm.runInNewContext(read("assets/js/research-component.js"),{document,window:{matchMedia:()=>({matches:false})},fetch:async()=>({json:async()=>data}),console});
+  await load();
+  assert.match(areaMount.innerHTML,/id="research-scroll" tabindex="0"/);
+  assert.doesNotMatch(areaMount.innerHTML,/research-prev|research-next|carousel-btn/);
+  assert.match(read("assets/css/components-research-carousel.css"),/\.carousel-track-wrapper \{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x mandatory/);
+  viewport.scrollLeft=320;listeners.scroll();
+  assert.equal(dotNodes[1].classList.active,true);
+  listeners.dot({target:{closest:()=>({getAttribute:()=>"0"})}});
+  assert.equal(viewport.scrollLeft,0);
+  assert.equal(dotNodes[0].classList.active,true);
 });

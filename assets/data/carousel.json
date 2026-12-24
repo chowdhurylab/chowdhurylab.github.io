@@ -32,9 +32,11 @@
       "imageCredit": "Chowdhury et al., Bioinformatics (2026), Figure 1",
       "title": "EscaPRRS-ORF5",
       "description": "Track PRRSV variant evolution through structure-aware sequence analysis",
-      "link": "https://doi.org/10.1093/bioinformatics/btag529",
+      "link": "https://esca.structf.studio/",
       "host": "StructF.studio",
-      "year": 2026
+      "year": 2026,
+      "paperLink": "https://doi.org/10.1093/bioinformatics/btag529",
+      "choiceLabel": "Tool"
     },
     {
       "journal": "NAR Gen. & Bioinf.",
@@ -43,9 +45,11 @@
       "imageAlt": "Seq2Bind protein language model workflow",
       "title": "Seq2Bind",
       "description": "Predict binding affinity and hotspots from protein sequences",
-      "link": "https://academic.oup.com/nargab/article-abstract/7/4/lqaf154/8340159",
+      "link": "https://agrivax.studio/seq2bind/scan",
       "host": "StructF.studio",
-      "year": 2025
+      "year": 2025,
+      "paperLink": "https://academic.oup.com/nargab/article-abstract/7/4/lqaf154/8340159",
+      "choiceLabel": "Tool"
     },
     {
       "journal": "Adv. Func Mater",

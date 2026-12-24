@@ -61,9 +61,7 @@
     shell.querySelectorAll('[data-funding-action]').forEach(function(button){
       button.addEventListener('click',function(){
         var action = button.getAttribute('data-funding-action');
-        if (action === 'next') move(1);
-        else if (action === 'previous') move(-1);
-        else {
+        if (action === 'pause') {
           paused = !paused;
           button.setAttribute('aria-pressed',String(paused));
           button.setAttribute('aria-label',paused?'Resume funding logo carousel':'Pause funding logo carousel');
@@ -117,8 +115,6 @@
       '<section class="home-hero-external" aria-label="External funding logos" aria-roledescription="carousel">' +
       '<div class="home-funding-header"><span class="home-hero-external-label">External Funding:</span>' +
       '<div class="home-funding-controls" role="group" aria-label="Funding logo carousel controls">' +
-      '<button type="button" data-funding-action="previous" aria-label="Previous funding logos">‹</button>' +
-      '<button type="button" data-funding-action="next" aria-label="Next funding logos">›</button>' +
       '<button type="button" data-funding-action="pause" aria-label="Pause funding logo carousel" aria-pressed="false">Ⅱ</button></div></div>' +
       '<div class="home-hero-external-logos" tabindex="0" aria-label="Funding organizations">' + externalLogosMarkup + '</div></section>';
 

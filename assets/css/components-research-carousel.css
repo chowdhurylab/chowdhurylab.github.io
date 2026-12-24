@@ -7,40 +7,23 @@
 }
 
 .carousel-track-wrapper {
-  overflow: hidden;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
   width: 100%;
 }
 
-.carousel-track {
+.carousel-track-wrapper .carousel-track {
   display: flex;
-  transition: transform 0.4s ease;
+  gap: 0;
+  transition: none;
 }
 
 .carousel-slide {
+  flex: 0 0 100%;
   min-width: 100%;
+  scroll-snap-align: start;
   box-sizing: border-box;
-}
-
-.carousel-btn {
-  background: #fff;
-  color: #111827;
-  border: none;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  font-size: 1.2rem;
-  cursor: pointer;
-  flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  padding: 0;
-  transition: background 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.carousel-btn:hover {
-  background: #f0f0f0;
 }
 
 .carousel-dots {

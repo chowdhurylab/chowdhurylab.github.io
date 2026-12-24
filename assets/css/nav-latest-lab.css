@@ -108,6 +108,7 @@
   color: #000 !important;
 }
 .latest-feature-slide {
+  touch-action: pan-y pinch-zoom;
   min-height: 7.25rem;
   color: #fff;
   display: grid;
