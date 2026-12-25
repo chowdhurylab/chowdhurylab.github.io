@@ -52,10 +52,13 @@ a.research-app:active { border-color: var(--research-accent); transform: transla
 .research-chart-frame { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: .25rem; padding: .25rem .2rem 1.4rem 0; }
 .research-chart-y { display: flex; justify-content: space-between; flex-direction: column; text-align: right; color: #666; font-size: .63rem; line-height: 1; height: 132px; margin-top: -3px; }
 .research-chart-plot { position: relative; min-width: 0; display: grid; grid-template-columns: repeat(var(--chart-cols),minmax(0,1fr)); height: 132px; border-bottom: 1px solid #999; background: repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#eaeaea calc(25% - 1px),#eaeaea 25%); }
-.research-bar-pair { position: relative; display: flex; align-items: end; justify-content: center; gap: 1px; min-width: 0; padding-inline: 1px; height: 100%; }
-.research-bar-pair.is-recent { background: #f3f3f35c; }
+.research-bar-pair { position: relative; display: flex; align-items: end; justify-content: center; gap: 2px; min-width: 0; padding-inline: 12%; height: 100%; }
+.research-bar-pair.is-partial { background: #fff3e5; }
+.research-bar-pair.is-future { background: repeating-linear-gradient(135deg, transparent 0 5px, #f3f3f3 5px 6px); }
+.research-future-mark { position: absolute; bottom: .28rem; left: 50%; transform: translateX(-50%); color: #aaa; font-size: .7rem; }
+.research-bar-pair.is-future .research-bar { visibility: hidden; }
 .research-bar { display: block; width: 44%; height: var(--bar-height); border-radius: 1px 1px 0 0; min-width: 1px; }
-.research-bar-pair:hover .research-bar { filter: saturate(1.1); outline: 1px solid #ad5100; }
+.research-bar-pair:not(.is-future):hover .research-bar { filter: saturate(1.1); outline: 1px solid #ad5100; }
 .research-chart-year { position: absolute; left: 50%; transform: translateX(-50%); bottom: -17px; color: #666; font-size: .62rem; line-height: 1; white-space: nowrap; }
 .research-bar-pair:first-child .research-chart-year { left: 0; transform: none; }
 .research-bar-pair:last-child .research-chart-year { left: auto; right: 0; transform: none; }
@@ -101,8 +104,11 @@ a.research-app:active { border-color: var(--research-accent); transform: transla
   .research-dataset-feature { padding: .75rem; }
   .research-card .research-theme-papers ul { grid-template-columns: minmax(0,1fr); }
   .research-comparison { padding-inline: .35rem; }
-  .research-chart-frame { grid-template-columns: 21px minmax(0,1fr); gap: .12rem; }
-  .research-bar-pair { padding-inline: 0; gap: 1px; }
+  .research-chart-frame { grid-template-columns: 21px minmax(0,1fr); gap: .12rem; padding-bottom: 1.9rem; }
+  .research-chart-year { bottom: -27px; text-align: center; }
+  .research-chart-year > span { display: block; }
+  .research-bar-pair:first-child .research-chart-year,.research-bar-pair:last-child .research-chart-year { left: 50%; right: auto; transform: translateX(-50%); }
+  .research-bar-pair { padding-inline: 8%; gap: 1px; }
   .research-app { width: 84px; min-height: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {

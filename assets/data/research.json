@@ -141,7 +141,9 @@
               ],
               "source": "https://catlog.structf.studio/browse#stats-years",
               "asOf": "December 24, 2026",
-              "note": "BRENDA is still adding papers from the years 2020 onward."
+              "note": "BRENDA is still adding papers from the years 2020 onward.",
+              "yearsPerPeriod": 5,
+              "visiblePeriods": 8
             }
           },
           "cardType": "feature"

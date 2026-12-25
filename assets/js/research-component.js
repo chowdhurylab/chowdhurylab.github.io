@@ -40,25 +40,40 @@
       (t.credit ? '<figcaption>' + esc(t.credit) + '</figcaption>' : '') + '</figure>';
   }
   function chartMarkup(c) {
-    if (!c || c.catlog.length !== c.brenda.length) return '';
-    var max = Math.max(20000, Math.ceil(Math.max.apply(null, c.catlog.concat(c.brenda)) / 5000) * 5000);
-    var groups = c.catlog.map(function (value, i) {
-      var year = c.startYear + i, b = c.brenda[i];
-      var label = year + ': CatLog ' + value.toLocaleString('en-US') + '; BRENDA ' + b.toLocaleString('en-US') + ' kinetic values';
-      return '<div class="research-bar-pair' + (year >= 2020 ? ' is-recent' : '') +
+    if (!c || !Array.isArray(c.catlog) || !Array.isArray(c.brenda) || c.catlog.length !== c.brenda.length) return '';
+    var span = c.yearsPerPeriod || 5, count = c.visiblePeriods || 8;
+    // Eight fixed five-year slots; extend the input arrays, not the plot.
+    // After the reserved horizon, roll forward by whole periods.
+    var offset = Math.max(0, Math.ceil(c.catlog.length / span) - count) * span;
+    var periods = Array.from({length:count}, function(_, i) {
+      var start = offset + i * span, stop = start + span;
+      var cat = c.catlog.slice(start,stop), bre = c.brenda.slice(start,stop);
+      var sum = function(arr) { return arr.reduce(function(total,n){return total + n;},0); };
+      return {start:c.startYear+start, end:c.startYear+stop-1, n:cat.length, catlog:sum(cat), brenda:sum(bre)};
+    });
+    var max = Math.max(20000, Math.ceil(Math.max.apply(null,periods.map(function(p){return Math.max(p.catlog,p.brenda);})) / 20000) * 20000);
+    var groups = periods.map(function(p) {
+      var partial = p.n > 0 && p.n < span, future = !p.n;
+      var range = p.start + '–' + p.end;
+      var label = range + ': ' + (future ? 'No data yet' : 'CatLog ' + p.catlog.toLocaleString('en-US') + '; BRENDA ' + p.brenda.toLocaleString('en-US') + ' kinetic values' + (partial ? ' (through ' + (p.start+p.n-1) + '; partial period)' : ''));
+      return '<div class="research-bar-pair' + (partial ? ' is-partial' : future ? ' is-future' : '') +
         '" role="img" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
-        '<span class="research-bar research-bar-brenda" style="--bar-height:' + (b/max*100) + '%"></span>' +
-        '<span class="research-bar research-bar-catlog" style="--bar-height:' + (value/max*100) + '%"></span>' +
-        (i % 5 === 0 || i === c.catlog.length-1 ? '<span class="research-chart-year">' + year + '</span>' : '') + '</div>';
+        '<span class="research-bar research-bar-brenda" style="--bar-height:' + (p.brenda/max*100) + '%"></span>' +
+        '<span class="research-bar research-bar-catlog" style="--bar-height:' + (p.catlog/max*100) + '%"></span>' +
+        (future ? '<span class="research-future-mark" aria-hidden="true">–</span>' : '') +
+        '<span class="research-chart-year"><span>' + p.start + '</span><span>–' + String(p.end).slice(-2) + (partial ? '*' : '') + '</span></span></div>';
     }).join('');
     var ticks = [max,max*.75,max*.5,max*.25,0].map(function(n){return '<span>' + (n ? n/1000+'k' : '0') + '</span>';}).join('');
-    return '<figure class="research-comparison" aria-label="CatLog and BRENDA kinetic values by publication year">' +
-      '<figcaption class="research-chart-heading"><span>Enzyme kinetic values per publication year</span>' +
+    var partialPeriod = periods.find(function(p){return p.n > 0 && p.n < span;});
+    var note = partialPeriod ? '* Current period includes data through ' + (partialPeriod.start+partialPeriod.n-1) + '. ' : '';
+    if (periods.some(function(p){return !p.n;})) note += 'Blank periods are reserved for future data. ';
+    return '<figure class="research-comparison" aria-label="CatLog and BRENDA kinetic values, summed by five-year publication period">' +
+      '<figcaption class="research-chart-heading"><span>Enzyme kinetic values · 5-year totals</span>' +
       '<span class="research-chart-legend"><span><i class="research-legend-brenda"></i>BRENDA</span>' +
       '<span><i class="research-legend-catlog"></i>CatLog</span></span></figcaption>' +
       '<div class="research-chart-frame"><div class="research-chart-y" aria-hidden="true">' + ticks + '</div>' +
-      '<div class="research-chart-plot" style="--chart-cols:' + c.catlog.length + '">' + groups + '</div></div>' +
-      '<div class="research-chart-note">' + esc(c.note) + ' ' +
+      '<div class="research-chart-plot" style="--chart-cols:' + count + '">' + groups + '</div></div>' +
+      '<div class="research-chart-note">' + esc(note + c.note) + ' ' +
       link(c.source, 'Figure 16', 'research-plain-link') + ' · ' + esc(c.asOf) + '</div></figure>';
   }
   function featureMarkup(f) {
@@ -102,7 +117,7 @@
     var areas = document.getElementById('research-areas');
     if (!intro || !areas) return;
     try {
-      var res = await fetch('assets/data/research.json?v=card-links-20261225');
+      var res = await fetch('assets/data/research.json?v=catlog-five-year-20261225');
       if (res.ok === false) throw new Error('Research data unavailable');
       var data = await res.json();
       intro.innerHTML = data.introParagraphs.map(function(p) {
