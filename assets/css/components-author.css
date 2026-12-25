@@ -1,7 +1,7 @@
 /* Author profile page */
 .author-profile-root {
   display: grid;
-  gap: 1.5rem;
+  gap: .55rem;
 }
 
 .author-empty {
@@ -16,17 +16,17 @@
   align-items: center;
   gap: 0.35rem;
   font-size: 0.92rem;
-  color: #ff8300;
-  font-weight: 700;
+  color: #000 !important;
+  font-weight: 200;
   border-bottom: 0;
 }
 
 .author-hero {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: .85rem;
   align-items: center;
-  padding: 1.2rem;
+  padding: .8rem;
   border: 1px solid #eef2f7;
   border-radius: 16px;
   background: linear-gradient(180deg, #ffffff 0%, #fbfbfc 100%);
@@ -41,7 +41,8 @@
 }
 
 .author-name {
-  margin: 0 0 0.1rem;
+  margin: 0;
+  line-height: 1.12;
   color: #000;
   font-weight: 400;
   font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
@@ -51,28 +52,35 @@
   color: #000;
   font-size: .86rem;
   font-weight: 300;
-  margin: 0 0 .4rem;
-  line-height: 1.25;
+  margin: 0;
+  line-height: 1.18;
 }
 
 .author-role,
 .author-affiliation,
-.author-bio {
+.author-bio,
+.author-loves {
   color: #111;
   font-weight: 400;
-  margin: 0 0 0.45rem;
+  margin: 0;
+  line-height: 1.25;
 }
+.author-bio strong { font-weight: 700; color: #000; }
 
 .author-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-top: 0.7rem;
+  margin-top: .25rem;
 }
 
 .author-link-chip {
   --author-pill-ink: #0069d9;
   --author-pill-hover: #007fff;
+}
+.author-link-chip.author-email-chip {
+  --author-pill-ink: #000;
+  --author-pill-hover: #000;
 }
 
 .author-stats-grid {
@@ -108,25 +116,25 @@
 .author-charts-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: 1rem;
+  gap: .6rem;
 }
 
 .author-panel {
   border: 1px solid #eef2f7;
   border-radius: 16px;
-  padding: 1rem 1.1rem;
+  padding: .75rem .85rem;
   background: #fff;
 }
 
 .author-panel-title {
-  margin: 0 0 0.8rem;
+  margin: 0 0 .4rem;
   color: #111827;
   font-size: 1rem;
 }
 
 .author-bar-chart {
   display: grid;
-  gap: 0.9rem;
+  gap: .5rem;
 }
 
 .author-bar-row {
@@ -196,31 +204,33 @@
 .author-sections-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: .6rem;
 }
 
 .author-paper-group {
   display: grid;
-  gap: 0.8rem;
+  gap: .45rem;
 }
 
 .author-paper-card {
   border: 1px solid #eef2f7;
   border-radius: 12px;
-  padding: 0.85rem 0.95rem;
+  padding: .65rem .75rem;
   background: #fff;
 }
 
 .author-paper-meta {
   color: #6b7280;
   font-size: 0.88rem;
-  margin-bottom: 0.3rem;
+  margin: 0 0 .15rem;
+  line-height: 1.3;
 }
 
 .author-paper-title {
-  margin: 0 0 0.4rem;
+  margin: 0 0 .18rem;
   color: #111827;
   font-size: 1rem;
+  line-height: 1.25;
 }
 
 .author-paper-link {
@@ -232,6 +242,39 @@
 .author-paper-subject {
   font-weight: 700;
   color: #000;
+}
+.author-paper-authors .author-paper-author,
+.author-paper-authors .author-paper-subject {
+  display: inline-block;
+  max-width: 100%;
+  transition: transform .14s ease;
+}
+.author-paper-colleague,
+.author-paper-person-link,
+.author-paper-person-link:hover,
+.author-paper-person-link:focus-visible,
+.author-paper-person-link:visited {
+  color: #000 !important;
+  font-weight: 400;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.author-paper-person-link:hover,
+.author-paper-person-link:focus-visible { transform: scale(1.04); }
+.author-paper-person-link:focus-visible { outline: 1px solid #000; outline-offset: 2px; }
+.author-paper-authors :is(.author-paper-author,.author-paper-subject):not(:hover,:focus-visible):has(+ .author-paper-person-link:is(:hover,:focus-visible)) {
+  transform: scaleX(.95);
+  transform-origin: left center;
+}
+.author-paper-authors .author-paper-person-link:is(:hover,:focus-visible) + :is(.author-paper-author,.author-paper-subject):not(:hover,:focus-visible) {
+  transform: scaleX(.95);
+  transform-origin: right center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .author-paper-authors .author-paper-author, .author-paper-authors .author-paper-subject {
+    transition: none; transform: none !important;
+  }
 }
 
 /* Compact member-style outlined pills with deep-press feedback. */

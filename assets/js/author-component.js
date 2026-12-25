@@ -26,9 +26,10 @@
       joinedYear: member.joinedYear || '',
       role: member.role || (person.isPI ? 'Principal Investigator' : ''),
       affiliation: member.affiliation || (member.positionLines ? member.positionLines.join(' · ') : ''),
-      bio: member.research ? 'Research focus: ' + member.research + (member.loves ? '. Loves: ' + member.loves + '.' : '.') : (member.positionLines ? member.positionLines.join('. ') + '.' : ''),
+      bio: member.research ? 'Research focus: ' + member.research + '.' : '',
       research: member.research || '',
-      loves: member.loves || '',
+      // Ella's hobbies were explicitly removed from her Research Stats profile only.
+      loves: person.id === 'ella-salehi' ? '' : (member.lovesDisplay || member.loves || ''),
       links: member.links || {}
     };
   }
@@ -115,11 +116,18 @@
   }
 
   function renderLinks(author) {
-    var links = [];
-    if (author.email) links.push('<a class="author-link-chip" href="mailto:' + escapeHtml(author.email) + '"><span class="icon solid fa-envelope"></span><span>Email</span></a>');
-    if (author.links && author.links.scholar) links.push('<a class="author-link-chip" href="' + escapeHtml(author.links.scholar) + '" target="_blank" rel="noopener noreferrer"><span class="icon solid fa-graduation-cap"></span><span>Scholar</span></a>');
-    if (author.links && author.links.linkedin) links.push('<a class="author-link-chip" href="' + escapeHtml(author.links.linkedin) + '" target="_blank" rel="noopener noreferrer"><span class="icon brands fa-linkedin"></span><span>LinkedIn</span></a>');
-    if (author.links && author.links.twitter) links.push('<a class="author-link-chip" href="' + escapeHtml(author.links.twitter) + '" target="_blank" rel="noopener noreferrer"><span class="icon brands fa-twitter"></span><span>Twitter</span></a>');
+    var links = [], profiles = author.links || {};
+    [
+      ['scholar','Google Scholar','solid fa-graduation-cap'],
+      ['linkedin','LinkedIn','brands fa-linkedin'],
+      ['twitter','Twitter','brands fa-twitter']
+    ].forEach(function(network) {
+      var url = profiles[network[0]];
+      if (!/^https?:\/\//i.test(url || '')) return;
+      links.push('<a class="author-link-chip" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer"><span class="icon ' + network[2] + '" aria-hidden="true"></span><span>' + network[1] + '</span></a>');
+    });
+    var email = String(author.email || '').trim();
+    if (/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) links.push('<a class="author-link-chip author-email-chip" href="mailto:' + escapeHtml(email) + '"><span class="icon solid fa-envelope" aria-hidden="true"></span><span>Email</span></a>');
     return links.join('');
   }
 
@@ -162,31 +170,31 @@
     if (!list.length) return '<p class="author-empty">No papers in this category yet.</p>';
 
     return '<div class="author-paper-group">' + list.map(function (pub) {
-      function highlight(name, isSubject) {
-        var safe = escapeHtml(name);
-        return isSubject ? '<strong class="author-paper-subject">' + safe + '</strong>' : safe;
+      function highlight(name) {
+        var safe = escapeHtml(name), matched = directory.match(name);
+        if (matched === person) return '<strong class="author-paper-subject">' + safe + '</strong>';
+        if (!matched) return '<span class="author-paper-author">' + safe + '</span>';
+        if (matched.isActive) {
+          return '<a class="author-paper-author author-paper-colleague author-paper-person-link" href="' +
+            escapeHtml(directory.statsUrl(matched, 'members')) + '">' + safe + '</a>';
+        }
+        return '<span class="author-paper-author author-paper-colleague">' + safe + '</span>';
       }
       var authorLine = (pub.fullAuthors && pub.fullAuthors.length)
-        ? pub.fullAuthors.map(function(name) { return highlight(name, directory.match(name) === person); }).join(', ')
-        : highlight(pub.authors, directory.match(pub.authors) === person);
-      var labNames = (pub._labPeople || []).map(function(p) { return highlight(p.name, p === person); });
-      var labLine = labNames.length ? '<div class="author-paper-meta">Lab members: ' + labNames.join(', ') + '</div>' : '';
+        ? pub.fullAuthors.map(highlight).join(', ')
+        : highlight(pub.authors);
       return '' +
         '<article class="author-paper-card">' +
         '  <div class="author-paper-meta">' + escapeHtml(pub.year) + ' · ' + escapeHtml(pub.journal) + '</div>' +
         '  <h3 class="author-paper-title">' + escapeHtml(pub.title) + '</h3>' +
-        '  <div class="author-paper-meta">' + authorLine + '</div>' +
-        labLine +
+        '  <div class="author-paper-meta author-paper-authors">' + authorLine + '</div>' +
         '  <a class="author-paper-link" href="' + escapeHtml(pub.link) + '" target="_blank" rel="noopener noreferrer">View publication</a>' +
         '</article>';
     }).join('') + '</div>';
   }
 
   function backLink() {
-    var from = getQueryParam('from');
-    var backHref = from === 'members' ? '/members' : '/publications';
-    var backLabel = from === 'members' ? 'Back to Members' : 'Back to Publications';
-    return '<a class="author-back-link" href="' + backHref + '"><span class="icon solid fa-arrow-left"></span><span>' + backLabel + '</span></a>';
+    return '<a class="author-back-link" href="/members"><span class="icon solid fa-arrow-left" aria-hidden="true"></span><span>Back to Members Page</span></a>';
   }
 
   // Alumni (and anyone who is not a lab member) have no active stats page.
@@ -216,11 +224,11 @@
       (author.joinedYear ? '<p class="author-joined">Joined ' + escapeHtml(author.joinedYear) + '</p>' : '') +
       '    <p class="author-role">' + escapeHtml(author.role || 'Author') + '</p>' +
       (author.affiliation ? '<p class="author-affiliation">' + escapeHtml(author.affiliation) + '</p>' : '') +
-      '    <p class="author-bio">' + escapeHtml(author.bio || '') + '</p>' +
+      (author.research ? '<p class="author-bio"><strong>Research focus:</strong> ' + escapeHtml(author.research.replace(/\.+$/, '')) + '.</p>' : '') +
+      (author.loves ? '<p class="author-loves">Loves: ' + escapeHtml(author.loves.replace(/\.+$/, '')) + '.</p>' : '') +
       '    <div class="author-links">' + renderLinks(author) + '</div>' +
       '  </div>' +
       '</div>' +
-      '<p class="author-note">Papers are matched to lab members automatically from each paper\'s author list.</p>' +
       '<div class="author-charts-grid">' +
       '  <section class="author-panel">' +
       '    <h2 class="author-panel-title">Publication role summary</h2>' +
