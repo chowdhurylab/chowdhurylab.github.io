@@ -132,6 +132,8 @@ test("Research presents four themes grouped into StructF and PixF without a caro
     assert.ok(theme.papers.length);
     assert.ok(theme.papers.every(p=>publicationLinks.has(p.link)));
     if(theme.image) assert.ok(read(theme.image).length>0);
+    if(theme.feature) assert.ok(read(theme.feature.image).length>0);
+    if(theme.focus) assert.ok(theme.focus.papers.every(p=>publicationLinks.has(p.link)));
   }
   const introMount={innerHTML:""},areaMount={innerHTML:""};
   let load;
@@ -141,7 +143,14 @@ test("Research presents four themes grouped into StructF and PixF without a caro
   assert.equal((areaMount.innerHTML.match(/<article class="research-theme/g)||[]).length,4);
   assert.match(areaMount.innerHTML,/research-suite-orange/);
   assert.match(areaMount.innerHTML,/research-suite-blue/);
-  assert.doesNotMatch(areaMount.innerHTML,/carousel|research-scroll|research-dots/);
+  assert.match(areaMount.innerHTML,/research-quantum-focus/);
+  assert.match(areaMount.innerHTML,/Methyl-coenzyme M reductase \(MCR\)/);
+  assert.match(areaMount.innerHTML,/OsteoClust · Unpublished/);
+  assert.match(areaMount.innerHTML,/catlog-figure16\.jpg/);
+  assert.ok(areaMount.innerHTML.includes("https://data.openkinetics.org/downloads"));
+  assert.ok(areaMount.innerHTML.includes("https://agrivax.studio/structf-tools"));
+  assert.match(introMount.innerHTML,/protein–X interactions/);
+  assert.doesNotMatch(areaMount.innerHTML,/class="[^"]*carousel-|id="(?:research-scroll|research-dots)"/);
   assert.match(read("assets/css/components-research.css"),/@container \(max-width: 430px\)/);
 });
 

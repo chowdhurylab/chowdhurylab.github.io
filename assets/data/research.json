@@ -1,24 +1,19 @@
 {
   "introParagraphs": [
-    "We are a computational structural biology lab. We connect molecular structure, biochemical function and cellular physiology through physics-based modeling, machine learning and optimization, working with experimental collaborators to validate our predictions. Our undergraduate software development team also builds biological image-processing tools."
+    "We are a computational structural biology laboratory working at the interface of quantum coordination chemistry, molecular physics and AI for structural biology. We develop molecular and interaction embeddings for protein–X interactions, where X spans reactive substrates, non-reactive small molecules, enzyme inhibitors and drugs, metal ions, and other proteins.",
+    "We seek predictive structure–function relationships that account for structural dynamics, electronic states and coordination geometries of metal-binding centers, and covalent post-translational modifications (PTMs). Our research connects these molecular mechanisms to protein design and interpretable cellular models."
   ],
   "groups": [
     {
       "name": "StructF.studio",
-      "subtitle": "Structure–function biology",
+      "subtitle": "Structure–function investigations",
       "url": "https://agrivax.studio/structf-tools",
       "accent": "orange",
       "themes": [
         {
-          "title": "Audited biological datasets & predictive AI",
-          "image": "images/carousel/publication-cards/catrange.png",
-          "alt": "CatRange model architecture, Figure 2 of the PNAS Nexus paper",
-          "text": "We build large, systematically audited datasets for structural and functional biology using human-in-the-loop and agentic curation. We develop machine-learning models grounded in enzyme kinetic measurements, conformational ensembles, cyclic peptide stability and metal-binding properties, and post-translational modifications (PTMs).",
+          "title": "Audited datasets & AI for structural biology",
+          "text": "We build large, audited structural and biochemical datasets to train machine-learning models that account for sequence, structure, conformational dynamics and assay conditions. Our resources include enzyme kinetics, cyclic peptide dynamics and stability, metal-binding properties, and post-translational modifications.",
           "tools": [
-            {
-              "name": "CatLog",
-              "url": "https://catlog.structf.studio/"
-            },
             {
               "name": "CatRange",
               "url": "https://doi.org/10.1093/pnasnexus/pgag309"
@@ -61,13 +56,32 @@
               "preprint": true
             }
           ],
-          "credit": "Sajeevan et al., PNAS Nexus (2026), Fig. 2 · CC BY 4.0"
+          "feature": {
+            "title": "CatLog",
+            "tag": "Human-in-the-loop curation",
+            "text": "CatLog is our most comprehensive assay-aware enzyme kinetics database. Manual curation and human-supervised agentic extraction build an auditable corpus drawing on more than 40,000 peer-reviewed papers across seven decades. CatLog records kinetic measurements together with assay conditions, molecular identities and source provenance.",
+            "image": "assets/images/research/catlog-figure16.jpg",
+            "alt": "CatLog and BRENDA 2026.1 enzyme kinetic values by publication year (2000–2025), with 2020 onward shaded because BRENDA is still adding papers from those years.",
+            "credit": "CatLog, Figure 16 · snapshot December 24, 2026",
+            "imageLink": "https://catlog.structf.studio/browse#stats-years",
+            "recognition": "CatLog is the source enzyme kinetics corpus for OpenKinetics.",
+            "links": [
+              {
+                "name": "CatLog statistics",
+                "url": "https://catlog.structf.studio/browse#stats"
+              },
+              {
+                "name": "OpenKinetics downloads",
+                "url": "https://data.openkinetics.org/downloads"
+              }
+            ]
+          }
         },
         {
-          "title": "Physics-guided protein design & metal chemistry",
+          "title": "Protein design & molecular interactions",
           "image": "images/carousel/publication-cards/lanmodulin-ph.png",
           "alt": "Lanmodulin pH and rare-earth separation research figure",
-          "text": "We pursue high-hit-rate design of gain-of-function protein variants, prioritizing small sets of computationally selected candidates over high-throughput experimental screening. Our systems include lanthanide-binding proteins, transition and critical-metal-binding proteins and peptides, and reactive metalloenzymes. Quantum-level electronic structure and coordination chemistry, molecular dynamics, and PTM structure–function relationships guide our designs and experimental validation.",
+          "text": "We develop physics-guided, high-hit-rate computational design methods that prioritize gain-of-function variants for focused validation rather than high-throughput experimental screening. We learn interaction embeddings for enzyme–substrate and inhibitor or drug interactions, metals, and protein partners, accounting for conformational ensembles and the effects of covalent PTMs. Applications range from lanthanide-binding proteins and critical transition-metal-binding peptides to reactive metalloenzymes.",
           "papers": [
             {
               "label": "pH-dependent rare-earth separation",
@@ -86,29 +100,56 @@
               "preprint": false
             },
             {
-              "label": "Accelerated quantum conformer searches",
-              "title": "FastCREST: GPU-Accelerated CREST Conformer Searches with Consistent Energies and Gradients",
-              "journal": "arXiv",
-              "year": 2026,
-              "link": "https://arxiv.org/abs/2611.28599",
-              "preprint": true
-            },
-            {
-              "label": "Ni(I) inhibition & methanogenesis",
-              "title": "Structural and Metabolic Characterization of Ni(I)-inhibitors Provide a Robust Anti-Methanogenicity Scoring System",
-              "journal": "bioRxiv",
-              "year": 2026,
-              "link": "https://www.biorxiv.org/content/10.64898/2026.02.25.708075.abstract",
-              "preprint": true
+              "label": "Sequence-based binding-site prediction",
+              "title": "Seq2Bind webserver for binding site prediction from sequences using fine-tuned protein language models",
+              "journal": "NAR Genomics and Bioinformatics",
+              "year": 2025,
+              "link": "https://academic.oup.com/nargab/article-abstract/7/4/lqaf154/8340159",
+              "preprint": false
             }
           ],
-          "credit": "Seidel et al., JACS (2026), graphical abstract · CC BY 4.0"
+          "credit": "Seidel et al., JACS (2026), graphical abstract · CC BY 4.0",
+          "focus": {
+            "title": "Quantum coordination chemistry",
+            "text": "We investigate the quantum-mechanical origins of metal–protein interactions, connecting electronic states and coordination geometries at metal-binding centers to molecular structure and reactivity. FastCREST accelerates GPU-based quantum conformer exploration while retaining consistent energies and gradients.",
+            "projects": [
+              {
+                "name": "Methyl-coenzyme M reductase (MCR)",
+                "status": "Unpublished",
+                "text": "Quantum-accurate characterization of the Ni(I)–F430 catalytic center, including electronic structure and coordination chemistry."
+              },
+              {
+                "name": "FastCREST",
+                "status": "Preprint",
+                "text": "GPU-accelerated conformer searches for quantum-level molecular characterization.",
+                "url": "https://arxiv.org/abs/2611.28599"
+              }
+            ],
+            "papers": [
+              {
+                "label": "Accelerated quantum conformer searches",
+                "title": "FastCREST: GPU-Accelerated CREST Conformer Searches with Consistent Energies and Gradients",
+                "journal": "arXiv",
+                "year": 2026,
+                "link": "https://arxiv.org/abs/2611.28599",
+                "preprint": true
+              },
+              {
+                "label": "Ni(I) inhibition & methanogenesis",
+                "title": "Structural and Metabolic Characterization of Ni(I)-inhibitors Provide a Robust Anti-Methanogenicity Scoring System",
+                "journal": "bioRxiv",
+                "year": 2026,
+                "link": "https://www.biorxiv.org/content/10.64898/2026.02.25.708075.abstract",
+                "preprint": true
+              }
+            ]
+          }
         },
         {
           "title": "Mechanistic metabolic modeling & One Health",
           "image": "images/carousel/Struct-GEMs.png",
           "alt": "Structure-informed genome-scale metabolic modeling figure",
-          "text": "We integrate multi-modal omics, structural and biochemical constraints into mechanistic metabolic models. We develop cell-line-dependent toxicity predictors with interpretable metabolic mechanisms and study metabolic responses to viral infections across human and animal systems through a One Health lens.",
+          "text": "We integrate multi-modal omics with structure-informed biochemical constraints to build mechanistic metabolic models. We develop cell-line-dependent toxicity predictors whose predictions can be interpreted through metabolic pathways, and study cellular metabolic responses to viral infection in humans and animals.",
           "papers": [
             {
               "label": "Single-cell metabolism in zebrafish",
@@ -144,17 +185,18 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "Our investigations have led to a dedicated studio of scientific tools and datasets. StructF.studio houses our structural biology, molecular modeling, AI and data resources."
     },
     {
       "name": "PixF.studio",
-      "subtitle": "Biological imaging & scientific software",
+      "subtitle": "Biological image processing",
       "url": "https://agrivax.studio/pixf-tools",
       "accent": "blue",
       "themes": [
         {
-          "title": "Undergraduate-led biological image processing",
-          "text": "Our undergraduate software development team leads development and maintenance of tools for quantitative biological imaging. We build workflows for microscopy and histology, fluorescence channel separation and co-localization, image segmentation, object detection and spatial quantification. These tools connect reproducible image measurements with biological questions, such as mapping viral receptor distributions in tissues.",
+          "title": "Undergraduate-led scientific software",
+          "text": "We build open-source tools that complement—not replace—ImageJ, CellProfiler and HALO. Our team develops solutions for microscopy, histology and quantitative biological imaging when existing workflows require extensive manual intervention or do not meet the needs of our collaborative research projects. We focus on reproducible image segmentation, fluorescence channel separation and co-localization, object detection, and spatial quantification.",
           "tools": [
             {
               "name": "PixF tools",
@@ -162,7 +204,8 @@
             },
             {
               "name": "OsteoClust",
-              "url": "https://agrivax.studio/pixf-tools/osteoclust/"
+              "url": "https://agrivax.studio/pixf-tools/osteoclust/",
+              "status": "Unpublished"
             }
           ],
           "papers": [
@@ -176,7 +219,8 @@
             }
           ]
         }
-      ]
+      ],
+      "description": "An open-source imaging arm, fully led and maintained by our undergraduate software engineering team."
     }
   ]
 }
