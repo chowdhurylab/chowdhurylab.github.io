@@ -78,13 +78,13 @@ test("highlights loop forward every two seconds, with manual pause, hover, and r
   handlers.touchend({changedTouches:[{clientX:20,clientY:96}]});
   assert.equal(idx(),(position+1)%count);
 });
-test("hand-drawn underline is noninteractive and repeats every two seconds; whole highlight card is linked",()=>{
+test("yellow highlighter sweeps for 0.75 seconds and holds for three seconds; whole highlight card is linked",()=>{
   const html=read("home.html"),css=read("assets/css/components-home.css");
-  assert.match(html,/Lab Highlights<svg class="home-highlight-underline" aria-hidden="true"/);
+  assert.match(html,/<span class="home-highlight-text">Lab Highlights<\/span>/);
   assert.match(css,/\.home-highlight-title \{[^}]*font-weight: 300;[^}]*color: #000/);
-  assert.match(css,/\.home-highlight-underline \{[^}]*pointer-events: none;[^}]*color: #007FFF/);
-  assert.match(css,/\.home-highlight-underline path \{[^}]*animation: home-highlight-draw 2s/);
-  assert.doesNotMatch(css,/home-highlight-brush/);
+  assert.match(css,/\.home-highlight-text::before \{[^}]*z-index: -1;[^}]*right: -\.28em;[^}]*bottom: \.045em;[^}]*height: \.75em;[^}]*background: #FFFF00;[^}]*pointer-events: none;[^}]*animation: home-highlight-marker 3\.75s linear infinite/);
+  assert.match(css,/@keyframes home-highlight-marker \{\s*0% \{ transform: scaleX\(0\); \}\s*20%, 100% \{ transform: scaleX\(1\); \}/);
+  assert.doesNotMatch(css,/home-highlight-brush|home-highlight-underline/);
   const nav=read("assets/css/nav-top-navbar.css");
   assert.match(nav,/\.top-nav-dropdown-toggle \{[^}]*font-size: 1\.2em/);
   assert.match(nav,/font: 500 15\.6px\/1\.4 system-ui/);

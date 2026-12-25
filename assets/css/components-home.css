@@ -215,7 +215,7 @@ a.home-hero-cta:focus-visible {
   font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
 }
 
-/* A noninteractive hand-drawn double underline, repeated every two seconds. */
+/* Yellow marker sweeps under black text for .75s, then holds for 3s. */
 header.major.home-highlight-header {
   display: flex;
   align-items: center;
@@ -232,41 +232,28 @@ header.major.home-highlight-header > .home-highlight-title {
 .home-highlight-text {
   position: relative;
   display: inline-block;
-  padding: .12em 0 .32em;
+  isolation: isolate;
+  line-height: 1;
+  padding: .12em 0;
   white-space: nowrap;
 }
-.home-highlight-underline {
-  display: block;
+.home-highlight-text::before {
+  content: "";
   position: absolute;
-  bottom: 0;
-  left: -1%;
-  width: 102%;
-  height: .31em;
-  overflow: visible;
+  z-index: -1;
+  left: 0;
+  right: -.28em;
+  bottom: .045em;
+  height: .75em;
+  background: #FFFF00;
+  border-radius: 0 2px 1px 0;
   pointer-events: none;
-  color: #007FFF;
+  transform-origin: left center;
+  animation: home-highlight-marker 3.75s linear infinite;
 }
-.home-highlight-underline path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 4.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  animation: home-highlight-draw 2s ease-in-out infinite;
-}
-.home-highlight-underline path + path {
-  animation-name: home-highlight-draw-second;
-}
-@keyframes home-highlight-draw {
-  0%, 7% { stroke-dashoffset: 1; opacity: 1; }
-  36%, 88% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
-}
-@keyframes home-highlight-draw-second {
-  0%, 26% { stroke-dashoffset: 1; opacity: 1; }
-  57%, 88% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
+@keyframes home-highlight-marker {
+  0% { transform: scaleX(0); }
+  20%, 100% { transform: scaleX(1); }
 }
 header.major.home-highlight-header > .home-highlight-pause {
   flex: 0 0 auto;
@@ -294,7 +281,7 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
   border-color: #007FFF;
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-highlight-underline path { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  .home-highlight-text::before { animation: none; transform: scaleX(1); }
   header.major.home-highlight-header > .home-highlight-pause { display: none; }
 }
 
