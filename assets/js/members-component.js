@@ -214,8 +214,8 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=alumni-type-20261225').then(function (res) { return res.json(); }),
-        fetch('assets/data/authors.json?v=alumni-type-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
+        fetch('assets/data/members.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/authors.json?v=canonical-names-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
       var data = results[0];

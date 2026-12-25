@@ -171,7 +171,7 @@
 
     return '<div class="author-paper-group">' + list.map(function (pub) {
       function highlight(name) {
-        var safe = escapeHtml(name), matched = directory.match(name);
+        var matched = directory.match(name), safe = escapeHtml(matched ? matched.name : name);
         if (matched === person) return '<strong class="author-paper-subject">' + safe + '</strong>';
         if (!matched) return '<span class="author-paper-author">' + safe + '</span>';
         if (matched.isActive) {
@@ -256,7 +256,7 @@
     var coAuthor = [];
 
     publications.forEach(function (pub) {
-      if ((pub._labPeople || []).indexOf(person) === -1) return;
+      if (directory.labAuthors(pub).indexOf(person) === -1) return;
       var leadAuthor = (pub.fullAuthors || [])[0];
       if (leadAuthor && directory.match(leadAuthor) === person) firstAuthor.push(pub);
       else coAuthor.push(pub);
@@ -277,9 +277,9 @@
 
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=alumni-type-20261225').then(function (res) { return res.json(); }),
-        fetch('assets/data/publications.json').then(function (res) { return res.json(); }),
-        fetch('assets/data/authors.json?v=alumni-type-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
+        fetch('assets/data/members.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/publications.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/authors.json?v=canonical-names-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
       var directory = window.LabPeople.build(results[0], results[2].authors || []);

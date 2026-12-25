@@ -142,7 +142,7 @@ export function buildDirectory(membersData, authorRegistry) {
 
 /** Names (as printed on the paper) that belong to current or former lab members. */
 export function findLabMembers(fullAuthors, directory) {
-  return (fullAuthors || []).filter((name) => directory.match(name));
+  return directory.labAuthors({ fullAuthors }).map((person) => person.name);
 }
 
 // ---------- Converting OpenAlex works ----------
@@ -174,9 +174,10 @@ export function workToEntry(work, { directory, config }) {
   const journal = journalName((work.primary_location || {}).source, config.journalNames);
   if (!journal) return { skip: 'no journal or preprint server' };
 
-  const fullAuthors = (work.authorships || [])
+  const sourceFullAuthors = (work.authorships || [])
     .map((authorship) => cleanText((authorship.author || {}).display_name || authorship.raw_author_name))
     .filter(Boolean);
+  const fullAuthors = sourceFullAuthors.map(directory.canonicalName);
 
   const keywordLabels = (items) => [...new Set((items || []).map((item) => cleanText(item.display_name)).filter(Boolean))];
   const searchTopics = keywordLabels(work.topics);
@@ -191,6 +192,7 @@ export function workToEntry(work, { directory, config }) {
       link: publicationLink(doi),
       articleType: type === 'review' ? 'Review Article' : 'Article',
       fullAuthors,
+      ...(sourceFullAuthors.some((name, i) => name !== fullAuthors[i]) ? { sourceFullAuthors } : {}),
       labMemberAuthors: findLabMembers(fullAuthors, directory),
       doi,
       ...(searchTopics.length ? { searchTopics } : {}),
@@ -397,17 +399,20 @@ async function main(argv) {
   const existing = PublicationSearch.dedupePublications(original);
   const duplicatesRemoved = original.length - existing.length;
   const directory = buildDirectory(membersData, authorsData.authors || []);
+  const normalized = existing.map(directory.normalizePublication);
+  const namesChanged = normalized.some((pub, i) => JSON.stringify(pub) !== JSON.stringify(existing[i]));
   const { works, notInOpenAlex } = await collectWorks(config);
   const { additions, skipped } = planSync({ works, existing, directory, config });
 
-  if (write && (additions.length || duplicatesRemoved)) {
-    publicationsData.publications = mergePublications(existing, additions);
+  if (write && (additions.length || duplicatesRemoved || namesChanged)) {
+    publicationsData.publications = mergePublications(normalized, additions).map(directory.normalizePublication);
     await writeFile(FILES.publications, `${JSON.stringify(publicationsData, null, 2)}\n`);
   }
 
   console.log(summarize({ additions, skipped, notInOpenAlex, wrote: write }));
   if (duplicatesRemoved) console.log('Exact duplicate records ' + (write ? 'merged: ' : 'found: ') + duplicatesRemoved);
-  if (check && (additions.length || duplicatesRemoved)) process.exitCode = 1;
+  if (namesChanged) console.log('Lab author names and membership refreshed.');
+  if (check && (additions.length || duplicatesRemoved || namesChanged)) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

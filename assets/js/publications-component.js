@@ -191,9 +191,9 @@
 
     try {
       var results = await Promise.all([
-        fetch('assets/data/publications.json').then(function (res) { return res.json(); }),
-        fetch('assets/data/members.json').then(function (res) { return res.json(); }),
-        fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
+        fetch('assets/data/publications.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/authors.json?v=canonical-names-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
       allPublications = window.PublicationSearch.dedupePublications((results[0].publications || []).filter(function (pub) {

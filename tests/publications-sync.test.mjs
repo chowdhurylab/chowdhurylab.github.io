@@ -75,7 +75,7 @@ test("titles that differ only in wording details count as the same paper", () =>
 test("lab members (current and alumni) are matched by name, including middle-initial variants", () => {
   assert.deepEqual(
     findLabMembers(["Jeremy A. Seidel", "Hannah Gates", "Mohammad R. Zargar", "Bibek Acharya", "Ratul Chowdhury"], directory),
-    ["Hannah Gates", "Mohammad R. Zargar", "Bibek Acharya", "Ratul Chowdhury"],
+    ["Hannah Gates", "Mohammad Reza Zargar", "Bibek Acharya", "Ratul Chowdhury"],
   );
 });
 

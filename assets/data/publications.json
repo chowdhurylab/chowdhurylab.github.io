@@ -74,12 +74,12 @@
       "articleType": "Article",
       "fullAuthors": [
         "Supantha Dey",
-        "Nilusha L. Kariyawasam",
+        "Nilusha Kariyawasam",
         "Ratul Chowdhury"
       ],
       "labMemberAuthors": [
         "Supantha Dey",
-        "Nilusha L. Kariyawasam",
+        "Nilusha Kariyawasam",
         "Ratul Chowdhury"
       ],
       "doi": "10.48550/arxiv.2611.28599",
@@ -91,6 +91,11 @@
         "GPU computing",
         "high performance computing",
         "metal peptide complexes"
+      ],
+      "sourceFullAuthors": [
+        "Supantha Dey",
+        "Nilusha L. Kariyawasam",
+        "Ratul Chowdhury"
       ]
     },
     {
@@ -207,16 +212,16 @@
       "fullAuthors": [
         "Karuna Anna Sajeevan",
         "Abraham Osinuga",
-        "B. Arunraj",
+        "Arunraj B",
         "Sakib Ferdous",
         "Nabia Shahreen",
         "Mohammed Sakib Noor",
         "Shashank Koneru",
-        "Laura Mariana Santos-Correa",
+        "Laura Mariana Correa",
         "Rahil Salehi",
         "Niaz Bahar Chowdhury",
         "Randy Aryee",
-        "Brisa Calderon-Lopez",
+        "Brisa Lopez Calderon",
         "Supantha Dey",
         "Ankur Mali",
         "Rajib Saha",
@@ -224,14 +229,14 @@
       ],
       "labMemberAuthors": [
         "Karuna Anna Sajeevan",
-        "B. Arunraj",
+        "Arunraj B",
         "Sakib Ferdous",
         "Mohammed Sakib Noor",
         "Shashank Koneru",
-        "Laura Mariana Santos-Correa",
+        "Laura Mariana Correa",
         "Rahil Salehi",
         "Randy Aryee",
-        "Brisa Calderon-Lopez",
+        "Brisa Lopez Calderon",
         "Supantha Dey",
         "Ratul Chowdhury"
       ],
@@ -246,6 +251,24 @@
         "mutagenesis",
         "CatLog",
         "sequence modeling"
+      ],
+      "sourceFullAuthors": [
+        "Karuna Anna Sajeevan",
+        "Abraham Osinuga",
+        "B. Arunraj",
+        "Sakib Ferdous",
+        "Nabia Shahreen",
+        "Mohammed Sakib Noor",
+        "Shashank Koneru",
+        "Laura Mariana Santos-Correa",
+        "Rahil Salehi",
+        "Niaz Bahar Chowdhury",
+        "Randy Aryee",
+        "Brisa Calderon-Lopez",
+        "Supantha Dey",
+        "Ankur Mali",
+        "Rajib Saha",
+        "Ratul Chowdhury"
       ]
     },
     {
@@ -257,7 +280,7 @@
       "articleType": "Article",
       "fullAuthors": [
         "Ratul Chowdhury",
-        "Vaishnavey SR",
+        "Vaishnavey Srinivasan Raghunath",
         "Supantha Dey",
         "Sakib Ferdous",
         "Riza Danurdoro",
@@ -265,7 +288,7 @@
       ],
       "labMemberAuthors": [
         "Ratul Chowdhury",
-        "Vaishnavey SR",
+        "Vaishnavey Srinivasan Raghunath",
         "Supantha Dey",
         "Sakib Ferdous",
         "Riza Danurdoro"
@@ -279,6 +302,14 @@
         "protein language models",
         "surveillance",
         "machine learning"
+      ],
+      "sourceFullAuthors": [
+        "Ratul Chowdhury",
+        "Vaishnavey SR",
+        "Supantha Dey",
+        "Sakib Ferdous",
+        "Riza Danurdoro",
+        "Michael A. Zeller"
       ]
     },
     {
@@ -292,8 +323,8 @@
         "Ratul Chowdhury",
         "Karuna Anna Sajeevan",
         "Hannah Gates",
-        "Vaishnavey SR",
-        "Curwen Tan",
+        "Vaishnavey Srinivasan Raghunath",
+        "Curwen Pei Hong Tan",
         "Riza Danurdoro",
         "Julia Young"
       ],
@@ -301,8 +332,8 @@
         "Ratul Chowdhury",
         "Karuna Anna Sajeevan",
         "Hannah Gates",
-        "Vaishnavey SR",
-        "Curwen Tan",
+        "Vaishnavey Srinivasan Raghunath",
+        "Curwen Pei Hong Tan",
         "Riza Danurdoro",
         "Julia Young"
       ],
@@ -315,6 +346,15 @@
         "thermostability",
         "metal binding",
         "computational biophysics"
+      ],
+      "sourceFullAuthors": [
+        "Ratul Chowdhury",
+        "Karuna Anna Sajeevan",
+        "Hannah Gates",
+        "Vaishnavey SR",
+        "Curwen Tan",
+        "Riza Danurdoro",
+        "Julia Young"
       ]
     },
     {
@@ -357,13 +397,13 @@
         "Khloe Dao",
         "Blake M. Arciga",
         "Chandrashekara Puthanapura Mahadevappa",
-        "Jack R. Girton",
+        "Jack Girton",
         "Ratul Chowdhury",
         "Satyanarayana Rachagani",
         "Surya K. Mallapragada"
       ],
       "labMemberAuthors": [
-        "Jack R. Girton",
+        "Jack Girton",
         "Ratul Chowdhury"
       ],
       "doi": "10.1021/acsami.5c25021",
@@ -373,6 +413,18 @@
         "microRNA",
         "pancreatic cancer",
         "polymer therapeutics"
+      ],
+      "sourceFullAuthors": [
+        "Brianna M. White",
+        "Nagabhishek Sirpu Natesh",
+        "Susheel Kumar Nethi",
+        "Khloe Dao",
+        "Blake M. Arciga",
+        "Chandrashekara Puthanapura Mahadevappa",
+        "Jack R. Girton",
+        "Ratul Chowdhury",
+        "Satyanarayana Rachagani",
+        "Surya K. Mallapragada"
       ]
     },
     {
@@ -384,7 +436,7 @@
       "articleType": "Article",
       "fullAuthors": [
         "Maike Scherer",
-        "Vaishnavey SR",
+        "Vaishnavey Srinivasan Raghunath",
         "Daniela Wegner",
         "Michael Marburger",
         "Robert Schober",
@@ -393,7 +445,7 @@
         "Kathrin Castiglione"
       ],
       "labMemberAuthors": [
-        "Vaishnavey SR",
+        "Vaishnavey Srinivasan Raghunath",
         "Ratul Chowdhury"
       ],
       "doi": "10.1093/protein/gzag034",
@@ -405,6 +457,16 @@
         "protein engineering",
         "molecular dynamics",
         "transport"
+      ],
+      "sourceFullAuthors": [
+        "Maike Scherer",
+        "Vaishnavey SR",
+        "Daniela Wegner",
+        "Michael Marburger",
+        "Robert Schober",
+        "Maximilian Schäfer",
+        "Ratul Chowdhury",
+        "Kathrin Castiglione"
       ]
     },
     {
@@ -490,11 +552,11 @@
       "link": "https://www.biorxiv.org/content/10.64898/2026.02.25.708075.abstract",
       "articleType": "Article",
       "fullAuthors": [
-        "R. Aryee",
-        "M. R. Zargar",
-        "SR Vaishnavey",
-        "B. Arunraj",
-        "N. S. Mohammed",
+        "Randy Aryee",
+        "Mohammad Reza Zargar",
+        "Vaishnavey Srinivasan Raghunath",
+        "Arunraj B",
+        "Mohammed Sakib Noor",
         "Supantha Dey",
         "Karuna Anna Sajeevan",
         "A. N. Frazier",
@@ -504,8 +566,11 @@
         "Ratul Chowdhury"
       ],
       "labMemberAuthors": [
-        "SR Vaishnavey",
-        "B. Arunraj",
+        "Randy Aryee",
+        "Mohammad Reza Zargar",
+        "Vaishnavey Srinivasan Raghunath",
+        "Arunraj B",
+        "Mohammed Sakib Noor",
         "Supantha Dey",
         "Karuna Anna Sajeevan",
         "Ratul Chowdhury"
@@ -520,6 +585,20 @@
         "quantum chemistry",
         "metabolic modeling",
         "fermentation"
+      ],
+      "sourceFullAuthors": [
+        "R. Aryee",
+        "M. R. Zargar",
+        "SR Vaishnavey",
+        "B. Arunraj",
+        "N. S. Mohammed",
+        "Supantha Dey",
+        "Karuna Anna Sajeevan",
+        "A. N. Frazier",
+        "J.A. Koziel",
+        "Matthew R. Beck",
+        "Thomas J. Mansell",
+        "Ratul Chowdhury"
       ]
     },
     {
@@ -533,7 +612,7 @@
         "Ning-Chieh Twu",
         "Yee Chuen Teoh",
         "Curwen Pei Hong Tan",
-        "Riza Danudoro",
+        "Riza Danurdoro",
         "Xiaoyi Cheng",
         "Raquel Espin-Palazon",
         "Todd Bell",
@@ -544,7 +623,7 @@
       "labMemberAuthors": [
         "Yee Chuen Teoh",
         "Curwen Pei Hong Tan",
-        "Riza Danudoro",
+        "Riza Danurdoro",
         "Ratul Chowdhury"
       ],
       "searchKeywords": [
@@ -555,6 +634,18 @@
         "histology",
         "receptor mapping",
         "computer vision"
+      ],
+      "sourceFullAuthors": [
+        "Ning-Chieh Twu",
+        "Yee Chuen Teoh",
+        "Curwen Pei Hong Tan",
+        "Riza Danudoro",
+        "Xiaoyi Cheng",
+        "Raquel Espin-Palazon",
+        "Todd Bell",
+        "Luis Giménez-Lirola",
+        "Ratul Chowdhury",
+        "Rahul Kumar Nelli"
       ]
     },
     {
@@ -567,14 +658,15 @@
       "fullAuthors": [
         "Xiang Ma",
         "Supantha Dey",
-        "Vaishnavey SR",
-        "Casey Zelinski",
+        "Vaishnavey Srinivasan Raghunath",
+        "Casey Zielinski",
         "Qi Li",
         "Ratul Chowdhury"
       ],
       "labMemberAuthors": [
         "Supantha Dey",
-        "Vaishnavey SR",
+        "Vaishnavey Srinivasan Raghunath",
+        "Casey Zielinski",
         "Ratul Chowdhury"
       ],
       "searchKeywords": [
@@ -584,6 +676,14 @@
         "sequence modeling",
         "machine learning",
         "webserver"
+      ],
+      "sourceFullAuthors": [
+        "Xiang Ma",
+        "Supantha Dey",
+        "Vaishnavey SR",
+        "Casey Zelinski",
+        "Qi Li",
+        "Ratul Chowdhury"
       ]
     },
     {
@@ -617,6 +717,7 @@
       ],
       "labMemberAuthors": [
         "Supantha Dey",
+        "Hannah Gates",
         "Rahil Salehi",
         "Riza Danurdoro",
         "Sakib Ferdous",
@@ -653,7 +754,7 @@
         }
       ],
       "fullAuthors": [
-        "Vaishnavey SR",
+        "Vaishnavey Srinivasan Raghunath",
         "Supantha Dey",
         "Sakib Ferdous",
         "Riza Danurdoro",
@@ -661,7 +762,7 @@
         "Ratul Chowdhury"
       ],
       "labMemberAuthors": [
-        "Vaishnavey SR",
+        "Vaishnavey Srinivasan Raghunath",
         "Supantha Dey",
         "Sakib Ferdous",
         "Riza Danurdoro",
@@ -674,6 +775,14 @@
         "immune escape",
         "variant surveillance",
         "computational virology"
+      ],
+      "sourceFullAuthors": [
+        "Vaishnavey SR",
+        "Supantha Dey",
+        "Sakib Ferdous",
+        "Riza Danurdoro",
+        "Michael A Zeller",
+        "Ratul Chowdhury"
       ]
     },
     {
@@ -750,21 +859,24 @@
       "link": "https://www.sciencedirect.com/science/article/pii/S0958166925000035?via%3Dihub",
       "articleType": "Review Article",
       "fullAuthors": [
-        "Mohammed S Noor",
+        "Mohammed Sakib Noor",
         "Sakib Ferdous",
         "Rahil Salehi",
         "Hannah Gates",
         "Supantha Dey",
-        "Vaishnavey S Raghunath",
-        "Mohammad R Zargar",
+        "Vaishnavey Srinivasan Raghunath",
+        "Mohammad Reza Zargar",
         "Ratul Chowdhury"
       ],
       "labMemberAuthors": [
         "Mohammed Sakib Noor",
+        "Sakib Ferdous",
+        "Rahil Salehi",
         "Hannah Gates",
         "Supantha Dey",
+        "Vaishnavey Srinivasan Raghunath",
         "Mohammad Reza Zargar",
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1016/j.copbio.2025.103259",
       "searchKeywords": [
@@ -773,6 +885,16 @@
         "molecular simulations",
         "multiscale modeling",
         "flux balance analysis"
+      ],
+      "sourceFullAuthors": [
+        "Mohammed S Noor",
+        "Sakib Ferdous",
+        "Rahil Salehi",
+        "Hannah Gates",
+        "Supantha Dey",
+        "Vaishnavey S Raghunath",
+        "Mohammad R Zargar",
+        "Ratul Chowdhury"
       ]
     },
     {
@@ -825,7 +947,7 @@
         "Rajib Saha"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD",
+        "Ratul Chowdhury",
         "Supantha Dey"
       ],
       "doi": "10.1093/plphys/kiaf103",
@@ -852,10 +974,10 @@
         "Nabia Shahreen",
         "Mohammed Sakib Noor",
         "Shashank Koneru",
-        "Laura Mariana Santos-Correa",
+        "Laura Mariana Correa",
         "Rahil Salehi",
         "Niaz Bahar Chowdhury",
-        "Brisa Calderon-Lopez",
+        "Brisa Lopez Calderon",
         "Ankur Mali",
         "Rajib Saha",
         "Ratul Chowdhury"
@@ -866,9 +988,9 @@
         "Sakib Ferdous",
         "Mohammed Sakib Noor",
         "Shashank Koneru",
-        "Laura Mariana Santos-Correa",
+        "Laura Mariana Correa",
         "Rahil Salehi",
-        "Brisa Calderon-Lopez",
+        "Brisa Lopez Calderon",
         "Ratul Chowdhury"
       ],
       "searchKeywords": [
@@ -878,6 +1000,22 @@
         "enzyme engineering",
         "sequence modeling",
         "machine learning"
+      ],
+      "sourceFullAuthors": [
+        "Karuna Anna Sajeevan",
+        "Abraham Osinuga",
+        "Arunraj B",
+        "Sakib Ferdous",
+        "Nabia Shahreen",
+        "Mohammed Sakib Noor",
+        "Shashank Koneru",
+        "Laura Mariana Santos-Correa",
+        "Rahil Salehi",
+        "Niaz Bahar Chowdhury",
+        "Brisa Calderon-Lopez",
+        "Ankur Mali",
+        "Rajib Saha",
+        "Ratul Chowdhury"
       ]
     },
     {
@@ -892,7 +1030,7 @@
         "Priyanshu Gupta",
         "Yee Chuen Teoh",
         "Karuna Anna Sajeevan",
-        "SR Vaishnavey",
+        "Vaishnavey Srinivasan Raghunath",
         "Kaelie Hainlin",
         "Nigel Reuel",
         "Abir Qamhiyah",
@@ -900,9 +1038,11 @@
       ],
       "labMemberAuthors": [
         "Sakib Ferdous",
+        "Priyanshu Gupta",
         "Yee Chuen Teoh",
         "Karuna Anna Sajeevan",
-        "SR Vaishnavey",
+        "Vaishnavey Srinivasan Raghunath",
+        "Kaelie Hainlin",
         "Ratul Chowdhury"
       ],
       "searchKeywords": [
@@ -912,6 +1052,17 @@
         "reaction cores",
         "structural similarity",
         "biochemistry"
+      ],
+      "sourceFullAuthors": [
+        "Sakib Ferdous",
+        "Priyanshu Gupta",
+        "Yee Chuen Teoh",
+        "Karuna Anna Sajeevan",
+        "SR Vaishnavey",
+        "Kaelie Hainlin",
+        "Nigel Reuel",
+        "Abir Qamhiyah",
+        "Ratul Chowdhury"
       ]
     },
     {
@@ -929,7 +1080,7 @@
         "Matthew R Beck"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1093/af/vfae025",
       "searchKeywords": [
@@ -955,8 +1106,9 @@
         "Rajib Saha"
       ],
       "labMemberAuthors": [
-        "Karuna Anna Sajeevan, PhD",
-        "Ratul Chowdhury, PhD"
+        "Karuna Anna Sajeevan",
+        "Bibek Acharya",
+        "Ratul Chowdhury"
       ],
       "doi": "10.1038/s41598-024-81253-w",
       "searchKeywords": [
@@ -985,7 +1137,7 @@
         "Qun Wang"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1021/acs.chemrev.4c00241",
       "searchKeywords": [
@@ -1012,7 +1164,9 @@
       ],
       "labMemberAuthors": [
         "Supantha Dey",
-        "Ratul Chowdhury, PhD"
+        "Jennifer Bruner",
+        "Maria Brown",
+        "Ratul Chowdhury"
       ],
       "doi": "10.1016/j.csbj.2024.08.029",
       "searchKeywords": [
@@ -1034,7 +1188,9 @@
       "fullAuthors": [
         "Sakib Ferdous"
       ],
-      "labMemberAuthors": [],
+      "labMemberAuthors": [
+        "Sakib Ferdous"
+      ],
       "doi": "10.31274/td-20240329-629",
       "searchKeywords": [
         "CAR T cells",
@@ -1097,8 +1253,9 @@
         "Ratul Chowdhury"
       ],
       "labMemberAuthors": [
-        "Karuna Anna Sajeevan, PhD",
-        "Ratul Chowdhury, PhD"
+        "Karuna Anna Sajeevan",
+        "Bibek Acharya",
+        "Ratul Chowdhury"
       ],
       "doi": "10.1109/icassp48485.2024.10447230",
       "searchKeywords": [
@@ -1131,8 +1288,9 @@
         "Rajib Saha"
       ],
       "labMemberAuthors": [
-        "Karuna Anna Sajeevan, PhD",
-        "Ratul Chowdhury, PhD"
+        "Karuna Anna Sajeevan",
+        "Bibek Acharya",
+        "Ratul Chowdhury"
       ],
       "doi": "10.1016/j.isci.2023.108400",
       "searchKeywords": [
@@ -1160,7 +1318,8 @@
         "Ratul Chowdhury"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Bibek Acharya",
+        "Ratul Chowdhury"
       ],
       "doi": "10.1016/j.cels.2023.07.004",
       "searchKeywords": [
@@ -1190,7 +1349,7 @@
         "Katrien M Devos"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1093/jxb/erad255",
       "searchKeywords": [
@@ -1219,7 +1378,7 @@
         "Brian F. Pfleger"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1016/j.ymben.2023.02.012",
       "searchKeywords": [
@@ -1241,7 +1400,7 @@
         "Ratul Chowdhury"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.3389/fbioe.2022.1108962",
       "searchKeywords": [
@@ -1282,7 +1441,7 @@
         "Mohammed AlQuraishi"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1101/2021.08.02.454840",
       "searchKeywords": [
@@ -1310,7 +1469,7 @@
         "Costas D. Maranas"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1002/prot.26422",
       "searchKeywords": [
@@ -1348,7 +1507,7 @@
         "Manish Kumar"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1038/s41545-022-00170-5",
       "searchKeywords": [
@@ -1375,7 +1534,7 @@
         "Thanh H. Nguyen"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1128/aem.02247-21",
       "searchKeywords": [
@@ -1409,7 +1568,7 @@
         "Raul Rabadan"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1186/s13073-021-00943-6",
       "searchKeywords": [
@@ -1452,7 +1611,7 @@
         "Huaqiang Zeng"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1038/s41565-021-00915-2",
       "searchKeywords": [
@@ -1495,7 +1654,7 @@
         "Costas D. Maranas"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1073/pnas.2106480118",
       "searchKeywords": [
@@ -1526,7 +1685,7 @@
         "Costas D. Maranas"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1016/j.csbj.2020.09.019",
       "searchKeywords": [
@@ -1554,7 +1713,7 @@
         "Costas D. Maranas"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1016/j.str.2020.08.003",
       "searchKeywords": [
@@ -1607,7 +1766,7 @@
         "Manish Kumar"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1038/s41565-019-0586-8",
       "searchKeywords": [
@@ -1634,7 +1793,7 @@
         "Patrick C Cirino"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1093/protein/gzaa027",
       "searchKeywords": [
@@ -1689,7 +1848,7 @@
         "Manish Kumar"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1038/s41563-019-0577-z",
       "searchKeywords": [
@@ -1718,7 +1877,7 @@
         "Michael George Thomas"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1021/acschembio.9b00532",
       "searchKeywords": [
@@ -1747,7 +1906,7 @@
         "Costas D. Maranas"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1002/aic.16847",
       "searchKeywords": [
@@ -1808,7 +1967,7 @@
         "Costas D. Maranas"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.3390/antib7030023",
       "searchKeywords": [
@@ -1833,7 +1992,7 @@
         "Manish Kumar"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1016/j.bpj.2017.11.2005",
       "searchKeywords": [
@@ -1902,7 +2061,7 @@
         "Costas D. Maranas"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1038/s41467-018-06097-1",
       "searchKeywords": [
@@ -1930,7 +2089,7 @@
         "Peter M. Tessier"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.3389/fimmu.2017.00986",
       "searchKeywords": [
@@ -1953,7 +2112,7 @@
         "Costas Maranas"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.3390/metabo5040536",
       "searchKeywords": [
@@ -1981,7 +2140,7 @@
         "Chiranjib Bhattacharjee"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1039/c4ra00389f",
       "searchKeywords": [
@@ -2005,7 +2164,7 @@
         "Ratul Chowdhury"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1016/j.rser.2013.08.082",
       "searchKeywords": [
@@ -2028,7 +2187,7 @@
         "Prabir Rudra"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1007/s10773-012-1353-x",
       "searchKeywords": [
@@ -2052,7 +2211,7 @@
         "Subenoy Chakraborty"
       ],
       "labMemberAuthors": [
-        "Ratul Chowdhury, PhD"
+        "Ratul Chowdhury"
       ],
       "doi": "10.1007/s10773-011-0672-7",
       "searchKeywords": [

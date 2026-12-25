@@ -303,7 +303,7 @@
       renderOpportunities(data);
       renderApply(data);
       try {
-        var statsData = await Promise.all(['publications','members','authors'].map(function(name) { return fetch('assets/data/' + name + '.json').then(function(r) { return r.json(); }); }).concat(fetchStudioInventory('assets/data/studio-inventory.json')));
+        var statsData = await Promise.all(['publications','members','authors'].map(function(name) { return fetch('assets/data/' + name + '.json?v=canonical-names-20261225').then(function(r) { return r.json(); }); }).concat(fetchStudioInventory('assets/data/studio-inventory.json')));
         renderResearchStats(data, statsData[0], statsData[1], statsData[2], statsData[3]);
         await refreshStudioCount();
       } catch (statsError) {

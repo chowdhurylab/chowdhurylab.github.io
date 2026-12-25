@@ -69,3 +69,32 @@ test("every hand-curated lab author on the site resolves to a member", async () 
     assert.ok(directory.find(entry.id), `${entry.id} no longer resolves`);
   }
 });
+
+test("canonical bylines are complete, stable, ordered and do not misidentify external coauthors", async () => {
+  const [members, { authors }, { publications }] = await Promise.all([
+    readJson("../assets/data/members.json"), readJson("../assets/data/authors.json"), readJson("../assets/data/publications.json"),
+  ]);
+  const d = LabPeople.build(members, authors);
+  for (const name of ["M.R. Zargar", "M. R. Zargar", "Mohammad R. Zargar"]) assert.equal(d.match(name).name, "Mohammad Reza Zargar");
+  for (const name of ["N. S. Mohammed", "Noor S. Mohammed", "Mohammed S Noor"]) assert.equal(d.match(name).name, "Mohammed Sakib Noor");
+  assert.equal(d.match("Saji Uthaman"), null);
+  assert.equal(d.match("Rahil Salehi").id, "ella-salehi");
+  assert.equal(d.match("SR Vaishnavey").name, "Vaishnavey Srinivasan Raghunath");
+  const ambiguous = LabPeople.build({graduates:[{name:"Alex M. Lee"},{name:"Alex J. Lee"}]}, []);
+  assert.equal(ambiguous.match("Alex Lee"), null);
+  assert.equal(ambiguous.match("Alex M. Lee").name, "Alex M. Lee");
+  for (const pub of publications) {
+    assert.deepEqual(pub, d.normalizePublication(pub));
+    assert.deepEqual(pub.labMemberAuthors, d.labAuthors(pub).map(p => p.name));
+    assert.equal(pub.fullAuthors.length, (pub.sourceFullAuthors || pub.fullAuthors).length);
+    (pub.sourceFullAuthors || pub.fullAuthors).forEach((name,i) => assert.equal(pub.fullAuthors[i], d.canonicalName(name)));
+  }
+  const methane = publications.find(p=>p.title.includes("Ni(I)-inhibitors"));
+  assert.equal(methane.fullAuthors[0],"Randy Aryee");
+  assert.equal(methane.fullAuthors[1],"Mohammad Reza Zargar");
+  assert.equal(methane.fullAuthors[4],"Mohammed Sakib Noor");
+  const colitis=publications.find(p=>p.title.includes("Ulcerative Colitis"));
+  assert.equal(colitis.fullAuthors[0],"Saji Uthaman");
+  assert.ok(d.labAuthors(colitis).some(p=>p.name==="Karuna Anna Sajeevan"));
+  assert.equal(publications.filter(p=>d.labAuthors(p).includes(d.find("mohammad-reza-zargar"))).length,5);
+});

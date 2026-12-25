@@ -74,8 +74,9 @@
     var byId = {};
 
     function addPerson(member, status, section) {
-      var name = cleanName(member.name);
-      var id = slugify(name);
+      var name = cleanName(member.authorName || member.name);
+      // The profile ID is independent of the public author spelling.
+      var id = slugify(member.name);
       if (!id || byId[id]) return;
       var person = {
         id: id,
@@ -86,7 +87,7 @@
         isPI: section === 'pi',
         isActive: status === 'current',
         member: member,
-        variants: [name].concat((member.nameAliases || []).map(cleanName).filter(Boolean))
+        variants: [name, cleanName(member.name)].concat((member.nameAliases || []).map(cleanName).filter(Boolean))
       };
       byId[id] = person;
       (member.legacyIds || []).forEach(function (legacyId) { if (legacyId && !byId[legacyId]) byId[legacyId] = person; });
@@ -111,16 +112,24 @@
       });
     });
 
+    var matchCache = Object.create(null);
     /** The lab person a printed author name refers to, or null. */
     function match(printedName) {
       if (!printedName) return null;
-      for (var i = 0; i < people.length; i += 1) {
-        var person = people[i];
-        for (var j = 0; j < person.variants.length; j += 1) {
-          if (sameName(printedName, person.variants[j])) return person;
-        }
-      }
-      return null;
+      var tokens = nameTokens(printedName);
+      var key = tokens.join(' ');
+      if (!key) return null;
+      if (Object.prototype.hasOwnProperty.call(matchCache, key)) return matchCache[key];
+      // Exact, punctuation-normalized aliases take precedence over fuzzy matches.
+      var exact = people.filter(function(person) {
+        return person.variants.some(function(variant) { return nameTokens(variant).join(' ') === key; });
+      });
+      if (exact.length) return (matchCache[key] = exact.length === 1 ? exact[0] : null);
+      var candidates = people.filter(function(person) {
+        return person.variants.some(function(variant) { return sameName(printedName, variant); });
+      });
+      // Never silently choose a person when multiple lab members match.
+      return (matchCache[key] = candidates.length === 1 ? candidates[0] : null);
     }
 
     /** Lab people on a paper, in author order, each listed once. */
@@ -132,11 +141,30 @@
       ((pub && pub.fullAuthors) || []).forEach(function (name) {
         add(match(name));
       });
-      // Hand-curated names catch spellings the author list does not resolve.
-      ((pub && pub.labMemberAuthors) || []).forEach(function (name) {
-        add(match(name));
-      });
+      // Only use curated tags when an actual author list is unavailable.
+      if (!((pub && pub.fullAuthors) || []).length) {
+        ((pub && pub.labMemberAuthors) || []).forEach(function (name) { add(match(name)); });
+      }
       return found;
+    }
+
+    function canonicalName(printedName) {
+      var person = match(printedName);
+      return person ? person.name : printedName;
+    }
+
+    // Keep publisher spellings for provenance, canonicalize display names and
+    // rebuild the lab author list from the actual ordered byline.
+    function normalizePublication(pub) {
+      var raw = pub.fullAuthors || [];
+      if (!raw.length) return pub;
+      var names = raw.map(canonicalName);
+      var copy = Object.assign({}, pub, { fullAuthors: names });
+      if (!copy.sourceFullAuthors && names.some(function(name, i) { return name !== raw[i]; })) {
+        copy.sourceFullAuthors = raw.slice();
+      }
+      copy.labMemberAuthors = labAuthors(copy).map(function(person) { return person.name; });
+      return copy;
     }
 
     function statsUrl(person, from) {
@@ -151,6 +179,8 @@
       },
       match: match,
       labAuthors: labAuthors,
+      canonicalName: canonicalName,
+      normalizePublication: normalizePublication,
       statsUrl: statsUrl
     };
   }

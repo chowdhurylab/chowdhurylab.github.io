@@ -50,7 +50,10 @@
       },
       "joinedYear": 2026,
       "joinedYearSource": "Dated lab joining announcement",
-      "educationDisplay": "PhD, Chemistry · Kansas State University"
+      "educationDisplay": "PhD, Chemistry · Kansas State University",
+      "nameAliases": [
+        "Nilusha L. Kariyawasam"
+      ]
     },
     {
       "name": "Sean Yang",
@@ -185,7 +188,8 @@
       "department": "Chemical & Biological Engineering",
       "displayName": "Rahil Salehi (Ella)",
       "educationDisplay": "BSc, Chem. Eng. · Shiraz University\nMSc, Chem./Biomedical Eng. · Tehran Univ.",
-      "lovesDisplay": "Cooking, Movies"
+      "lovesDisplay": "Cooking, Movies",
+      "authorName": "Rahil Salehi"
     },
     {
       "name": "Hannah Gates",
@@ -266,7 +270,9 @@
       "joinedYearSource": "Dated lab joining announcement",
       "department": "Chemical & Biological Engineering",
       "educationDisplay": "BTech, Chemical & Electrochemical Eng.\nCSIR–CECRI, Karaikudi",
-      "lovesDisplay": "Carnatic Music, Cooking, Non-Fiction"
+      "lovesDisplay": "Carnatic Music, Cooking, Non-Fiction",
+      "authorName": "Vaishnavey Srinivasan Raghunath",
+      "displayName": "Vaishnavey Srinivasan Raghunath"
     },
     {
       "name": "Mohammad Reza Zargar",
