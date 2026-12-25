@@ -93,7 +93,7 @@
     var mount=document.getElementById('moments-collage'), filters=document.getElementById('moments-filters'), count=document.getElementById('moments-count'), featured=document.getElementById('moments-featured');
     if(!mount || !filters || !count || !featured) return;
     try {
-      var res=await fetch('assets/data/moments.json?v=gallery-florida-seminar-20261224');
+      var res=await fetch('assets/data/moments.json?v=gallery-florida-photo-20261224');
       if(!res.ok) throw Error('Photos unavailable');
       var data=await res.json(), active='', lastWidth=0;
       featured.innerHTML=buildFeatured(data.featured);
