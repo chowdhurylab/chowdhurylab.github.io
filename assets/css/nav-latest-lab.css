@@ -25,7 +25,7 @@
   background: #000000;
   color: #ffffff !important;
   padding: 1rem 0.55rem;
-  font: 400 var(--latest-font-size)/1.1 var(--latest-font);
+  font: 400 calc(var(--latest-font-size) * 1.2)/1.1 var(--latest-font);
   letter-spacing: 0.06em;
   line-height: 1.1;
   cursor: pointer;
@@ -336,7 +336,7 @@
     padding: 0.8rem 0.45rem;
     min-width: 2.5rem;
     min-height: 10rem;
-    font-size: var(--latest-font-size);
+    font-size: calc(var(--latest-font-size) * 1.2);
     letter-spacing: 0.05em;
     line-height: 1;
   }

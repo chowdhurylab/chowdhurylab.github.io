@@ -252,3 +252,13 @@ test("mobile highlights use native fractional scrolling, leave vertical gestures
   assert.match(css,/@media \(max-width: 767px\), \(pointer: coarse\) \{\s*header\.major\.home-highlight-header > \.home-highlight-title \{ color: #000; \}/);
   assert.match(css,/\.carousel-wrapper \{[^}]*overflow-x: auto;[^}]*touch-action: auto;/);
 });
+
+
+test("home affiliations are black underlined regular links and sidebar label is 20 percent larger",()=>{
+  const css=read("assets/css/components-home.css"), sidebar=read("assets/css/nav-latest-lab.css");
+  assert.match(css,/\.home-hero-affiliations .home-affiliation-link \{[^}]*color: #000 !important;[^}]*font-weight: 400;[^}]*text-decoration: underline;/);
+  assert.match(css,/\.home-hero-affiliations .home-affiliation-link:hover,[^}]*color: #000 !important;[^}]*transform: scale\(1\.04\)/);
+  assert.match(sidebar,/\.latest-lab-toggle \{[^}]*font: 400 calc\(var\(--latest-font-size\) \* 1\.2\)\/1\.1[^}]*min-width: 2\.8rem;[^}]*min-height: 12rem/);
+  assert.match(sidebar,/min-width: 2\.5rem;\s*min-height: 10rem;\s*font-size: calc\(var\(--latest-font-size\) \* 1\.2\)/);
+  assert.match(sidebar,/--latest-font-size: \.76rem/);
+});

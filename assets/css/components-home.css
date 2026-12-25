@@ -27,34 +27,29 @@
   font-weight: 500;
 }
 
-.home-hero-affiliations {
-  --affiliation-orange: #FF8000;
-}
 .home-hero-affiliations .home-affiliation-link {
   display: inline-block;
   max-width: 100%;
-  padding: 0 2px;
+  padding: 0;
   border: 0;
-  border-radius: 3px;
-  color: var(--affiliation-orange) !important;
+  color: #000 !important;
   background: transparent;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background .14s ease, color .14s ease, transform .14s ease, box-shadow .14s ease;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  transition: transform .14s ease;
 }
 .home-hero-affiliations .home-affiliation-link:hover,
 .home-hero-affiliations .home-affiliation-link:focus-visible {
-  color: #fff !important;
-  background: var(--affiliation-orange);
-  box-shadow: 0 2px 0 #b64d00;
-  transform: translateY(2px);
+  color: #000 !important;
+  text-decoration: underline;
+  transform: scale(1.04);
 }
 .home-hero-affiliations .home-affiliation-link:active {
-  box-shadow: inset 0 2px 3px #b64d00;
-  transform: translateY(4px);
+  transform: scale(1.02);
 }
 .home-hero-affiliations .home-affiliation-link:focus-visible {
-  outline: 2px solid var(--affiliation-orange);
+  outline: 1px solid #000;
   outline-offset: 2px;
 }
 
