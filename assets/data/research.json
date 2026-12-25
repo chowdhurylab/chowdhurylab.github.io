@@ -188,7 +188,10 @@
             {
               "name": "Methyl-coenzyme M reductase (MCR)",
               "status": "Unpublished",
-              "text": "Quantum-accurate characterization of the Ni(I)–F430 catalytic center, including electronic structure and coordination chemistry."
+              "text": "Quantum-accurate characterization of the Ni(I)–F430 catalytic center, including electronic structure and coordination chemistry.",
+              "image": "assets/images/research/mcr-f430-nickel.png",
+              "alt": "Overlay of the F430 nickel(I) and nickel(II) coordination structures, in green and blue-gray respectively.",
+              "credit": "F430–Ni(I) and F430–Ni(II) coordination structures."
             }
           ],
           "papers": [

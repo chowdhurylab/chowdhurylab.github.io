@@ -132,6 +132,7 @@ test("Research presents six cards grouped into StructF and PixF without a carous
     assert.ok(theme.papers.length);
     assert.ok(theme.papers.every(p=>publicationLinks.has(p.link)));
     if(theme.image) assert.ok(read(theme.image).length>0);
+    for(const project of theme.projects||[]) if(project.image) assert.ok(read(project.image).length>0);
     if(theme.feature) {
       assert.equal(theme.feature.chart.catlog.length,26);
       assert.equal(theme.feature.chart.brenda.length,26);
@@ -150,6 +151,7 @@ test("Research presents six cards grouped into StructF and PixF without a carous
   assert.match(areaMount.innerHTML,/research-suite-blue/);
   assert.match(areaMount.innerHTML,/research-quantum-focus/);
   assert.match(areaMount.innerHTML,/Methyl-coenzyme M reductase \(MCR\)/);
+  assert.match(areaMount.innerHTML,/Methyl-coenzyme M reductase \(MCR\)<\/h4><span class="research-status">Unpublished<\/span>[\s\S]*?<img src="assets\/images\/research\/mcr-f430-nickel\.png"/);
   assert.match(areaMount.innerHTML,/OsteoClust<\/span><span class="research-app-detail">Unpublished/);
   assert.doesNotMatch(areaMount.innerHTML,/catlog-figure16\.jpg|cyclometal/i);
   assert.equal((areaMount.innerHTML.match(/class="research-bar-pair/g)||[]).length,8);
