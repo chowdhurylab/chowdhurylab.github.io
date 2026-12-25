@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const latest=JSON.parse(read("assets/data/latest.json"));
+test("publication news is excluded but mobile carousel retains both features and advances after a touch",async()=>{
+ const elements={}, events={}, timers=new Map();let id=0;
+ const el=()=>({innerHTML:"",textContent:"",hidden:false,setAttribute(){},querySelector(){return null;},classList:{toggle(){},contains(){return true;}}});
+ for(const key of ["latest-lab-list","latest-feature-slide","latest-feature-controls","latest-feature-progress","latest-feature","latest-lab-panel","latest-lab-toggle"])elements[key]=el();
+ elements["latest-feature"].matches=()=>true; // persistent touch :hover
+ elements["latest-feature"].contains=()=>true;
+ const recording={render:()=>"<button>Recording</button>",init(){},stopCurrent(){}};
+ const document={hidden:false,activeElement:{matches:()=>false},getElementById:k=>elements[k],querySelectorAll:()=>[],addEventListener(n,fn){events[n]=fn;}};
+ const publications={publications:[{articleType:"Article",title:"Latest paper",year:2026,link:"https://example.com/paper"}]};
+ const window={matchMedia:()=>({matches:false,addEventListener(){}}),setTimeout(fn,delay){timers.set(++id,{fn,delay});return id;},clearTimeout(i){timers.delete(i);},InlineAudioControl:recording};
+ const context={window,document,console,fetch:async path=>({ok:true,json:async()=>path.includes("latest.json")?latest:publications})};
+ vm.runInNewContext(read("assets/js/latest-lab-panel.js"),context);
+ events.click({target:{closest:s=>s==="#latest-lab-toggle"?{}:null}});
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.match(elements["latest-feature-slide"].innerHTML,/Latest paper/);
+ assert.equal(elements["latest-feature-controls"].hidden,false);
+ const pending=[...timers.values()].find(x=>x.delay===1500);
+ assert.ok(pending,"auto-advance scheduled");
+ pending.fn();
+ assert.match(elements["latest-feature-slide"].innerHTML,/openPTM/);
+ const list=elements["latest-lab-list"].innerHTML;
+ assert.doesNotMatch(list,/now out in Cell Systems|Check out the paper/);
+ assert.match(list,/Iowa Public Radio/);
+ assert.match(list,/latest-lab-pixel-icon/);
+ const css=read("assets/css/nav-latest-lab.css");
+ assert.match(css,/--latest-lime: #7CFC00/);
+ assert.match(css,/\.latest-lab-panel \.inline-audio-progress \{ background:var\(--latest-lime\)/);
+});

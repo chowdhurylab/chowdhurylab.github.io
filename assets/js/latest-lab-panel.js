@@ -9,10 +9,30 @@
   var panelOpen = false, loading = false, featureCleanupTimer = null;
   var FEATURE_DWELL_MS = 1500, FEATURE_SWIPE_MS = 300;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var mouseHover = window.matchMedia('(hover: hover) and (pointer: fine)');
   var pixelArt = {
     publication: ['0111111000','0100001100','0100001010','0100001110','0100000010','0111110010','0100000010','0111100010','0100000010','0111111110'],
     software: ['0000000000','1111111111','1000000001','1010000001','1001000001','1010011101','1000000001','1111111111','0001100000','0011110000']
   };
+  var feedPixels = {
+    'fa-star': [
+      '000001100000','000001100000','000011110000','000011110000',
+      '111111111111','011111111110','001111111100','000111111000',
+      '000111111000','001111111100','001110011100','001100001100'
+    ],
+    'fa-user-plus': [
+      '001110000000','011111000000','011111000000','011111000100',
+      '001110001110','000000000100','011111000000','111111100000',
+      '111111100000','111111100000','111111100000','111111100000'
+    ]
+  };
+  function feedIcon(type) {
+    if (!feedPixels[type]) return '';
+    return ' <span class="latest-lab-icon latest-lab-pixel-icon" aria-hidden="true">' +
+      feedPixels[type].join('').split('').map(function(pixel) {
+        return '<i class="' + (pixel==='1'?'pixel-on':'pixel-off') + '"></i>';
+      }).join('') + '</span>';
+  }
   function escapeHtml(value) {
     return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -97,7 +117,11 @@
     featureTimer = window.setTimeout(function(){
       featureTimer = null;
       var feature = document.getElementById('latest-feature');
-      if (!feature || feature.matches(':hover') || feature.contains(document.activeElement) || document.hidden) {
+      // Touch browsers can keep :hover and focus after a tap. Only a real
+      // mouse hover or keyboard-visible focus should suspend rotation.
+      var focus = document.activeElement;
+      var keyboardFocus = focus && feature && feature.contains(focus) && focus.matches(':focus-visible');
+      if (!feature || (mouseHover.matches && feature.matches(':hover')) || keyboardFocus || document.hidden) {
         startFeatureTimer(false);
         return;
       }
@@ -165,9 +189,9 @@
   }
 
   function getFilteredItems(items, filter) {
-    if (filter === 'all') return items;
     return items.filter(function (item) {
-      return inferCategory(item) === filter;
+      var category = inferCategory(item);
+      return category !== 'publications' && category !== 'publication' && (filter === 'all' || category === filter);
     });
   }
 
@@ -191,11 +215,11 @@
 
     container.innerHTML = filtered
       .map(function (item, index) {
-        var link = item.link && item.linkText ? ' <a href="' + item.link + '" target="_blank" rel="noopener noreferrer">' + item.linkText + '</a>' : '';
+        var link = safeLink(item.link) && item.linkText ? ' <a href="' + escapeHtml(safeLink(item.link)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.linkText) + '</a>' : '';
         var media = item.media && item.media.url
           ? renderAudioControl(item.media, index)
           : '';
-        var icon = item.icon && !media ? ' <span class="latest-lab-icon icon fa solid ' + item.icon + '" aria-hidden="true"></span>' : '';
+        var icon = item.icon && !media ? feedIcon(item.icon) : '';
         return '<article class="latest-lab-row"><div class="latest-lab-date">' + (item.date || '') + '</div><div class="latest-lab-text">' + (item.text || '') + link + media + icon + '</div>' + '</article>';
       })
       .join('');
@@ -239,7 +263,7 @@
       });
     }
     var results = await Promise.allSettled([
-      loadJson('assets/data/latest.json?v=milestones-20261225'),
+      loadJson('assets/data/latest.json?v=lime-sidebar-20261225'),
       loadJson('assets/data/publications.json')
     ]);
     if (results[0].status === 'fulfilled') {
