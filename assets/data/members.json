@@ -323,11 +323,12 @@
           "asset": "images/member-masks/madison-ellis-edge-v2.png"
         }
       },
-      "joinedYear": 2026,
-      "joinedYearSource": "Earliest documented active roster",
+      "joinedYear": 2025,
+      "joinedYearSource": "Confirmed by Ratul Chowdhury (Fall 2025)",
       "department": "Bioinformatics & Computational Biology",
       "educationDisplay": "BS, Horticulture & Biochemistry\nTexas A&M University",
-      "lovesDisplay": "Knitting, Reading, Cooking"
+      "lovesDisplay": "Knitting, Reading, Cooking",
+      "joinedTerm": "Fall 2025"
     },
     {
       "name": "Mahbuba Ferdaous",

@@ -186,6 +186,16 @@
       "group": "Having fun"
     },
     {
+      "src": "assets/images/moments/lab-inside-fall-2024.jpg",
+      "caption": "In the lab (left to right): Vaish, Mohammad, Supantha, Ella, Mariana, Ashmita, Hannah, Randy's leg.",
+      "date": "Fall 2024",
+      "year": 2024,
+      "category": "In the lab",
+      "group": "Having fun",
+      "width": 882,
+      "height": 660
+    },
+    {
       "src": "assets/images/moments/brick-city-grill.jpg",
       "caption": "Lab lunch at Brick City Grill celebrating Priyanshu's visit",
       "category": "Lab life",
@@ -254,6 +264,26 @@
       "height": 1775,
       "date": "Fall 2023",
       "group": "We are"
+    },
+    {
+      "src": "assets/images/moments/brooklyn-farewell-summer-2023.jpg",
+      "caption": "Farewell Lunch for our first BioMAP REU, Brooklyn, at Mucky Duck. Bibek and Karuna co-mentored her.",
+      "date": "Summer 2023",
+      "year": 2023,
+      "category": "Lab life",
+      "group": "Having fun",
+      "width": 424,
+      "height": 318
+    },
+    {
+      "src": "assets/images/moments/first-group-fall-2022.jpg",
+      "caption": "First group pic (left to right): Bibek, Sakib, Hakeem (Wang lab), Yee, Sophie, Adele, Naomi, Julia, Kaelie, Jack, Ratul.",
+      "date": "Fall 2022",
+      "year": 2022,
+      "category": "Milestones",
+      "group": "We are",
+      "width": 960,
+      "height": 369
     }
   ],
   "featured": {

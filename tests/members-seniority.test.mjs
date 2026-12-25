@@ -11,3 +11,11 @@ test("seniority sorts by ascending joining year, preserving ties and putting unk
  const data=JSON.parse(fs.readFileSync(new URL("../assets/data/members.json",import.meta.url),"utf8"));
  for(const key of ["postdocs","graduates","undergraduates","remoteInterns"]) assert.deepEqual(data[key],sortBySeniority(data[key]));
 });
+
+test("Madison joined in Fall 2025, before the 2026 graduate cohort",()=>{
+ const {graduates}=JSON.parse(fs.readFileSync(new URL("../assets/data/members.json",import.meta.url),"utf8"));
+ const index=graduates.findIndex(x=>x.name==="Madison Ellis");
+ assert.equal(graduates[index].joinedYear,2025);
+ assert.equal(graduates[index].joinedTerm,"Fall 2025");
+ assert.ok(index<graduates.findIndex(x=>x.joinedYear===2026));
+});
