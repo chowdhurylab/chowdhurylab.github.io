@@ -80,21 +80,23 @@
     if (!f) return '';
     return '<section class="research-dataset-feature" aria-label="' + esc(f.title) + '">' +
       '<div class="research-feature-heading"><h4>' + esc(f.title) + '</h4><span>' + esc(f.tag) + '</span></div>' +
-      '<p>' + esc(f.text) + '</p>' + chartMarkup(f.chart) +
-      '<div class="research-feature-recognition"><p>' + esc(f.recognition) + '</p><div class="research-reference-links">' +
-      f.links.map(function(t){return link(t.url,t.name,'research-reference-link');}).join('') + '</div></div></section>';
+      '<p>' + esc(f.text) + '</p>' + chartMarkup(f.chart) + '</section>';
   }
-  function papersMarkup(papers, tools) {
+  function featureResourcesMarkup(f) {
+    if (!f) return '';
+    return '<section class="research-feature-recognition" aria-label="CatLog resources"><p>' + esc(f.recognition) + '</p><div class="research-reference-links">' +
+      f.links.map(function(t){return link(t.url,t.name,'research-reference-link');}).join('') + '</div></section>';
+  }
+  function papersMarkup(papers, tools, feature) {
     return '<div class="research-theme-papers"><h4>Selected papers</h4><ul>' +
-      papers.map(paperMarkup).join('') + '</ul>' + toolsMarkup(tools) + '</div>';
+      papers.map(paperMarkup).join('') + '</ul>' + toolsMarkup(tools) + featureResourcesMarkup(feature) + '</div>';
   }
   function projectsMarkup(projects) {
     if (!projects || !projects.length) return '';
     return '<div class="research-quantum-projects">' + projects.map(function(p) {
       return '<div class="research-quantum-project"><div class="research-project-heading"><h4>' +
         (p.url ? link(p.url, p.name, 'research-quantum-link') : esc(p.name)) + '</h4>' +
-        statusMarkup(p.status) + '</div><p>' + esc(p.text) + '</p>' +
-        figureMarkup(p, 'research-theme-figure') + '</div>';
+        statusMarkup(p.status) + '</div><p>' + esc(p.text) + '</p></div>';
     }).join('') + '</div>';
   }
   function themeMarkup(t) {
@@ -103,7 +105,9 @@
       (t.cardType === 'quantum' ? ' research-quantum-focus' : '') + '">' +
       '<h3>' + esc(t.title) + '</h3><div class="research-card-content"><div class="research-theme-copy"><p>' + esc(t.text) +
       '</p>' + featureMarkup(t.feature) + projectsMarkup(t.projects) +
-      figureMarkup(t, 'research-theme-figure') + '</div>' + papersMarkup(t.papers, t.tools) + '</div></article>';
+      '</div>' + papersMarkup(t.papers, t.tools, t.feature) +
+      figureMarkup(t, 'research-theme-figure') +
+      (t.projects || []).map(function(p){return figureMarkup(p, 'research-theme-figure');}).join('') + '</div></article>';
   }
   function groupMarkup(g) {
     return '<section class="research-suite research-suite-' + (g.accent === 'blue' ? 'blue' : 'orange') +
@@ -117,7 +121,7 @@
     var areas = document.getElementById('research-areas');
     if (!intro || !areas) return;
     try {
-      var res = await fetch('assets/data/research.json?v=mcr-figure-20261225');
+      var res = await fetch('assets/data/research.json?v=research-figure-layout-20261225');
       if (res.ok === false) throw new Error('Research data unavailable');
       var data = await res.json();
       intro.innerHTML = data.introParagraphs.map(function(p) {

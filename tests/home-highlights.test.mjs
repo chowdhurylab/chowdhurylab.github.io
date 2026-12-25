@@ -197,6 +197,14 @@ test("Research presents six cards grouped into StructF and PixF without a carous
   assert.match(areaMount.innerHTML,/research-bar-brenda/);
   assert.match(areaMount.innerHTML,/research-bar-catlog/);
   assert.ok(areaMount.innerHTML.includes("https://data.openkinetics.org/downloads"));
+  assert.match(areaMount.innerHTML,/>OpenKinetics Data<\/a>/);
+  assert.doesNotMatch(areaMount.innerHTML,/OpenKinetics downloads/);
+  const catCard=areaMount.innerHTML.split('<article class="research-theme')[1];
+  assert.ok(catCard.indexOf("research-feature-recognition")>catCard.indexOf("research-theme-papers"));
+  assert.match(researchCSS,/\.research-feature-recognition \{[^}]*background: #fafafa/);
+  assert.match(researchCSS,/\.research-theme-figure \{[^}]*grid-column: 1\/-1/);
+  assert.match(researchCSS,/\.research-suite-link \{[^}]*border-radius: 7px/);
+  assert.equal((areaMount.innerHTML.match(/mcr-f430-nickel\.png/g)||[]).length,1);
   assert.ok(areaMount.innerHTML.includes("https://agrivax.studio/structf-tools"));
   assert.match(introMount.innerHTML,/protein–X interactions/);
   assert.doesNotMatch(areaMount.innerHTML,/class="[^"]*carousel-|id="(?:research-scroll|research-dots)"/);
