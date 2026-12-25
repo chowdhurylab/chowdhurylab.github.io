@@ -23,6 +23,7 @@
       slug: person.id,
       image: member.image,
       email: member.email,
+      joinedYear: member.joinedYear || '',
       role: member.role || (person.isPI ? 'Principal Investigator' : ''),
       affiliation: member.affiliation || (member.positionLines ? member.positionLines.join(' · ') : ''),
       bio: member.research ? 'Research focus: ' + member.research + (member.loves ? '. Loves: ' + member.loves + '.' : '.') : (member.positionLines ? member.positionLines.join('. ') + '.' : ''),
@@ -157,18 +158,24 @@
       '</div>';
   }
 
-  function renderPaperList(list) {
+  function renderPaperList(list, person, directory) {
     if (!list.length) return '<p class="author-empty">No papers in this category yet.</p>';
 
     return '<div class="author-paper-group">' + list.map(function (pub) {
-      var authorLine = (pub.fullAuthors && pub.fullAuthors.length) ? pub.fullAuthors.join(', ') : pub.authors;
-      var labNames = (pub._labPeople || []).map(function (person) { return person.name; });
-      var labLine = labNames.length ? '<div class="author-paper-meta">Lab members: ' + escapeHtml(labNames.join(', ')) + '</div>' : '';
+      function highlight(name, isSubject) {
+        var safe = escapeHtml(name);
+        return isSubject ? '<strong class="author-paper-subject">' + safe + '</strong>' : safe;
+      }
+      var authorLine = (pub.fullAuthors && pub.fullAuthors.length)
+        ? pub.fullAuthors.map(function(name) { return highlight(name, directory.match(name) === person); }).join(', ')
+        : highlight(pub.authors, directory.match(pub.authors) === person);
+      var labNames = (pub._labPeople || []).map(function(p) { return highlight(p.name, p === person); });
+      var labLine = labNames.length ? '<div class="author-paper-meta">Lab members: ' + labNames.join(', ') + '</div>' : '';
       return '' +
         '<article class="author-paper-card">' +
         '  <div class="author-paper-meta">' + escapeHtml(pub.year) + ' · ' + escapeHtml(pub.journal) + '</div>' +
         '  <h3 class="author-paper-title">' + escapeHtml(pub.title) + '</h3>' +
-        '  <div class="author-paper-meta">' + escapeHtml(authorLine) + '</div>' +
+        '  <div class="author-paper-meta">' + authorLine + '</div>' +
         labLine +
         '  <a class="author-paper-link" href="' + escapeHtml(pub.link) + '" target="_blank" rel="noopener noreferrer">View publication</a>' +
         '</article>';
@@ -199,13 +206,14 @@
       '</section>';
   }
 
-  function renderAuthorPage(author, papers, expertise, mount) {
+  function renderAuthorPage(author, papers, expertise, mount, person, directory) {
     mount.innerHTML = '' +
       backLink() +
       '<div class="author-hero">' +
       '  <img class="author-hero-image" src="' + escapeHtml(author.image || 'images/rz.png') + '" alt="' + escapeHtml(author.fullName || author.name) + '">' +
       '  <div class="author-hero-copy">' +
       '    <h1 class="author-name">' + escapeHtml(author.fullName || author.name) + '</h1>' +
+      (author.joinedYear ? '<p class="author-joined">Joined ' + escapeHtml(author.joinedYear) + '</p>' : '') +
       '    <p class="author-role">' + escapeHtml(author.role || 'Author') + '</p>' +
       (author.affiliation ? '<p class="author-affiliation">' + escapeHtml(author.affiliation) + '</p>' : '') +
       '    <p class="author-bio">' + escapeHtml(author.bio || '') + '</p>' +
@@ -226,11 +234,11 @@
       '<div class="author-sections-grid">' +
       '  <section class="author-panel">' +
       '    <h2 class="author-panel-title">First-author papers</h2>' +
-      renderPaperList(papers.firstAuthor) +
+      renderPaperList(papers.firstAuthor, person, directory) +
       '  </section>' +
       '  <section class="author-panel">' +
       '    <h2 class="author-panel-title">Co-author papers</h2>' +
-      renderPaperList(papers.coAuthor) +
+      renderPaperList(papers.coAuthor, person, directory) +
       '  </section>' +
       '</div>';
   }
@@ -282,13 +290,13 @@
       var papers = computeAuthorPapers(person, publications, directory);
       var expertise = summarizeExpertise(papers);
 
-      renderAuthorPage(author, papers, expertise, mount);
+      renderAuthorPage(author, papers, expertise, mount, person, directory);
     } catch (err) {
       console.error('Author profile load error:', err);
       mount.innerHTML = '<p class="author-empty">Could not load the author profile.</p>';
     }
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { classifyPaper: classifyPaper, summarizeExpertise: summarizeExpertise, renderPieChart: renderPieChart, computeAuthorPapers: computeAuthorPapers };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { classifyPaper: classifyPaper, summarizeExpertise: summarizeExpertise, renderPieChart: renderPieChart, computeAuthorPapers: computeAuthorPapers, renderPaperList: renderPaperList, profileFor: profileFor, renderAuthorPage: renderAuthorPage };
   if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', loadAuthorPage);
 })();
