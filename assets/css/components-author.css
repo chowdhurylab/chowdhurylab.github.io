@@ -51,7 +51,7 @@
 .author-joined {
   color: #000;
   font-size: .86rem;
-  font-weight: 300;
+  font-weight: 200;
   margin: 0;
   line-height: 1.18;
 }
@@ -60,8 +60,9 @@
 .author-affiliation,
 .author-bio,
 .author-loves {
-  color: #111;
-  font-weight: 400;
+  color: #000;
+  font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+  font-weight: 200;
   margin: 0;
   line-height: 1.25;
 }

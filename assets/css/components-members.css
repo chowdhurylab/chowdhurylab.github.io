@@ -323,13 +323,13 @@
   font-weight: 200;
   margin-top: 0;
   font-size: .84rem;
-  line-height: 1.35;
+  line-height: 1.3;
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-  color: #717171;
+  color: #000;
 }
-.members-card .members-loves-label { color: #3879b5; font-weight: 200; }
+.members-card .members-loves-label { color: #007fff; font-weight: 200; }
 .members-card .member-research .members-accent-label { font-weight: 200; }
 .members-card .members-card-pills {
   display: flex;
