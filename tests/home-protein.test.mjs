@@ -49,7 +49,7 @@ test("two extended morphs are separated by 3 seconds of clear structure per half
 });
 test("original image remains intact and canvas shares image framing without controls",()=>{
   assert.equal(JSON.parse(read("assets/data/home.json")).hero.image.src,"images/protein2.gif");
-  assert.match(read("home.html"),/home-protein\.js(?:\?[^"]+)?"[^]*home-component\.js"/);
+  assert.match(read("home.html"),/home-protein\.js(?:\?[^"]+)?"[^]*home-component\.js(?:\?[^"]+)?"/);
   const markup=read("assets/js/home-component.js");
   assert.match(markup,/home-protein-original/);
   assert.match(markup,/<canvas class="home-protein-canvas" role="img"[^>]*hidden>/);
@@ -59,26 +59,31 @@ test("original image remains intact and canvas shares image framing without cont
   assert.match(read("assets/js/home-protein.js"),/prefers-reduced-motion: reduce/);
 });
 
-test("phone renderer preserves the source aspect ratio and animates with no ImageDecoder",async()=>{
+test("phone morph uses the loaded image independently of GIF decoding and rotation",async()=>{
   assert.deepEqual(protein.renderSize(1558,1198,false),{width:1558,height:1198});
   const compact=protein.renderSize(1558,1198,true);
   assert.equal(compact.width,960);
   assert.ok(Math.abs(compact.width/compact.height-1558/1198)<.002);
-  const timers=[],attrs={src:"images/protein2.gif"},painted=[];
-  const fallback={getAttribute:k=>attrs[k],setAttribute(k,v){attrs[k]=v;},removeAttribute(k){delete attrs[k];},classList:{add(){},remove(){}}};
+  const timers=[],painted=[],attrs={src:"images/protein2.gif"},events={};
+  let now=0;
+  const fallback={naturalWidth:47,naturalHeight:39,complete:true,getAttribute:k=>attrs[k],setAttribute(k,v){attrs[k]=v;},classList:{remove(){}}};
   function makeCanvas(display=false){
-    const canvas={width:47,height:39,clientWidth:320,clientHeight:245,hidden:true};
-    const ctx={createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){},clearRect(){},drawImage(){if(display)painted.push("frame");},fillRect(){if(display)painted.push("pixel");},getImageData(_,__,w,h){const data=new Uint8ClampedArray(w*h*4);for(let i=0;i<data.length;i+=4){data[i]=170;data[i+1]=80;data[i+2]=200;data[i+3]=255;}return {data};}};
+    const canvas={width:47,height:39,clientWidth:320,clientHeight:245,hidden:true,style:{}};
+    const ctx={clearRect(){},drawImage(){if(display)painted.push("frame");},fillRect(x,y,w,h){if(display)painted.push(w<h*2 && h<12?"glyph":"pixel");},getImageData(_,__,w,h){const data=new Uint8ClampedArray(w*h*4);for(let i=0;i<data.length;i+=4){data[i]=170;data[i+1]=80;data[i+2]=200;data[i+3]=255;}return {data};}};
     canvas.getContext=()=>ctx;return canvas;
   }
   const canvas=makeCanvas(true);
-  const root={fetch:async()=>({ok:true,arrayBuffer:async()=>new Uint8Array(Buffer.from(fixture,"base64")).buffer}),document:{hidden:false,createElement:()=>makeCanvas(),addEventListener(){}},matchMedia:q=>({matches:q.includes("pointer: coarse"),addEventListener(){}}),performance:{now:()=>0},setTimeout(fn,delay){timers.push({fn,delay});return timers.length;},clearTimeout(){}};
+  const root={fetch:()=>{throw Error("mobile must not fetch/decode the GIF again");},document:{hidden:false,createElement:()=>makeCanvas(),addEventListener(n,fn){events[n]=fn;}},matchMedia:q=>({matches:q.includes("pointer: coarse"),addEventListener(){}}),performance:{now:()=>now},setTimeout(fn,delay){timers.push({fn,delay});return timers.length;},clearTimeout(){}};
   vm.runInNewContext(read("assets/js/home-protein.js"),{window:root,console});
   await root.HomeProtein.init({querySelector:s=>s===".home-protein-original"?fallback:canvas});
-  await new Promise(r=>setImmediate(r));
-  assert.equal(canvas.hidden,false);assert.equal(attrs.src,undefined);
-  assert.equal(attrs.width,"47");assert.ok(timers.length);
-  for(let i=0;i<5;i++){const timer=timers.shift();timer.fn();await new Promise(r=>setImmediate(r));}
-  assert.ok(painted.filter(x=>x==="frame").length>=5);
-  assert.ok(painted.includes("pixel"),"fallback must paint the digital morph, not simply the original GIF");
+  assert.equal(canvas.hidden,true);assert.equal(attrs.src,"images/protein2.gif");
+  assert.ok(timers.length);
+  function tick(ms){now=ms;timers.shift().fn();}
+  tick(3350);assert.equal(canvas.hidden,false);assert.ok(painted.includes("frame"));
+  tick(4500);assert.equal(canvas.hidden,false);assert.ok(painted.includes("glyph"));
+  tick(6000);assert.equal(canvas.hidden,true);assert.equal(attrs.src,"images/protein2.gif");
+  tick(9350);assert.equal(canvas.hidden,false);
+  tick(10500);assert.ok(painted.includes("glyph"));
+  tick(12000);assert.equal(canvas.hidden,true);
+  root.document.hidden=true;events.visibilitychange();assert.equal(canvas.hidden,true);
 });

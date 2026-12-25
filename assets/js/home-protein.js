@@ -1,5 +1,5 @@
-/* Render the original GIF frame-for-frame, with two color-preserving digital
-   transformation per rotation. No substitute molecular model or extra asset. */
+/* Desktop renders the original GIF frame-for-frame. Phones use the native image
+   and a lightweight, independently timed digital morph on its original pixels. */
 (function(root){
   'use strict';
   var GLYPHS = [
@@ -201,14 +201,69 @@
     };
   }
 
+  // On phones do not decode/re-fetch the entire animated GIF. A browser may
+  // show only its first frame (low-power mode, Safari, or a slow decoder).
+  // That must never stop the independent pixel/binary animation.
+  function waitForImage(image){
+    if(image.naturalWidth && image.naturalHeight)return Promise.resolve();
+    return new Promise(function(resolve,reject){
+      if(image.complete){reject(Error('Protein image unavailable'));return;}
+      image.addEventListener('load',resolve,{once:true});
+      image.addEventListener('error',function(){reject(Error('Protein image unavailable'));},{once:true});
+    });
+  }
+  async function initCompactMorph(fallback,canvas,motion){
+    var timer=null,snapshot,paint,start=0,failed=false;
+    var duration=rotationDuration(0),offset=duration/2-CLEAR_MS/2;
+    function clearTimer(){if(timer!==null){root.clearTimeout(timer);timer=null;}}
+    function showOriginal(){canvas.hidden=true;fallback.classList.remove('home-protein-covered');}
+    function fail(error){failed=true;clearTimer();showOriginal();console.warn('Protein morph unavailable:',error);}
+    function tick(){
+      if(failed||root.document.hidden||motion.matches){showOriginal();return;}
+      try{
+        var elapsed=Math.max(0,root.performance.now()-start);
+        var phase=phaseAt(((elapsed+offset)%duration)/duration,duration);
+        if(phase.pixels>0){
+          // Display at its native aspect ratio, with the same crop as the image.
+          canvas.hidden=false;paint(phase);
+        }else showOriginal();
+        timer=root.setTimeout(tick,50);
+      }catch(error){fail(error);}
+    }
+    function sync(){
+      clearTimer();showOriginal();
+      if(failed||root.document.hidden||motion.matches)return;
+      start=root.performance.now();tick();
+    }
+    try{
+      await waitForImage(fallback);
+      var size=renderSize(fallback.naturalWidth,fallback.naturalHeight,true);
+      canvas.width=size.width;canvas.height=size.height;
+      snapshot=root.document.createElement('canvas');
+      snapshot.width=size.width;snapshot.height=size.height;
+      var ctx=snapshot.getContext('2d');
+      if(!ctx)throw Error('Canvas unavailable');
+      ctx.drawImage(fallback,0,0,size.width,size.height);
+      // The image remains loaded and visible underneath; the opaque overlay
+      // is shown only for the digital stage, retaining native rotation if it runs.
+      paint=makePainter(canvas,snapshot);
+      canvas.style.backgroundColor='#fff';
+      if(motion.addEventListener)motion.addEventListener('change',sync);
+      else if(motion.addListener)motion.addListener(sync);
+      root.document.addEventListener('visibilitychange',sync);
+      sync();
+    }catch(error){fail(error);}
+  }
+
   async function init(mount){
     if(!mount||!mount.querySelector)return;
     var fallback=mount.querySelector('.home-protein-original'),canvas=mount.querySelector('.home-protein-canvas');
-    if(!fallback||!canvas||!root.fetch)return;
+    if(!fallback||!canvas)return;
     var timer=null,version=0,decoder=null,failed=false;
     var motion=root.matchMedia('(prefers-reduced-motion: reduce)');
     var compact=root.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
-    var originalSrc=fallback.getAttribute('src'),releasedOriginal=false;
+    if(compact||!root.fetch)return initCompactMorph(fallback,canvas,motion);
+    var originalSrc=fallback.getAttribute('src');
     try{
       var response=await root.fetch(originalSrc);
       if(!response.ok)throw Error('Protein animation unavailable');
@@ -247,7 +302,6 @@
         compositor.draw(index);
       }
       function restoreOriginal(){
-        if(releasedOriginal){fallback.setAttribute('src',originalSrc);releasedOriginal=false;}
         canvas.hidden=true;fallback.classList.remove('home-protein-covered');
       }
       function fail(error){
@@ -255,7 +309,8 @@
         if(timer!==null)root.clearTimeout(timer);
         if(decoder){try{decoder.close();}catch(_){}}
         restoreOriginal();
-        console.warn('Protein morph unavailable; original retained:',error);
+        console.warn('Protein rotation unavailable; using independent morph:',error);
+        initCompactMorph(fallback,canvas,motion);
       }
       // Serialize decoding, even when motion or visibility changes mid-frame.
       var pending=Promise.resolve();
@@ -267,13 +322,6 @@
           if(token!==version||failed)return;
           paint(animate?phaseAt(gif.frames[index].at/gif.duration,gif.duration):{pixels:0,binary:0});
           canvas.hidden=false;fallback.classList.add('home-protein-covered');
-          // The hidden original GIF otherwise keeps a second large animation
-          // decoder running on phones. Retain its dimensions and restore the
-          // original URL if decoding ever fails.
-          if(compact&&!releasedOriginal){
-            fallback.removeAttribute('src');
-            releasedOriginal=true;
-          }
           if(animate){
             var delay=Math.max(0,gif.frames[index].delay*playbackScale-(root.performance.now()-started));
             timer=root.setTimeout(function(){render((index+1)%gif.frames.length,token,true);},delay);
@@ -294,9 +342,9 @@
       sync();
     }catch(error){
       if(decoder){try{decoder.close();}catch(_){}}
-      if(releasedOriginal)fallback.setAttribute('src',originalSrc);
       canvas.hidden=true;fallback.classList.remove('home-protein-covered');
-      console.warn('Protein morph unavailable; original retained:',error);
+      console.warn('Protein rotation unavailable; using independent morph:',error);
+      return initCompactMorph(fallback,canvas,motion);
     }
   }
   var api={parseGif:parseGif,decodeLzw:decodeLzw,createCompositor:createCompositor,phaseAt:phaseAt,rotationDuration:rotationDuration,renderSize:renderSize,rank:rank,init:init};
