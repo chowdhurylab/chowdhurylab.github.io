@@ -123,27 +123,26 @@ test("new highlight lineup uses local published artwork and verified targets",()
   });
 });
 
-test("Research carousel uses native horizontal scrolling and retains dot navigation without arrow buttons",async()=>{
+test("Research presents four themes grouped into StructF and PixF without a carousel",async()=>{
   const data=JSON.parse(read("assets/data/research.json"));
-  const listeners={};
-  const areaMount={innerHTML:""};
-  const introMount={innerHTML:""};
-  const viewport={scrollLeft:0,clientWidth:320,addEventListener(name,fn){listeners[name]=fn;},scrollTo(options){this.scrollLeft=options.left;listeners.scroll();}};
-  const dots={addEventListener(name,fn){listeners.dot=fn;}};
-  const dotNodes=data.researchAreas.map(()=>({active:false,classList:{toggle(_,on){this.active=on;}}}));
+  const publicationLinks=new Set(JSON.parse(read("assets/data/publications.json")).publications.map(p=>p.link));
+  assert.deepEqual(data.groups.map(g=>g.themes.length),[3,1]);
+  assert.deepEqual(data.groups.map(g=>g.name),["StructF.studio","PixF.studio"]);
+  for(const group of data.groups) for(const theme of group.themes){
+    assert.ok(theme.papers.length);
+    assert.ok(theme.papers.every(p=>publicationLinks.has(p.link)));
+    if(theme.image) assert.ok(read(theme.image).length>0);
+  }
+  const introMount={innerHTML:""},areaMount={innerHTML:""};
   let load;
-  const ids={"research-intro":introMount,"research-areas":areaMount,"research-scroll":viewport,"carousel-track":{},"research-dots":dots};
-  const document={getElementById:id=>ids[id],querySelectorAll:()=>dotNodes,addEventListener:(_,fn)=>load=fn};
-  vm.runInNewContext(read("assets/js/research-component.js"),{document,window:{matchMedia:()=>({matches:false})},fetch:async()=>({json:async()=>data}),console});
+  const document={getElementById:id=>({"research-intro":introMount,"research-areas":areaMount}[id]),addEventListener:(_,fn)=>load=fn};
+  vm.runInNewContext(read("assets/js/research-component.js"),{document,fetch:async()=>({json:async()=>data}),console});
   await load();
-  assert.match(areaMount.innerHTML,/id="research-scroll" tabindex="0"/);
-  assert.doesNotMatch(areaMount.innerHTML,/research-prev|research-next|carousel-btn/);
-  assert.match(read("assets/css/components-research-carousel.css"),/\.carousel-track-wrapper \{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x mandatory/);
-  viewport.scrollLeft=320;listeners.scroll();
-  assert.equal(dotNodes[1].classList.active,true);
-  listeners.dot({target:{closest:()=>({getAttribute:()=>"0"})}});
-  assert.equal(viewport.scrollLeft,0);
-  assert.equal(dotNodes[0].classList.active,true);
+  assert.equal((areaMount.innerHTML.match(/<article class="research-theme/g)||[]).length,4);
+  assert.match(areaMount.innerHTML,/research-suite-orange/);
+  assert.match(areaMount.innerHTML,/research-suite-blue/);
+  assert.doesNotMatch(areaMount.innerHTML,/carousel|research-scroll|research-dots/);
+  assert.match(read("assets/css/components-research.css"),/@container \(max-width: 430px\)/);
 });
 
 test("mobile highlights use native fractional scrolling, leave vertical gestures alone, and recycle seamlessly",async()=>{

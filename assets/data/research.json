@@ -1,46 +1,182 @@
 {
   "introParagraphs": [
-    "Natural proteins are linear, unidirectional biopolymers constructed by strategically adding one of the twenty possible amino acids after another such that they fold into a precise, non-clashing 3D-structure. Proteins come in various lengths, compositions, geometries, and functions. The structure of a protein offers grooves/ patches to fit/ attract small molecules (drugs, ions, etc.) or other proteins. The amino acid sequence dictates the structure and consequently the function that a protein can execute. While experiments can help us discern what the sequence, structure, and function of any protein are, predicting causal sequence-structure-function maps have largely remained elusive. We use a combination of deep-learning networks, physics-based molecular-mechanical models, and integer-optimization to predict amino acid transitions (mutations, insertions, or deletions) that will endow a protein with a desired functionality (with/ without significant structural change). We also predict protein activity given the pH, dielectric constant, polarity, and temperature of the surrounding solvent.",
-    "We modify known natural/ synthetic proteins or design from scratch proteins for - (a) enhanced/ altered catalysis, (b) precise molecular sieving of ions or solutes, (c) DNA/RNA-sequencing, (d) bio-based fuel cells, (e) biomedical applications and drug discovery, (f) structure-guided metabolic modeling, and (g) extracting specific rare-earth elements from electronic waste.",
-    "We are a computational group but we collaborate with experimental collegues for each of our projects. We also utilize tools from other established domains of quantitative science for analogous modeling of biological systems."
+    "We are a computational structural biology lab. We connect molecular structure, biochemical function and cellular physiology through physics-based modeling, machine learning and optimization, working with experimental collaborators to validate our predictions. Our undergraduate software development team also builds biological image-processing tools."
   ],
-
-  "researchAreas": [
+  "groups": [
     {
-      "title": "⇠ Enzymes (biocatalysis)",
-      "image": "images/enz1.gif",
-      "text": "We use deep-learning-derived encoding of both enzymatic protein sequences and their shape to predict mutations to functionalize them for intended biochemistry. We identify/ build-on stable proteins and predict mutations to activate them at given pH and temperature.",
-      "applications": "biosensor design, production of precursors for biofuel and drugs"
+      "name": "StructF.studio",
+      "subtitle": "Structure–function biology",
+      "url": "https://agrivax.studio/structf-tools",
+      "accent": "orange",
+      "themes": [
+        {
+          "title": "Audited biological datasets & predictive AI",
+          "image": "images/carousel/publication-cards/catrange.png",
+          "alt": "CatRange model architecture, Figure 2 of the PNAS Nexus paper",
+          "text": "We build large, systematically audited datasets for structural and functional biology using human-in-the-loop and agentic curation. We develop machine-learning models grounded in enzyme kinetic measurements, conformational ensembles, cyclic peptide stability and metal-binding properties, and post-translational modifications (PTMs).",
+          "tools": [
+            {
+              "name": "CatLog",
+              "url": "https://catlog.structf.studio/"
+            },
+            {
+              "name": "CatRange",
+              "url": "https://doi.org/10.1093/pnasnexus/pgag309"
+            },
+            {
+              "name": "cyclome930",
+              "url": "https://cyclome930.structf.studio/"
+            },
+            {
+              "name": "cyclometal"
+            },
+            {
+              "name": "openPTM",
+              "url": "/tools/openptm/"
+            }
+          ],
+          "papers": [
+            {
+              "label": "Predicting enzyme kinetic regimes",
+              "title": "CatRange enables robust prediction of enzyme variant kinetic regimes",
+              "journal": "PNAS Nexus",
+              "year": 2026,
+              "link": "https://doi.org/10.1093/pnasnexus/pgag309",
+              "preprint": false
+            },
+            {
+              "label": "Enzyme kinetic data at scale",
+              "title": "Accessing Enzyme Kinetic Data and Prediction Methods at Scale",
+              "journal": "bioRxiv",
+              "year": 2026,
+              "link": "https://doi.org/10.64898/2026.09.25.751968",
+              "preprint": true
+            },
+            {
+              "label": "Cyclic peptide dynamics & metal binding",
+              "title": "Cyclome930: Large-scale replica-exchange dynamics of 930 cyclic peptide reveal thermal stability and critical metal-binding likelihood",
+              "journal": "Research Square",
+              "year": 2026,
+              "link": "https://doi.org/10.21203/rs.3.rs-10013030/v1",
+              "preprint": true
+            }
+          ],
+          "credit": "Sajeevan et al., PNAS Nexus (2026), Fig. 2 · CC BY 4.0"
+        },
+        {
+          "title": "Physics-guided protein design & metal chemistry",
+          "image": "images/carousel/publication-cards/lanmodulin-ph.png",
+          "alt": "Lanmodulin pH and rare-earth separation research figure",
+          "text": "We pursue high-hit-rate design of gain-of-function protein variants, prioritizing small sets of computationally selected candidates over high-throughput experimental screening. Our systems include lanthanide-binding proteins, transition and critical-metal-binding proteins and peptides, and reactive metalloenzymes. Quantum-level electronic structure and coordination chemistry, molecular dynamics, and PTM structure–function relationships guide our designs and experimental validation.",
+          "papers": [
+            {
+              "label": "pH-dependent rare-earth separation",
+              "title": "pH Effects in Lanmodulin Enable Adjacent REE Separation",
+              "journal": "JACS",
+              "year": 2026,
+              "link": "https://doi.org/10.1021/jacs.6c13194",
+              "preprint": false
+            },
+            {
+              "label": "Lanmodulin metal selectivity",
+              "title": "Computationally derived structural insights into Rare Earth selectivity in lanmodulin and its variants",
+              "journal": "CSBJ",
+              "year": 2025,
+              "link": "https://www.sciencedirect.com/science/article/pii/S2001037025000315",
+              "preprint": false
+            },
+            {
+              "label": "Accelerated quantum conformer searches",
+              "title": "FastCREST: GPU-Accelerated CREST Conformer Searches with Consistent Energies and Gradients",
+              "journal": "arXiv",
+              "year": 2026,
+              "link": "https://arxiv.org/abs/2611.28599",
+              "preprint": true
+            },
+            {
+              "label": "Ni(I) inhibition & methanogenesis",
+              "title": "Structural and Metabolic Characterization of Ni(I)-inhibitors Provide a Robust Anti-Methanogenicity Scoring System",
+              "journal": "bioRxiv",
+              "year": 2026,
+              "link": "https://www.biorxiv.org/content/10.64898/2026.02.25.708075.abstract",
+              "preprint": true
+            }
+          ],
+          "credit": "Seidel et al., JACS (2026), graphical abstract · CC BY 4.0"
+        },
+        {
+          "title": "Mechanistic metabolic modeling & One Health",
+          "image": "images/carousel/Struct-GEMs.png",
+          "alt": "Structure-informed genome-scale metabolic modeling figure",
+          "text": "We integrate multi-modal omics, structural and biochemical constraints into mechanistic metabolic models. We develop cell-line-dependent toxicity predictors with interpretable metabolic mechanisms and study metabolic responses to viral infections across human and animal systems through a One Health lens.",
+          "papers": [
+            {
+              "label": "Single-cell metabolism in zebrafish",
+              "title": "FluxSprout: Single-cell metabolic modeling of vascular sprouting in zebrafish",
+              "journal": "bioRxiv",
+              "year": 2026,
+              "link": "https://doi.org/10.64898/2026.10.24.761567",
+              "preprint": true
+            },
+            {
+              "label": "Spatial metabolic flux in prostate cancer",
+              "title": "Thermodynamic Quality Control Reshapes Spatially Resolved Metabolic Flux Predictions in Prostate Cancer",
+              "journal": "bioRxiv",
+              "year": 2026,
+              "link": "https://doi.org/10.64898/2026.06.25.734531",
+              "preprint": true
+            },
+            {
+              "label": "Alveolar macrophage metabolism",
+              "title": "Dissecting metabolic landscape of alveolar macrophage",
+              "journal": "Scientific Reports",
+              "year": 2024,
+              "link": "https://www.nature.com/articles/s41598-024-81253-w",
+              "preprint": false
+            },
+            {
+              "label": "Biomolecular simulation-informed metabolic models",
+              "title": "Next-generation metabolic models informed by biomolecular simulations",
+              "journal": "Current Opinion in Biotechnology",
+              "year": 2025,
+              "link": "https://www.sciencedirect.com/science/article/pii/S0958166925000035?via%3Dihub",
+              "preprint": false
+            }
+          ]
+        }
+      ]
     },
     {
-      "title": "⇠ Protein pores (separations)",
-      "image": "images/enz3.gif",
-      "text": "We use pore-containing proteins as chassis to design precise molecular separation systems. Mutations on the exterior of the pore permit incorporation in polymeric membranes while mutating inner pore walls controls ionic selectivity.",
-      "applications": "molecular separation, bio-based fuel cell, nanopore sequencing"
-    },
-    {
-      "title": "⇠ Antibodies (immunology)",
-      "image": "images/enz4.gif",
-      "text": "We design libraries of humanized proteins with complementary shape and electrostatics to neutralize disease-causing antigenic proteins. We also model antigenic protein mutation to understand escape from human antibodies and infectivity.",
-      "applications": "antibody design, CDR3 loop engineering"
-    },
-    {
-      "title": "⇠ Strain design (metabolism)",
-      "image": "images/enz2.gif",
-      "text": "We predict enzyme structures that participate in metabolic and signaling pathways. We estimate substrate binding and product leaving kinetics using protein-ligand simulations. Structure-aware metabolic models provide molecular bases to whole-cell behavior.",
-      "applications": "microbial engineering, temperature-aware metabolic models"
-    },
-    {
-      "title": "⇠ Bio-based surfaces (materials)",
-      "image": "images/material.png",
-      "text": "We discern biochemical principles that guide designing and deploying functional protein-non-protein ensembles. Non-protein materials of interest include but are not limited to silica-derivatives, lignin, and synthetic block copolymers.",
-      "applications": "novel functional nano-materials, green chemistry, energy"
-    },
-    {
-      "title": "⇠ Analogous biology (AI/ ML)",
-      "image": "images/aiml.png",
-      "text": "We pursue certain audacious projects where we first identify and employ analogous ideas from non-biological domains to throw light into open questions in biology. We design experiments for uncertainty minimization while parametrizing biological processes.",
-      "applications": "abiotic protein design, peptide therapeutics"
+      "name": "PixF.studio",
+      "subtitle": "Biological imaging & scientific software",
+      "url": "https://agrivax.studio/pixf-tools",
+      "accent": "blue",
+      "themes": [
+        {
+          "title": "Undergraduate-led biological image processing",
+          "text": "Our undergraduate software development team leads development and maintenance of tools for quantitative biological imaging. We build workflows for microscopy and histology, fluorescence channel separation and co-localization, image segmentation, object detection and spatial quantification. These tools connect reproducible image measurements with biological questions, such as mapping viral receptor distributions in tissues.",
+          "tools": [
+            {
+              "name": "PixF tools",
+              "url": "https://agrivax.studio/pixf-tools"
+            },
+            {
+              "name": "OsteoClust",
+              "url": "https://agrivax.studio/pixf-tools/osteoclust/"
+            }
+          ],
+          "papers": [
+            {
+              "label": "Influenza and coronavirus receptor mapping in cattle",
+              "title": "Spatial mapping of influenza and coronavirus receptors in the respiratory and intestinal tract epithelium of beef cattle using advanced PixF image analysis",
+              "journal": "Scientific Reports",
+              "year": 2025,
+              "link": "https://www.nature.com/articles/s41598-025-28429-0",
+              "preprint": false
+            }
+          ]
+        }
+      ]
     }
   ]
 }
