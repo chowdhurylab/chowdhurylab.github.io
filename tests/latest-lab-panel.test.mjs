@@ -19,11 +19,12 @@ function fixture(reduced=false) {
     setTimeout(fn,ms){let id=++sequence;timers.set(id,{fn,ms});return id;},
     clearTimeout(id){stopped=true;timers.delete(id);}};
   function runTimer(delay){const next=[...timers.entries()].find(([,t])=>t.ms===delay);if(next){timers.delete(next[0]);next[1].fn();}}
-  function carouselDelay(){return [...timers.values()].find(t=>t.ms>=2500)?.ms;}
+  function carouselDelay(){return [...timers.values()].find(t=>t.ms>=1500)?.ms;}
   const json = {"assets/data/latest.json":JSON.parse(read("assets/data/latest.json")),"assets/data/publications.json":JSON.parse(read("assets/data/publications.json"))};
   vm.runInNewContext(read("assets/js/latest-lab-panel.js"),{document,window,fetch:async p=>({ok:true,json:async()=>json[p]}),console});
   const click=(selector,feature)=>listeners.click({target:{closest(s){
     if(s===selector)return feature||this;
+    if(s==="#latest-lab-panel" && ["#latest-lab-toggle","#latest-lab-close","#latest-feature-slide","[data-feature]",".latest-lab-filter","#latest-lab-panel-body"].includes(selector))return this;
     if(s==="#latest-feature"&&selector==="[data-feature]")return this;
     return null;
   }}});
@@ -43,11 +44,11 @@ test("compact carousel features latest archive article and latest software link"
   assert.equal((p.innerHTML.match(/pixel-on|pixel-off/g)||[]).length,100);
   assert.match(f.element("latest-lab-list").innerHTML,/Ashmita Mainali/);
   assert.ok(f.isRotating());
-  assert.equal(f.carouselDelay(),2500);
+  assert.equal(f.carouselDelay(),1500);
   f.auto();
   assert.match(p.innerHTML,/class="latest-feature-frame is-outgoing" aria-hidden="true" inert/);
   assert.match(p.innerHTML,/class="latest-feature-frame is-incoming"/);
-  assert.equal(f.carouselDelay(),2800);
+  assert.equal(f.carouselDelay(),1800);
   assert.match(p.innerHTML,/openPTM/);
   assert.match(p.innerHTML,/href="\/tools\/openptm\/"/);
   f.finishSwipe();
@@ -60,6 +61,25 @@ test("compact carousel features latest archive article and latest software link"
   assert.match(p.innerHTML,/is-incoming is-backward/);
   f.click("#latest-lab-close");
   assert.ok(f.stopped()&&!f.isRotating());
+});
+test("outside clicks and mobile taps dismiss the panel without swallowing inside clicks",async()=>{
+  const f=fixture();
+  const panel=f.element("latest-lab-panel"),toggle=f.element("latest-lab-toggle");
+  await f.open();
+  assert.equal(toggle.attrs["aria-expanded"],"true");
+  f.click("#latest-lab-panel-body");
+  assert.equal(panel.classList.contains("is-collapsed"),false);
+  f.click("#main");
+  assert.equal(panel.classList.contains("is-collapsed"),true);
+  assert.equal(toggle.attrs["aria-expanded"],"false");
+  assert.equal(f.isRotating(),false);
+  await f.open();
+  f.click("#mobile-page");
+  assert.equal(panel.classList.contains("is-collapsed"),true);
+  assert.equal(f.isRotating(),false);
+  await f.open();
+  f.click("#latest-lab-toggle");
+  assert.equal(panel.classList.contains("is-collapsed"),true);
 });
 test("reduced motion leaves carousel manually operable",async()=>{
   const f=fixture(true);

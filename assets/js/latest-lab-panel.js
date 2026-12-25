@@ -7,7 +7,7 @@
   var activeFilter = 'all';
   var featured = [], featureIndex = 0, featureTimer = null, featurePaused = false;
   var panelOpen = false, loading = false, featureCleanupTimer = null;
-  var FEATURE_DWELL_MS = 2500, FEATURE_SWIPE_MS = 300;
+  var FEATURE_DWELL_MS = 1500, FEATURE_SWIPE_MS = 300;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var pixelArt = {
     publication: ['0111111000','0100001100','0100001010','0100001110','0100000010','0111110010','0100000010','0111100010','0100000010','0111111110'],
@@ -295,6 +295,13 @@
       return;
     }
 
+    // Capture real clicks/taps outside the panel without blocking the page action.
+    // Listening for click rather than touchstart leaves vertical scrolling alone.
+    if (panelOpen && !event.target.closest('#latest-lab-panel')) {
+      setPanelOpen(false);
+      return;
+    }
+
     if (event.target.closest('#latest-lab-close')) {
       setPanelOpen(false);
       return;
@@ -314,5 +321,5 @@
     }
     var filterBtn = event.target.closest('.latest-lab-filter');
     if (filterBtn) setActiveFilter(filterBtn.getAttribute('data-filter') || 'all');
-  });
+  }, true);
 })();
