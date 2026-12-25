@@ -14,25 +14,6 @@
     publication: ['0111111000','0100001100','0100001010','0100001110','0100000010','0111110010','0100000010','0111100010','0100000010','0111111110'],
     software: ['0000000000','1111111111','1000000001','1010000001','1001000001','1010011101','1000000001','1111111111','0001100000','0011110000']
   };
-  var feedPixels = {
-    'fa-star': [
-      '000001100000','000001100000','000011110000','000011110000',
-      '111111111111','011111111110','001111111100','000111111000',
-      '000111111000','001111111100','001110011100','001100001100'
-    ],
-    'fa-user-plus': [
-      '001110000000','011111000000','011111000000','011111000100',
-      '001110001110','000000000100','011111000000','111111100000',
-      '111111100000','111111100000','111111100000','111111100000'
-    ]
-  };
-  function feedIcon(type) {
-    if (!feedPixels[type]) return '';
-    return ' <span class="latest-lab-icon latest-lab-pixel-icon" aria-hidden="true">' +
-      feedPixels[type].join('').split('').map(function(pixel) {
-        return '<i class="' + (pixel==='1'?'pixel-on':'pixel-off') + '"></i>';
-      }).join('') + '</span>';
-  }
   function escapeHtml(value) {
     return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -219,7 +200,7 @@
         var media = item.media && item.media.url
           ? renderAudioControl(item.media, index)
           : '';
-        var icon = item.icon && !media ? feedIcon(item.icon) : '';
+        var icon = item.icon && !media ? ' <span class="latest-lab-icon icon fa solid ' + escapeHtml(item.icon) + '" aria-hidden="true"></span>' : '';
         return '<article class="latest-lab-row"><div class="latest-lab-date">' + (item.date || '') + '</div><div class="latest-lab-text">' + (item.text || '') + link + media + icon + '</div>' + '</article>';
       })
       .join('');
