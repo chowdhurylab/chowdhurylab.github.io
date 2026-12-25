@@ -1,6 +1,16 @@
 {
   "gallery": [
     {
+      "src": "assets/images/moments/hannah-cmi-winter-award.jpg",
+      "caption": "Hannah won the Best 3-Minute Oral Presentation at the CMI Winter Meeting 2026. Congratulations!",
+      "date": "Winter 2026",
+      "year": 2026,
+      "category": "Milestones",
+      "group": "We are",
+      "width": 799,
+      "height": 533
+    },
+    {
       "src": "assets/images/moments/ratul-uflorida-seminar.jpg?v=2",
       "caption": "Ratul giving a seminar at U Florida, Chemical Engineering.",
       "date": "Fall 2026",
@@ -152,6 +162,18 @@
       "year": 2026,
       "date": "Spring 2026",
       "group": "Having fun"
+    },
+    {
+      "src": "assets/images/moments/ratul-black-veatch-fellowship.jpg",
+      "caption": "Ratul awarded Black and Veatch, Building a World of Difference Faculty Fellowship for AI-based protein design research.",
+      "date": "Fall 2024",
+      "year": 2024,
+      "category": "Milestones",
+      "group": "We are",
+      "width": 1440,
+      "height": 1052,
+      "url": "https://news.engineering.iastate.edu/2024/09/09/black-and-veatch-faculty-fellowship-for-chowdhurys-ai-based-protein-design-research/",
+      "linkLabel": "Read story"
     },
     {
       "src": "images/carouselThumbnail/fall24.png",

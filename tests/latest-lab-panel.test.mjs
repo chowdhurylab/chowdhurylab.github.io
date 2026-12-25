@@ -21,7 +21,7 @@ function fixture(reduced=false) {
   function runTimer(delay){const next=[...timers.entries()].find(([,t])=>t.ms===delay);if(next){timers.delete(next[0]);next[1].fn();}}
   function carouselDelay(){return [...timers.values()].find(t=>t.ms>=1500)?.ms;}
   const json = {"assets/data/latest.json":JSON.parse(read("assets/data/latest.json")),"assets/data/publications.json":JSON.parse(read("assets/data/publications.json"))};
-  vm.runInNewContext(read("assets/js/latest-lab-panel.js"),{document,window,fetch:async p=>({ok:true,json:async()=>json[p]}),console});
+  vm.runInNewContext(read("assets/js/latest-lab-panel.js"),{document,window,fetch:async p=>({ok:true,json:async()=>json[p.split('?')[0]]}),console});
   const click=(selector,feature)=>listeners.click({target:{closest(s){
     if(s===selector)return feature||this;
     if(s==="#latest-lab-panel" && ["#latest-lab-toggle","#latest-lab-close","#latest-feature-slide","[data-feature]",".latest-lab-filter","#latest-lab-panel-body"].includes(selector))return this;
@@ -109,4 +109,15 @@ test("shared markup and monochrome compact filter styles",()=>{
   assert.match(css,/transform: translateY\(3px\)/);
   assert.match(css,/animation: latest-feature-ticker-in \.3s/);
   assert.match(css,/animation: latest-feature-ticker-out \.3s/);
+});
+
+test("sidebar welcomes new members and shows no photographs", async()=>{
+  const f=fixture();
+  await f.open();
+  const markup=f.element("latest-lab-list").innerHTML;
+  for (const name of ["Brandon Shurdhi","Athul Suresh","Vaskur Kanti Roy (VK)","Supantha Dey","Halcy","Erin"]) assert.ok(markup.includes(name),name);
+  assert.doesNotMatch(markup,/<img\b|latest-lab-image/);
+  assert.ok(markup.indexOf("Brandon Shurdhi")<markup.indexOf("Athul Suresh"));
+  assert.ok(markup.indexOf("Athul Suresh")<markup.indexOf("Vaskur Kanti Roy"));
+  assert.ok(f.json["assets/data/latest.json"].latestInLab.every(item=>!item.image));
 });

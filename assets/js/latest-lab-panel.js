@@ -196,10 +196,7 @@
           ? renderAudioControl(item.media, index)
           : '';
         var icon = item.icon && !media ? ' <span class="latest-lab-icon icon fa solid ' + item.icon + '" aria-hidden="true"></span>' : '';
-        var image = item.image
-          ? '<div class="latest-lab-image-wrap"><img class="latest-lab-image" src="' + item.image + '" alt="Latest in Lab update image" loading="lazy"></div>'
-          : '';
-        return '<article class="latest-lab-row"><div class="latest-lab-date">' + (item.date || '') + '</div><div class="latest-lab-text">' + (item.text || '') + link + media + icon + '</div>' + image + '</article>';
+        return '<article class="latest-lab-row"><div class="latest-lab-date">' + (item.date || '') + '</div><div class="latest-lab-text">' + (item.text || '') + link + media + icon + '</div>' + '</article>';
       })
       .join('');
 
@@ -242,7 +239,7 @@
       });
     }
     var results = await Promise.allSettled([
-      loadJson('assets/data/latest.json'),
+      loadJson('assets/data/latest.json?v=milestones-20261225'),
       loadJson('assets/data/publications.json')
     ]);
     if (results[0].status === 'fulfilled') {

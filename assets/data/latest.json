@@ -9,6 +9,18 @@
   ],
   "latestInLab": [
     {
+      "date": "Dec' 26",
+      "text": "Brandon Shurdhi joins the lab, co-advised with the Reuel Lab. Welcome Brandon!",
+      "icon": "fa-user-plus",
+      "category": "members"
+    },
+    {
+      "date": "Nov' 26",
+      "text": "Athul Suresh joins the lab as a postdoctoral scholar. Welcome Athul!",
+      "icon": "fa-user-plus",
+      "category": "members"
+    },
+    {
       "date": "Oct' 26",
       "text": "Congratulations to Ashmita Mainali for winning the poster award at the Central Synthetic Bio Workshop for her cobalt peptide work!",
       "icon": "fa-star"
@@ -19,9 +31,21 @@
       "icon": "fa-star"
     },
     {
+      "date": "Oct' 26",
+      "text": "Vaskur Kanti Roy (VK) joins the lab. Welcome VK!",
+      "icon": "fa-user-plus",
+      "category": "members"
+    },
+    {
       "date": "Sep' 26",
       "text": "Congratulations to Mohammad Reza Zargar for successfully defending his MS thesis.",
       "icon": "fa-star"
+    },
+    {
+      "date": "Sep' 26",
+      "text": "Congratulations to Supantha Dey for passing his preliminary exam!",
+      "icon": "fa-star",
+      "category": "achievements"
     },
     {
       "date": "Aug' 26",
@@ -58,8 +82,14 @@
       "icon": "fa-play-circle"
     },
     {
+      "date": "May' 26",
+      "text": "Halcy joins as a BioMAP REU and Erin joins as a BioMAP RET. Welcome Halcy and Erin!",
+      "icon": "fa-user-plus",
+      "category": "members"
+    },
+    {
       "date": "Mar' 26",
-      "text": "Mohammad Reza Zargar, Hanna Gates, and Rahil Salehi presented their talks at the ACS BIOT Spring 2026 Conference. Great job everyone!",
+      "text": "Mohammad Reza Zargar, Hannah Gates, and Rahil Salehi presented their talks at the ACS BIOT Spring 2026 Conference. Great job everyone!",
       "personal_link": [
         {
           "name": "Mohammad Reza Zargar",
@@ -67,11 +97,10 @@
         }
       ],
       "icon": "fa-star"
-    },    
+    },
     {
       "date": "Jan' 26",
       "text": "Hannah won the Best 3-Minute Oral Presentation at the CMI Winter Meeting 2026. Congratulations Hannah!",
-      "image": "images/Hanna_3M_CMI.jpg",
       "icon": "fa-star"
     },
     {
@@ -92,7 +121,7 @@
       "date": "Oct' 25",
       "text": "Congratulation to Vaishnavey SR and Mohammad Reza Zargar for passing their qualification exams with flying colors.",
       "icon": "fa-star"
-    },    
+    },
     {
       "date": "Aug' 25",
       "text": "Casey Zielinski, Chemical Engineering, joins the lab as a research intern. Welcome Casey!",
@@ -107,7 +136,7 @@
       "date": "May' 25",
       "text": "Matt Cain joins the lab as a Research Experience for Teachers (RET) fellow. Welcome Matt!",
       "icon": "fa-user-plus"
-    },    
+    },
     {
       "date": "Apr' 25",
       "text": "Congratulation to Dr. Karuna Anna Sajeevan for making it to the finals in Biosolveit scientific challenge. You can read about it",
@@ -134,7 +163,7 @@
       "date": "Oct' 24",
       "text": "Mohammad Reza Zargar, CBE PhD Candidate, and Vaishnavey SR, CBE PhD Candidate, join the lab. Welcome Reza and Vaishnavey!",
       "icon": "fa-user-plus"
-    },    
+    },
     {
       "date": "Oct' 24",
       "text": "Congratulation to Ella Salehi for passing qualification exam with flying colors.",
@@ -151,9 +180,11 @@
       "icon": "fa-star"
     },
     {
-      "date": "Jul' 24",
-      "text": "Prof. Chowdhury has been awarded the endowed chair position - 'Building A World of Difference Faculty Fellow'. Congratulations!",
-      "icon": "fa-star"
+      "date": "Sep' 24",
+      "text": "Ratul awarded the Black and Veatch Building a World of Difference Faculty Fellowship for AI-based protein design research. Congratulations!",
+      "icon": "fa-star",
+      "linkText": "Read story",
+      "link": "https://news.engineering.iastate.edu/2024/09/09/black-and-veatch-faculty-fellowship-for-chowdhurys-ai-based-protein-design-research/"
     },
     {
       "date": "Jun' 24",
@@ -165,7 +196,6 @@
     {
       "date": "Mar' 24",
       "text": "Yee Chuen Teoh passed his MS thesis defense with flying colors. Congratulations!",
-      "image": "images/Yee_MS_Thesis.jpg",
       "icon": "fa-star"
     },
     {
