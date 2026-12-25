@@ -41,34 +41,38 @@
 }
 
 .author-name {
-  margin: 0 0 0.45rem;
-  color: #111827;
+  margin: 0 0 0.1rem;
+  color: #000;
+  font-weight: 400;
   font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+}
+
+.author-joined {
+  color: #000;
+  font-size: .86rem;
+  font-weight: 300;
+  margin: 0 0 .4rem;
+  line-height: 1.25;
 }
 
 .author-role,
 .author-affiliation,
 .author-bio {
-  color: #4b5563;
+  color: #111;
+  font-weight: 400;
   margin: 0 0 0.45rem;
 }
 
 .author-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.35rem;
   margin-top: 0.7rem;
 }
 
 .author-link-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.45rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid #ffd3ab;
-  background: #fff;
-  color: #ff8300 !important;
+  --author-pill-ink: #0069d9;
+  --author-pill-hover: #007fff;
 }
 
 .author-stats-grid {
@@ -220,9 +224,59 @@
 }
 
 .author-paper-link {
-  color: #ff8300 !important;
-  border-bottom: 0;
-  font-size: 0.92rem;
+  --author-pill-ink: #ff8300;
+  --author-pill-hover: #ff8300;
+  margin-top: .2rem;
+}
+
+.author-paper-subject {
+  font-weight: 700;
+  color: #000;
+}
+
+/* Compact member-style outlined pills with deep-press feedback. */
+.author-link-chip,
+.author-paper-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: .35rem;
+  font: 400 .76rem/1.5 system-ui, -apple-system, sans-serif;
+  letter-spacing: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--author-pill-ink);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--author-pill-ink) !important;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.author-link-chip:hover,
+.author-link-chip:focus-visible,
+.author-paper-link:hover,
+.author-paper-link:focus-visible {
+  background: var(--author-pill-hover);
+  color: #fff !important;
+  border-color: var(--author-pill-hover);
+  transform: translateY(2px);
+  box-shadow: inset 0 3px 4px rgba(0,0,0,.24);
+}
+.author-link-chip:active,
+.author-paper-link:active {
+  transform: translateY(3px) scale(.97);
+}
+.author-link-chip:focus-visible,
+.author-paper-link:focus-visible {
+  outline: 2px solid var(--author-pill-ink);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .author-link-chip, .author-paper-link { transition: none; }
+  .author-link-chip:hover, .author-link-chip:active,
+  .author-paper-link:hover, .author-paper-link:active { transform: none; }
 }
 
 .author-note {
@@ -253,6 +307,8 @@
     text-align: center;
     justify-items: center;
   }
+
+  .author-links { justify-content: center; }
 
   .author-stats-grid {
     grid-template-columns: 1fr;
