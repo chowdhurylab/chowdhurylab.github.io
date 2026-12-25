@@ -155,6 +155,18 @@ test("Research presents six cards grouped into StructF and PixF without a carous
   assert.equal((areaMount.innerHTML.match(/class="research-bar-pair/g)||[]).length,26);
   assert.match(areaMount.innerHTML,/Structural immunoinformatics for One Health/);
   assert.match(areaMount.innerHTML,/EscaPRRS-ORF5/);
+  assert.match(areaMount.innerHTML,/research-app-detail">EscaPRRSV<\/span>/);
+  assert.match(areaMount.innerHTML,/https:\/\/anionpdb\.structf\.studio\//);
+  assert.match(areaMount.innerHTML,/https:\/\/github\.com\/chowdhurylab-studio\/fastCREST/);
+  assert.equal((areaMount.innerHTML.match(/research-app-name">FastCREST<\/span>/g)||[]).length,1);
+  assert.match(areaMount.innerHTML,/https:\/\/agrivax\.studio\/vaxchecker/);
+  assert.match(areaMount.innerHTML,/research-app-name">AstraMEV<\/span>/);
+  assert.match(areaMount.innerHTML,/research-app-name">CyTox<\/span>/);
+  assert.match(areaMount.innerHTML,/https:\/\/doi\.org\/10\.3390\/v18121403/);
+  assert.match(areaMount.innerHTML,/<h3>Mechanistic metabolic modeling<\/h3>/);
+  assert.doesNotMatch(areaMount.innerHTML,/research-app-name">PixF tools/);
+  assert.match(read("assets/css/components-research.css"),/\.research-intro-paragraph \{[^}]*font-weight: 210;/);
+
   assert.match(areaMount.innerHTML,/research-app-icon/);
   assert.match(areaMount.innerHTML,/CTRL-V/);
   assert.match(areaMount.innerHTML,/research-bar-brenda/);

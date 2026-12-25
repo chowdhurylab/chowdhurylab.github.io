@@ -101,7 +101,7 @@
     var areas = document.getElementById('research-areas');
     if (!intro || !areas) return;
     try {
-      var res = await fetch('assets/data/research.json?v=card-grid-20261224');
+      var res = await fetch('assets/data/research.json?v=compact-20261224');
       if (res.ok === false) throw new Error('Research data unavailable');
       var data = await res.json();
       intro.innerHTML = data.introParagraphs.map(function(p) {

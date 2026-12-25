@@ -12,7 +12,7 @@
       "themes": [
         {
           "title": "Audited datasets & AI for structural biology",
-          "text": "We build audited structural and biochemical datasets for machine learning that accounts for sequence, structure, conformational dynamics and assay conditions. CatLog supports assay-aware enzyme kinetics. Cyclome930 is the largest curated, structurally annotated cyclic peptide database reported to date, with replica-exchange molecular dynamics simulations of 930 cyclic peptides. We also investigate post-translational modifications through openPTM.",
+          "text": "We build audited structural and biochemical datasets for machine learning that accounts for sequence, structure, conformational dynamics and assay conditions. CatLog supports assay-aware enzyme kinetics. Cyclome930 is the largest curated, structurally annotated cyclic peptide database reported to date, with replica-exchange molecular dynamics simulations of 930 cyclic peptides. AnionPDB catalogs experimentally resolved anion–protein pockets; openPTM focuses on post-translational modifications.",
           "tools": [
             {
               "name": "CatLog",
@@ -33,6 +33,11 @@
               "name": "openPTM",
               "url": "/tools/openptm/",
               "icon": "project-diagram"
+            },
+            {
+              "name": "AnionPDB",
+              "url": "https://anionpdb.structf.studio/",
+              "icon": "atom"
             }
           ],
           "papers": [
@@ -176,18 +181,12 @@
         },
         {
           "title": "Quantum coordination chemistry",
-          "text": "We investigate the quantum-mechanical origins of metal–protein interactions, connecting electronic states and coordination geometries at metal-binding centers to molecular structure and reactivity. FastCREST accelerates GPU-based quantum conformer exploration while retaining consistent energies and gradients.",
+          "text": "We connect electronic states and metal coordination geometries to molecular structure and reactivity, using quantum chemistry and accelerated conformational sampling.",
           "projects": [
             {
               "name": "Methyl-coenzyme M reductase (MCR)",
               "status": "Unpublished",
               "text": "Quantum-accurate characterization of the Ni(I)–F430 catalytic center, including electronic structure and coordination chemistry."
-            },
-            {
-              "name": "FastCREST",
-              "status": "Preprint",
-              "text": "GPU-accelerated conformer searches for quantum-level molecular characterization.",
-              "url": "https://arxiv.org/abs/2611.28599"
             }
           ],
           "papers": [
@@ -212,15 +211,15 @@
           "tools": [
             {
               "name": "FastCREST",
-              "url": "https://arxiv.org/abs/2611.28599",
+              "url": "https://github.com/chowdhurylab-studio/fastCREST",
               "icon": "atom",
-              "status": "Preprint"
+              "detail": "GitHub"
             }
           ]
         },
         {
           "title": "Structural immunoinformatics for One Health",
-          "text": "We investigate the structural basis of antigen recognition, antibody and receptor interactions, and the relationship between molecular variation and immune response across human and animal health. We build computational resources to support interpretation of viral antigenic diversity, immune surveillance and vaccine research, with particular emphasis on livestock viruses such as PRRSV.",
+          "text": "We study the structural basis of antigen recognition, antibody and receptor interactions, and immune responses across human and animal health. Our work includes viral antigenic diversity, immune surveillance, and multi-epitope vaccine construction for livestock health.",
           "tools": [
             {
               "name": "CTRL-V",
@@ -231,7 +230,13 @@
               "name": "Esca",
               "url": "https://esca.structf.studio/",
               "icon": "shield-alt",
-              "detail": "EscaPRRS-ORF5"
+              "detail": "EscaPRRSV"
+            },
+            {
+              "name": "AstraMEV",
+              "url": "https://agrivax.studio/vaxchecker",
+              "icon": "shield-alt",
+              "detail": "VaxChecker"
             }
           ],
           "image": "images/carousel/publication-cards/escaprrs-orf5.png",
@@ -261,15 +266,31 @@
               "year": 2024,
               "link": "https://www.sciencedirect.com/science/article/pii/S2001037024002885",
               "preprint": false
+            },
+            {
+              "label": "Multi-epitope vaccine construction",
+              "title": "AstraMEV (AI-Guided Structural Assembly of Multi-Epitope Vaccines) Against Infectious Bronchitis Virus",
+              "journal": "Journal of Chemical Information and Modeling",
+              "year": 2025,
+              "link": "https://pubs.acs.org/doi/abs/10.1021/acs.jcim.5c01809",
+              "preprint": false
             }
           ]
         },
         {
-          "title": "Mechanistic metabolic modeling & One Health",
+          "title": "Mechanistic metabolic modeling",
           "image": "images/carousel/Struct-GEMs.png",
           "alt": "Structure-informed genome-scale metabolic modeling figure",
-          "text": "We integrate multi-modal omics with structure-informed biochemical constraints to build mechanistic metabolic models. We develop cell-line-dependent toxicity predictors whose predictions can be interpreted through metabolic pathways, and study cellular metabolic responses to viral infection in humans and animals.",
+          "text": "We integrate multimodal omics with biochemical constraints to model cellular metabolism and its response to infection, drugs and environmental chemicals. Our toxicity research combines molecular predictors of cytotoxicity with cell-line-specific metabolic models to identify affected pathways, explain toxicity mechanisms and inform experimental safety evaluation.",
           "papers": [
+            {
+              "label": "Cytotoxicity prediction & experimental evaluation",
+              "title": "Exploring the Efficacy of FDA-Approved Inhibitors on Rift Valley Fever Virus Replication in Human and Mouse Liver Cells",
+              "journal": "Viruses",
+              "year": 2026,
+              "link": "https://doi.org/10.3390/v18121403",
+              "preprint": false
+            },
             {
               "label": "Single-cell metabolism in zebrafish",
               "title": "FluxSprout: Single-cell metabolic modeling of vascular sprouting in zebrafish",
@@ -302,10 +323,18 @@
               "link": "https://www.sciencedirect.com/science/article/pii/S0958166925000035?via%3Dihub",
               "preprint": false
             }
+          ],
+          "tools": [
+            {
+              "name": "CyTox",
+              "url": "https://github.com/chowdhurylab-studio/Cytox-1.0",
+              "icon": "chart-line",
+              "detail": "Toxicity prediction"
+            }
           ]
         }
       ],
-      "description": "Our investigations have led to a dedicated studio of scientific tools and datasets. StructF.studio houses our structural biology, molecular modeling, AI and data resources."
+      "description": "Our structural biology, molecular modeling, AI tools and datasets."
     },
     {
       "name": "PixF.studio",
@@ -317,11 +346,6 @@
           "title": "Undergraduate-led scientific software",
           "text": "We build open-source tools that complement—not replace—ImageJ, CellProfiler and HALO. Our team develops solutions for microscopy, histology and quantitative biological imaging when existing workflows require extensive manual intervention or do not meet the needs of our collaborative research projects. We focus on reproducible image segmentation, fluorescence channel separation and co-localization, object detection, and spatial quantification.",
           "tools": [
-            {
-              "name": "PixF tools",
-              "url": "https://agrivax.studio/pixf-tools",
-              "icon": "microscope"
-            },
             {
               "name": "OsteoClust",
               "url": "https://agrivax.studio/pixf-tools/osteoclust/",
