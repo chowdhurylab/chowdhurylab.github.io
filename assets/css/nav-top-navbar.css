@@ -93,7 +93,7 @@
   transition: color 0.2s ease, box-shadow 0.2s ease;
   text-align: center;
   font: inherit;
-  font-size: inherit;
+  font-size: 1.2em;
   font-weight: inherit;
   line-height: inherit;
   letter-spacing: inherit;
@@ -275,7 +275,7 @@
   #top-navbar #top-menu > ul > li > a,
   .top-nav-dropdown-toggle {
     display: inline-block;
-    font-size: 2rem;
+    font-size: 2.4rem;
     line-height: 1.2;
     padding: 0.15rem 0;
     text-align: center;

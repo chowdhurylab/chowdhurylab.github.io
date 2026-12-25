@@ -78,11 +78,17 @@ test("highlights loop forward every two seconds, with manual pause, hover, and r
   handlers.touchend({changedTouches:[{clientX:20,clientY:96}]});
   assert.equal(idx(),(position+1)%count);
 });
-test("heading brush is noninteractive and repeats every two seconds; whole highlight card is linked",()=>{
+test("hand-drawn underline is noninteractive and repeats every two seconds; whole highlight card is linked",()=>{
   const html=read("home.html"),css=read("assets/css/components-home.css");
-  assert.match(html,/class="home-highlight-brush" aria-hidden="true">Lab Highlights/);
-  assert.match(css,/\.home-highlight-title \{[^}]*font-weight: 300;[^}]*color: #007FFF/);
-  assert.match(css,/\.home-highlight-brush \{[^}]*pointer-events: none;[^}]*animation: home-highlight-sweep 2s/);
+  assert.match(html,/Lab Highlights<svg class="home-highlight-underline" aria-hidden="true"/);
+  assert.match(css,/\.home-highlight-title \{[^}]*font-weight: 300;[^}]*color: #000/);
+  assert.match(css,/\.home-highlight-underline \{[^}]*pointer-events: none;[^}]*color: #007FFF/);
+  assert.match(css,/\.home-highlight-underline path \{[^}]*animation: home-highlight-draw 2s/);
+  assert.doesNotMatch(css,/home-highlight-brush/);
+  const nav=read("assets/css/nav-top-navbar.css");
+  assert.match(nav,/\.top-nav-dropdown-toggle \{[^}]*font-size: 1\.2em/);
+  assert.match(nav,/font: 500 15\.6px\/1\.4 system-ui/);
+  assert.match(nav,/font-size: 2\.4rem/);
   assert.match(css,/\.journal-category \{[^}]*text-align: center/);
   assert.match(css,/\.carousel-card-description > span \{[^}]*display: block/);
   assert.match(css,/\.carousel-card-target:active \{[^}]*box-shadow: inset/);
@@ -203,7 +209,8 @@ test("Research presents six cards grouped into StructF and PixF without a carous
   assert.ok(catCard.indexOf("research-feature-recognition")>catCard.indexOf("research-theme-papers"));
   assert.match(researchCSS,/\.research-feature-recognition \{[^}]*background: #fafafa/);
   assert.match(researchCSS,/\.research-theme-figure \{[^}]*grid-column: 1\/-1/);
-  assert.match(researchCSS,/\.research-suite-link \{[^}]*border-radius: 7px/);
+  assert.match(researchCSS,/\.research-suite-link \{[^}]*color: #000; border: 1px solid #000;[^}]*border-radius: 7px/);
+  assert.match(researchCSS,/\.research-suite-link:hover,[^}]*background: #000; border-color: #000/);
   assert.equal((areaMount.innerHTML.match(/mcr-f430-nickel\.png/g)||[]).length,1);
   assert.ok(areaMount.innerHTML.includes("https://agrivax.studio/structf-tools"));
   assert.match(introMount.innerHTML,/protein–X interactions/);
