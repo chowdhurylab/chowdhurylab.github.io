@@ -136,6 +136,20 @@
     );
   }
 
+  // Earliest joining year first, keeping the established order within ties.
+  // Unknown years follow documented years rather than implying seniority.
+  function sortBySeniority(list) {
+    function year(member) {
+      var value = Number(member.joinedYear);
+      return Number.isInteger(value) && value > 0 ? value : Infinity;
+    }
+    return (list || []).map(function(member, index) {
+      return {member: member, index: index};
+    }).sort(function(a, b) {
+      return (year(a.member) - year(b.member)) || (a.index - b.index);
+    }).map(function(item) { return item.member; });
+  }
+
   function renderSection(list, containerId, group) {
     var container = document.getElementById(containerId);
     if (!container) return;
@@ -144,7 +158,7 @@
       return;
     }
 
-    container.innerHTML = list.map(function (member) { return renderMemberCard(member, group); }).join('');
+    container.innerHTML = sortBySeniority(list).map(function (member) { return renderMemberCard(member, group); }).join('');
   }
 
   function descriptionNow(item) {
@@ -214,7 +228,7 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=seniority-20261225').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json?v=canonical-names-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
@@ -241,5 +255,6 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', loadMembers);
+  if (typeof module !== 'undefined' && module.exports) module.exports = {sortBySeniority: sortBySeniority};
+  if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', loadMembers);
 })();

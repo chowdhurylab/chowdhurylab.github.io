@@ -28,6 +28,32 @@
   ],
   "postdocs": [
     {
+      "name": "Sean Yang",
+      "image": "images/sean.jpg",
+      "email": "seanyang@iastate.edu",
+      "role": "Postdoc",
+      "affiliation": "Previous postdoc, Aalto University",
+      "research": "Quantum chemistry, metalloenzymes",
+      "loves": "reading, hiking",
+      "links": {
+        "scholar": "https://scholar.google.com/citations?hl=en&user=BhgzelMAAAAJ&view_op=list_works&sortby=pubdate"
+      },
+      "portrait": {
+        "zoom": 4,
+        "shiftX": 15,
+        "shiftY": 16,
+        "foregroundMask": {
+          "source": "images/sean.jpg",
+          "path": "M 27 105 Q 29 90 30 76 Q 31 64 35 57 Q 39 53 42 53 L 42 50 Q 40 46 40 42 Q 40 34 46 34 Q 52 34 53 40 Q 54 46 51 51 L 51 53 Q 57 54 59 59 Q 64 69 64 80 L 66 105 Z",
+          "asset": "images/member-masks/sean-yang.svg"
+        }
+      },
+      "joinedYear": 2025,
+      "joinedYearSource": "Earliest documented active roster",
+      "educationDisplay": "Prior postdoc · Aalto University",
+      "lovesDisplay": "Reading, Hiking"
+    },
+    {
       "name": "Nilusha Kariyawasam",
       "image": "images/Nilusha.png",
       "email": "nilushak@iastate.edu",
@@ -54,32 +80,6 @@
       "nameAliases": [
         "Nilusha L. Kariyawasam"
       ]
-    },
-    {
-      "name": "Sean Yang",
-      "image": "images/sean.jpg",
-      "email": "seanyang@iastate.edu",
-      "role": "Postdoc",
-      "affiliation": "Previous postdoc, Aalto University",
-      "research": "Quantum chemistry, metalloenzymes",
-      "loves": "reading, hiking",
-      "links": {
-        "scholar": "https://scholar.google.com/citations?hl=en&user=BhgzelMAAAAJ&view_op=list_works&sortby=pubdate"
-      },
-      "portrait": {
-        "zoom": 4,
-        "shiftX": 15,
-        "shiftY": 16,
-        "foregroundMask": {
-          "source": "images/sean.jpg",
-          "path": "M 27 105 Q 29 90 30 76 Q 31 64 35 57 Q 39 53 42 53 L 42 50 Q 40 46 40 42 Q 40 34 46 34 Q 52 34 53 40 Q 54 46 51 51 L 51 53 Q 57 54 59 59 Q 64 69 64 80 L 66 105 Z",
-          "asset": "images/member-masks/sean-yang.svg"
-        }
-      },
-      "joinedYear": 2025,
-      "joinedYearSource": "Earliest documented active roster",
-      "educationDisplay": "Prior postdoc · Aalto University",
-      "lovesDisplay": "Reading, Hiking"
     },
     {
       "name": "Athul Suresh",
@@ -192,33 +192,6 @@
       "authorName": "Rahil Salehi"
     },
     {
-      "name": "Hannah Gates",
-      "image": "images/Hannah.png",
-      "email": "hgates@iastate.edu",
-      "role": "Graduate Research Assistant, BCB",
-      "affiliation": "BS, Biochemistry, Fort Hays State University",
-      "research": "Critical mineral separations",
-      "loves": "rock climbing, hiking, biking, working out, softball, hockey, music",
-      "links": {
-        "linkedin": "http://www.linkedin.com/in/hannah-gates-80736a245"
-      },
-      "portrait": {
-        "zoom": 1.5,
-        "shiftX": 2,
-        "shiftY": 5,
-        "foregroundMask": {
-          "source": "images/Hannah.png",
-          "path": "M 4 105 Q 8 83 17 71 Q 24 65 35 61 L 40 57 Q 36 52 34 44 Q 32 37 34 28 Q 35 23 40 20 Q 39 15 42 10 Q 45 7 50 7 Q 60 7 59 17 L 58 20 Q 65 25 66 32 Q 69 47 62 55 L 59 59 Q 67 63 75 66 Q 89 74 94 88 L 99 105 Z",
-          "asset": "images/member-masks/hannah-gates.svg"
-        }
-      },
-      "joinedYear": 2024,
-      "joinedYearSource": "Earliest documented active roster",
-      "department": "Bioinformatics & Computational Biology",
-      "educationDisplay": "BS, Biochemistry\nFort Hays State University",
-      "lovesDisplay": "Climbing, Hiking, Cycling, Gym, Sports, Music"
-    },
-    {
       "name": "Supantha Dey",
       "image": "images/supantha.jpg",
       "email": "supantha@iastate.edu",
@@ -244,6 +217,33 @@
       "department": "Genetics & Genomics",
       "educationDisplay": "BS & MS, Genetic Eng. & Biotechnology\nUniversity of Dhaka",
       "lovesDisplay": "Blade Runner, Pearl Jam, Sunil"
+    },
+    {
+      "name": "Hannah Gates",
+      "image": "images/Hannah.png",
+      "email": "hgates@iastate.edu",
+      "role": "Graduate Research Assistant, BCB",
+      "affiliation": "BS, Biochemistry, Fort Hays State University",
+      "research": "Critical mineral separations",
+      "loves": "rock climbing, hiking, biking, working out, softball, hockey, music",
+      "links": {
+        "linkedin": "http://www.linkedin.com/in/hannah-gates-80736a245"
+      },
+      "portrait": {
+        "zoom": 1.5,
+        "shiftX": 2,
+        "shiftY": 5,
+        "foregroundMask": {
+          "source": "images/Hannah.png",
+          "path": "M 4 105 Q 8 83 17 71 Q 24 65 35 61 L 40 57 Q 36 52 34 44 Q 32 37 34 28 Q 35 23 40 20 Q 39 15 42 10 Q 45 7 50 7 Q 60 7 59 17 L 58 20 Q 65 25 66 32 Q 69 47 62 55 L 59 59 Q 67 63 75 66 Q 89 74 94 88 L 99 105 Z",
+          "asset": "images/member-masks/hannah-gates.svg"
+        }
+      },
+      "joinedYear": 2024,
+      "joinedYearSource": "Earliest documented active roster",
+      "department": "Bioinformatics & Computational Biology",
+      "educationDisplay": "BS, Biochemistry\nFort Hays State University",
+      "lovesDisplay": "Climbing, Hiking, Cycling, Gym, Sports, Music"
     },
     {
       "name": "Vaishnavey SR",
