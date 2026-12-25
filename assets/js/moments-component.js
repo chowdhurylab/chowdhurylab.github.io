@@ -56,14 +56,15 @@
     }).join('');
   }
   function buildFeatured(f) {
-    if (!f || !f.report || !f.video || !/^[\w-]{11}$/.test(f.video.id)) return '';
+    if (!f || !f.photo || !f.report || !f.video || !/^[\w-]{11}$/.test(f.video.id)) return '';
+    var p=f.photo;
     return '<section class="moments-featured" aria-labelledby="moments-featured-title">' +
-      '<header><span class="moments-featured-date">'+esc(f.subtitle)+'</span><h2 id="moments-featured-title">'+esc(f.title)+'</h2></header>' +
-      '<div class="moments-media-grid">' +
-        '<article class="moments-media-card"><div class="moments-media-preview moments-report-preview">' +
-          '<iframe loading="lazy" title="Preview of the State of the Science report, page 40" src="'+esc(f.report.url)+'&amp;view=FitH"></iframe>' +
-        '</div><div class="moments-media-copy"><div><h3>'+esc(f.report.title)+'</h3><span>Report · Page 40</span></div>' +
-          '<a class="moments-pill" href="'+esc(f.report.url)+'" target="_blank" rel="noopener noreferrer">Read report</a></div></article>' +
+      '<header><span class="moments-featured-date">'+esc(p.date)+'</span><h2 id="moments-featured-title">'+esc(p.caption)+'</h2></header>' +
+      '<div class="moments-media-grid moments-summit-grid">' +
+        '<article class="moments-media-card"><div class="moments-media-preview moments-summit-photo">' +
+          '<button type="button" class="moments-lightbox-trigger" data-src="'+esc(p.src)+'" data-caption="'+esc(p.date+' — '+p.caption)+'" aria-label="View summit panel photo">' +
+          '<img decoding="async" src="'+esc(p.src)+'" width="'+esc(p.width)+'" height="'+esc(p.height)+'" alt="'+esc(p.caption)+'"></button>' +
+        '</div><div class="moments-media-copy"><a class="moments-pill" href="'+esc(f.report.url)+'" target="_blank" rel="noopener noreferrer">Read report</a></div></article>' +
         '<article class="moments-media-card"><div class="moments-media-preview moments-video-preview">' +
           '<button type="button" class="moments-video-play" data-video="'+esc(f.video.id)+'" aria-label="Play summit talk">' +
           '<img loading="lazy" src="https://i.ytimg.com/vi/'+esc(f.video.id)+'/hqdefault.jpg" alt="Summit talk preview"><span class="moments-play-symbol" aria-hidden="true">▶</span></button>' +
@@ -71,17 +72,19 @@
           '<a class="moments-pill" href="'+esc(f.video.url)+'" target="_blank" rel="noopener noreferrer">Play talk</a></div></article>' +
       '</div></section>';
   }
-  function setupLightbox(mount) {
+  function setupLightbox(mount,featured) {
     var dialog = document.createElement('dialog');
     dialog.className = 'moments-lightbox'; dialog.setAttribute('aria-labelledby','moments-lightbox-caption');
     dialog.innerHTML = '<div class="moments-lightbox-content"><button type="button" class="moments-lightbox-close" aria-label="Close photo">×</button><img alt=""><p id="moments-lightbox-caption"></p></div>';
     document.body.appendChild(dialog);
     var image = dialog.querySelector('img'), caption = dialog.querySelector('p'), trigger;
-    mount.addEventListener('click',function(e) {
+    function openPhoto(e) {
       var button=e.target.closest('.moments-lightbox-trigger'); if(!button) return;
       trigger=button; image.src=button.dataset.src; image.alt=button.dataset.caption;
       caption.textContent=button.dataset.caption; dialog.showModal();
-    });
+    }
+    mount.addEventListener('click',openPhoto);
+    featured.addEventListener('click',openPhoto);
     dialog.querySelector('button').addEventListener('click',function(){dialog.close();});
     dialog.addEventListener('click',function(e){if(e.target===dialog) dialog.close();});
     dialog.addEventListener('close',function(){image.removeAttribute('src'); if(trigger && trigger.isConnected) trigger.focus();});
@@ -90,7 +93,7 @@
     var mount=document.getElementById('moments-collage'), filters=document.getElementById('moments-filters'), count=document.getElementById('moments-count'), featured=document.getElementById('moments-featured');
     if(!mount || !filters || !count || !featured) return;
     try {
-      var res=await fetch('assets/data/moments.json?v=gallery-two-views-20261224');
+      var res=await fetch('assets/data/moments.json?v=gallery-summit-feature-20261224');
       if(!res.ok) throw Error('Photos unavailable');
       var data=await res.json(), active='', lastWidth=0;
       featured.innerHTML=buildFeatured(data.featured);
@@ -116,7 +119,7 @@
         frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; frame.allowFullscreen=true;
         button.replaceWith(frame);
       });
-      render(true); setupLightbox(mount);
+      render(true); setupLightbox(mount,featured);
       if(typeof ResizeObserver==='function') new ResizeObserver(function(){render(false);}).observe(mount);
       else window.addEventListener('resize',function(){render(false);});
     } catch(e) { mount.innerHTML='<p class="moments-empty">Could not load photos. Please refresh the page.</p>'; console.error(e); }
