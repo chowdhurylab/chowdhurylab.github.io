@@ -1,6 +1,18 @@
 {
   "gallery": [
     {
+      "src": "assets/images/moments/ratul-uflorida-seminar.jpg",
+      "caption": "Ratul giving a seminar at U Florida, Chemical Engineering.",
+      "date": "Fall 2026",
+      "year": 2026,
+      "category": "Conferences",
+      "group": "We are",
+      "width": 1440,
+      "height": 994,
+      "url": "https://youtu.be/B5sjIZviHyc",
+      "linkLabel": "Watch seminar"
+    },
+    {
       "src": "assets/images/moments/iowa-bio-panel.jpg",
       "caption": "Ratul leads Iowa Bio panel, Ankeny",
       "category": "Conferences",

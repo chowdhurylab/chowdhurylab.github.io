@@ -47,7 +47,7 @@
         var w = Math.max(1,row.height*ratio(p));
         var date = p.date || (p.year ? String(p.year) : 'Undated');
         var fullCaption = date + ' — ' + p.caption;
-        var story = /^https:\/\//i.test(p.url || '') ? '<a class="moments-pill moments-story-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">Read story</a>' : '';
+        var story = /^https:\/\//i.test(p.url || '') ? '<a class="moments-pill moments-story-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc(p.linkLabel || 'Read story')+'</a>' : '';
         return '<figure class="moments-photo" data-group="'+esc(p.group)+'" style="--photo-width:'+w.toFixed(2)+'px">' +
           '<button type="button" class="moments-lightbox-trigger" data-src="'+esc(p.src)+'" data-caption="'+esc(fullCaption)+'" aria-label="View '+esc(fullCaption)+'">' +
           '<img loading="lazy" decoding="async" src="'+esc(p.src)+'" alt="'+esc(p.caption)+'" width="'+esc(p.width)+'" height="'+esc(p.height)+'"></button>' +
@@ -93,7 +93,7 @@
     var mount=document.getElementById('moments-collage'), filters=document.getElementById('moments-filters'), count=document.getElementById('moments-count'), featured=document.getElementById('moments-featured');
     if(!mount || !filters || !count || !featured) return;
     try {
-      var res=await fetch('assets/data/moments.json?v=gallery-summit-feature-20261224');
+      var res=await fetch('assets/data/moments.json?v=gallery-florida-seminar-20261224');
       if(!res.ok) throw Error('Photos unavailable');
       var data=await res.json(), active='', lastWidth=0;
       featured.innerHTML=buildFeatured(data.featured);
