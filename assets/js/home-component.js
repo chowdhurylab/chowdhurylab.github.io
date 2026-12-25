@@ -3,6 +3,14 @@
     return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
+  // Keep each adjacent word independently animatable without reflowing the paragraph.
+  function affiliationWords(text) {
+    return String(text || '').split(/(\s+)/).map(function(part) {
+      if (!part || /^\s+$/.test(part)) return part;
+      if (!/[\p{L}\p{N}]/u.test(part)) return escapeHtml(part);
+      return '<span class="home-affiliation-word">' + escapeHtml(part) + '</span>';
+    }).join('');
+  }
   function affiliationLink(item) {
     return '<a class="home-affiliation-link" href="' + escapeHtml(item.href) +
       '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.label) + '</a>';
@@ -25,9 +33,9 @@
 
     if (nanovaccine && cbe && iastate && ames && cmi) {
       return nanovaccine +
-        ' and affiliated to the ' + cbe +
-        ' department at ' + iastate +
-        ', and ' + ames + ' (' + cmi + ')';
+        affiliationWords(' and affiliated to the ') + cbe +
+        affiliationWords(' department at ') + iastate +
+        affiliationWords(', and ') + ames + ', ' + cmi;
     }
 
     var links = affiliations.map(function (item) {
@@ -35,8 +43,8 @@
     });
 
     if (links.length === 1) return links[0];
-    if (links.length === 2) return links[0] + ' and affiliated to the ' + links[1];
-    if (links.length === 3) return links[0] + ' and affiliated to the ' + links[1] + ' department at ' + links[2];
+    if (links.length === 2) return links[0] + affiliationWords(' and affiliated to the ') + links[1];
+    if (links.length === 3) return links[0] + affiliationWords(' and affiliated to the ') + links[1] + affiliationWords(' department at ') + links[2];
 
     return links.join(', ');
   }
@@ -87,8 +95,8 @@
     var description = String(hero.description || '').replace(/<(strong|b)>(.*?)<\/\1>/gi, '<span class="home-hero-highlight">$2</span>');
 
     var affiliationBody = buildAffiliations(hero);
-    var affiliationPrefix = hero.affiliationsText ? hero.affiliationsText + ' ' : '';
-    var affiliationSuffix = hero.affiliationsSuffix || '';
+    var affiliationPrefix = hero.affiliationsText ? affiliationWords(hero.affiliationsText + ' ') : '';
+    var affiliationSuffix = affiliationWords(hero.affiliationsSuffix || '');
     var externalLogos = [
       { src: 'images/us-department-of-energy.png', alt: 'U.S. Department of Energy', href: 'https://www.energy.gov/' },
       { src: 'images/national-science-foundation.png', alt: 'National Science Foundation', href: 'https://www.nsf.gov/' },

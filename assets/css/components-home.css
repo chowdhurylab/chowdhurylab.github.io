@@ -45,6 +45,27 @@
   text-decoration: underline;
   transform: scale(1.04);
 }
+.home-affiliation-word {
+  display: inline-block;
+  transition: transform .14s ease;
+}
+.home-affiliation-word:has(+ .home-affiliation-link:is(:hover,:focus-visible)) {
+  transform: scaleX(.90);
+  transform-origin: left center;
+}
+.home-affiliation-link:is(:hover,:focus-visible) + .home-affiliation-word {
+  transform: scaleX(.90);
+  transform-origin: right center;
+}
+/* Two linked affiliations can meet at a comma: only that adjacent link yields. */
+.home-affiliation-link:not(:hover,:focus-visible):has(+ .home-affiliation-link:is(:hover,:focus-visible)) {
+  transform: scaleX(.98);
+  transform-origin: left center;
+}
+.home-affiliation-link:is(:hover,:focus-visible) + .home-affiliation-link:not(:hover,:focus-visible) {
+  transform: scaleX(.98);
+  transform-origin: right center;
+}
 .home-hero-affiliations .home-affiliation-link:active {
   transform: scale(1.02);
 }
@@ -97,6 +118,7 @@ a.home-hero-cta:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .home-hero-affiliations .home-affiliation-link,
+  .home-affiliation-word,
   a.home-hero-cta { transition: none; }
   .home-hero-affiliations .home-affiliation-link:hover,
   .home-hero-affiliations .home-affiliation-link:focus-visible,
@@ -104,6 +126,8 @@ a.home-hero-cta:focus-visible {
   a.home-hero-cta:hover,
   a.home-hero-cta:focus-visible,
   a.home-hero-cta:active { transform: none; }
+  .home-hero-affiliations .home-affiliation-word,
+  .home-hero-affiliations .home-affiliation-link { transform: none !important; }
 }
 
 #banner.home-banner > .content {

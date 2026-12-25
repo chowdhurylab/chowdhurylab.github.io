@@ -262,3 +262,19 @@ test("home affiliations are black underlined regular links and sidebar label is 
   assert.match(sidebar,/min-width: 2\.5rem;\s*min-height: 10rem;\s*font-size: calc\(var\(--latest-font-size\) \* 1\.2\)/);
   assert.match(sidebar,/--latest-font-size: \.76rem/);
 });
+
+
+test("affiliation comma punctuation and neighboring words animate independently",async()=>{
+  const data=JSON.parse(read("assets/data/home.json"));
+  const hero={innerHTML:""},image={innerHTML:""};let load;
+  const document={getElementById:id=>({"home-hero-content":hero,"home-hero-image":image}[id]),addEventListener:(_,fn)=>load=fn};
+  vm.runInNewContext(read("assets/js/home-component.js"),{document,fetch:async()=>({json:async()=>data}),console});
+  await load();
+  const content=hero.innerHTML.match(/<p class="home-hero-affiliations">([\s\S]*?)<\/p>/)[1];
+  assert.equal(content.replace(/<[^>]+>/g,""),"We are located within the Nanovaccine Institute and affiliated to the Chemical &amp; Biological Engineering department at Iowa State, and Ames National Laboratory, Critical Mineral Innovation Hub.");
+  assert.match(content,/<span class="home-affiliation-word">the<\/span> <a class="home-affiliation-link"/);
+  assert.equal((content.match(/class="home-affiliation-link"/g)||[]).length,5);
+  const css=read("assets/css/components-home.css");
+  assert.match(css,/\.home-affiliation-word:has\(\+ \.home-affiliation-link:is\(:hover,:focus-visible\)\) \{[^}]*scaleX\(\.90\)/);
+  assert.match(css,/\.home-affiliation-link:is\(:hover,:focus-visible\) \+ \.home-affiliation-word \{[^}]*scaleX\(\.90\)/);
+});
