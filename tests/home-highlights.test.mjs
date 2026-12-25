@@ -168,6 +168,18 @@ test("Research presents six cards grouped into StructF and PixF without a carous
   assert.match(read("assets/css/components-research.css"),/\.research-intro-paragraph \{[^}]*font-weight: 210;/);
 
   assert.match(areaMount.innerHTML,/research-app-icon/);
+  assert.match(areaMount.innerHTML,/EscaPRRS, Bioinformatics \(2026\)/);
+  assert.equal((areaMount.innerHTML.match(/class="research-theme-figure research-figure-matched"/g)||[]).length,2);
+  assert.match(areaMount.innerHTML,/class="research-theme-figure research-figure-wide"><img src="assets\/images\/research\/pixf-fluorescence\.png"/);
+  assert.match(areaMount.innerHTML,/PixF enables non-standard segmentation and pixel-to-fluorescence signal quantification/);
+  for(const card of areaMount.innerHTML.split('<article class="research-theme').slice(1)) {
+    const apps=card.indexOf('class="research-tool-list"');
+    if(apps>=0) assert.ok(apps>card.indexOf('Selected papers') && apps>card.indexOf('</ul>'));
+  }
+  const researchCSS=read("assets/css/components-research.css");
+  assert.match(researchCSS,/\.research-app-icon \{[^}]*background: transparent; color: var\(--research-accent\)/);
+  assert.match(researchCSS,/\.research-paper-link \{[^}]*color: #000;[^}]*text-decoration-color: var\(--research-accent\)/);
+  assert.match(researchCSS,/\.research-paper-link:hover[^}]*color: var\(--research-accent\)/);
   assert.match(areaMount.innerHTML,/CTRL-V/);
   assert.match(areaMount.innerHTML,/research-bar-brenda/);
   assert.match(areaMount.innerHTML,/research-bar-catlog/);

@@ -26,14 +26,17 @@
 .research-theme-copy p { color: #373737; font-size: .95rem; font-weight: 300; line-height: 1.48; margin: 0; }
 .research-tool-list { display: flex; flex-wrap: wrap; align-items: stretch; gap: .45rem; margin: .6rem 0 0; }
 .research-app { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 88px; min-height: 84px; padding: .45rem .22rem; gap: .3rem; border: 1px solid #d9d9d9; color: #222; border-radius: 12px; background: #fff; box-shadow: 0 2px 0 #e5e5e5; text-decoration: none; text-align: center; transition: color .15s, background .15s, transform .15s, box-shadow .15s, border-color .15s; }
-.research-app-icon { display: grid; place-items: center; background: var(--research-accent); color: #fff; border-radius: 9px; width: 36px; height: 36px; font-size: 1.15rem; line-height: 1; }
+.research-app-icon { display: grid; place-items: center; background: transparent; color: var(--research-accent); border-radius: 9px; width: 36px; height: 36px; font-size: 1.15rem; line-height: 1; }
 .research-app-name { color: inherit; font-size: .77rem; line-height: 1.13; font-weight: 400; overflow-wrap: anywhere; }
 .research-app-detail { color: #777; font-size: .62rem; font-weight: 300; line-height: 1.1; }
-a.research-app:hover,a.research-app:focus-visible { color: #fff !important; background: var(--research-accent); border-color: var(--research-accent); box-shadow: inset 0 3px 5px #0003; transform: translateY(1px); }
-a.research-app:hover .research-app-detail,a.research-app:focus-visible .research-app-detail { color: #fff; }
-a.research-app:active { transform: translateY(3px); box-shadow: inset 0 4px 6px #0004; }
+a.research-app:hover,a.research-app:focus-visible { color: #222 !important; background: #fff; border-color: var(--research-accent); box-shadow: 0 0 0 1px var(--research-accent), inset 0 2px 4px #0001; transform: translateY(1px); }
+a.research-app:hover .research-app-detail,a.research-app:focus-visible .research-app-detail { color: #555; }
+a.research-app:active { border-color: var(--research-accent); transform: translateY(2px); box-shadow: inset 0 3px 5px #0003; }
 .research-theme-figure { margin: .6rem 0 0; max-width: 205px; }
 .research-theme-figure img { display: block; width: 100%; height: auto; object-fit: contain; background: #fff; }
+.research-figure-matched { width: 100%; max-width: 205px; }
+.research-figure-matched img { aspect-ratio: 4 / 3; object-fit: contain; }
+.research-figure-wide { width: 100%; max-width: 520px; }
 .research-theme-figure figcaption { color: #666; font-size: .66rem; line-height: 1.4; margin: .35rem 0 0; }
 .research-dataset-feature { margin: .7rem 0 0; padding: .75rem .85rem; background: #fafafa; border: 1px solid #ececec; border-radius: 8px; }
 .research-feature-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem .8rem; margin-bottom: .5rem; }
@@ -76,8 +79,8 @@ a.research-app:active { transform: translateY(3px); box-shadow: inset 0 4px 6px 
 .research-theme-papers ul { list-style: none; margin: 0; padding: 0; }
 .research-theme-papers li { margin: 0 0 .5rem; padding: 0; line-height: 1.35; }
 .research-theme-papers li:last-child { margin: 0; }
-.research-paper-link { font-size: .86rem; font-weight: 300; color: #272727; border: 0; text-decoration: none; transition: color .15s; overflow-wrap: anywhere; }
-.research-paper-link:hover,.research-paper-link:focus-visible { color: var(--research-readable) !important; text-decoration: underline; }
+.research-paper-link { font-size: .86rem; font-weight: 300; color: #000; border: 0; text-decoration: underline; text-decoration-color: var(--research-accent); text-decoration-thickness: 1px; text-underline-offset: .18em; transition: color .15s; overflow-wrap: anywhere; }
+.research-paper-link:hover,.research-paper-link:focus-visible { color: var(--research-accent) !important; text-decoration: underline; text-decoration-color: var(--research-accent); }
 .research-paper-meta { display: block; color: #707070; font-size: .69rem; font-weight: 300; margin-top: .12rem; }
 .research-paper-meta strong { color: #181818; font-weight: 600; }
 .research-empty,.research-loading { color: #737373; }

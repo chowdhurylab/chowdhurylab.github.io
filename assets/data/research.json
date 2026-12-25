@@ -241,7 +241,7 @@
           ],
           "image": "images/carousel/publication-cards/escaprrs-orf5.png",
           "alt": "EscaPRRS-ORF5 overview, Figure 1 of the Bioinformatics paper",
-          "credit": "Chowdhury et al., Bioinformatics (2026), Fig. 1",
+          "credit": "EscaPRRS, Bioinformatics (2026)",
           "papers": [
             {
               "label": "EscaPRRS-ORF5",
@@ -275,7 +275,8 @@
               "link": "https://pubs.acs.org/doi/abs/10.1021/acs.jcim.5c01809",
               "preprint": false
             }
-          ]
+          ],
+          "figureSize": "matched"
         },
         {
           "title": "Mechanistic metabolic modeling",
@@ -331,7 +332,8 @@
               "icon": "chart-line",
               "detail": "Toxicity prediction"
             }
-          ]
+          ],
+          "figureSize": "matched"
         }
       ],
       "description": "Our structural biology, molecular modeling, AI tools and datasets."
@@ -363,7 +365,11 @@
               "preprint": false
             }
           ],
-          "cardType": "wide"
+          "cardType": "wide",
+          "image": "assets/images/research/pixf-fluorescence.png",
+          "figureSize": "wide",
+          "alt": "Intestinal tissue fluorescence microscopy showing SNA, MAL II and DAPI channels and their spatial signal intensity profiles.",
+          "credit": "PixF enables non-standard segmentation and pixel-to-fluorescence signal quantification."
         }
       ],
       "description": "An open-source imaging arm, fully led and maintained by our undergraduate software engineering team."

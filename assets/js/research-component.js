@@ -34,7 +34,8 @@
   }
   function figureMarkup(t, cls) {
     if (!t.image) return '';
-    return '<figure class="' + cls + '"><img src="' + esc(t.image) + '" alt="' + esc(t.alt) +
+    var size = t.figureSize === 'matched' ? ' research-figure-matched' : t.figureSize === 'wide' ? ' research-figure-wide' : '';
+    return '<figure class="' + cls + size + '"><img src="' + esc(t.image) + '" alt="' + esc(t.alt) +
       '" loading="lazy" decoding="async">' +
       (t.credit ? '<figcaption>' + esc(t.credit) + '</figcaption>' : '') + '</figure>';
   }
@@ -68,9 +69,9 @@
       '<div class="research-feature-recognition"><p>' + esc(f.recognition) + '</p><div class="research-reference-links">' +
       f.links.map(function(t){return link(t.url,t.name,'research-reference-link');}).join('') + '</div></div></section>';
   }
-  function papersMarkup(papers) {
+  function papersMarkup(papers, tools) {
     return '<div class="research-theme-papers"><h4>Selected papers</h4><ul>' +
-      papers.map(paperMarkup).join('') + '</ul></div>';
+      papers.map(paperMarkup).join('') + '</ul>' + toolsMarkup(tools) + '</div>';
   }
   function projectsMarkup(projects) {
     if (!projects || !projects.length) return '';
@@ -86,8 +87,8 @@
     return '<article class="research-theme research-card' + (wide ? ' research-card-wide' : '') +
       (t.cardType === 'quantum' ? ' research-quantum-focus' : '') + '">' +
       '<h3>' + esc(t.title) + '</h3><div class="research-card-content"><div class="research-theme-copy"><p>' + esc(t.text) +
-      '</p>' + toolsMarkup(t.tools) + featureMarkup(t.feature) + projectsMarkup(t.projects) +
-      figureMarkup(t, 'research-theme-figure') + '</div>' + papersMarkup(t.papers) + '</div></article>';
+      '</p>' + featureMarkup(t.feature) + projectsMarkup(t.projects) +
+      figureMarkup(t, 'research-theme-figure') + '</div>' + papersMarkup(t.papers, t.tools) + '</div></article>';
   }
   function groupMarkup(g) {
     return '<section class="research-suite research-suite-' + (g.accent === 'blue' ? 'blue' : 'orange') +
@@ -101,7 +102,7 @@
     var areas = document.getElementById('research-areas');
     if (!intro || !areas) return;
     try {
-      var res = await fetch('assets/data/research.json?v=compact-20261224');
+      var res = await fetch('assets/data/research.json?v=card-links-20261225');
       if (res.ok === false) throw new Error('Research data unavailable');
       var data = await res.json();
       intro.innerHTML = data.introParagraphs.map(function(p) {
