@@ -300,13 +300,14 @@
     },
     "photo": {
       "src": "assets/images/moments/uc-davis-summit-panel.jpg",
-      "caption": "Ratul speaks at the State of Science Summit Panel, UC Davis on Emerging feed additives for enteric methane reduction. Invited by Global Methane Hub",
+      "caption": "Ratul speaks at the State of Science Summit panel, UC Davis on Emerging feed additives for enteric methane reduction.",
       "category": "Conferences",
       "group": "We are",
       "width": 1168,
       "height": 888,
       "year": 2025,
-      "date": "Summer 2025"
+      "date": "Summer 2025",
+      "invitedBy": "Invited by Global Methane Hub"
     }
   }
 }

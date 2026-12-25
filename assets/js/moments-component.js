@@ -59,7 +59,10 @@
     if (!f || !f.photo || !f.report || !f.video || !/^[\w-]{11}$/.test(f.video.id)) return '';
     var p=f.photo;
     return '<section class="moments-featured" aria-labelledby="moments-featured-title">' +
-      '<header><span class="moments-featured-date">'+esc(p.date)+'</span><h2 id="moments-featured-title">'+esc(p.caption)+'</h2></header>' +
+      '<span class="moments-featured-pin" role="img" aria-label="Pinned feature" title="Pinned feature"><i class="fas fa-thumbtack" aria-hidden="true"></i></span>' +
+      '<header><div class="moments-featured-meta"><span class="moments-featured-date">'+esc(p.date)+'</span>' +
+      (p.invitedBy ? '<span class="moments-featured-invited">'+esc(p.invitedBy)+'</span>' : '') +
+      '</div><h2 id="moments-featured-title">'+esc(p.caption)+'</h2></header>' +
       '<div class="moments-media-grid moments-summit-grid">' +
         '<article class="moments-media-card"><div class="moments-media-preview moments-summit-photo">' +
           '<button type="button" class="moments-lightbox-trigger" data-src="'+esc(p.src)+'" data-caption="'+esc(p.date+' — '+p.caption)+'" aria-label="View summit panel photo">' +
@@ -93,17 +96,17 @@
     var mount=document.getElementById('moments-collage'), filters=document.getElementById('moments-filters'), count=document.getElementById('moments-count'), featured=document.getElementById('moments-featured');
     if(!mount || !filters || !count || !featured) return;
     try {
-      var res=await fetch('assets/data/moments.json?v=gallery-early-moments-20261225');
+      var res=await fetch('assets/data/moments.json?v=summit-pinned-20261225');
       if(!res.ok) throw Error('Photos unavailable');
       var data=await res.json(), active='', lastWidth=0;
       featured.innerHTML=buildFeatured(data.featured);
-      filters.innerHTML=categories.map(function(c){return '<button type="button" class="moments-pill" data-category="'+esc(c)+'" aria-pressed="'+(c===active)+'">'+esc(c)+'</button>';}).join('');
+      filters.innerHTML=categories.map(function(c){return '<button type="button" class="moments-pill" data-category="'+esc(c)+'" aria-pressed="'+(c===active)+'">'+esc(c==='Having fun'?'Having Fun':c)+'</button>';}).join('');
       function render(force) {
         var width=Math.floor(mount.clientWidth);
         if(!width || (!force && Math.abs(width-lastWidth)<8)) return;
         lastWidth=width;
         var visible=photos(data,active);
-        count.textContent=visible.length+' '+(visible.length===1?'photo':'photos');
+        count.textContent=visible.length+' gallery '+(visible.length===1?'photo':'photos');
         mount.innerHTML=buildGallery(visible,width);
       }
       filters.addEventListener('click',function(e){

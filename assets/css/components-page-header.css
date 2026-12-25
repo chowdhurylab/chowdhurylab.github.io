@@ -28,3 +28,6 @@ header.main.lab-page-header > p {
   text-transform: uppercase;
   margin: 0;
 }
+
+header.main.lab-page-header > p.members-page-subtitle,
+header.main.lab-page-header > p.moments-page-subtitle { color: #000; }

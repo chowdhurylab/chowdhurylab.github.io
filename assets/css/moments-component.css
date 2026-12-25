@@ -84,3 +84,12 @@
 .moments-summit-grid .moments-media-copy { flex:1; }
 .moments-summit-grid .moments-video-preview iframe { position:absolute; inset:0; }
 @media(max-width:600px) { .moments-summit-grid .moments-media-preview { aspect-ratio: 4 / 3; } }
+
+/* Permanently pinned Summit feature; filters only affect the gallery below. */
+#moments-featured { margin: .55rem 0 1.15rem; }
+.moments-featured { position:relative; }
+.moments-featured > header { display:block; padding-right:1.35rem; }
+.moments-featured-meta { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin:0 0 .5rem; }
+.moments-featured > header .moments-featured-invited { display:inline-flex; align-items:center; border-radius:999px; padding:2px 9px; border:1px solid #000; background:#000; color:#fff; font-weight:400; }
+.moments-featured > header h2 { font-family:"Helvetica Neue",system-ui,Helvetica,Arial,sans-serif; font-weight:200; color:#000; }
+.moments-featured-pin { position:absolute; top:.85rem; right:.9rem; color:#999; font-size:.8rem; line-height:1; transform:rotate(35deg); cursor:default; }
