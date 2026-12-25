@@ -32,44 +32,71 @@
     };
   }
 
-  function summarizeExpertise(author, expertiseData) {
-    var slug = author.slug;
-    var curated = expertiseData && expertiseData.authors && expertiseData.authors[slug];
-    if (curated && curated.expertise && curated.expertise.length) {
-      return {
-        items: curated.expertise.slice(0, 5),
-        note: curated.notes || 'Expertise distribution is currently curated from available profile and publication context.'
-      };
+  // Primary research themes inferred from each paper's title and indexed context.
+  // Specific scientific domains precede broader computational methods.
+  var TOPIC_RULES = [
+    ['Critical minerals & metal binding', /\b(?:rare earth|lanthanid\w*|lanmodulin|critical mineral\w*|metal (?:binding|selectivity|separation|coordination)|dysprosium|neodymium|ree separation)\b/i],
+    ['Methanogenesis & metalloenzymes', /\b(?:methanogen\w*|methane mitigation|enteric methane|methyl coenzyme reductase|metalloenzym\w*|f430)\b/i],
+    ['Quantum chemistry & conformer sampling', /\b(?:fastcrest|conform\w* (?:search\w*|sampling)|semiempirical|electronic structure|quantum chemistry|gfn2)\b/i],
+    ['Peptide biophysics', /\b(?:cyclic peptides?|macrocycles?|cyclome\w*|replica exchange)\b/i],
+    ['Enzyme kinetics & engineering', /\b(?:enzyme (?:kinetics|kinetic|engineering|variant|classification|evolution|activity)|cataly\w*|catrange|catlog|realkcat|kcat|hydrolases?|adenylation domain|thioesterase|directed evolution)\b/i],
+    ['Biological imaging', /\b(?:image analysis|histology|computer vision|receptor mapping|pixf|biological imaging)\b/i],
+    ['Immunology & immunotherapy', /\b(?:car t|cell therapy|immunotherapy|cgAS.sting|immune signaling|ulcerative colitis|inflammatory bowel)\b/i],
+    ['Virology & vaccines', /\b(?:virus|viruses|viral|virology|vaccine\w*|parechovirus|coronavirus|prrsv|sars.cov.2|influenza|norovirus|immunoinformatics|epitope\w*|antibody)\b/i],
+    ['Metabolic modeling & biomanufacturing', /\b(?:metabol\w*|flux balance|flux prediction\w*|systems biology|biomanufacturing|photosynthe\w*|microbial biosynthesis|fatty acid\w*|genome.scale model\w*)\b/i],
+    ['Membranes & molecular transport', /\b(?:membrane\w*|porin\w*|nanopore\w*|water channel\w*|permeation|permeability|nanoreactor\w*|foldamer\w*)\b/i],
+    ['Drug discovery & delivery', /\b(?:drug\w*|polypharmacology|kinase\w*|nanomedicine|polymer therapeutic\w*|microrna|protein ligand)\b/i],
+    ['Protein interactions & structural AI', /\b(?:protein.protein|protein binding|binding affin\w*|binding site\w*|protein language model\w*|structure prediction|protein folding|seq2bind|twin peaks|rgn2|structural bioinformatics)\b/i],
+    ['Protein design & biosensors', /\b(?:protein design|protein engineering|biosensor\w*|sequence optimization|ipro|synthetic biology|protein structure)\b/i],
+    ['Plant biology', /\b(?:plant biology|switchgrass|flowering|genetic regulation)\b/i],
+    ['Environmental & process engineering', /\b(?:water treatment|filtration|filter\w*|photocataly\w*|biodiesel|renewable fuel\w*|biomass conversion|process optimization)\b/i],
+    ['Synthetic cells & biomaterials', /\b(?:synthetic cells|artificial cells|biomimetic materials|biomaterials)\b/i],
+    ['Physics & cosmology', /\b(?:cosmology|black holes|gravitation|gauss.bonnet)\b/i],
+    ['Computational biology & AI', /\b(?:machine learning|deep learning|reinforcement learning|computational biology|algorithms?|computational modeling|molecular simulations|molecular dynamics)\b/i]
+  ];
+  function normalizeContext(value) {
+    return String(value || '').replace(/[‐‑‒–—−]/g, '-').replace(/[-_/]/g,' ').toLowerCase();
+  }
+  function classifyPaper(pub) {
+    var title = normalizeContext(pub.title);
+    var context = normalizeContext([pub.title, (pub.searchKeywords || []).join(' '), pub.abstract || '', (pub.keywords || []).join ? (pub.keywords || []).join(' ') : pub.keywords].join(' '));
+    // Use the complete indexed context, rather than the member's stated research interests.
+    // A paper receives one primary domain so the shares do not double count it.
+    // Domain-specific exceptions resolve overlapping title terms.
+    if (/\b(?:cyclome\w*|cyclic peptides?)\b/.test(title)) return 'Peptide biophysics';
+    if (/\b(?:fastcrest|conformer search\w*)\b/.test(title)) return 'Quantum chemistry & conformer sampling';
+    if (/\b(?:biosensor\w*)\b/.test(title)) return 'Protein design & biosensors';
+    if (/\b(?:artificial cells)\b/.test(title)) return 'Synthetic cells & biomaterials';
+    if (/\b(?:flowering|switchgrass)\b/.test(title)) return 'Plant biology';
+    if (/\b(?:pathogen removal|virus removal|water treatment|photocatalytic|biodiesel)\b/.test(title)) return 'Environmental & process engineering';
+    for (var i = 0; i < TOPIC_RULES.length; i++) {
+      if (TOPIC_RULES[i][1].test(context)) return TOPIC_RULES[i][0];
     }
-
-    var researchText = String(author.research || '').trim();
-    if (!researchText) {
-      return {
-        items: [
-          { label: 'General research', value: 100 }
-        ],
-        note: 'No structured contribution metadata is available yet, so this chart falls back to profile information.'
-      };
-    }
-
-    var parts = researchText
-      .split(/,|;| and /i)
-      .map(function (item) { return item.trim(); })
-      .filter(Boolean)
-      .slice(0, 5);
-
-    var base = Math.floor(100 / Math.max(parts.length, 1));
-    var items = parts.map(function (label, index) {
-      return {
-        label: label,
-        value: index === parts.length - 1 ? 100 - base * (parts.length - 1) : base
-      };
+    return 'Other research';
+  }
+  function summarizeExpertise(papers) {
+    var counts = new Map(), seen = new Set(), total = 0;
+    (papers.firstAuthor || []).concat(papers.coAuthor || []).forEach(function(pub) {
+      var key = String(pub.doi || pub.title || pub.link || '').trim().toLowerCase();
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      var topic = classifyPaper(pub);
+      counts.set(topic, (counts.get(topic) || 0) + 1);
+      total++;
     });
-
-    return {
-      items: items,
-      note: 'This expertise chart is auto-generated from the member profile for now. It can be upgraded with paper-level author-contribution metadata later.'
-    };
+    if (!total) return { items: [] };
+    var ranked = Array.from(counts, function(entry) { return { label: entry[0], count: entry[1] }; })
+      .sort(function(a,b) { return b.count-a.count || a.label.localeCompare(b.label); });
+    var items = ranked.slice(0,5);
+    if (ranked.length > 5) items.push({ label: 'Other topics', count: ranked.slice(5).reduce(function(sum,item){return sum+item.count;},0), other:true });
+    // Largest-remainder rounding preserves an exact 100% total.
+    var remaining = 100;
+    items.forEach(function(item) {
+      var exact = 100*item.count/total;
+      item.value = Math.floor(exact); item.remainder = exact-item.value; remaining -= item.value;
+    });
+    items.slice().sort(function(a,b){return b.remainder-a.remainder;}).slice(0,remaining).forEach(function(item){item.value++;});
+    return { items: items };
   }
 
   function buildPieGradient(items) {
@@ -80,7 +107,7 @@
       var start = (current / total) * 100;
       current += value;
       var end = (current / total) * 100;
-      var color = PIE_COLORS[index % PIE_COLORS.length];
+      var color = item.other ? '#b6b6b6' : PIE_COLORS[index % PIE_COLORS.length];
       return color + ' ' + start + '% ' + end + '%';
     });
     return 'conic-gradient(' + stops.join(', ') + ')';
@@ -115,19 +142,19 @@
 
   function renderPieChart(expertise) {
     var items = expertise.items || [];
+    if (!items.length) return '<p class="author-empty">No publications listed yet.</p>';
     return '' +
       '<div class="author-pie-wrap">' +
       '  <div class="author-pie" style="background:' + buildPieGradient(items) + '"></div>' +
       '  <div class="author-pie-legend">' + items.map(function (item, index) {
         return '' +
           '<div class="author-pie-legend-item">' +
-          '  <span class="author-pie-swatch" style="background:' + PIE_COLORS[index % PIE_COLORS.length] + '"></span>' +
+          '  <span class="author-pie-swatch" style="background:' + (item.other ? '#b6b6b6' : PIE_COLORS[index % PIE_COLORS.length]) + '"></span>' +
           '  <span class="author-pie-label">' + escapeHtml(item.label) + '</span>' +
           '  <span class="author-pie-value">' + escapeHtml(String(item.value)) + '%</span>' +
           '</div>';
       }).join('') + '</div>' +
-      '</div>' +
-      '<p class="author-note">' + escapeHtml(expertise.note || '') + '</p>';
+      '</div>';
   }
 
   function renderPaperList(list) {
@@ -236,11 +263,10 @@
       var results = await Promise.all([
         fetch('assets/data/members.json').then(function (res) { return res.json(); }),
         fetch('assets/data/publications.json').then(function (res) { return res.json(); }),
-        fetch('assets/data/author-expertise.json').then(function (res) { return res.json(); }).catch(function () { return {}; }),
         fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
-      var directory = window.LabPeople.build(results[0], results[3].authors || []);
+      var directory = window.LabPeople.build(results[0], results[2].authors || []);
       var person = directory.find(authorId);
       if (!person || !person.isActive) {
         renderInactivePage(person, mount);
@@ -254,7 +280,7 @@
 
       var author = profileFor(person);
       var papers = computeAuthorPapers(person, publications, directory);
-      var expertise = summarizeExpertise(author, results[2] || {});
+      var expertise = summarizeExpertise(papers);
 
       renderAuthorPage(author, papers, expertise, mount);
     } catch (err) {
@@ -263,5 +289,6 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', loadAuthorPage);
+  if (typeof module !== 'undefined' && module.exports) module.exports = { classifyPaper: classifyPaper, summarizeExpertise: summarizeExpertise, renderPieChart: renderPieChart, computeAuthorPapers: computeAuthorPapers };
+  if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', loadAuthorPage);
 })();
