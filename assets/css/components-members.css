@@ -307,7 +307,7 @@
   max-height: 2.5em;
 }
 .members-card .members-structured-details .member-research {
-  font-weight: 200;
+  font-weight: 500;
   margin-top: .35rem;
   font-size: .84rem;
   min-height: 0;
@@ -330,7 +330,7 @@
   color: #000;
 }
 .members-card .members-loves-label { color: #007fff; font-weight: 200; }
-.members-card .member-research .members-accent-label { font-weight: 200; }
+.members-card .member-research .members-accent-label { font-weight: 500; }
 .members-card .members-card-pills {
   display: flex;
   justify-content: center;
