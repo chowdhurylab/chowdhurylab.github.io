@@ -494,6 +494,39 @@
   "remoteInterns": [],
   "alumni": [
     {
+      "name": "Casey Zielinski",
+      "category": "reu",
+      "period": "Fall 25 - Spring 26",
+      "joined": "Fall 25",
+      "ended": "Spring 2026",
+      "joiningDateSource": "User-confirmed",
+      "description": "CBE · Independent Research",
+      "now": "",
+      "nameAliases": [
+        "Casey Zelinski"
+      ]
+    },
+    {
+      "name": "Alvin Thomas",
+      "category": "reu",
+      "period": "Fall 25 - Spring 26",
+      "joined": "Fall 25",
+      "ended": "Spring 2026",
+      "joiningDateSource": "User-confirmed",
+      "description": "Boeing Research Fellow",
+      "now": ""
+    },
+    {
+      "name": "Rohan Ghosh Dastidar",
+      "category": "graduate",
+      "period": "Summer 25 - Spring 26",
+      "joined": "Summer 25",
+      "ended": "Spring 2026",
+      "joiningDateSource": "User-confirmed",
+      "description": "Remote graduate intern, Chemical Engineering, IIT Kharagpur",
+      "now": ""
+    },
+    {
       "name": "Avishek Bhattacharya",
       "category": "graduate",
       "period": "Fall 25",

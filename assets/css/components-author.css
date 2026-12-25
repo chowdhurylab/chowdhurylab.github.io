@@ -249,13 +249,14 @@
   max-width: 100%;
   transition: transform .14s ease;
 }
+.author-paper-authors .author-paper-author { color: #6b7280; font-weight: 200; }
 .author-paper-colleague,
 .author-paper-person-link,
 .author-paper-person-link:hover,
 .author-paper-person-link:focus-visible,
 .author-paper-person-link:visited {
   color: #000 !important;
-  font-weight: 400;
+  font-weight: 200;
   border: 0;
   text-decoration: underline;
   text-underline-offset: .15em;

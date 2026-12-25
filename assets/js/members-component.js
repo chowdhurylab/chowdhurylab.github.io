@@ -203,8 +203,9 @@
         group.items.map(function (a) {
           var desc = a.description ? ' <span class="members-alumni-program">(' + escapeHtml(a.description) + ')</span>' : '';
           var now = descriptionNow(a);
+          var tenure = a.ended ? ' <span class="members-alumni-tenure">· through ' + escapeHtml(a.ended) + '</span>' : '';
           return '<li>' + (byRole ? '<span class="members-alumni-term">' + escapeHtml(joiningTerm(a).label) + '</span> ' : '') + '<span class="members-alumni-role members-alumni-role--' + escapeHtml(a.category) + '">' + escapeHtml(a.category === 'graduate' && a.degree ? 'Graduate (' + a.degree + ')' : (roles[a.category] || a.category)) + '</span> ' +
-            '<strong class="members-alumni-entry">' + escapeHtml(a.name) + '</strong>' + desc +
+            '<strong class="members-alumni-entry">' + escapeHtml(a.name) + '</strong>' + desc + tenure +
             (now ? ' <span class="members-alumni-now">' + now + '</span>' : '') + '</li>';
         }).join('') + '</ul></div>';
     }).join('');
@@ -213,8 +214,8 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=member-alumni-hierarchy-20261224').then(function (res) { return res.json(); }),
-        fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
+        fetch('assets/data/members.json?v=alumni-type-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/authors.json?v=alumni-type-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
       var data = results[0];

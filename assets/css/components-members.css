@@ -293,6 +293,7 @@
 }
 .members-card .member-email:empty { display:none; }
 .members-card .members-structured-details .member-education {
+  font-weight: 200;
   margin-top: .35rem;
   line-height: 1.25;
   font-size: .79rem;
@@ -306,6 +307,7 @@
   max-height: 2.5em;
 }
 .members-card .members-structured-details .member-research {
+  font-weight: 200;
   margin-top: .35rem;
   font-size: .84rem;
   min-height: 0;
@@ -318,6 +320,7 @@
   max-height: 2.6em;
 }
 .members-card .members-structured-details .member-loves {
+  font-weight: 200;
   margin-top: 0;
   font-size: .84rem;
   line-height: 1.35;
@@ -326,7 +329,8 @@
   overflow: hidden;
   color: #717171;
 }
-.members-card .members-loves-label { color: #3879b5; font-weight: 400; }
+.members-card .members-loves-label { color: #3879b5; font-weight: 200; }
+.members-card .member-research .members-accent-label { font-weight: 200; }
 .members-card .members-card-pills {
   display: flex;
   justify-content: center;
@@ -432,7 +436,7 @@
 .members-alumni-role--graduate { color: #626262; }
 .members-alumni-role--reu, .members-alumni-title--reu { color: #737373; }
 .members-alumni-term { display: inline-block; color: #626262; min-width: 6.4em; margin-right: .35rem; }
-.members-alumni-program { color: #6d6d6d; font-weight: 400; }
+.members-alumni-program, .members-alumni-tenure { color: #6d6d6d; font-weight: 400; }
 .members-alumni-now { color: #454545; font-weight: 400; }
 .members-alumni-now::before { content: "—"; color: #868686; margin: 0 .25em; }
 .members-alumni-now .members-now-label { color: #333; font-weight: 600; }

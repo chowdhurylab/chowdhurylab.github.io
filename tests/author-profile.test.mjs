@@ -37,3 +37,20 @@ test("all active Research Stats profiles show compact details, existing contacts
  assert.match(css,/\.author-paper-person-link:focus-visible \{ transform: scale\(1.04\)/);
  assert.match(css,/transform: scaleX\(\.95\)/);
 });
+
+
+test("Casey, Alvin, and Rohan are alumni, not active stats profiles; author styles are light except self",()=>{
+  for (const [id,joined] of [["casey-zielinski","Fall 25"],["alvin-thomas","Fall 25"],["rohan-ghosh-dastidar","Summer 25"]]) {
+    const p=directory.find(id);
+    assert.equal(p.status,"alumni");assert.equal(p.isActive,false);
+    assert.equal(p.member.joined,joined);assert.equal(p.member.ended,"Spring 2026");
+  }
+  assert.equal(directory.find("nathan-thomas"),null);
+  assert.equal(directory.match("Casey Zelinski").id,"casey-zielinski");
+  const css=read("assets/css/components-author.css"), membersCSS=read("assets/css/components-members.css");
+  assert.match(css,/\.author-paper-authors .author-paper-author \{ color: #6b7280; font-weight: 200; \}/);
+  assert.match(css,/\.author-paper-person-link:visited \{[^}]*color: #000 !important;[^}]*font-weight: 200;[^}]*text-decoration: underline/);
+  assert.match(css,/\.author-paper-subject \{[^}]*font-weight: 700;[^}]*color: #000/);
+  for(const item of ["education","research","loves"])assert.match(membersCSS,new RegExp("\\.member-"+item+" \\{[^}]*font-weight: 200;"));
+  assert.match(read("assets/js/members-component.js"),/a\.ended \? ' <span class="members-alumni-tenure">· through '/);
+});

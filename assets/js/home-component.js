@@ -102,7 +102,8 @@
       { src: 'images/national-science-foundation.png', alt: 'National Science Foundation', href: 'https://www.nsf.gov/' },
       { src: 'images/global-methane-hub.png', alt: 'Global Methane Hub', href: 'https://globalmethanehub.org/' },
       { src: 'images/nih-logo.png', alt: 'National Institutes of Health', href: 'https://www.nih.gov/' },
-      { src: 'images/iowa-economic-development.png', alt: 'Iowa Economic Development', href: 'https://iowaeda.com/' }
+      { src: 'images/iowa-economic-development.png', alt: 'Iowa Economic Development', href: 'https://iowaeda.com/' },
+      { src: 'images/emsl-logo.png', alt: 'Environmental Molecular Sciences Laboratory (EMSL)', href: 'https://www.emsl.pnnl.gov/' }
     ];
     var externalLogosMarkup = externalLogos.map(function (logo) {
       return '<a class="home-external-logo-link" href="' + logo.href + '" target="_blank" rel="noopener noreferrer" aria-label="' + logo.alt + '"><img class="home-external-logo" src="' + logo.src + '" alt="' + logo.alt + '" loading="lazy" /></a>';
@@ -121,7 +122,7 @@
       (cta.subtitle ? '<span class="home-hero-cta-subtitle">' + escapeHtml(cta.subtitle) + '</span>' : '') + '</a></li>' +
       '</ul>' +
       '<section class="home-hero-external" aria-label="External funding logos" aria-roledescription="carousel">' +
-      '<div class="home-funding-header"><span class="home-hero-external-label">External Funding:</span>' +
+      '<div class="home-funding-header"><span class="home-hero-external-label">External Funding</span>' +
       '<div class="home-funding-controls" role="group" aria-label="Funding logo carousel controls">' +
       '<button type="button" data-funding-action="pause" aria-label="Pause funding logo carousel" aria-pressed="false">Ⅱ</button></div></div>' +
       '<div class="home-hero-external-logos" tabindex="0" aria-label="Funding organizations">' + externalLogosMarkup + '</div></section>';

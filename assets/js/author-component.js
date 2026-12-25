@@ -277,9 +277,9 @@
 
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=alumni-type-20261225').then(function (res) { return res.json(); }),
         fetch('assets/data/publications.json').then(function (res) { return res.json(); }),
-        fetch('assets/data/authors.json').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
+        fetch('assets/data/authors.json?v=alumni-type-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
       var directory = window.LabPeople.build(results[0], results[2].authors || []);
