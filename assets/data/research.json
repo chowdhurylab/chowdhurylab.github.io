@@ -1,7 +1,7 @@
 {
   "introParagraphs": [
-    "We are a computational structural biology laboratory working at the interface of quantum coordination chemistry, molecular physics and AI for structural biology. We develop molecular and interaction embeddings for protein–X interactions, where X spans reactive substrates, non-reactive small molecules, enzyme inhibitors and drugs, metal ions, and other proteins.",
-    "We seek predictive structure–function relationships that account for structural dynamics, electronic states and coordination geometries of metal-binding centers, and covalent post-translational modifications (PTMs). Our research connects these molecular mechanisms to protein design and interpretable cellular models."
+    "We are a computational structural biology laboratory working at the interface of quantum coordination chemistry, molecular physics, AI for structural biology, and structural immunoinformatics for One Health. We develop molecular and interaction embeddings for protein–X interactions, where X spans reactive substrates, non-reactive small molecules, enzyme inhibitors and drugs, metal ions, and other proteins.",
+    "We investigate structure–function relationships through conformational dynamics, electronic states and coordination geometries of metal-binding centers, and covalent post-translational modifications (PTMs). We connect these molecular mechanisms to protein design, interpretable cellular metabolic models, and the structural basis of immune recognition across human and animal health."
   ],
   "groups": [
     {
@@ -12,22 +12,27 @@
       "themes": [
         {
           "title": "Audited datasets & AI for structural biology",
-          "text": "We build large, audited structural and biochemical datasets to train machine-learning models that account for sequence, structure, conformational dynamics and assay conditions. Our resources include enzyme kinetics, cyclic peptide dynamics and stability, metal-binding properties, and post-translational modifications.",
+          "text": "We build audited structural and biochemical datasets for machine learning that accounts for sequence, structure, conformational dynamics and assay conditions. CatLog supports assay-aware enzyme kinetics. Cyclome930 is the largest curated, structurally annotated cyclic peptide database reported to date, with replica-exchange molecular dynamics simulations of 930 cyclic peptides. We also investigate post-translational modifications through openPTM.",
           "tools": [
             {
+              "name": "CatLog",
+              "url": "https://catlog.structf.studio/",
+              "icon": "database"
+            },
+            {
               "name": "CatRange",
-              "url": "https://doi.org/10.1093/pnasnexus/pgag309"
+              "url": "https://doi.org/10.1093/pnasnexus/pgag309",
+              "icon": "chart-line"
             },
             {
               "name": "cyclome930",
-              "url": "https://cyclome930.structf.studio/"
-            },
-            {
-              "name": "cyclometal"
+              "url": "https://cyclome930.structf.studio/",
+              "icon": "circle-notch"
             },
             {
               "name": "openPTM",
-              "url": "/tools/openptm/"
+              "url": "/tools/openptm/",
+              "icon": "project-diagram"
             }
           ],
           "papers": [
@@ -60,10 +65,6 @@
             "title": "CatLog",
             "tag": "Human-in-the-loop curation",
             "text": "CatLog is our most comprehensive assay-aware enzyme kinetics database. Manual curation and human-supervised agentic extraction build an auditable corpus drawing on more than 40,000 peer-reviewed papers across seven decades. CatLog records kinetic measurements together with assay conditions, molecular identities and source provenance.",
-            "image": "assets/images/research/catlog-figure16.jpg",
-            "alt": "CatLog and BRENDA 2026.1 enzyme kinetic values by publication year (2000–2025), with 2020 onward shaded because BRENDA is still adding papers from those years.",
-            "credit": "CatLog, Figure 16 · snapshot December 24, 2026",
-            "imageLink": "https://catlog.structf.studio/browse#stats-years",
             "recognition": "CatLog is the source enzyme kinetics corpus for OpenKinetics.",
             "links": [
               {
@@ -74,14 +75,77 @@
                 "name": "OpenKinetics downloads",
                 "url": "https://data.openkinetics.org/downloads"
               }
-            ]
-          }
+            ],
+            "chart": {
+              "startYear": 2000,
+              "brenda": [
+                6561,
+                6408,
+                6983,
+                9419,
+                10460,
+                11154,
+                11031,
+                11875,
+                13934,
+                14970,
+                14254,
+                11139,
+                12116,
+                11563,
+                11583,
+                11222,
+                9859,
+                10469,
+                10163,
+                9133,
+                8819,
+                6641,
+                3997,
+                2307,
+                1292,
+                500
+              ],
+              "catlog": [
+                7116,
+                6341,
+                8642,
+                11552,
+                13144,
+                11629,
+                11213,
+                13194,
+                13507,
+                15543,
+                13628,
+                11393,
+                13582,
+                12033,
+                12883,
+                10598,
+                10672,
+                12062,
+                10690,
+                8776,
+                7322,
+                6240,
+                4727,
+                4696,
+                11839,
+                11933
+              ],
+              "source": "https://catlog.structf.studio/browse#stats-years",
+              "asOf": "December 24, 2026",
+              "note": "BRENDA is still adding papers from the years 2020 onward."
+            }
+          },
+          "cardType": "feature"
         },
         {
           "title": "Protein design & molecular interactions",
           "image": "images/carousel/publication-cards/lanmodulin-ph.png",
           "alt": "Lanmodulin pH and rare-earth separation research figure",
-          "text": "We develop physics-guided, high-hit-rate computational design methods that prioritize gain-of-function variants for focused validation rather than high-throughput experimental screening. We learn interaction embeddings for enzyme–substrate and inhibitor or drug interactions, metals, and protein partners, accounting for conformational ensembles and the effects of covalent PTMs. Applications range from lanthanide-binding proteins and critical transition-metal-binding peptides to reactive metalloenzymes.",
+          "text": "We develop physics-guided, high-hit-rate computational design methods that prioritize gain-of-function variants for focused validation rather than high-throughput experimental screening. Interaction embeddings account for conformational ensembles, covalent PTMs and protein–X interactions. Our metal-binding systems include lanthanide- and transition-metal-binding proteins, linear and cyclic peptides, and reactive metalloenzymes.",
           "papers": [
             {
               "label": "pH-dependent rare-earth separation",
@@ -108,42 +172,97 @@
               "preprint": false
             }
           ],
-          "credit": "Seidel et al., JACS (2026), graphical abstract · CC BY 4.0",
-          "focus": {
-            "title": "Quantum coordination chemistry",
-            "text": "We investigate the quantum-mechanical origins of metal–protein interactions, connecting electronic states and coordination geometries at metal-binding centers to molecular structure and reactivity. FastCREST accelerates GPU-based quantum conformer exploration while retaining consistent energies and gradients.",
-            "projects": [
-              {
-                "name": "Methyl-coenzyme M reductase (MCR)",
-                "status": "Unpublished",
-                "text": "Quantum-accurate characterization of the Ni(I)–F430 catalytic center, including electronic structure and coordination chemistry."
-              },
-              {
-                "name": "FastCREST",
-                "status": "Preprint",
-                "text": "GPU-accelerated conformer searches for quantum-level molecular characterization.",
-                "url": "https://arxiv.org/abs/2611.28599"
-              }
-            ],
-            "papers": [
-              {
-                "label": "Accelerated quantum conformer searches",
-                "title": "FastCREST: GPU-Accelerated CREST Conformer Searches with Consistent Energies and Gradients",
-                "journal": "arXiv",
-                "year": 2026,
-                "link": "https://arxiv.org/abs/2611.28599",
-                "preprint": true
-              },
-              {
-                "label": "Ni(I) inhibition & methanogenesis",
-                "title": "Structural and Metabolic Characterization of Ni(I)-inhibitors Provide a Robust Anti-Methanogenicity Scoring System",
-                "journal": "bioRxiv",
-                "year": 2026,
-                "link": "https://www.biorxiv.org/content/10.64898/2026.02.25.708075.abstract",
-                "preprint": true
-              }
-            ]
-          }
+          "credit": "Seidel et al., JACS (2026), graphical abstract · CC BY 4.0"
+        },
+        {
+          "title": "Quantum coordination chemistry",
+          "text": "We investigate the quantum-mechanical origins of metal–protein interactions, connecting electronic states and coordination geometries at metal-binding centers to molecular structure and reactivity. FastCREST accelerates GPU-based quantum conformer exploration while retaining consistent energies and gradients.",
+          "projects": [
+            {
+              "name": "Methyl-coenzyme M reductase (MCR)",
+              "status": "Unpublished",
+              "text": "Quantum-accurate characterization of the Ni(I)–F430 catalytic center, including electronic structure and coordination chemistry."
+            },
+            {
+              "name": "FastCREST",
+              "status": "Preprint",
+              "text": "GPU-accelerated conformer searches for quantum-level molecular characterization.",
+              "url": "https://arxiv.org/abs/2611.28599"
+            }
+          ],
+          "papers": [
+            {
+              "label": "Accelerated quantum conformer searches",
+              "title": "FastCREST: GPU-Accelerated CREST Conformer Searches with Consistent Energies and Gradients",
+              "journal": "arXiv",
+              "year": 2026,
+              "link": "https://arxiv.org/abs/2611.28599",
+              "preprint": true
+            },
+            {
+              "label": "Ni(I) inhibition & methanogenesis",
+              "title": "Structural and Metabolic Characterization of Ni(I)-inhibitors Provide a Robust Anti-Methanogenicity Scoring System",
+              "journal": "bioRxiv",
+              "year": 2026,
+              "link": "https://www.biorxiv.org/content/10.64898/2026.02.25.708075.abstract",
+              "preprint": true
+            }
+          ],
+          "cardType": "quantum",
+          "tools": [
+            {
+              "name": "FastCREST",
+              "url": "https://arxiv.org/abs/2611.28599",
+              "icon": "atom",
+              "status": "Preprint"
+            }
+          ]
+        },
+        {
+          "title": "Structural immunoinformatics for One Health",
+          "text": "We investigate the structural basis of antigen recognition, antibody and receptor interactions, and the relationship between molecular variation and immune response across human and animal health. We build computational resources to support interpretation of viral antigenic diversity, immune surveillance and vaccine research, with particular emphasis on livestock viruses such as PRRSV.",
+          "tools": [
+            {
+              "name": "CTRL-V",
+              "url": "https://github.com/ChowdhuryRatul/CTRL-V",
+              "icon": "code-branch"
+            },
+            {
+              "name": "Esca",
+              "url": "https://esca.structf.studio/",
+              "icon": "shield-alt",
+              "detail": "EscaPRRS-ORF5"
+            }
+          ],
+          "image": "images/carousel/publication-cards/escaprrs-orf5.png",
+          "alt": "EscaPRRS-ORF5 overview, Figure 1 of the Bioinformatics paper",
+          "credit": "Chowdhury et al., Bioinformatics (2026), Fig. 1",
+          "papers": [
+            {
+              "label": "EscaPRRS-ORF5",
+              "title": "EscaPRRS-ORF5: a structure-aware evolutionary framework for prioritizing immune escape-prone variants in porcine reproductive and respiratory syndrome virus",
+              "journal": "Bioinformatics",
+              "year": 2026,
+              "link": "https://doi.org/10.1093/bioinformatics/btag529",
+              "preprint": false
+            },
+            {
+              "label": "CTRL-V: structure-guided biosensors",
+              "title": "Viral escape-inspired framework for structure-guided dual bait protein biosensor design",
+              "journal": "PLOS Computational Biology",
+              "year": 2025,
+              "link": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012964",
+              "preprint": false
+            },
+            {
+              "label": "PRRSV epitope atlas",
+              "title": "Identification and biophysical characterization of epitope atlas of Porcine Reproductive and Respiratory Syndrome Virus",
+              "journal": "CSBJ",
+              "year": 2024,
+              "link": "https://www.sciencedirect.com/science/article/pii/S2001037024002885",
+              "preprint": false
+            }
+          ]
         },
         {
           "title": "Mechanistic metabolic modeling & One Health",
@@ -200,12 +319,14 @@
           "tools": [
             {
               "name": "PixF tools",
-              "url": "https://agrivax.studio/pixf-tools"
+              "url": "https://agrivax.studio/pixf-tools",
+              "icon": "microscope"
             },
             {
               "name": "OsteoClust",
               "url": "https://agrivax.studio/pixf-tools/osteoclust/",
-              "status": "Unpublished"
+              "status": "Unpublished",
+              "icon": "th"
             }
           ],
           "papers": [
@@ -217,7 +338,8 @@
               "link": "https://www.nature.com/articles/s41598-025-28429-0",
               "preprint": false
             }
-          ]
+          ],
+          "cardType": "wide"
         }
       ],
       "description": "An open-source imaging arm, fully led and maintained by our undergraduate software engineering team."

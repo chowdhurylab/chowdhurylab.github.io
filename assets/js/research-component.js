@@ -21,46 +21,73 @@
   }
   function toolsMarkup(items) {
     if (!items || !items.length) return '';
-    return '<div class="research-tool-list" aria-label="Projects and tools">' + items.map(function (tool) {
-      var label = tool.name + (tool.status ? ' · ' + tool.status : '');
-      return tool.url ? link(tool.url, label, 'research-project-pill') :
-        '<span class="research-project-pill research-project-label">' + esc(label) + '</span>';
+    var icons = ['database','chart-line','circle-notch','project-diagram','atom','code-branch','shield-alt','th','microscope'];
+    return '<div class="research-tool-list" aria-label="Projects and tools">' + items.map(function (t) {
+      var icon = icons.indexOf(t.icon) >= 0 ? t.icon : 'database';
+      var info = '<span class="research-app-icon" aria-hidden="true"><i class="fas fa-' + icon + '"></i></span>' +
+        '<span class="research-app-name">' + esc(t.name) + '</span>' +
+        (t.detail || t.status ? '<span class="research-app-detail">' + esc(t.detail || t.status) + '</span>' : '');
+      if (!t.url) return '<span class="research-app">' + info + '</span>';
+      return '<a class="research-app" href="' + esc(t.url) + '"' +
+        (/^https:\/\//i.test(t.url) ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + info + '</a>';
     }).join('') + '</div>';
   }
   function figureMarkup(t, cls) {
     if (!t.image) return '';
-    var img = '<img src="' + esc(t.image) + '" alt="' + esc(t.alt) + '" loading="lazy" decoding="async">';
-    if (t.imageLink) img = '<a class="research-figure-link" href="' + esc(t.imageLink) + '" target="_blank" rel="noopener noreferrer">' + img + '</a>';
-    return '<figure class="' + cls + '">' + img +
+    return '<figure class="' + cls + '"><img src="' + esc(t.image) + '" alt="' + esc(t.alt) +
+      '" loading="lazy" decoding="async">' +
       (t.credit ? '<figcaption>' + esc(t.credit) + '</figcaption>' : '') + '</figure>';
+  }
+  function chartMarkup(c) {
+    if (!c || c.catlog.length !== c.brenda.length) return '';
+    var max = Math.max(20000, Math.ceil(Math.max.apply(null, c.catlog.concat(c.brenda)) / 5000) * 5000);
+    var groups = c.catlog.map(function (value, i) {
+      var year = c.startYear + i, b = c.brenda[i];
+      var label = year + ': CatLog ' + value.toLocaleString('en-US') + '; BRENDA ' + b.toLocaleString('en-US') + ' kinetic values';
+      return '<div class="research-bar-pair' + (year >= 2020 ? ' is-recent' : '') +
+        '" role="img" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
+        '<span class="research-bar research-bar-brenda" style="--bar-height:' + (b/max*100) + '%"></span>' +
+        '<span class="research-bar research-bar-catlog" style="--bar-height:' + (value/max*100) + '%"></span>' +
+        (i % 5 === 0 || i === c.catlog.length-1 ? '<span class="research-chart-year">' + year + '</span>' : '') + '</div>';
+    }).join('');
+    var ticks = [max,max*.75,max*.5,max*.25,0].map(function(n){return '<span>' + (n ? n/1000+'k' : '0') + '</span>';}).join('');
+    return '<figure class="research-comparison" aria-label="CatLog and BRENDA kinetic values by publication year">' +
+      '<figcaption class="research-chart-heading"><span>Enzyme kinetic values per publication year</span>' +
+      '<span class="research-chart-legend"><span><i class="research-legend-brenda"></i>BRENDA</span>' +
+      '<span><i class="research-legend-catlog"></i>CatLog</span></span></figcaption>' +
+      '<div class="research-chart-frame"><div class="research-chart-y" aria-hidden="true">' + ticks + '</div>' +
+      '<div class="research-chart-plot" style="--chart-cols:' + c.catlog.length + '">' + groups + '</div></div>' +
+      '<div class="research-chart-note">' + esc(c.note) + ' ' +
+      link(c.source, 'Figure 16', 'research-plain-link') + ' · ' + esc(c.asOf) + '</div></figure>';
   }
   function featureMarkup(f) {
     if (!f) return '';
     return '<section class="research-dataset-feature" aria-label="' + esc(f.title) + '">' +
       '<div class="research-feature-heading"><h4>' + esc(f.title) + '</h4><span>' + esc(f.tag) + '</span></div>' +
-      '<p>' + esc(f.text) + '</p>' + figureMarkup(f, 'research-dataset-figure') +
-      '<div class="research-feature-recognition"><p>' + esc(f.recognition) + '</p>' + toolsMarkup(f.links) + '</div></section>';
+      '<p>' + esc(f.text) + '</p>' + chartMarkup(f.chart) +
+      '<div class="research-feature-recognition"><p>' + esc(f.recognition) + '</p><div class="research-reference-links">' +
+      f.links.map(function(t){return link(t.url,t.name,'research-reference-link');}).join('') + '</div></div></section>';
   }
   function papersMarkup(papers) {
     return '<div class="research-theme-papers"><h4>Selected papers</h4><ul>' +
       papers.map(paperMarkup).join('') + '</ul></div>';
   }
-  function focusMarkup(f) {
-    if (!f) return '';
-    return '<section class="research-quantum-focus" aria-label="' + esc(f.title) + '"><div class="research-theme-copy">' +
-      '<h3>' + esc(f.title) + '</h3><p>' + esc(f.text) + '</p>' +
-      '<div class="research-quantum-projects">' + f.projects.map(function(p) {
-        return '<div class="research-quantum-project"><div class="research-project-heading"><h4>' +
-          (p.url ? link(p.url, p.name, 'research-quantum-link') : esc(p.name)) + '</h4>' +
-          statusMarkup(p.status) + '</div><p>' + esc(p.text) + '</p>' +
-          figureMarkup(p, 'research-theme-figure') + '</div>';
-      }).join('') + '</div></div>' + papersMarkup(f.papers) + '</section>';
+  function projectsMarkup(projects) {
+    if (!projects || !projects.length) return '';
+    return '<div class="research-quantum-projects">' + projects.map(function(p) {
+      return '<div class="research-quantum-project"><div class="research-project-heading"><h4>' +
+        (p.url ? link(p.url, p.name, 'research-quantum-link') : esc(p.name)) + '</h4>' +
+        statusMarkup(p.status) + '</div><p>' + esc(p.text) + '</p>' +
+        figureMarkup(p, 'research-theme-figure') + '</div>';
+    }).join('') + '</div>';
   }
   function themeMarkup(t) {
-    return '<article class="research-theme' + (t.image ? '' : ' research-theme-no-image') + '">' +
-      '<div class="research-theme-copy"><h3>' + esc(t.title) + '</h3><p>' + esc(t.text) +
-      '</p>' + toolsMarkup(t.tools) + featureMarkup(t.feature) +
-      figureMarkup(t, 'research-theme-figure') + '</div>' + papersMarkup(t.papers) + '</article>' + focusMarkup(t.focus);
+    var wide = t.cardType === 'feature' || t.cardType === 'wide';
+    return '<article class="research-theme research-card' + (wide ? ' research-card-wide' : '') +
+      (t.cardType === 'quantum' ? ' research-quantum-focus' : '') + '">' +
+      '<h3>' + esc(t.title) + '</h3><div class="research-card-content"><div class="research-theme-copy"><p>' + esc(t.text) +
+      '</p>' + toolsMarkup(t.tools) + featureMarkup(t.feature) + projectsMarkup(t.projects) +
+      figureMarkup(t, 'research-theme-figure') + '</div>' + papersMarkup(t.papers) + '</div></article>';
   }
   function groupMarkup(g) {
     return '<section class="research-suite research-suite-' + (g.accent === 'blue' ? 'blue' : 'orange') +
@@ -74,7 +101,7 @@
     var areas = document.getElementById('research-areas');
     if (!intro || !areas) return;
     try {
-      var res = await fetch('assets/data/research.json?v=editorial-20261224');
+      var res = await fetch('assets/data/research.json?v=card-grid-20261224');
       if (res.ok === false) throw new Error('Research data unavailable');
       var data = await res.json();
       intro.innerHTML = data.introParagraphs.map(function(p) {

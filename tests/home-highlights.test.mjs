@@ -123,16 +123,21 @@ test("new highlight lineup uses local published artwork and verified targets",()
   });
 });
 
-test("Research presents four themes grouped into StructF and PixF without a carousel",async()=>{
+test("Research presents six cards grouped into StructF and PixF without a carousel",async()=>{
   const data=JSON.parse(read("assets/data/research.json"));
   const publicationLinks=new Set(JSON.parse(read("assets/data/publications.json")).publications.map(p=>p.link));
-  assert.deepEqual(data.groups.map(g=>g.themes.length),[3,1]);
+  assert.deepEqual(data.groups.map(g=>g.themes.length),[5,1]);
   assert.deepEqual(data.groups.map(g=>g.name),["StructF.studio","PixF.studio"]);
   for(const group of data.groups) for(const theme of group.themes){
     assert.ok(theme.papers.length);
     assert.ok(theme.papers.every(p=>publicationLinks.has(p.link)));
     if(theme.image) assert.ok(read(theme.image).length>0);
-    if(theme.feature) assert.ok(read(theme.feature.image).length>0);
+    if(theme.feature) {
+      assert.equal(theme.feature.chart.catlog.length,26);
+      assert.equal(theme.feature.chart.brenda.length,26);
+      assert.equal(theme.feature.chart.catlog[25],11933);
+      assert.equal(theme.feature.chart.brenda[25],500);
+    }
     if(theme.focus) assert.ok(theme.focus.papers.every(p=>publicationLinks.has(p.link)));
   }
   const introMount={innerHTML:""},areaMount={innerHTML:""};
@@ -140,13 +145,20 @@ test("Research presents four themes grouped into StructF and PixF without a caro
   const document={getElementById:id=>({"research-intro":introMount,"research-areas":areaMount}[id]),addEventListener:(_,fn)=>load=fn};
   vm.runInNewContext(read("assets/js/research-component.js"),{document,fetch:async()=>({json:async()=>data}),console});
   await load();
-  assert.equal((areaMount.innerHTML.match(/<article class="research-theme/g)||[]).length,4);
+  assert.equal((areaMount.innerHTML.match(/<article class="research-theme/g)||[]).length,6);
   assert.match(areaMount.innerHTML,/research-suite-orange/);
   assert.match(areaMount.innerHTML,/research-suite-blue/);
   assert.match(areaMount.innerHTML,/research-quantum-focus/);
   assert.match(areaMount.innerHTML,/Methyl-coenzyme M reductase \(MCR\)/);
-  assert.match(areaMount.innerHTML,/OsteoClust · Unpublished/);
-  assert.match(areaMount.innerHTML,/catlog-figure16\.jpg/);
+  assert.match(areaMount.innerHTML,/OsteoClust<\/span><span class="research-app-detail">Unpublished/);
+  assert.doesNotMatch(areaMount.innerHTML,/catlog-figure16\.jpg|cyclometal/i);
+  assert.equal((areaMount.innerHTML.match(/class="research-bar-pair/g)||[]).length,26);
+  assert.match(areaMount.innerHTML,/Structural immunoinformatics for One Health/);
+  assert.match(areaMount.innerHTML,/EscaPRRS-ORF5/);
+  assert.match(areaMount.innerHTML,/research-app-icon/);
+  assert.match(areaMount.innerHTML,/CTRL-V/);
+  assert.match(areaMount.innerHTML,/research-bar-brenda/);
+  assert.match(areaMount.innerHTML,/research-bar-catlog/);
   assert.ok(areaMount.innerHTML.includes("https://data.openkinetics.org/downloads"));
   assert.ok(areaMount.innerHTML.includes("https://agrivax.studio/structf-tools"));
   assert.match(introMount.innerHTML,/protein–X interactions/);
