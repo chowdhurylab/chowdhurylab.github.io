@@ -70,7 +70,7 @@
     mobileToggle.setAttribute('aria-expanded', 'false');
     mobileToggle.setAttribute('aria-controls', 'top-navbar');
     mobileToggle.setAttribute('aria-label', 'Open menu');
-    mobileToggle.innerHTML = '<span class="mobile-nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>';
+    mobileToggle.innerHTML = '<span class="mobile-nav-toggle-lines" aria-hidden="true"><span></span><span></span></span>';
     document.body.appendChild(mobileToggle);
   }
 
