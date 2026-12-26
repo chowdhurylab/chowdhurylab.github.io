@@ -607,3 +607,30 @@
   :where(html[data-site-theme="dark"]) .latest-lab-toggle { background:#000 !important; color:#fff !important; border-left:1px solid #697586; }
   :where(html[data-site-theme="dark"]) .latest-lab-panel .inline-audio-play.is-playing { color:#000 !important; background:#00FF00; }
 @media (prefers-reduced-motion:reduce) { #mobile-theme-toggle { transition:none; } }
+
+/* Floating navigation and theme controls follow the back-to-top idle timer. */
+#mobile-theme-toggle, #mobile-nav-toggle {
+  transition: opacity .2s ease, transform .2s ease;
+}
+#mobile-nav-toggle {
+  isolation: isolate;
+}
+#mobile-nav-toggle::before {
+  content: '';
+  position: absolute; inset: -4px;
+  background: radial-gradient(ellipse closest-side, rgba(255,255,255,.98) 48%, rgba(255,255,255,.88) 68%, rgba(255,255,255,0) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+body.joinus-page #mobile-nav-toggle::before,
+html[data-site-theme="dark"] #mobile-nav-toggle::before {
+  background: radial-gradient(ellipse closest-side, rgba(20,24,31,.98) 48%, rgba(20,24,31,.88) 68%, rgba(20,24,31,0) 100%);
+}
+html.floating-controls-idle #mobile-theme-toggle:not(:focus-visible),
+html.floating-controls-idle body:not(.top-navbar-open) #mobile-nav-toggle:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+@media(prefers-reduced-motion:reduce) {
+  #mobile-theme-toggle, #mobile-nav-toggle { transition: none; }
+}
