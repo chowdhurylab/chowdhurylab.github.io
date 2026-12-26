@@ -66,7 +66,8 @@
   margin: 0;
   line-height: 1.25;
 }
-.author-bio strong { font-weight: 700; color: #000; }
+.author-bio { font-weight: 700; color: #000; }
+.author-bio strong { font-weight: 700; color: #c05200; }
 
 .author-links {
   display: flex;

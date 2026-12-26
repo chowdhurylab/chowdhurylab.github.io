@@ -419,7 +419,7 @@
 :where(html[data-site-theme="dark"]) .author-affiliation,
 :where(html[data-site-theme="dark"]) .author-bio,
 :where(html[data-site-theme="dark"]) .author-loves { color: #F1F4F8; }
-:where(html[data-site-theme="dark"]) .author-bio strong { color: #F1F4F8; }
+:where(html[data-site-theme="dark"]) .author-bio strong { color: #FFB575; }
 :where(html[data-site-theme="dark"]) .author-link-chip { --author-pill-ink: #89BCFF; --author-pill-hover: #174D9B; }
 :where(html[data-site-theme="dark"]) .author-link-chip.author-email-chip { --author-pill-ink: #F1F4F8; }
 :where(html[data-site-theme="dark"]) .author-stat-card { border: 1px solid #697586; background: #202630; }
