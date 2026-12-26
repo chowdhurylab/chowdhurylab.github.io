@@ -30,10 +30,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
     <link rel="stylesheet" href="assets/css/main.css?v=mobile-protein-outline-20261225" />
     <style>
-      @media (max-width:767px), (max-height:500px) and (max-width:950px) and (pointer:coarse) {
-        #home-hero-image .home-protein-original {
-          filter:url(#home-protein-silhouette-outline);
-        }
+      #home-hero-image .home-protein-original,
+      #home-hero-image .home-protein-canvas.home-protein-desktop {
+        filter:url(#home-protein-silhouette-outline);
+      }
+      #home-hero-image .home-protein-canvas.home-protein-desktop.home-protein-digital {
+        filter:url(#home-protein-palette-only);
       }
     </style>
     <link rel="icon" href="images/rz.png" />
@@ -76,6 +78,34 @@
             values=".73 .73 0 0 0  .73 .73 0 0 0  0 0 0 0 0  0 0 0 1 0" result="brightYellow"/>
           <feComposite in="brightYellow" in2="goldYellowGreenMask" operator="in" result="recoloredYellow"/>
           <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="recoloredYellow"/><feMergeNode in="outline"/></feMerge>
+        </filter>
+        <!-- During the digital phase keep pixels and binary glyphs crisp:
+             same colors, but no silhouette stroke on individual glyphs. -->
+        <filter id="home-protein-palette-only" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <!-- Isolate turquoise: green above red, and blue close to green.
+               Soft masks avoid hard seams between turquoise and adjacent mint. -->
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -8 8 0 0 -.8" result="greenOverRed"/>
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -12 16 0 -.15" result="blueNearGreen"/>
+          <feComposite in="greenOverRed" in2="blueNearGreen" operator="in" result="turquoiseMask"/>
+          <!-- Map the representative turquoise #2DF7CD to #305CDE;
+               scale by its original green intensity to preserve shading. -->
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 .194332 0 0 0  0 .372470 0 0 0  0 .898785 0 0 0  0 0 0 1 0" result="royalBlue"/>
+          <feComposite in="royalBlue" in2="turquoiseMask" operator="in" result="recoloredTurquoise"/>
+          <!-- Gold and yellow-green occupy the hue range between coral and lime.
+               Intersect two hue masks so neighboring colors remain intact. -->
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 17 -11 0 -.15" result="aboveCoral"/>
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  16 -12 -4 0 -.15" result="belowLime"/>
+          <feComposite in="aboveCoral" in2="belowLime" operator="in" result="goldYellowGreenMask"/>
+          <!-- Bright yellow #FFFF00 in illuminated areas; retain darker yellow shading. -->
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values=".73 .73 0 0 0  .73 .73 0 0 0  0 0 0 0 0  0 0 0 1 0" result="brightYellow"/>
+          <feComposite in="brightYellow" in2="goldYellowGreenMask" operator="in" result="recoloredYellow"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="recoloredYellow"/></feMerge>
         </filter>
       </defs>
     </svg>
@@ -129,7 +159,7 @@
     <script src="assets/js/top-navbar.js"></script>
     <script src="assets/js/back-to-top.js"></script>
     <script src="assets/js/home-wordmark.js"></script>
-    <script src="assets/js/home-protein.js?v=mobile-protein-outline-20261225"></script>
+    <script src="assets/js/home-protein.js?v=desktop-protein-palette-20261225"></script>
     <script src="assets/js/home-component.js?v=emsl-20261225"></script>
     <script src="assets/js/carousel.js?v=mobile-20261224"></script>
     <script src="assets/js/linkedin-component.js"></script>

@@ -161,6 +161,9 @@
     var width=canvas.width,height=canvas.height;
     if(!ctx||!sampleCtx)throw Error('Canvas unavailable');
     return function paint(phase){
+      // Keep the original pixel and binary stages crisp; only the intact
+      // protein receives a silhouette outline on desktop.
+      if(canvas.classList)canvas.classList.toggle('home-protein-digital',phase.pixels>0);
       ctx.clearRect(0,0,width,height);
       ctx.drawImage(source,0,0,width,height);
       if(phase.pixels<=0)return;
@@ -262,7 +265,9 @@
     var timer=null,version=0,decoder=null,failed=false;
     var motion=root.matchMedia('(prefers-reduced-motion: reduce)');
     var compact=root.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
-    if(compact||!root.fetch)return initCompactMorph(fallback,canvas,motion);
+    if(compact)return initCompactMorph(fallback,canvas,motion);
+    canvas.classList.add('home-protein-desktop');
+    if(!root.fetch)return initCompactMorph(fallback,canvas,motion);
     var originalSrc=fallback.getAttribute('src');
     try{
       var response=await root.fetch(originalSrc);

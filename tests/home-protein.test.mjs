@@ -89,9 +89,17 @@ test("phone morph uses the loaded image independently of GIF decoding and rotati
 });
 
 
-test("mobile protein recolors turquoise, gold and yellow-green and outlines only its non-white silhouette",()=>{
+test("protein palette and silhouette apply on desktop without outlining digital glyphs",()=>{
  const css=read("assets/css/components-home.css"), html=read("home.html");
- assert.match(html,/@media \(max-width:767px\), \(max-height:500px\) and \(max-width:950px\) and \(pointer:coarse\) \{\s*#home-hero-image \.home-protein-original \{\s*filter:url\(#home-protein-silhouette-outline\)/);
+ assert.match(html,/#home-hero-image \.home-protein-original,\s*#home-hero-image \.home-protein-canvas\.home-protein-desktop \{\s*filter:url\(#home-protein-silhouette-outline\)/);
+ assert.match(html,/#home-hero-image \.home-protein-canvas\.home-protein-desktop\.home-protein-digital \{\s*filter:url\(#home-protein-palette-only\)/);
+ const digital=html.split('id="home-protein-palette-only"')[1].split('</filter>')[0];
+ assert.doesNotMatch(digital,/feMorphology|in="outline"/);
+ assert.match(digital,/recoloredTurquoise/);
+ assert.match(digital,/recoloredYellow/);
+ const script=read("assets/js/home-protein.js");
+ assert.match(script,/classList\.toggle\('home-protein-digital',phase\.pixels>0\)/);
+ assert.match(script,/if\(compact\)return initCompactMorph[\s\S]*?classList\.add\('home-protein-desktop'\)/);
  assert.match(html,/<feMorphology in="silhouette" operator="dilate" radius="1.2"/);
  assert.match(html,/<feComposite in="expanded" in2="silhouette" operator="out"/);
  assert.match(html,/<feMergeNode in="SourceGraphic"\/>/);
