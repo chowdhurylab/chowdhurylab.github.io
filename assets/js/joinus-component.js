@@ -62,9 +62,9 @@
     }
     for(var n=0;n<=max;n+=step){
       var r=n*unit;
-      grid+='<line x1="'+(ox+r)+'" y1="'+(oy+axisPad)+'" x2="'+(ox+r)+'" y2="'+(oy+axisPad+4)+'"/>'+
+      grid+='<line class="joinus-phase-tick" x1="'+(ox+r)+'" y1="'+(oy+axisPad-4)+'" x2="'+(ox+r)+'" y2="'+(oy+axisPad+4)+'"/>'+
         '<text x="'+(ox+r)+'" y="'+(oy+axisPad+16)+'" text-anchor="middle">'+n+'</text>'+
-        '<line x1="'+(ox-axisPad-4)+'" y1="'+(oy-r)+'" x2="'+(ox-axisPad)+'" y2="'+(oy-r)+'"/>'+
+        '<line class="joinus-phase-tick" x1="'+(ox-axisPad-4)+'" y1="'+(oy-r)+'" x2="'+(ox-axisPad+4)+'" y2="'+(oy-r)+'"/>'+
         '<text x="'+(ox-axisPad-8)+'" y="'+(oy-r+4)+'" text-anchor="end">'+n+'</text>';
     }
     var sites=phase.cells.map(function(cell){

@@ -332,8 +332,9 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 .joinus-phase-figure { margin: 0 auto; width: 100%; max-width: 21rem; }
 .joinus-phase-plot { display: block; width: 100%; height: auto; background: transparent; }
 .joinus-phase-grid line, .joinus-phase-grid path { fill: none; stroke: rgba(65,65,65,.14); stroke-width: .6; }
-.joinus-phase-grid .joinus-phase-inner { stroke: var(--join-muted); stroke-width: 1.2; stroke-opacity: .85; }
+.joinus-phase-grid .joinus-phase-inner { stroke: var(--join-muted); stroke-width: 2.2; stroke-opacity: 1; }
 .joinus-phase-grid .joinus-phase-outer { stroke: var(--join-muted); stroke-width: 2.2; stroke-opacity: 1; }
+.joinus-phase-grid .joinus-phase-tick { stroke: var(--join-muted); stroke-width: 2.2; stroke-opacity: 1; }
 .joinus-phase-grid text, .joinus-phase-label {
   font-family: inherit;
   fill: var(--join-ink);
@@ -341,7 +342,7 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
   font-variant-numeric: tabular-nums;
 }
 .joinus-phase-label { font-weight: 500; }
-.joinus-phase-axes { fill: none; stroke: var(--join-muted); stroke-width: .7; pointer-events: none; }
+.joinus-phase-axes { fill: none; stroke: var(--join-muted); stroke-width: 2.2; pointer-events: none; }
 .joinus-phase-background { fill: none; }
 .joinus-phase-bubble { fill: #1765c0; fill-opacity: .88; stroke: #004b9c; stroke-width: .9; }
 .joinus-phase-caption { font-size: .75rem; color: var(--join-muted); margin-top: .15rem; text-align: center; }

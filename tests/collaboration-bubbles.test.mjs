@@ -41,3 +41,9 @@ test('axes begin at zero with a gap and the outer quadrant is individually style
  assert.match(html,/class="joinus-phase-inner" d="M88 409 A39 39 0 0 0 49 370"/);
  assert.match(html,/class="joinus-phase-outer" d="M408 409 A359 359 0 0 0 49 50"/);
 });
+
+test('tick marks straddle both axis lines symmetrically',()=>{
+ const html=render({maxFrequency:1,cells:[{lead:0,co:2,count:1}]});
+ assert.match(html,/class="joinus-phase-tick" x1="88" y1="405" x2="88" y2="413"/);
+ assert.match(html,/class="joinus-phase-tick" x1="45" y1="370" x2="53" y2="370"/);
+});

@@ -69,8 +69,8 @@ test("Collaborative Score has a transparent plot and contrasting axes, ticks and
  assert.match(css,/\.joinus-phase-plot \{ background:transparent; \}/);
  assert.match(css,/\.joinus-phase-background \{ fill:none; \}/);
  assert.match(css,/\.joinus-phase-label \{ fill:#F1F4F8; \}/);
- assert.match(css,/\.joinus-phase-axes \{ stroke:#E4E9F0; stroke-width:1\.15; \}/);
- assert.match(css,/\.joinus-phase-grid line \{ stroke:#8290A3; stroke-opacity:\.6; \}/);
+ assert.match(css,/\.joinus-phase-axes \{ stroke:#E4E9F0; stroke-width:2\.2; \}/);
+ assert.match(css,/\.joinus-phase-grid \.joinus-phase-tick \{ stroke:#E4E9F0; stroke-width:2\.2; stroke-opacity:1; \}/);
  assert.ok(contrast("F1F4F8","202630")>=4.5);
  assert.ok(contrast("E4E9F0","202630")>=4.5);
 });
