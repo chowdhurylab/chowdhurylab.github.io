@@ -46,44 +46,47 @@
 
   function renderCollaborationPhase(phase) {
     if (!phase.cells.length) return '<p class="joinus-history-note">No authorship data available yet.</p>';
-    // Pad the coordinate range itself, not the observations: zero remains zero,
-    // but circles on either zero coordinate never touch the drawn axes.
-    var left=48, right=468, top=10, bottom=216, pad=21;
-    var sx=(right-left-2*pad)/phase.xMax, sy=(bottom-top-2*pad)/phase.yMax;
-    var px=function(n){return left+pad+n*sx;}, py=function(n){return bottom-pad-n*sy;};
-    function ticks(max) {
-      var rough=max/3, power=Math.pow(10,Math.floor(Math.log10(Math.max(1,rough))));
-      var step=[1,2,5,10].map(function(n){return n*power;}).find(function(n){return n>=rough;});
-      step=Math.max(1,step);
-      var values=[0];
-      for(var i=step;i<max;i+=step) if(max-i>=step*.55) values.push(i);
-      values.push(max); return values;
+    // Polar coordinates: linear radius is total publications; angle is the
+    // fraction of papers co-authored (0 degrees = first author, 90 = co-author).
+    var ox=41, oy=364, extent=320;
+    var maxTotal=Math.max.apply(null,phase.cells.map(function(p){return p.lead+p.co;}));
+    var rough=maxTotal/4, power=Math.pow(10,Math.floor(Math.log10(Math.max(1,rough))));
+    var step=Math.max(1,[1,2,3,5,10].map(function(n){return n*power;}).find(function(n){return n>=rough;}));
+    var max=Math.ceil(maxTotal/step)*step;
+    var unit=extent/max;
+    function point(total,fraction){
+      var angle=fraction*Math.PI/2, r=total*unit;
+      return {x:ox+r*Math.cos(angle),y:oy-r*Math.sin(angle)};
     }
-    var grid=ticks(phase.xMax).map(function(n){
-      return (n?'<line x1="'+px(n)+'" y1="'+top+'" x2="'+px(n)+'" y2="'+bottom+'"/>':'')+
-        '<text x="'+px(n)+'" y="'+(bottom+16)+'" text-anchor="middle">'+n+'</text>';
-    }).join('')+ticks(phase.yMax).map(function(n){
-      return (n?'<line x1="'+left+'" y1="'+py(n)+'" x2="'+right+'" y2="'+py(n)+'"/>':'')+
-        '<text x="'+(left-8)+'" y="'+(py(n)+3)+'" text-anchor="end">'+n+'</text>';
-    }).join('');
+    var grid='';
+    for(var n=step;n<=max;n+=step){
+      var r=n*unit;
+      grid+='<path d="M'+(ox+r)+' '+oy+' A'+r+' '+r+' 0 0 0 '+ox+' '+(oy-r)+'"/>'+
+        '<text x="'+(ox+r)+'" y="'+(oy+28)+'" text-anchor="middle">'+n+'</text>';
+    }
+    grid+='<text x="'+ox+'" y="'+(oy+28)+'" text-anchor="middle">0</text>';
+    [.25,.5,.75].forEach(function(fraction){
+      var p=point(max,fraction);
+      grid+='<line x1="'+ox+'" y1="'+oy+'" x2="'+p.x.toFixed(3)+'" y2="'+p.y.toFixed(3)+'"/>';
+    });
     var sites=phase.cells.map(function(cell){
-      return {x:px(cell.lead),y:py(cell.co),lead:cell.lead,co:cell.co,count:cell.count,
+      var total=cell.lead+cell.co, p=point(total,cell.co/total);
+      return {x:p.x,y:p.y,lead:cell.lead,co:cell.co,count:cell.count,
         weight:Math.sqrt(cell.count/phase.maxFrequency)};
     });
-    // The radius is proportional to sqrt(frequency), hence area to frequency.
-    // Use a common scale and reduce it if necessary to avoid overlapping circles.
-    var scale=17;
+    // Larger bubbles on a larger plotting field, with a common scale so
+    // area stays proportional to member count even for crowded profiles.
+    var scale=24;
     sites.forEach(function(p,i){
       sites.slice(i+1).forEach(function(q){
-        scale=Math.min(scale,(Math.hypot(p.x-q.x,p.y-q.y)-2)/(p.weight+q.weight));
+        scale=Math.min(scale,(Math.hypot(p.x-q.x,p.y-q.y)-1.7)/(p.weight+q.weight));
       });
     });
     scale=Math.max(.1,scale);
     var bubbles=sites.map(function(p){
       var radius=scale*p.weight;
       var title=p.lead+' first-author, '+p.co+' co-author: '+p.count+(p.count===1?' member':' members');
-      // Keep tiny counts legible outside their bubble when there is no room inside.
-      var inside=radius>=6;
+      var inside=radius>=5.8;
       return '<g class="joinus-phase-point"><title>'+title+'</title>'+
         '<circle class="joinus-phase-bubble" cx="'+p.x.toFixed(3)+'" cy="'+p.y.toFixed(3)+'" r="'+radius.toFixed(3)+'"/>'+
         '<text class="joinus-phase-frequency '+(inside?'joinus-phase-frequency-light':'joinus-phase-frequency-outside')+
@@ -93,14 +96,16 @@
       return p.lead+' first-author, '+p.co+' co-author: '+p.count+' members';
     }).join('; ');
     return '<figure class="joinus-phase-figure">'+
-      '<svg class="joinus-phase-plot" viewBox="0 0 480 254" role="img" aria-label="Collaborative Score" aria-describedby="joinus-phase-desc">'+
-      '<desc id="joinus-phase-desc">First-author papers, 0 to '+phase.xMax+'; co-author papers, 0 to '+phase.yMax+'. The zero-zero origin is excluded. Bubble area represents member count at each exact observed coordinate. Current and former members with publications, excluding PI. '+accessibleCounts+'.</desc>'+
-      '<rect class="joinus-phase-background" x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'"/>'+
+      '<svg class="joinus-phase-plot" viewBox="0 0 410 432" role="img" aria-label="Collaborative Score" aria-describedby="joinus-phase-desc">'+
+      '<desc id="joinus-phase-desc">Quarter-circle polar plot. Radial distance is total publications; angle is co-authorship share, from 100% first-author at zero degrees to 100% co-author at 90 degrees. Bubble area represents member count at each exact observed coordinate. The zero-zero origin is excluded. Current and former members with publications, excluding PI. '+accessibleCounts+'.</desc>'+
+      '<rect class="joinus-phase-background" width="410" height="432"/>'+
       '<g class="joinus-phase-grid">'+grid+'</g>'+
-      '<path class="joinus-phase-axes" d="M'+left+' '+top+'V'+bottom+'H'+right+'"/>'+bubbles+
-      '<text class="joinus-phase-label" x="'+((left+right)/2)+'" y="251" text-anchor="middle">First-author papers</text>'+
-      '<text class="joinus-phase-label" x="0" y="0" text-anchor="middle" transform="translate(12 '+((top+bottom)/2)+') rotate(-90)">Co-author papers</text>'+
-      '</svg><figcaption class="joinus-phase-caption">Bubble area and number show the number of lab members.</figcaption></figure>';
+      '<path class="joinus-phase-axes" d="M'+ox+' '+(oy-extent)+'V'+oy+'H'+(ox+extent)+'"/>'+bubbles+
+      '<text class="joinus-phase-label" x="12" y="'+(oy-extent/2)+'" text-anchor="middle" transform="rotate(-90 12 '+(oy-extent/2)+')">100% co-author</text>'+
+      '<text class="joinus-phase-label" x="'+(ox+extent/2)+'" y="424" text-anchor="middle">100% first-author</text>'+
+      '<text class="joinus-phase-label" x="'+(ox+extent/2)+'" y="408" text-anchor="middle">Total publications</text>'+
+      '<text class="joinus-phase-label" x="294" y="116" text-anchor="middle">50 / 50</text>'+
+      '</svg><figcaption class="joinus-phase-caption">Distance: total papers · Angle: authorship balance · Bubble area: members</figcaption></figure>';
   }
 
   function renderResearchStats(data, publications, members, authors, inventory) {
