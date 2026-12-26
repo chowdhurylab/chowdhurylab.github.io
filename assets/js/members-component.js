@@ -171,6 +171,8 @@
   function renderAlumni(list, mode) {
     var container = document.getElementById('alumni-container');
     if (!container) return;
+    var totalLabel = document.getElementById('alumni-total');
+    if (totalLabel) totalLabel.textContent = ' (' + (list || []).length + ')';
     if (!list || !list.length) {
       container.innerHTML = '<p class="members-empty">No alumni listed.</p>';
       return;
@@ -212,7 +214,7 @@
 
     container.innerHTML = groups.map(function (group) {
       return '<div class="members-alumni-group">' +
-        '<h3 class="members-alumni-title' + (byRole && group.key === 'reu' ? ' members-alumni-title--reu' : '') + '">' + escapeHtml(group.label) + '</h3>' +
+        '<h3 class="members-alumni-title' + (byRole && group.key === 'reu' ? ' members-alumni-title--reu' : '') + '">' + escapeHtml(group.label) + ' (' + group.items.length + ')</h3>' +
         '<ul class="members-alumni-list">' +
         group.items.map(function (a) {
           var desc = a.description ? ' <span class="members-alumni-program">(' + escapeHtml(a.description) + ')</span>' : '';
@@ -228,7 +230,7 @@
   async function loadMembers() {
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=early-moments-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=alumni-counts-20261226').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json?v=canonical-names-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
