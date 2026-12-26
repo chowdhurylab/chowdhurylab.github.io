@@ -1,0 +1,54 @@
+/* Compact categorized coverage links; shared responsive light/dark design. */
+.publication-media {
+  box-sizing: border-box;
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: .38rem;
+  margin-top: .62rem;
+}
+.publication-media-row { min-width: 0; display: flex; flex-direction: column; gap: .22rem; }
+.publication-media-label { font-size: .72rem; line-height: 1.25; font-weight: 600; color: #555; }
+.publication-media-groups { display: flex; flex-wrap: wrap; gap: .34rem .6rem; align-items: center; min-width: 0; }
+.publication-media-group { display: flex; flex-wrap: wrap; gap: .28rem; align-items: center; min-width: 0; max-width: 100%; }
+.publication-media-group.media-press { --media-ink: #974315; --media-bg: #fff5eb; }
+.publication-media-group.media-tv { --media-ink: #234bb5; --media-bg: #eef4ff; }
+.publication-media-group.media-radio { --media-ink: #08704a; --media-bg: #edf9f2; }
+.publication-media-group.media-institution { --media-ink: #55417b; --media-bg: #f6f0ff; }
+.publication-media-group.media-journal { --media-ink: #84591b; --media-bg: #fff7df; }
+.publication-media-group.media-funding { --media-ink: #24654d; --media-bg: #ecf8f1; }
+.publication-media-group.media-talks { --media-ink: #9a365f; --media-bg: #fff0f6; }
+.publication-media-group.media-policy { --media-ink: #425369; --media-bg: #eef3f8; }
+.publication-media a.publication-media-pill {
+  display: inline-flex; align-items: center; gap: .32rem;
+  min-height: 27px; max-width: 100%; box-sizing: border-box;
+  padding: .14rem .48rem; border: 1px solid var(--media-ink);
+  border-radius: .4rem; text-decoration: none !important;
+  background: var(--media-bg); color: var(--media-ink) !important;
+  font-size: .75rem; font-weight: 500; line-height: 1.25;
+  white-space: normal; overflow-wrap: anywhere; box-shadow: none;
+  transition: background-color .15s ease, color .15s ease, transform .15s ease;
+}
+.publication-media-pill .icon { color: inherit !important; font-size: .82em; flex-shrink: 0; }
+.publication-media a.publication-media-pill:hover,
+.publication-media a.publication-media-pill:focus-visible { background: var(--media-ink); color: var(--media-bg) !important; }
+.publication-media a.publication-media-pill:focus-visible { outline: 2px solid var(--media-ink); outline-offset: 2px; }
+.publication-media a.publication-media-pill:active { transform: translateY(1px) scale(.97); }
+html[data-site-theme="dark"] .publication-media-label { color: #d1d5db; }
+html[data-site-theme="dark"] .media-press { --media-ink: #ffb377; --media-bg: #302318; }
+html[data-site-theme="dark"] .media-tv { --media-ink: #a9c3ff; --media-bg: #1c2945; }
+html[data-site-theme="dark"] .media-radio { --media-ink: #75eab1; --media-bg: #18382c; }
+html[data-site-theme="dark"] .media-institution { --media-ink: #d0baff; --media-bg: #2d2540; }
+html[data-site-theme="dark"] .media-journal { --media-ink: #ffd78a; --media-bg: #382e1e; }
+html[data-site-theme="dark"] .media-funding { --media-ink: #a1e3c2; --media-bg: #1e372e; }
+html[data-site-theme="dark"] .media-talks { --media-ink: #ffc0d6; --media-bg: #382436; }
+html[data-site-theme="dark"] .media-policy { --media-ink: #b8cce6; --media-bg: #283442; }
+@media (max-width: 600px) {
+  .publication-media { margin-top: .45rem; gap: .32rem; }
+  .publication-media-groups { gap: .3rem .45rem; }
+  .publication-media a.publication-media-pill { min-height: 30px; font-size: .73rem; padding: .18rem .43rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .publication-media a.publication-media-pill { transition: none; }
+}
