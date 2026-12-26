@@ -29,21 +29,35 @@
 }
 
 .mobile-nav-toggle-lines {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 0.38rem;
-  width: 100%;
-  height: 100%;
+  display: block;
+  position: relative;
+  width: 1.45rem;
+  height: 1.45rem;
+  flex: 0 0 auto;
 }
 
 .mobile-nav-toggle-lines span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
-  width: 1.2rem;
-  height: 0.18rem;
+  width: 1.35rem;
+  height: 0.15rem;
   border-radius: 999px;
   background: #ff8300;
+  transform-origin: center;
+  transform: translate(-50%, -50%);
+  transition: transform .22s ease, opacity .18s ease;
+}
+
+.mobile-nav-toggle-lines span:nth-child(1) { transform: translate(-50%, -50%) translateY(-.38rem); }
+.mobile-nav-toggle-lines span:nth-child(3) { transform: translate(-50%, -50%) translateY(.38rem); }
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-lines span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-lines span:nth-child(2) { opacity: 0; transform: translate(-50%, -50%) scaleX(0); }
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-lines span:nth-child(3) { transform: translate(-50%, -50%) rotate(-45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-toggle-lines span { transition: none; }
 }
 
 #top-navbar #top-menu {
