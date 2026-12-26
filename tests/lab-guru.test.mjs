@@ -25,3 +25,15 @@ test('natural research questions recognize short member names and aliases',()=>{
  const a=answer(question,data);assert.match(a.text,regex,question);assert.ok(a.links.length,question);
  }
 });
+
+test('member answers are descriptive, grounded, and capped at 100 words',()=>{
+ const a=answer('What does Noor work on?',data);
+ assert.match(a.text,/Their research focus is PTMs in protein interactions/);
+ assert.match(a.text,/One publication they contributed to/);
+ assert.ok(a.links.some(x=>x.label==='Example paper'));
+ for(const q of ['How do I join the lab?','What does the lab do?','What is CatLog?','What does Noor work on?','What is the latest paper on Lanmodulin?','What is ai4ia?']){
+   const r=answer(q,data);assert.ok(r.text.split(/\s+/).length<=100,q);
+ }
+ const oversized={research:{introParagraphs:['word '.repeat(130)]}};
+ assert.equal(answer('What does the lab do?',oversized).text.split(/\s+/).length,100);
+});

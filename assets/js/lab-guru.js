@@ -5,9 +5,17 @@
   function norm(v) { return String(v || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
   function has(q, phrase) { return !!phrase && (' '+q+' ').includes(' '+norm(phrase)+' '); }
   function words(q) { return norm(q).split(' ').filter(function(t){ return t.length>2 && !stop.has(t); }); }
-  function short(v, n) { v=String(v||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); if(v.length<=n)return v; var i=v.lastIndexOf(' ',n-1); return v.slice(0,i>n/2?i:n-1)+'…'; }
+  function short(v, n) {
+    var clean=String(v||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+    var tokens=clean.split(' ');
+    if(tokens.length<=n)return clean;
+    // Prefer a complete sentence when truncating, but never exceed the word limit.
+    var excerpt=tokens.slice(0,n).join(' '), sentence=excerpt.match(/[.!?](?=\s|$)/g);
+    if(sentence){var last=Math.max(excerpt.lastIndexOf('. '),excerpt.lastIndexOf('? '),excerpt.lastIndexOf('! '));if(last>excerpt.length*.72)return excerpt.slice(0,last+1);}
+    return excerpt+'…';
+  }
   function link(label,url) {return {label:label,url:url};}
-  function result(text,links,doi) {return {text:short(text,510),links:links||[],doi:doi||null};}
+  function result(text,links,doi) {return {text:short(text,100),links:links||[],doi:doi||null};}
   function noAnswer() {return result('I can only answer questions about Chowdhury Lab that I can verify from public sources. Try asking about joining, members, research, tools or publications.',[]);}
   function allMembers(d) {
     var m=d.members||{}, people=[];
@@ -28,7 +36,7 @@
     if(joinIntent && (lab||roleIntent||/^(how (do|can|should) i (join|apply)|how to (join|apply))$/.test(q))) {
       var app=j.apply||{}, role=(j.opportunities||[]).find(function(x){return /postdoc/.test(q)?/postdoc/i.test(x.title):/undergrad|reu/.test(q)?/undergrad/i.test(x.title):/phd|graduate/.test(q)?/graduate/i.test(x.title):false;});
       if(!app.steps&&!role)return noAnswer();
-      return result((role?role.summary+' ':'')+(app.steps||[]).slice(0,2).join(' ') + (app.email?' Contact: '+app.email+'.':''),[link('Join Us',source.joinus)]);
+      return result((role?role.summary+' ':'')+(app.email?'Contact: '+app.email+'. ':'')+(app.steps||[]).join(' '),[link('Join Us',source.joinus)]);
     }
     if(/\b(alumni|alum|former members)\b/.test(q)&&/\b(how many|count|number|total)\b/.test(q)) {
       var a=memberData.alumni;if(!Array.isArray(a))return noAnswer();var cats={postdoc:0,graduate:0,reu:0};a.forEach(function(p){if(p.category in cats)cats[p.category]++;});
@@ -52,8 +60,21 @@
       if(matched.length===1 && memberIntent){
         var entry=matched[0],p=entry.person;
         if(/\b(email|contact)\b/.test(q)){return p.email?result(p.name+' has the public lab contact email '+p.email+'.',[link('Members',source.members)]):noAnswer();}
-        var details=[p.name,entry.group==='alumni'?'Lab alum':p.role||((p.positionLines||[])[0]||'Lab member'),p.research?'Research: '+p.research:'',p.now?'Now: '+p.now:'',p.joinedYear?'Joined '+p.joinedYear:p.joined?'Joined '+p.joined:'',p.description||'',/\b(education|degree|affiliation)\b/.test(q)?p.affiliation||'':''].filter(Boolean);
-        return result(details.join(' · '),[link('Members',source.members)]);
+        var details=[p.name+(entry.group==='alumni'?' is a former member of Chowdhury Lab.':' is a member of Chowdhury Lab.')];
+        var role=entry.group==='alumni'?'':p.role||((p.positionLines||[])[0]||'');
+        if(role)details.push('Their listed role is '+role.replace(/\.+$/,'')+'.');
+        if(p.research)details.push('Their research focus is '+p.research.replace(/\.+$/,'')+'.');
+        if(p.joinedYear||p.joined)details.push('They joined in '+(p.joinedYear||p.joined)+'.');
+        if(p.description)details.push(p.description.replace(/\.+$/,'')+'.');
+        if(p.now)details.push('Their current position is listed as '+p.now.replace(/\.+$/,'')+'.');
+        if(p.affiliation&&/\b(education|degree|affiliation|who)\b/.test(q))details.push('Background: '+p.affiliation.replace(/\.+$/,'')+'.');
+        var references=[link('Members',source.members)];
+        if(/\b(research|work|works|working|study|studies|specialize|specializes|focus|expertise|doing)\b/.test(q)){
+          var canonical=norm(p.name).replace(/ phd$/,'');
+          var own=((d.publications||{}).publications||[]).filter(function(paper){return (paper.fullAuthors||[]).some(function(n){return norm(n)===canonical;});}).sort(function(a,b){return b.year-a.year;});
+          if(own.length){var example=own[0];details.push('One publication they contributed to is “'+example.title+'” ('+example.year+').');references.push(link('Publications',source.publications));if(example.link)references.push(link('Example paper',example.link));}
+        }
+        return result(details.join(' '),references);
       }
       if(/\b(members|postdocs|postdoctoral fellows|graduate students|undergraduates|undergraduate researchers)\b/.test(q)&&/\b(who|list|how many|count|number|total|current)\b/.test(q)){
         var picks=people.filter(function(x){if(x.group==='alumni')return false;if(/postdoc/.test(q))return x.group==='postdocs';if(/undergrad/.test(q))return x.group==='undergraduates';if(/graduate/.test(q))return x.group==='graduates';return true;});
@@ -87,7 +108,12 @@
       var scored=papers.map(function(p){var title=norm(p.title), hay=norm([p.title,p.journal,(p.searchKeywords||[]).join(' '),(p.fullAuthors||[]).join(' '),p.year,p.doi].join(' '));return {p:p,score:terms.reduce(function(n,t){return n+(has(title,t)?3:has(hay,t)?1:0);},0)};}).filter(function(x){return terms.length?x.score>0:true;}).sort(function(a,b){return b.score-a.score||b.p.year-a.p.year;});
       if(!scored.length || (!terms.length&&!lab&&!/\b(latest|recent|publications|papers|list)\b/.test(q)))return noAnswer();
       var selected=scored[0].p;
-      return result('Listed by Chowdhury Lab: '+selected.title+' ('+selected.journal+', '+selected.year+').',[link('Publications',source.publications),link('Paper',selected.link||source.publications)],paperDOI(selected));
+      var description='Chowdhury Lab lists “'+selected.title+'” in '+selected.journal+' ('+selected.year+').';
+      var authors=selected.fullAuthors||[];
+      if(authors.length)description+=' Listed authors include '+authors.slice(0,4).join(', ')+(authors.length>4?', and others.':'.');
+      if(selected.searchKeywords&&selected.searchKeywords.length)description+=' The lab indexes this work under '+selected.searchKeywords.slice(0,7).join(', ')+'.';
+      if(selected.articleType)description+=' Publication type: '+selected.articleType+'.';
+      return result(description,[link('Publications',source.publications),link('Paper',selected.link||source.publications)],paperDOI(selected));
     }
     var groups=r.groups||[];
     for(var g of groups){
@@ -109,7 +135,7 @@
     if(lab&&/\b(research|work|do|focus|what|study)\b/.test(q)&&r.introParagraphs&& !/\b(why|how to|write|calculate|explain|predict)\b/.test(q)){
       // General overview only if the question doesn't introduce unrelated topics.
       var remaining=words(q).filter(function(x){return !['focus','study','does','areas','projects','lab','laboratory'].includes(x);});
-      if(remaining.length===0)return result(r.introParagraphs[0],[link('Research',source.research)]);
+      if(remaining.length===0)return result(r.introParagraphs.join(' '),[link('Research',source.research)]);
     }
     return noAnswer();
   }
