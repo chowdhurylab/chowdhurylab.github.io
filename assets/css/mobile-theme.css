@@ -612,19 +612,40 @@
 #mobile-theme-toggle, #mobile-nav-toggle {
   transition: opacity .2s ease, transform .2s ease;
 }
-#mobile-nav-toggle {
-  isolation: isolate;
+/* Borderless liquid glass: matching controls, softly blurred content beneath. */
+:root {
+  --floating-glass: radial-gradient(ellipse at 28% 12%, rgba(255,255,255,.82), transparent 67%), rgba(255,255,255,.46);
+  --floating-glass-hover: radial-gradient(ellipse at 28% 12%, rgba(255,255,255,.94), transparent 67%), rgba(255,255,255,.65);
+  --floating-glass-shadow: 0 5px 18px rgba(0,0,0,.10);
+  --floating-glass-ink: #14171b;
 }
-#mobile-nav-toggle::before {
-  content: '';
-  position: absolute; inset: -4px;
-  background: radial-gradient(ellipse closest-side, rgba(255,255,255,.98) 48%, rgba(255,255,255,.88) 68%, rgba(255,255,255,0) 100%);
-  pointer-events: none;
-  z-index: -1;
+html[data-site-theme="dark"], body.joinus-page {
+  --floating-glass: radial-gradient(ellipse at 28% 12%, rgba(255,255,255,.17), transparent 65%), rgba(25,30,38,.66);
+  --floating-glass-hover: radial-gradient(ellipse at 28% 12%, rgba(255,255,255,.23), transparent 65%), rgba(25,30,38,.80);
+  --floating-glass-shadow: 0 5px 18px rgba(0,0,0,.22);
+  --floating-glass-ink: #f5f7fa;
 }
-body.joinus-page #mobile-nav-toggle::before,
-html[data-site-theme="dark"] #mobile-nav-toggle::before {
-  background: radial-gradient(ellipse closest-side, rgba(20,24,31,.98) 48%, rgba(20,24,31,.88) 68%, rgba(20,24,31,0) 100%);
+:is(#mobile-nav-toggle, #mobile-theme-toggle, #backToTopButton) {
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  border: 0 !important;
+  border-radius: 50%;
+  background: var(--floating-glass) !important;
+  color: var(--floating-glass-ink) !important;
+  box-shadow: var(--floating-glass-shadow) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+:is(#mobile-nav-toggle, #mobile-theme-toggle, #backToTopButton):is(:hover,:active,:focus-visible) {
+  background: var(--floating-glass-hover) !important;
+}
+:is(#mobile-nav-toggle, #mobile-theme-toggle, #backToTopButton):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#mobile-nav-toggle .mobile-nav-toggle-lines span { background: currentColor; }
+#mobile-theme-toggle svg { width: 21px; height: 21px; }
+@media (max-width:900px) {
+  #mobile-theme-toggle { left:calc(1rem + 54px); }
 }
 html.floating-controls-idle #mobile-theme-toggle:not(:focus-visible),
 html.floating-controls-idle body:not(.top-navbar-open) #mobile-nav-toggle:not(:focus-visible) {
