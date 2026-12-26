@@ -102,6 +102,32 @@
       #carouselWrapper.is-finite .card-wrapper:last-child { scroll-snap-align: end; }
       .home-highlight-header > .home-highlight-pause[hidden] { display: none !important; }
     </style>
+    <style>
+      /* Minimal phone-only horizontal position slit, not an extra control. */
+      .home-carousel-indicator {
+        display: none;
+        position: relative;
+        width: 76px;
+        height: 3px;
+        margin: 7px auto 0;
+        background: rgba(0,0,0,.12);
+        border-radius: 999px;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .home-carousel-indicator > span {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 25%;
+        border-radius: inherit;
+        background: rgba(0,0,0,.52);
+      }
+      html[data-site-theme="dark"] .home-carousel-indicator { background: rgba(255,255,255,.13); }
+      html[data-site-theme="dark"] .home-carousel-indicator > span { background: rgba(255,255,255,.6); }
+      @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
+        .is-finite + .home-carousel-indicator.is-scrollable { display: block; }
+      }
+    </style>
   </head>
 
   <body class="is-preload">
@@ -238,5 +264,48 @@
     <script src="assets/js/home-component.js?v=emsl-20261225"></script>
     <script src="assets/js/carousel.js?v=finite-highlights-20261226"></script>
     <script src="assets/js/linkedin-component.js?v=pixf-release-20261226"></script>
+    <script>
+      (function () {
+        'use strict';
+        var attached = new WeakMap();
+        function attach(scroller) {
+          if (!scroller) return;
+          var existing = attached.get(scroller);
+          if (existing) { existing(); return; }
+          var indicator = document.createElement('div');
+          indicator.className = 'home-carousel-indicator';
+          indicator.setAttribute('aria-hidden', 'true');
+          var thumb = document.createElement('span');
+          indicator.appendChild(thumb);
+          scroller.after(indicator);
+          function sync() {
+            var max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+            var finite = scroller.classList.contains('is-finite');
+            indicator.classList.toggle('is-scrollable', finite && max > 1);
+            if (!finite || max <= 1) return;
+            var progress = Math.max(0, Math.min(1, scroller.scrollLeft / max));
+            var fraction = Math.max(.22, Math.min(1, scroller.clientWidth / scroller.scrollWidth));
+            thumb.style.width = (fraction * 100) + '%';
+            thumb.style.left = ((1 - fraction) * progress * 100) + '%';
+          }
+          attached.set(scroller, sync);
+          scroller.addEventListener('scroll', sync, {passive:true});
+          window.addEventListener('resize', sync, {passive:true});
+          new MutationObserver(sync).observe(scroller, {attributes:true, attributeFilter:['class'], childList:true});
+          if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sync).observe(scroller);
+          window.requestAnimationFrame(sync);
+        }
+        function init() {
+          attach(document.getElementById('carouselWrapper'));
+          var mount = document.getElementById('linkedin-carousel-mount');
+          if (!mount) return;
+          function refresh() { attach(mount.querySelector('.linkedin-loop-shell')); }
+          new MutationObserver(refresh).observe(mount, {childList:true});
+          refresh();
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+        else init();
+      })();
+    </script>
   </body>
 </html>
