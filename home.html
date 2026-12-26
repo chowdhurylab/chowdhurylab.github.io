@@ -52,7 +52,19 @@
           <feComposite in="expanded" in2="silhouette" operator="out" result="ring"/>
           <feFlood flood-color="#000" result="black"/>
           <feComposite in="black" in2="ring" operator="in" result="outline"/>
-          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="outline"/></feMerge>
+          <!-- Isolate turquoise: green above red, and blue close to green.
+               Soft masks avoid hard seams between turquoise and adjacent mint. -->
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -8 8 0 0 -.8" result="greenOverRed"/>
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -12 16 0 -.15" result="blueNearGreen"/>
+          <feComposite in="greenOverRed" in2="blueNearGreen" operator="in" result="turquoiseMask"/>
+          <!-- Map the representative turquoise #2DF7CD to #305CDE;
+               scale by its original green intensity to preserve shading. -->
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 .194332 0 0 0  0 .372470 0 0 0  0 .898785 0 0 0  0 0 0 1 0" result="royalBlue"/>
+          <feComposite in="royalBlue" in2="turquoiseMask" operator="in" result="recoloredTurquoise"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="outline"/></feMerge>
         </filter>
       </defs>
     </svg>
