@@ -18,12 +18,13 @@
   z-index: 10040;
   width: 3.25rem;
   height: 3.25rem;
-  border: 1px solid rgba(255, 131, 0, 0.28);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.96);
-  color: #ff8300;
-  box-shadow: 0 0.5rem 1.4rem rgba(0, 0, 0, 0.14);
-  backdrop-filter: blur(8px);
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  color: #000 !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
   padding: 0;
 }
@@ -44,19 +45,19 @@
   width: 1.35rem;
   height: 0.15rem;
   border-radius: 999px;
-  background: #ff8300;
+  background: currentColor;
   transform-origin: center;
   transform: translate(-50%, -50%);
-  transition: transform .22s ease, opacity .18s ease;
+  transition: transform .38s cubic-bezier(.25,.75,.25,1) !important;
 }
 
-.mobile-nav-toggle-lines span:nth-child(1) { transform: translate(-50%, -50%) translateY(-.23rem); }
-.mobile-nav-toggle-lines span:nth-child(2) { transform: translate(-50%, -50%) translateY(.23rem); }
-.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-lines span:nth-child(1) { transform: translate(-50%, -50%) rotate(45deg); }
-.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-lines span:nth-child(2) { transform: translate(-50%, -50%) rotate(-45deg); }
+.mobile-nav-toggle-lines span:nth-child(1) { transform: translate(-50%, -50%) translateY(-.23rem) rotate(0deg); }
+.mobile-nav-toggle-lines span:nth-child(2) { transform: translate(-50%, -50%) translateY(.23rem) rotate(0deg); }
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-lines span:nth-child(1) { transform: translate(-50%, -50%) translateY(0rem) rotate(45deg); }
+.mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-lines span:nth-child(2) { transform: translate(-50%, -50%) translateY(0rem) rotate(-45deg); }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobile-nav-toggle-lines span { transition: none; }
+  .mobile-nav-toggle-lines span { transition: none !important; }
 }
 
 #top-navbar #top-menu {

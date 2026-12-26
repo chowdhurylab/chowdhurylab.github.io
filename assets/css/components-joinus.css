@@ -259,8 +259,10 @@ body.joinus-page #mobile-nav-toggle:focus-visible {
 }
 /* The compact Software menu retains its shared white surface and studio colors. */
 body.joinus-page #mobile-nav-toggle {
-  background: rgba(0,0,0,.72);
-  border-color: rgba(255,255,255,.65);
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
 }
 body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 @media (max-width: 900px) {
