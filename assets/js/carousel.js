@@ -209,7 +209,7 @@
 
   async function loadCarouselData() {
     try {
-      var res = await fetch('assets/data/carousel.json');
+      var res = await fetch('assets/data/carousel.json?v=astramev-20261226');
       var data = await res.json();
       renderCards((data && data.cards) || []);
     } catch (err) {
