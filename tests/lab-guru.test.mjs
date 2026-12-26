@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {answer,lookupPaper}=require('../assets/js/lab-guru.js');
+const data=Object.fromEntries(['members','home','research','joinus','outreach','moments','publications'].map(p=>[p,require('../assets/data/'+p+'.json')]));
+test('lab questions return source-linked website facts',()=>{
+ for(const [question,regex] of [['How do I join the lab?',/CV/],['Who is the PI?',/Ratul Chowdhury/],['What is CatLog?',/enzyme kinetics/],['How many alumni?',/34 former members/],['What is ai4ia?',/high school/],['Who is Sean Yang?',/Quantum chemistry/],['What does the lab do?',/computational structural biology/]]){
+ const a=answer(question,data);assert.match(a.text,regex,question);assert.ok(a.links.length,question);
+ }
+});
+test('unrelated or private queries return no factual answer',()=>{
+ for(const q of ['What is the weather in Ames?','Who is the president?','What is Ratul private address?','Tell me a joke','How to apply for a passport?','Papers about Shakespeare','What does the lab know about football?']){
+ const a=answer(q,data);assert.equal(a.links.length,0,q);assert.match(a.text,/only answer questions/);
+ }
+});
+test('public paper data is matched first; internet lookup validates exact DOI only',async()=>{
+ const a=answer('What is the latest paper on Lanmodulin?',data);assert.match(a.text,/lanmodulin/i);assert.ok(a.doi);
+ const lookup=await lookupPaper(a.doi,async url=>({ok:true,json:async()=>({message:{DOI:a.doi,title:['Verified title'],published:{'date-parts':[[2026]]}}})}));assert.equal(lookup.year,2026);
+ assert.equal(await lookupPaper(a.doi,async()=>({ok:true,json:async()=>({message:{DOI:'10.0000/other'}})})),null);
+});

@@ -34,6 +34,7 @@
     <link rel="icon" href="images/rz.png" />
     <script src="assets/js/mobile-theme.js?v=site-theme-20261225"></script>
     <link rel="stylesheet" href="assets/css/mobile-theme.css?v=circle-scroll-20261226" />
+    <link rel="stylesheet" href="assets/css/lab-guru.css?v=pilot-20261226" />
   </head>
 
   <body class="is-preload">
@@ -59,6 +60,19 @@
           <section>
             <h2 class="members-section-title">Principal Investigator</h2>
             <div class="mini-posts" id="pi-container"></div>
+          </section>
+
+          <section class="lab-guru-mobile" aria-label="Virtual lab intelligence">
+            <article class="lab-guru-card">
+              <div class="guru-avatar" aria-hidden="true"><span class="icon solid fa-robot"></span></div>
+              <div class="guru-card-copy">
+                <h2>Lab Guru</h2>
+                <p class="guru-role">Virtual lab intelligence</p>
+                <button type="button" class="guru-ask" id="lab-guru-open" aria-haspopup="dialog"><span class="icon solid fa-comment" aria-hidden="true"></span> Ask Lab Guru</button>
+                <p class="guru-detail"><span class="guru-cap">Capabilities/</span> Onboarding, information discovery, publication guidance</p>
+                <p class="guru-detail"><span class="guru-love">Loves/</span> Byte-sized answers &amp; well-folded code</p>
+              </div>
+            </article>
           </section>
 
           <section>
@@ -90,6 +104,18 @@
       </div>
     </div>
 
+    <dialog id="lab-guru-dialog" aria-labelledby="guru-dialog-title">
+      <div class="guru-dialog-header"><h2 id="guru-dialog-title">Lab Guru</h2><button class="guru-close" type="button" aria-label="Close Lab Guru"><span class="icon solid fa-times" aria-hidden="true"></span></button></div>
+      <p class="guru-instruction">Ask one question about Chowdhury Lab. Answers use public lab records and publication metadata.</p>
+      <form class="guru-form">
+        <label for="guru-question">Your question</label>
+        <input id="guru-question" type="text" maxlength="240" required autocomplete="off" placeholder="e.g. How do I join the lab?" />
+        <button class="guru-submit" type="submit">Ask</button>
+      </form>
+      <p class="guru-answer" role="status" aria-live="polite"></p>
+      <div class="guru-sources" aria-label="Sources"></div>
+    </dialog>
+
     <!-- Scripts -->
     <script src="assets/js/jquery.min.js"></script>
     <script src="assets/js/browser.min.js"></script>
@@ -103,5 +129,6 @@
     <script src="assets/js/back-to-top.js?v=autohide-scroll-20261226"></script>
     <script src="assets/js/lab-people.js?v=canonical-names-20261225"></script>
     <script src="assets/js/members-component.js?v=alumni-counts-20261226"></script>
+    <script src="assets/js/lab-guru.js?v=pilot-20261226"></script>
   </body>
 </html>

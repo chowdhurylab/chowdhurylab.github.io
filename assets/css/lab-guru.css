@@ -1,0 +1,46 @@
+/* Mobile-only Lab Guru pilot; not part of the human roster or alumni counts. */
+.lab-guru-mobile { display: none; }
+#lab-guru-dialog { display: none; }
+@media (max-width: 767px) {
+  .lab-guru-mobile { display: block; }
+  .lab-guru-card { display: flex; align-items: center; gap: 1rem; padding: .9rem .75rem; border: 1px solid #dedede; border-radius: 14px; }
+  .guru-avatar { flex: 0 0 72px; width: 72px; height: 72px; border-radius: 50%; background: #f1f4fb; color: #305cde; display: grid; place-items: center; font-size: 1.9rem; }
+  .guru-card-copy { flex: 1; min-width: 0; }
+  .guru-card-copy h2 { margin: 0; font-size: 1.25rem; color: #111; }
+  .guru-role { margin: .1rem 0 .45rem; font-size: .8rem; color: #444; font-weight: 300; }
+  .guru-detail { font-size: .78rem; margin: .2rem 0; line-height: 1.35; color: #111; font-weight: 300; }
+  .guru-cap { color: #c05200; font-weight: 600; }
+  .guru-love { color: #0069d9; font-weight: 400; }
+  button.guru-ask { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; margin: .25rem 0; padding: 0 .65rem; height: 2.15rem; line-height: 1; letter-spacing: 0; font-size: .78rem; text-transform: none; background: #fff; color: #b75000 !important; border: 1px solid #c05200; border-radius: 999px; box-shadow: none; }
+  button.guru-ask:hover, button.guru-ask:focus-visible { color: #fff !important; background: #b75000; }
+  #lab-guru-dialog[open] { display: block; }
+  #lab-guru-dialog { position: fixed; inset: 0; margin: auto; width: min(calc(100% - 24px), 390px); max-width: none; max-height: calc(100dvh - 24px); overflow-y: auto; box-sizing: border-box; padding: 1.05rem; border: 1px solid #d8dce3; border-radius: 16px; background: #fff; color: #111; box-shadow: 0 14px 50px rgba(0,0,0,.17); }
+  #lab-guru-dialog::backdrop { background: rgba(16,20,27,.45); backdrop-filter: blur(3px); }
+  .guru-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .45rem; }
+  .guru-dialog-header h2 { font-size: 1.2rem; color: inherit; margin: 0; }
+  button.guru-close { background: transparent; box-shadow: none; border: 0; border-radius: 5px; color: inherit !important; padding: 0; width: 40px; height: 40px; line-height: 1; font-size: 1rem; }
+  .guru-instruction { font-size: .81rem; margin: 0 0 .7rem; color: #505967; line-height: 1.4; }
+  .guru-form { margin: 0; }
+  .guru-form label { font-size: .8rem; margin: 0 0 .3rem; font-weight: 500; color: inherit; }
+  .guru-form input { font-size: 16px; height: 44px; line-height: 1.2; color: #111; border: 1px solid #c4cbd5; border-radius: 9px; background: #fff; padding: .6rem; width: 100%; }
+  button.guru-submit { width: 100%; height: 44px; margin-top: .5rem; padding: 0; line-height: 1; letter-spacing: 0; text-transform: none; border-radius: 9px; color: #fff !important; background: #305cde; box-shadow: none; }
+  button.guru-submit:hover,button.guru-submit:focus-visible { background: #2447ae; }
+  .guru-answer { color: inherit; font-size: .88rem; line-height: 1.5; margin: .9rem 0 .45rem; overflow-wrap: anywhere; }
+  .guru-answer:empty { display: none; }
+  .guru-sources { display: flex; flex-wrap: wrap; gap: .35rem .65rem; font-size: .72rem; }
+  .guru-sources a { color: #2447ae; text-decoration: underline; border: 0; }
+  .guru-sources:empty { display: none; }
+  html[data-site-theme="dark"] .lab-guru-card { background: #202630; border-color: #46505f; }
+  html[data-site-theme="dark"] .guru-avatar { background: #303946; color: #89bcff; }
+  html[data-site-theme="dark"] .guru-card-copy h2,
+  html[data-site-theme="dark"] .guru-role,
+  html[data-site-theme="dark"] .guru-detail { color: #f1f4f8; }
+  html[data-site-theme="dark"] .guru-cap { color: #ffb575; }
+  html[data-site-theme="dark"] .guru-love { color: #89bcff; }
+  html[data-site-theme="dark"] button.guru-ask { background: #202630; color: #ffb575 !important; border-color: #ffb575; }
+  html[data-site-theme="dark"] button.guru-ask:hover { background: #934000; color: #fff !important; }
+  html[data-site-theme="dark"] #lab-guru-dialog { background: #202630; color: #f1f4f8; border-color: #697586; }
+  html[data-site-theme="dark"] .guru-instruction { color: #c7d0dd; }
+  html[data-site-theme="dark"] .guru-form input { background: #14181f; color: #f1f4f8; border-color: #697586; }
+  html[data-site-theme="dark"] .guru-sources a { color: #89bcff; }
+}
