@@ -38,12 +38,18 @@
       var pi=(memberData.pi||[])[0];if(!pi)return noAnswer();return result(pi.name+' leads Chowdhury Lab. '+(pi.positionLines||[]).slice(0,3).join(' · ')+(pi.joinedYear?'. Lab roster dates to '+pi.joinedYear+'.':''),[link('Members',source.members)]);
     }
     if(!publicationIntent){
-      var matched=people.filter(function(x){var n=norm(x.person.name).replace(/ phd$/,'');return has(q,n);});
-      if(!matched.length && /\b(who|research|works|email|contact|joined|alumni|alum|role|focus|expertise|doing|where)\b/.test(q)){
-        var partial=people.filter(function(x){return norm(x.person.name).split(' ').some(function(n){return n.length>=4&&n!=='phd'&&has(q,n);});});
+      var memberIntent=/\b(who|what|research|work|works|working|study|studies|studying|specialize|specializes|email|contact|joined|alumni|alum|role|focus|expertise|doing|where|affiliation|degree|education|now)\b/.test(q);
+      function names(p){return [p.name,p.displayName].concat(p.nameAliases||[]).filter(Boolean);}
+      var matched=people.filter(function(x){return names(x.person).some(function(n){return has(q,norm(n).replace(/ phd$/,''));});});
+      if(!matched.length && memberIntent){
+        var partial=people.filter(function(x){return names(x.person).some(function(name){
+          var nick=String(name).match(/\(([^)]+)\)/);
+          return (nick&&norm(nick[1]).length>=2&&has(q,nick[1]))||norm(name).split(' ').some(function(n){return n.length>=3&&n!=='phd'&&has(q,n);});
+        });});
         if(partial.length===1)matched=partial;
+        else if(partial.length>1)return result('I found more than one lab member with that name: '+partial.map(function(x){return x.person.name;}).join(', ')+'. Please use the full name.',[link('Members',source.members)]);
       }
-      if(matched.length===1 && /\b(who|research|works|email|contact|joined|alumni|alum|role|focus|expertise|doing|where|what|affiliation|degree|education|now)\b/.test(q)){
+      if(matched.length===1 && memberIntent){
         var entry=matched[0],p=entry.person;
         if(/\b(email|contact)\b/.test(q)){return p.email?result(p.name+' has the public lab contact email '+p.email+'.',[link('Members',source.members)]):noAnswer();}
         var details=[p.name,entry.group==='alumni'?'Lab alum':p.role||((p.positionLines||[])[0]||'Lab member'),p.research?'Research: '+p.research:'',p.now?'Now: '+p.now:'',p.joinedYear?'Joined '+p.joinedYear:p.joined?'Joined '+p.joined:'',p.description||'',/\b(education|degree|affiliation)\b/.test(q)?p.affiliation||'':''].filter(Boolean);

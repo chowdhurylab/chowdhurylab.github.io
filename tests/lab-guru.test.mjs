@@ -19,3 +19,9 @@ test('public paper data is matched first; internet lookup validates exact DOI on
  const lookup=await lookupPaper(a.doi,async url=>({ok:true,json:async()=>({message:{DOI:a.doi,title:['Verified title'],published:{'date-parts':[[2026]]}}})}));assert.equal(lookup.year,2026);
  assert.equal(await lookupPaper(a.doi,async()=>({ok:true,json:async()=>({message:{DOI:'10.0000/other'}})})),null);
 });
+
+test('natural research questions recognize short member names and aliases',()=>{
+ for(const [question,regex] of [['What does Noor work on?',/PTMs in protein interactions/],['What is Noor working on?',/PTMs in protein interactions/],['What does Mohammed Sakib Noor study?',/PTMs in protein interactions/],['What does VK work on?',/Vaskur Kanti Roy/],['What does Rahil Salehi work on?',/Ella Salehi/]]){
+ const a=answer(question,data);assert.match(a.text,regex,question);assert.ok(a.links.length,question);
+ }
+});
