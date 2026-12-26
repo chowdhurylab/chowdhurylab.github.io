@@ -89,7 +89,7 @@ test("phone morph uses the loaded image independently of GIF decoding and rotati
 });
 
 
-test("mobile protein recolors turquoise and outlines only its non-white silhouette",()=>{
+test("mobile protein recolors turquoise, gold and yellow-green and outlines only its non-white silhouette",()=>{
  const css=read("assets/css/components-home.css"), html=read("home.html");
  assert.match(html,/@media \(max-width:767px\), \(max-height:500px\) and \(max-width:950px\) and \(pointer:coarse\) \{\s*#home-hero-image \.home-protein-original \{\s*filter:url\(#home-protein-silhouette-outline\)/);
  assert.match(html,/<feMorphology in="silhouette" operator="dilate" radius="1.2"/);
@@ -97,6 +97,8 @@ test("mobile protein recolors turquoise and outlines only its non-white silhouet
  assert.match(html,/<feMergeNode in="SourceGraphic"\/>/);
  assert.match(html,/<feComposite in="royalBlue" in2="turquoiseMask" operator="in"/);
  assert.match(html,/<feMergeNode in="recoloredTurquoise"\/>/);
+ assert.match(html,/<feComposite in="brightYellow" in2="goldYellowGreenMask" operator="in"/);
+ assert.match(html,/<feMergeNode in="recoloredYellow"\/>/);
  assert.doesNotMatch(css,/#home-hero-image::after/);
  assert.doesNotMatch(css,/#home-hero-image .home-protein-canvas \{ filter:grayscale/);
  assert.doesNotMatch(css,/home-protein-mobile-playing/);

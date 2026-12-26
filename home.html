@@ -64,7 +64,18 @@
           <feColorMatrix in="SourceGraphic" type="matrix"
             values="0 .194332 0 0 0  0 .372470 0 0 0  0 .898785 0 0 0  0 0 0 1 0" result="royalBlue"/>
           <feComposite in="royalBlue" in2="turquoiseMask" operator="in" result="recoloredTurquoise"/>
-          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="outline"/></feMerge>
+          <!-- Gold and yellow-green occupy the hue range between coral and lime.
+               Intersect two hue masks so neighboring colors remain intact. -->
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 17 -11 0 -.15" result="aboveCoral"/>
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  16 -12 -4 0 -.15" result="belowLime"/>
+          <feComposite in="aboveCoral" in2="belowLime" operator="in" result="goldYellowGreenMask"/>
+          <!-- Bright yellow #FFFF00 in illuminated areas; retain darker yellow shading. -->
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values=".73 .73 0 0 0  .73 .73 0 0 0  0 0 0 0 0  0 0 0 1 0" result="brightYellow"/>
+          <feComposite in="brightYellow" in2="goldYellowGreenMask" operator="in" result="recoloredYellow"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="recoloredYellow"/><feMergeNode in="outline"/></feMerge>
         </filter>
       </defs>
     </svg>
