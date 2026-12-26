@@ -48,16 +48,17 @@
     if (!phase.cells.length) return '<p class="joinus-history-note">No authorship data available yet.</p>';
     // Cartesian counts on equal scales, with a quarter-circle grid.
     // The physical axes sit outside the zero tick to keep zero-count bubbles clear.
-    var ox=76, oy=350, extent=320, axisPad=27;
+    var ox=88, oy=370, extent=320, axisPad=39;
     var maxDistance=Math.max.apply(null,phase.cells.map(function(p){return Math.hypot(p.lead,p.co);}));
     var rough=maxDistance/5, power=Math.pow(10,Math.floor(Math.log10(Math.max(1,rough))));
     var step=Math.max(1,[1,2,3,5,10].map(function(n){return n*power;}).find(function(n){return n>=rough;}));
     var max=Math.ceil(maxDistance/step)*step;
     var unit=extent/max;
     var grid='';
-    for(var n=step;n<=max;n+=step){
-      var r=n*unit;
-      grid+='<path'+(n===max?' class="joinus-phase-outer"':'')+' d="M'+(ox+r)+' '+oy+' A'+r+' '+r+' 0 0 0 '+ox+' '+(oy-r)+'"/>';
+    for(var n=0;n<=max;n+=step){
+      var r=axisPad+n*unit;
+      grid+='<path'+(n===max?' class="joinus-phase-outer"':n===0?' class="joinus-phase-inner"':'')+
+        ' d="M'+(ox+n*unit)+' '+(oy+axisPad)+' A'+r+' '+r+' 0 0 0 '+(ox-axisPad)+' '+(oy-n*unit)+'"/>';
     }
     for(var n=0;n<=max;n+=step){
       var r=n*unit;
@@ -70,15 +71,15 @@
       return {x:ox+cell.lead*unit,y:oy-cell.co*unit,lead:cell.lead,co:cell.co,count:cell.count,
         weight:Math.sqrt(cell.count/phase.maxFrequency)};
     });
-    // Larger bubbles on a larger plotting field, with a common scale so
-    // area stays proportional to member count even for crowded profiles.
+    // Calculate the original common scale, then double the bubble areas.
+    // Mild overlap is allowed so the true data coordinates never move.
     var scale=24;
     sites.forEach(function(p,i){
       sites.slice(i+1).forEach(function(q){
         scale=Math.min(scale,(Math.hypot(p.x-q.x,p.y-q.y)-1.7)/(p.weight+q.weight));
       });
     });
-    scale=Math.max(.1,scale);
+    scale=Math.max(.1,scale)*Math.SQRT2;
     var bubbles=sites.map(function(p){
       var radius=scale*p.weight;
       var title=p.lead+' first-author, '+p.co+' co-author: '+p.count+(p.count===1?' member':' members');
@@ -92,13 +93,13 @@
       return p.lead+' first-author, '+p.co+' co-author: '+p.count+' members';
     }).join('; ');
     return '<figure class="joinus-phase-figure">'+
-      '<svg class="joinus-phase-plot" viewBox="0 0 430 424" role="img" aria-label="Collaborative Score" aria-describedby="joinus-phase-desc">'+
+      '<svg class="joinus-phase-plot" viewBox="0 0 450 456" role="img" aria-label="Collaborative Score" aria-describedby="joinus-phase-desc">'+
       '<desc id="joinus-phase-desc">Quarter-circle grid with equal Cartesian scales. Horizontal axis: first-author papers. Vertical axis: co-author papers excluding first-author papers. Bubble area represents the number of current and former lab members at each exact count pair, excluding PI and members without publications. '+accessibleCounts+'.</desc>'+
-      '<rect class="joinus-phase-background" width="430" height="424"/>'+
+      '<rect class="joinus-phase-background" width="450" height="456"/>'+
       '<g class="joinus-phase-grid">'+grid+'</g>'+
       '<path class="joinus-phase-axes" d="M'+(ox-axisPad)+' '+(oy-extent)+'V'+oy+' M'+ox+' '+(oy+axisPad)+'H'+(ox+extent)+'"/>'+bubbles+
       '<text class="joinus-phase-label" x="13" y="'+(oy-extent/2)+'" text-anchor="middle" transform="rotate(-90 13 '+(oy-extent/2)+')">Number of co-author papers</text>'+
-      '<text class="joinus-phase-label" x="'+(ox+extent/2)+'" y="416" text-anchor="middle">Number of first-author papers</text>'+
+      '<text class="joinus-phase-label" x="'+(ox+extent/2)+'" y="448" text-anchor="middle">Number of first-author papers</text>'+
       '</svg><figcaption class="joinus-phase-caption">Bubble area and number: current + former lab members.</figcaption></figure>';
   }
 

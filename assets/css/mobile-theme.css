@@ -593,6 +593,7 @@
   :where(html[data-site-theme="dark"]) .joinus-phase-label { fill:#F1F4F8; }
   :where(html[data-site-theme="dark"]) .joinus-phase-axes { stroke:#E4E9F0; stroke-width:1.15; }
   :where(html[data-site-theme="dark"]) .joinus-phase-grid path { stroke:#8290A3; stroke-opacity:.6; }
+  :where(html[data-site-theme="dark"]) .joinus-phase-grid .joinus-phase-inner { stroke:#E4E9F0; stroke-opacity:.85; }
   :where(html[data-site-theme="dark"]) .joinus-phase-grid .joinus-phase-outer { stroke:#E4E9F0; stroke-opacity:1; }
   :where(html[data-site-theme="dark"]) .joinus-phase-grid line { stroke:#8290A3; stroke-opacity:.6; }
   :where(html[data-site-theme="dark"]) .joinus-phase-bubble { stroke:#89BCFF; }
