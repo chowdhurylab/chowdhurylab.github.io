@@ -24,29 +24,25 @@
       return true;
     });
     if (!links.length) return '';
-    var rows = [['paper', 'Paper coverage'], ['program', 'Related research coverage']].map(function (scope) {
-      var scoped = links.filter(function (link) {
-        return (link.scope === 'program' ? 'program' : 'paper') === scope[0];
+    var groups = types.map(function (type) {
+      var group = links.filter(function (link) {
+        var category = types.some(function (t) { return t[0] === link.category; }) ? link.category : 'press';
+        return category === type[0];
       });
-      if (!scoped.length) return '';
-      var groups = types.map(function (type) {
-        var group = scoped.filter(function (link) {
-          var category = types.some(function (t) { return t[0] === link.category; }) ? link.category : 'press';
-          return category === type[0];
-        });
-        if (!group.length) return '';
-        return '<div class="publication-media-group media-' + type[0] + '" role="group" aria-label="' + type[1] + '">' +
-          group.map(function (link) {
-            return '<a class="publication-media-pill" href="' + safe(link.url) +
-              '" target="_blank" rel="noopener noreferrer" title="' + safe(type[1] + ' · ' + scope[1]) +
-              '" aria-label="' + safe(link.label + ' · ' + type[1] + ' · ' + scope[1]) + '">' +
-              '<span class="icon solid ' + type[2] + '" aria-hidden="true"></span><span>' + safe(link.label) + '</span></a>';
-          }).join('') + '</div>';
+      if (!group.length) return '';
+      return group.map(function (link) {
+        var scope = link.scope === 'program' ? 'Related research coverage' : 'Paper coverage';
+        var audiovisual = ['tv', 'radio', 'talks'].indexOf(type[0]) !== -1 ||
+          /(?:youtube\.com|youtu\.be|vimeo\.com|\.mp[34](?:[?#]|$))/i.test(link.url);
+        return '<a class="publication-media-pill' + (audiovisual ? ' is-av' : '') + '" href="' + safe(link.url) +
+          '" target="_blank" rel="noopener noreferrer" title="' + safe(type[1] + ' · ' + scope) +
+          '" aria-label="' + safe(link.label + ' · ' + type[1] + ' · ' + scope) + '">' +
+          '<span class="icon solid ' + type[2] + '" aria-hidden="true"></span><span>' + safe(link.label) + '</span></a>';
       }).join('');
-      return '<div class="publication-media-row"><span class="publication-media-label">' + scope[1] +
-        '</span><div class="publication-media-groups">' + groups + '</div></div>';
     }).join('');
-    return '<div class="publication-media" role="group" aria-label="Media and recognition">' + rows + '</div>';
+    return '<div class="publication-media" role="group" aria-label="Media coverage">' +
+      '<span class="publication-media-label">Media coverage</span>' +
+      '<div class="publication-media-groups">' + groups + '</div></div>';
   }
   root.PublicationMedia = { render: render };
 })(typeof window !== 'undefined' ? window : globalThis);
