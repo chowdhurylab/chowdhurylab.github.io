@@ -32,6 +32,23 @@
     <link rel="icon" href="images/rz.png" />
     <script src="assets/js/mobile-theme.js?v=liquid-glass-20261226"></script>
     <link rel="stylesheet" href="assets/css/mobile-theme.css?v=liquid-glass-20261226" />
+    <style>
+      /* Join Us uses only the floating control glyphs, not the site-wide glass surfaces. */
+      body.joinus-page :is(#mobile-nav-toggle, #mobile-theme-toggle, #backToTopButton),
+      body.joinus-page :is(#mobile-nav-toggle, #mobile-theme-toggle, #backToTopButton):is(:hover,:active,:focus-visible) {
+        background: none !important;
+        border: 0 !important;
+        border-radius: 0;
+        box-shadow: none !important;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        color: #fff !important;
+      }
+      body.joinus-page #mobile-nav-toggle .mobile-nav-toggle-lines span { background: currentColor; }
+      body.joinus-page :is(#mobile-nav-toggle .mobile-nav-toggle-lines, #mobile-theme-toggle svg, #backToTopButton .icon) {
+        filter: drop-shadow(0 1px 2px rgba(0,0,0,.7));
+      }
+    </style>
   </head>
 
   <body class="is-preload joinus-page">
