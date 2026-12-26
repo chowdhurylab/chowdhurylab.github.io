@@ -275,6 +275,8 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 .joinus-history-grid {
   display: grid;
   grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  grid-template-areas: 'metrics phase' 'conferences phase';
+  grid-template-rows: auto 1fr;
   gap: .8rem 1.5rem;
   align-items: start;
 }
@@ -326,8 +328,8 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 }
 .joinus-portfolio-row > strong { text-align: right; font-weight: 600; color: var(--join-orange); }
 .joinus-portfolio-row .joinus-history-track > span { background: var(--join-orange); }
-.joinus-phase { min-width: 0; }
-.joinus-phase-figure { margin: 0 auto; width: 100%; max-width: 33rem; }
+.joinus-phase { grid-area: phase; min-width: 0; }
+.joinus-phase-figure { margin: 0 auto; width: 100%; max-width: 21rem; }
 .joinus-phase-plot { display: block; width: 100%; height: auto; background: transparent; }
 .joinus-phase-grid line, .joinus-phase-grid path { fill: none; stroke: rgba(65,65,65,.14); stroke-width: .6; }
 .joinus-phase-grid .joinus-phase-inner { stroke: var(--join-muted); stroke-width: 1.2; stroke-opacity: .85; }
@@ -335,7 +337,7 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 .joinus-phase-grid text, .joinus-phase-label {
   font-family: inherit;
   fill: var(--join-ink);
-  font-size: 12px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 .joinus-phase-label { font-weight: 500; }
@@ -359,6 +361,8 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 .joinus-history-metrics {
   display: grid;
   grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  grid-template-areas: 'metrics phase' 'conferences phase';
+  grid-template-rows: auto 1fr;
   gap: .8rem 1.5rem;
   align-items: start;
   border-top: 1px solid var(--join-line);
@@ -366,6 +370,7 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
   margin-top: .8rem;
 }
 .joinus-metric-pair {
+  grid-area: metrics;
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: .45rem 1rem;
@@ -397,14 +402,14 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 }
 @media (max-width: 720px) {
   .joinus-history-grid { grid-template-columns: 1fr; }
-  .joinus-history-metrics { grid-template-columns: 1fr; gap: .8rem 1rem; }
+  .joinus-history-metrics { grid-template-columns: 1fr; grid-template-areas: 'metrics' 'phase' 'conferences'; grid-template-rows: auto; gap: .8rem 1rem; }
 }
 
 @media (max-width: 400px) { .joinus-metric-pair { grid-template-columns: 1fr; } }
 
-/* The full-width conference list leaves the metrics and plot compact. */
+/* Conferences fill the space beneath the metrics on wider screens. */
 .joinus-conferences {
-  grid-column: 1 / -1;
+  grid-area: conferences;
   min-width: 0;
   border-top: 1px solid var(--join-line);
   padding-top: .6rem;
