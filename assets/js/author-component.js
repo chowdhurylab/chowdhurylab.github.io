@@ -194,7 +194,7 @@
   }
 
   function backLink() {
-    return '<a class="author-back-link" href="/members"><span class="icon solid fa-chevron-left" aria-hidden="true"></span><span>Members</span></a>';
+    return '<a class="author-back-link" href="/members"><span class="icon solid fa-chevron-left" aria-hidden="true"></span><span style="font-weight:700">Members</span></a>';
   }
 
   // Alumni (and anyone who is not a lab member) have no active stats page.
