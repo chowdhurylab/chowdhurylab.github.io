@@ -103,7 +103,7 @@
       .home-highlight-header > .home-highlight-pause[hidden] { display: none !important; }
     </style>
     <style>
-      /* Minimal phone-only horizontal position slit, not an extra control. */
+      /* Minimal horizontal position slit, not an extra control. */
       .home-carousel-indicator {
         display: none;
         position: relative;
@@ -124,9 +124,7 @@
       }
       html[data-site-theme="dark"] .home-carousel-indicator { background: rgba(255,255,255,.13); }
       html[data-site-theme="dark"] .home-carousel-indicator > span { background: rgba(255,255,255,.6); }
-      @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
-        .is-finite + .home-carousel-indicator.is-scrollable { display: block; }
-      }
+      .home-carousel-indicator.is-scrollable { display: block; }
     </style>
   </head>
 
@@ -278,22 +276,88 @@
           var thumb = document.createElement('span');
           indicator.appendChild(thumb);
           scroller.after(indicator);
+          var cycle = 0, frame = 0, animateUntil = 0;
+          var highlight = scroller.id === 'carouselWrapper';
+          var trackSelector = highlight ? '.carousel-track' : '.linkedin-loop-track';
+          function measureCycle() {
+            cycle = 0;
+            var track = scroller.querySelector(trackSelector);
+            if (!track) return;
+            var batch = highlight ? track : track.querySelector('.linkedin-loop-batch');
+            if (!batch) return;
+            var cards = Array.from(batch.children);
+            if (!cards.length) return;
+            function key(card) {
+              var link = highlight ? card.querySelector('.carousel-card-target') : card;
+              return link && link.getAttribute('aria-label');
+            }
+            var first = key(cards[0]);
+            var repeat = cards.findIndex(function(card, i) { return i > 0 && first && key(card) === first; });
+            if (repeat > 0) {
+              cycle = cards[repeat].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+            } else if (!highlight) {
+              cycle = batch.getBoundingClientRect().width;
+            }
+          }
           function sync() {
             var max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
             var finite = scroller.classList.contains('is-finite');
-            indicator.classList.toggle('is-scrollable', finite && max > 1);
-            if (!finite || max <= 1) return;
-            var progress = Math.max(0, Math.min(1, scroller.scrollLeft / max));
-            var fraction = Math.max(.22, Math.min(1, scroller.clientWidth / scroller.scrollWidth));
+            var progress, fraction;
+            if (finite) {
+              indicator.classList.toggle('is-scrollable', max > 1);
+              if (max <= 1) return;
+              progress = Math.max(0, Math.min(1, scroller.scrollLeft / max));
+              fraction = Math.max(.22, Math.min(1, scroller.clientWidth / scroller.scrollWidth));
+            } else {
+              indicator.classList.toggle('is-scrollable', cycle > 1);
+              if (cycle <= 1) return;
+              var position = scroller.scrollLeft;
+              if (highlight) {
+                var track = scroller.querySelector(trackSelector);
+                var transform = track && window.getComputedStyle(track).transform;
+                if (transform && transform !== 'none') {
+                  var matrix = transform.match(/^matrix(3d)?\((.+)\)$/);
+                  if (matrix) {
+                    var values = matrix[2].split(',').map(Number);
+                    position = -(values[matrix[1] ? 12 : 4] || 0);
+                  }
+                }
+              }
+              var offset = ((position % cycle) + cycle) % cycle;
+              if (offset < .5 || cycle - offset < .5) offset = 0;
+              progress = offset / cycle;
+              fraction = Math.max(.22, Math.min(.65, scroller.clientWidth / cycle));
+            }
             thumb.style.width = (fraction * 100) + '%';
             thumb.style.left = ((1 - fraction) * progress * 100) + '%';
           }
-          attached.set(scroller, sync);
+          function refreshGeometry() { measureCycle(); sync(); }
+          function tick(now) {
+            frame = 0;
+            sync();
+            if (now < animateUntil && !scroller.classList.contains('is-finite')) {
+              frame = window.requestAnimationFrame(tick);
+            }
+          }
+          function followTransform() {
+            if (!highlight || scroller.classList.contains('is-finite')) return;
+            animateUntil = performance.now() + 1050;
+            if (!frame) frame = window.requestAnimationFrame(tick);
+          }
+          attached.set(scroller, refreshGeometry);
           scroller.addEventListener('scroll', sync, {passive:true});
-          window.addEventListener('resize', sync, {passive:true});
-          new MutationObserver(sync).observe(scroller, {attributes:true, attributeFilter:['class'], childList:true});
-          if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sync).observe(scroller);
-          window.requestAnimationFrame(sync);
+          window.addEventListener('resize', refreshGeometry, {passive:true});
+          new MutationObserver(function (changes) {
+            if (changes.some(function (change) {
+              return change.type === 'childList' || change.target === scroller;
+            })) refreshGeometry();
+            if (changes.some(function (change) {
+              return change.type === 'attributes' && change.attributeName === 'style' &&
+                change.target.matches(trackSelector);
+            })) followTransform();
+          }).observe(scroller, {attributes:true, attributeFilter:['class','style'], childList:true, subtree:true});
+          if (typeof ResizeObserver !== 'undefined') new ResizeObserver(refreshGeometry).observe(scroller);
+          window.requestAnimationFrame(refreshGeometry);
         }
         function init() {
           attach(document.getElementById('carouselWrapper'));
