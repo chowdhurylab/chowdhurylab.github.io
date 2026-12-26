@@ -114,3 +114,40 @@ a.research-app:active { border-color: var(--research-accent); transform: transla
 @media (prefers-reduced-motion: reduce) {
   .research-suite-link,.research-app,.research-paper-link,.research-reference-link { transition: none; }
 }
+
+/* White paper cutouts: invert luminance, approximately restore their hue, then
+   screen black against the surrounding blue-black card instead of showing a box.
+   Source figures are untouched and light mode remains exactly as published. */
+html[data-site-theme="dark"] .research-theme-figure { background: transparent; }
+html[data-site-theme="dark"] .research-theme-figure img {
+  background: #fff;
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+/* PixF is a mixed-background composite (1688 × 1074). Keep the microscopy
+   channels intact, while the lower, white chart area gets the same treatment.
+   The rectangular panel split is fixed to the original artwork, not edge detection. */
+.research-fluorescence-composite {
+  position: relative;
+  width: min(100%, 880px);
+  aspect-ratio: 1688 / 1074;
+  margin-inline: auto;
+}
+.research-fluorescence-composite > img {
+  width: 100%; height: 100%; max-height: none;
+  display: block; object-fit: fill;
+}
+.research-fluorescence-composite > .research-fluorescence-plots { display: none; }
+html[data-site-theme="dark"] .research-fluorescence-composite > img:first-child {
+  background: transparent;
+  filter: none;
+  clip-path: polygon(0 0, 100% 0, 100% 62.65%, 4.2% 62.65%, 4.2% 100%, 0 100%);
+  mix-blend-mode: screen;
+}
+html[data-site-theme="dark"] .research-fluorescence-composite > .research-fluorescence-plots {
+  position: absolute; inset: 0;
+  display: block;
+  clip-path: inset(62.65% 0 0 4.2%);
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
