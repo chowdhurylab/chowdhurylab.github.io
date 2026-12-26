@@ -10,6 +10,8 @@
   var FEATURE_DWELL_MS = 1500, FEATURE_SWIPE_MS = 300;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mouseHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var phoneView = window.matchMedia('(max-width: 600px) and (pointer: coarse), (max-height: 500px) and (max-width: 950px) and (pointer: coarse)');
+  var phoneKeyboard = false;
   var pixelArt = {
     publication: ['0111111000','0100001100','0100001010','0100001110','0100000010','0111110010','0100000010','0111100010','0100000010','0111111110'],
     software: ['0000000000','1111111111','1000000001','1010000001','1001000001','1010011101','1000000001','1111111111','0001100000','0011110000']
@@ -102,7 +104,12 @@
       // mouse hover or keyboard-visible focus should suspend rotation.
       var focus = document.activeElement;
       var keyboardFocus = focus && feature && feature.contains(focus) && focus.matches(':focus-visible');
-      if (!feature || (mouseHover.matches && feature.matches(':hover')) || keyboardFocus || document.hidden) {
+      // Phone tap focus can persist even when :focus-visible matches. Do not
+      // let it freeze autoplay; deliberate keyboard navigation still pauses.
+      var interactionPause = phoneView.matches
+        ? (phoneKeyboard && keyboardFocus)
+        : ((mouseHover.matches && feature.matches(':hover')) || keyboardFocus);
+      if (!feature || interactionPause || document.hidden) {
         startFeatureTimer(false);
         return;
       }
@@ -130,6 +137,7 @@
     changeFeature(dx > 0 ? 1 : -1);
   }, {passive:false});
   document.addEventListener('touchstart', function(event) {
+    if (phoneView.matches) phoneKeyboard = false;
     if (!event.target.closest('#latest-feature-slide') || event.touches.length !== 1) return;
     featureTouch = {x:event.touches[0].clientX,y:event.touches[0].clientY};
     suppressFeatureClickUntil = 0;
@@ -277,7 +285,14 @@
   }
 
   if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', function(){ renderFeature(false); startFeatureTimer(false); });
+  document.addEventListener('visibilitychange', function() {
+    if (phoneView.matches && !document.hidden) startFeatureTimer(false);
+  });
+  window.addEventListener('pageshow', function() {
+    if (phoneView.matches) startFeatureTimer(false);
+  });
   document.addEventListener('keydown', function(event){
+    if (phoneView.matches && ['Tab','ArrowLeft','ArrowRight'].includes(event.key)) phoneKeyboard = true;
     if (['ArrowLeft','ArrowRight'].includes(event.key) && event.target.closest('#latest-feature-slide')) {
       event.preventDefault(); changeFeature(event.key === 'ArrowRight' ? 1 : -1); return;
     }
@@ -312,7 +327,11 @@
     var featureBtn = event.target.closest('[data-feature]');
     if (featureBtn && featureBtn.closest('#latest-feature')) {
       var action = featureBtn.getAttribute('data-feature');
-      if (action === 'pause') {
+      if (action === 'previous' || action === 'next') {
+        featureTouch = null;
+        phoneKeyboard = false;
+        changeFeature(action === 'next' ? 1 : -1, true);
+      } else if (action === 'pause') {
         featurePaused = !featurePaused;
         featureBtn.setAttribute('aria-pressed',String(featurePaused));
         featureBtn.setAttribute('aria-label',featurePaused?'Resume automatic carousel':'Pause automatic carousel');

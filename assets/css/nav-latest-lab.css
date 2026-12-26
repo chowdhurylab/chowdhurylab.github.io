@@ -387,3 +387,27 @@
   .latest-lab-text a { transition:none; }
   .latest-lab-text a:hover,.latest-lab-text a:focus-visible { transform:none; }
 }
+
+/* Phone-only manual carousel fallback; desktop and tablet controls stay unchanged. */
+.latest-feature-controls .latest-feature-phone-arrow { display:none; }
+@media (max-width:600px) and (pointer:coarse), (max-height:500px) and (max-width:950px) and (pointer:coarse) {
+  .latest-feature-controls .latest-feature-phone-arrow {
+    display:inline-grid;
+    place-items:center;
+    width:2.35rem;
+    height:2.35rem;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+    color:#fff !important;
+    font:400 1.6rem/1 var(--latest-font);
+    touch-action:manipulation;
+  }
+  .latest-feature-controls .latest-feature-phone-arrow:active,
+  .latest-feature-controls .latest-feature-phone-arrow:hover {
+    background:transparent;
+    color:var(--latest-lime) !important;
+  }
+}

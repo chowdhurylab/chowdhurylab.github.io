@@ -13,7 +13,7 @@ test("publication news is excluded but mobile carousel retains both features and
  const recording={render:()=>"<button>Recording</button>",init(){},stopCurrent(){}};
  const document={hidden:false,activeElement:{matches:()=>false},getElementById:k=>elements[k],querySelectorAll:()=>[],addEventListener(n,fn){events[n]=fn;}};
  const publications={publications:[{articleType:"Article",title:"Latest paper",year:2026,link:"https://example.com/paper"}]};
- const window={matchMedia:()=>({matches:false,addEventListener(){}}),setTimeout(fn,delay){timers.set(++id,{fn,delay});return id;},clearTimeout(i){timers.delete(i);},InlineAudioControl:recording};
+ const window={addEventListener(){},matchMedia:()=>({matches:false,addEventListener(){}}),setTimeout(fn,delay){timers.set(++id,{fn,delay});return id;},clearTimeout(i){timers.delete(i);},InlineAudioControl:recording};
  const context={window,document,console,fetch:async path=>({ok:true,json:async()=>path.includes("latest.json")?latest:publications})};
  vm.runInNewContext(read("assets/js/latest-lab-panel.js"),context);
  events.click({target:{closest:s=>s==="#latest-lab-toggle"?{}:null}});

@@ -86,7 +86,9 @@
           <section class="latest-feature" id="latest-feature" aria-label="Latest publication and software" aria-roledescription="carousel">
             <div class="latest-feature-slide" id="latest-feature-slide" tabindex="0" aria-label="Swipe or use arrow keys for featured updates" aria-live="off">Loading features…</div>
             <div class="latest-feature-controls" id="latest-feature-controls" hidden>
+              <button type="button" class="latest-feature-phone-arrow" data-feature="previous" aria-label="Previous featured update">‹</button>
               <span class="latest-feature-progress" id="latest-feature-progress" aria-hidden="true"></span>
+              <button type="button" class="latest-feature-phone-arrow" data-feature="next" aria-label="Next featured update">›</button>
               <button type="button" data-feature="pause" aria-label="Pause automatic carousel" aria-pressed="false">Ⅱ</button>
             </div>
           </section>
