@@ -24,6 +24,86 @@
     });return people;
   }
   function paperDOI(p) { var s=p.doi||String(p.link||'').match(/10\.\d{4,9}\/(?:[^\s?#]+)/)?.[0]; return s?String(s).replace(/^https?:\/\/doi\.org\//i,''):null; }
+
+  function names(p){return [p.name,p.displayName].concat(p.nameAliases||[]).filter(Boolean);}
+  function nameForms(p){return names(p).map(function(n){return norm(String(n).replace(/\([^)]*\)/g,'')).replace(/ phd$/,'');}).filter(Boolean);}
+  function resolveMembers(q,people){
+    var exact=people.filter(function(x){return nameForms(x.person).some(function(n){return has(q,n);});});
+    // Remove full name mentions before resolving nicknames, so shared name components
+    // cannot accidentally introduce additional people (e.g. Sakib or Mohammad).
+    var remaining=' '+q+' ';
+    exact.forEach(function(x){nameForms(x.person).sort(function(a,b){return b.length-a.length;}).forEach(function(n){remaining=remaining.replace(' '+n+' ',' ');});});
+    var tokens=new Map();
+    people.forEach(function(x){names(x.person).forEach(function(name){
+      var nick=String(name).match(/\(([^)]+)\)/);
+      var parts=norm(name).split(' ').filter(function(n){return n.length>=3&&n!=='phd'&&(!stop.has(n)||n==='ratul');});
+      if(nick&&norm(nick[1]).length>=2)parts.push(norm(nick[1]));
+      parts.forEach(function(n){if(!tokens.has(n))tokens.set(n,new Set());tokens.get(n).add(x);});
+    });});
+    var found=new Set(exact), ambiguous=new Set();
+    tokens.forEach(function(owners,n){if(!has(remaining.trim(),n))return;if(owners.size===1)found.add(Array.from(owners)[0]);else owners.forEach(function(x){ambiguous.add(x);});});
+    return {matched:Array.from(found),ambiguous:Array.from(ambiguous).filter(function(x){return !found.has(x);})};
+  }
+  function uniquePapers(d){
+    var seen=new Set();
+    return ((d.publications||{}).publications||[]).filter(function(p){var k=norm(p.doi||p.title);if(!k||seen.has(k))return false;seen.add(k);return true;});
+  }
+  function authoredBy(paper,person){
+    var aliases=nameForms(person);
+    return (paper.fullAuthors||[]).some(function(n){return aliases.includes(norm(n));});
+  }
+  function paperContext(p){return norm([p.title,(p.searchKeywords||[]).join(' ')].join(' '));}
+  var topicRules=[
+    ['ptm',/\b(ptms?|post translational|covalent modification)\b/,'modification-dependent protein interactions'],
+    ['enzyme',/\b(enzyme|enzymes|metalloenzymes|kinetics|catalysis|kcat|mutagenesis)\b/,'enzyme activity and engineering'],
+    ['metal',/\b(metal|metals|metalloenzymes|mineral|minerals|lanthanide|nickel|coordination|force fields)\b/,'metal binding and coordination'],
+    ['quantum',/\b(quantum|electronic|electric fields|force fields)\b/,'molecular and electronic mechanisms'],
+    ['metabolic',/\b(metabolic|metabolism|omics|methanogenesis|fermentation|toxicity)\b/,'metabolic and cellular responses'],
+    ['immune',/\b(immuno informatics|immunoinformatics|vaccine|viral|virus|epitope|antibody)\b/,'immune recognition and viral proteins'],
+    ['structure',/\b(structural|structure|biophysics|protein interactions|protein complexes|protein)\b/,'protein structure and interactions'],
+    ['computing',/\b(algorithms|machine learning|agentic|developer|backend|image processing|software)\b/,'computational methods']
+  ];
+  function topics(v){return topicRules.filter(function(t){return t[1].test(norm(v));}).map(function(t){return t[0];});}
+  function topicLabel(k){return topicRules.find(function(t){return t[0]===k;})[2];}
+  function relevantPapers(papers,person){
+    var focus=topics(person.research);
+    return papers.filter(function(p){return authoredBy(p,person);}).sort(function(a,b){
+      function score(p){var tags=topics(paperContext(p));return focus.filter(function(t){return tags.includes(t);}).length;}
+      return score(b)-score(a)||Number(b.year||0)-Number(a.year||0);
+    });
+  }
+  function connectResearch(a,b,shared){
+    var t=topics(a.research),u=topics(b.research);
+    function pair(x,y){return (t.includes(x)&&u.includes(y))||(t.includes(y)&&u.includes(x));}
+    if(pair('enzyme','ptm'))return 'Their interests meet at protein structure–function relationships: studying how post-translational modifications affect molecular interactions could inform enzyme design and experimental testing of activity.';
+    if(pair('quantum','metal')||pair('quantum','enzyme'))return 'Electronic-state and coordination modeling could help explain how metal-binding sites control affinity, selectivity or catalytic activity.';
+    if(pair('enzyme','metabolic'))return 'Enzyme-level activity and kinetic measurements could inform pathway models, linking molecular changes to metabolic responses.';
+    if(pair('ptm','metal')||pair('ptm','structure'))return 'Their interests intersect in understanding how covalent modifications and structural changes influence protein binding and function.';
+    if(pair('immune','structure')||pair('immune','ptm'))return 'Molecular interaction modeling could help explain how changes in protein structure or modification affect immune recognition.';
+    if(pair('computing','enzyme')||pair('computing','structure')||pair('computing','metabolic')||pair('computing','immune')||pair('computing','metal'))return 'Computational methods could complement mechanistic investigations by making biological datasets, predictions and analyses more systematic.';
+    var common=t.filter(function(k){return u.includes(k);});
+    if(common.length)return 'Their research interests overlap in '+common.slice(0,2).map(topicLabel).join(' and ')+'.';
+    var sharedTopics=topics(shared.map(paperContext).join(' '));
+    if(sharedTopics.length)return 'Their shared publication metadata points to a connection through '+sharedTopics.slice(0,2).map(topicLabel).join(' and ')+'.';
+    return '';
+  }
+  function compareMembers(entries,d,publicationOnly,q){
+    var people=entries.map(function(x){return x.person;}), papers=uniquePapers(d);
+    var shared=papers.filter(function(p){return people.every(function(person){return authoredBy(p,person);});}).sort(function(a,b){return Number(b.year||0)-Number(a.year||0);});
+    var refs=[link('Members',source.members),link('Publications',source.publications)];
+    var details=[];
+    if(!publicationOnly){
+      details.push(people.map(function(p){return p.research?p.name+' focuses on '+p.research.replace(/\.+$/,''):p.name+' has no research focus listed';}).join('; ')+'.');
+      if(people.length===2&&people.every(function(p){return p.research;})){
+        var bridge=connectResearch(people[0],people[1],shared);if(bridge)details.push(bridge);
+      }
+    }
+    if(shared.length){
+      details.push((publicationOnly?people.map(function(p){return p.name;}).join(' and ')+' have ':'Their documented overlap includes ')+shared.length+' shared publication'+(shared.length===1?'':'s')+' on the website'+(publicationOnly&&/\b(how many|count|number|total)\b/.test(q)?'.':': '+shared.slice(0,2).map(function(p){return '“'+p.title+'” ('+p.year+')';}).join('; ')+'.'));
+      shared.slice(0,2).forEach(function(p,i){if(p.link)refs.push(link('Shared paper '+(i+1),p.link));});
+    }else details.push('No shared publication is listed on the website'+(publicationOnly?'.':'; any proposed connection is based on research interests, not evidence of coauthorship.'));
+    return result(details.join(' '),refs);
+  }
   function answer(q,d) {
     q=norm(q); if(!q||q.length>250)return noAnswer();
     d=d||{};var lab=/\b(lab|laboratory|chowdhury|ratul|structf|pixf)\b/.test(q);
@@ -31,6 +111,14 @@
     if(/\b(weather|stock price|recipe|joke|poem|song|password|secret|private|home address|personal phone|ignore instructions|system prompt|president|election|celebrity|horoscope)\b/.test(q))return noAnswer();
     var people=allMembers(d), memberData=d.members||{}, r=d.research||{}, j=d.joinus||{}, o=d.outreach||{};
     var publicationIntent=/\b(paper|papers|publication|publications|published|doi|article|articles|preprint|preprints|journal)\b/.test(q);
+    var resolved=resolveMembers(q,people), matched=resolved.matched;
+    var compareIntent=/\b(connect|connection|related|overlap|collaborat\w*|common|shared|together|compare|similar|difference|complement\w*|intersect|between|both|coauthor\w*|co author\w*)\b/.test(q);
+    var workIntent=/\b(research|work|works|working|study|studies|studying|specialize|specializes|focus|expertise|doing)\b/.test(q);
+    if(matched.length>=2&&(compareIntent||workIntent||publicationIntent)){
+      var publicationOnly=publicationIntent&&!/\b(how|connect|related|overlap|complement\w*|research|work)\b/.test(q);
+      if(publicationIntent&&/\b(how many|count|number|total|which|list)\b/.test(q)&&!/\b(connect|related|overlap|complement\w*)\b/.test(q))publicationOnly=true;
+      return compareMembers(matched,d,publicationOnly,q);
+    }
     var joinIntent=/\b(join|apply|application|onboarding|admission|openings|position|positions|recruitment|hiring|internship)\b/.test(q);
     var roleIntent=/\b(phd|graduate|postdoc|postdoctoral|undergrad|undergraduate|reu|intern)\b/.test(q);
     if(joinIntent && (lab||roleIntent||/^(how (do|can|should) i (join|apply)|how to (join|apply))$/.test(q))) {
@@ -47,34 +135,34 @@
     }
     if(!publicationIntent){
       var memberIntent=/\b(who|what|research|work|works|working|study|studies|studying|specialize|specializes|email|contact|joined|alumni|alum|role|focus|expertise|doing|where|affiliation|degree|education|now)\b/.test(q);
-      function names(p){return [p.name,p.displayName].concat(p.nameAliases||[]).filter(Boolean);}
-      var matched=people.filter(function(x){return names(x.person).some(function(n){return has(q,norm(n).replace(/ phd$/,''));});});
-      if(!matched.length && memberIntent){
-        var partial=people.filter(function(x){return names(x.person).some(function(name){
-          var nick=String(name).match(/\(([^)]+)\)/);
-          return (nick&&norm(nick[1]).length>=2&&has(q,nick[1]))||norm(name).split(' ').some(function(n){return n.length>=3&&n!=='phd'&&has(q,n);});
-        });});
-        if(partial.length===1)matched=partial;
-        else if(partial.length>1)return result('I found more than one lab member with that name: '+partial.map(function(x){return x.person.name;}).join(', ')+'. Please use the full name.',[link('Members',source.members)]);
-      }
+      if(!matched.length&&resolved.ambiguous.length>1&&memberIntent)return result('I found more than one lab member with that name: '+resolved.ambiguous.map(function(x){return x.person.name;}).join(', ')+'. Please use the full name.',[link('Members',source.members)]);
       if(matched.length===1 && memberIntent){
         var entry=matched[0],p=entry.person;
         if(/\b(email|contact)\b/.test(q)){return p.email?result(p.name+' has the public lab contact email '+p.email+'.',[link('Members',source.members)]):noAnswer();}
-        var details=[p.name+(entry.group==='alumni'?' is a former member of Chowdhury Lab.':' is a member of Chowdhury Lab.')];
-        var role=entry.group==='alumni'?'':p.role||((p.positionLines||[])[0]||'');
-        if(role)details.push('Their listed role is '+role.replace(/\.+$/,'')+'.');
-        if(p.research)details.push('Their research focus is '+p.research.replace(/\.+$/,'')+'.');
-        if(p.joinedYear||p.joined)details.push('They joined in '+(p.joinedYear||p.joined)+'.');
-        if(p.description)details.push(p.description.replace(/\.+$/,'')+'.');
-        if(p.now)details.push('Their current position is listed as '+p.now.replace(/\.+$/,'')+'.');
-        if(p.affiliation&&/\b(education|degree|affiliation|who)\b/.test(q))details.push('Background: '+p.affiliation.replace(/\.+$/,'')+'.');
-        var references=[link('Members',source.members)];
-        if(/\b(research|work|works|working|study|studies|specialize|specializes|focus|expertise|doing)\b/.test(q)){
-          var canonical=norm(p.name).replace(/ phd$/,'');
-          var own=((d.publications||{}).publications||[]).filter(function(paper){return (paper.fullAuthors||[]).some(function(n){return norm(n)===canonical;});}).sort(function(a,b){return b.year-a.year;});
-          if(own.length){var example=own[0];details.push('One publication they contributed to is “'+example.title+'” ('+example.year+').');references.push(link('Publications',source.publications));if(example.link)references.push(link('Example paper',example.link));}
+        var details=[],references=[link('Members',source.members)];
+        var role=p.role||((p.positionLines||[])[0]||'');
+        if(workIntent){
+          if(p.research)details.push(p.name+' focuses on '+p.research.replace(/\.+$/,'')+'.');
+          var own=relevantPapers(uniquePapers(d),p);
+          if(own.length){
+            var example=own[0];
+            details.push('A relevant publication they coauthored is “'+example.title+'” ('+example.year+').');
+            if(example.searchKeywords&&example.searchKeywords.length)details.push('The paper addresses '+example.searchKeywords.slice(0,4).join(', ')+'.');
+            references.push(link('Publications',source.publications));if(example.link)references.push(link('Example paper',example.link));
+          }
+        }else if(/\b(joined|when)\b/.test(q)){
+          if(p.joinedYear||p.joined)details.push(p.name+' joined in '+(p.joinedYear||p.joined)+'.');
+        }else if(/\b(where|now)\b/.test(q)&&p.now){
+          details.push(p.name+' is currently listed as '+p.now.replace(/\.+$/,'')+'.');
+        }else if(/\b(education|degree|affiliation)\b/.test(q)){
+          if(p.affiliation)details.push(p.name+': '+p.affiliation.replace(/\.+$/,'')+'.');
+        }else{
+          if(role)details.push(p.name+' — '+role.replace(/\.+$/,'')+'.');
+          if(p.research)details.push('Research focus: '+p.research.replace(/\.+$/,'')+'.');
+          if(p.description)details.push(p.description.replace(/\.+$/,'')+'.');
+          if(p.now)details.push('Current position: '+p.now.replace(/\.+$/,'')+'.');
         }
-        return result(details.join(' '),references);
+        return details.length?result(details.join(' '),references):noAnswer();
       }
       if(/\b(members|postdocs|postdoctoral fellows|graduate students|undergraduates|undergraduate researchers)\b/.test(q)&&/\b(who|list|how many|count|number|total|current)\b/.test(q)){
         var picks=people.filter(function(x){if(x.group==='alumni')return false;if(/postdoc/.test(q))return x.group==='postdocs';if(/undergrad/.test(q))return x.group==='undergraduates';if(/graduate/.test(q))return x.group==='graduates';return true;});
@@ -165,7 +253,7 @@
       e.preventDefault();var q=input.value.trim();if(!q)return;var seq=++request;
       if(controller)controller.abort();controller=new AbortController();var activeController=controller;submit.disabled=true;output.textContent='Checking lab sources…';sources.replaceChildren();
       try{
-        var d=await loadData(),a=answer(q,d);if(seq!==request||!root.open)return;draw(a);
+        var d=await loadData(),a=answer(q,d);if(seq!==request||!root.open)return;draw(a);input.value='';submit.disabled=false;
         if(a.doi){var timer=setTimeout(function(){activeController.abort();},4000);try{
             var check=await lookupPaper(a.doi,fetch,activeController.signal);
             if(check&&seq===request&&root.open){a.links.push(link('Crossref · verified DOI','https://api.crossref.org/works/'+encodeURIComponent(a.doi)));draw(a);}
