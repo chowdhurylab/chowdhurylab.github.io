@@ -255,63 +255,6 @@
     }catch(error){fail(error);}
   }
 
-  // Mobile: paint two textures only once, then let the CSS compositor
-  // crossfade the native protein, pixel blocks, and binary glyphs.
-  // No repeated GIF decoding, canvas readback, or JS animation timers.
-  async function initMobileMorph(fallback,canvas,motion){
-    var mount=canvas.parentNode;
-    if(!mount)return initCompactMorph(fallback,canvas,motion);
-    var binary=null,control=null,ready=false,userMotion=false;
-    function sync(){
-      if(!ready)return;
-      var allowed=!motion.matches||userMotion;
-      mount.classList.toggle('home-protein-mobile-playing',allowed);
-      control.hidden=!motion.matches;
-      control.textContent=userMotion?'Ⅱ':'▶';
-      control.setAttribute('aria-label',userMotion?'Pause protein animation':'Play protein animation');
-      control.setAttribute('aria-pressed',String(userMotion));
-    }
-    try{
-      await waitForImage(fallback);
-      var size=renderSize(fallback.naturalWidth,fallback.naturalHeight,true);
-      var source=root.document.createElement('canvas');
-      source.width=size.width;source.height=size.height;
-      var ctx=source.getContext('2d');
-      if(!ctx)throw Error('Canvas unavailable');
-      ctx.drawImage(fallback,0,0,size.width,size.height);
-      canvas.width=size.width;canvas.height=size.height;
-      binary=root.document.createElement('canvas');
-      binary.width=size.width;binary.height=size.height;
-      binary.className='home-protein-canvas home-protein-mobile-binary';
-      binary.setAttribute('aria-hidden','true');
-      canvas.classList.add('home-protein-mobile-pixels');
-      makePainter(canvas,source)({pixels:1,binary:0});
-      makePainter(binary,source)({pixels:1,binary:1});
-      canvas.hidden=false;binary.hidden=false;
-      canvas.setAttribute('aria-hidden','true');
-      mount.appendChild(binary);
-      control=root.document.createElement('button');
-      control.type='button';
-      control.className='home-protein-mobile-play';
-      control.hidden=true;
-      control.addEventListener('click',function(){userMotion=!userMotion;sync();});
-      mount.appendChild(control);
-      mount.classList.add('home-protein-mobile-ready');
-      ready=true;
-      if(motion.addEventListener)motion.addEventListener('change',sync);
-      else if(motion.addListener)motion.addListener(sync);
-      sync();
-    }catch(error){
-      if(binary&&binary.parentNode)binary.parentNode.removeChild(binary);
-      if(control&&control.parentNode)control.parentNode.removeChild(control);
-      canvas.classList.remove('home-protein-mobile-pixels');
-      canvas.removeAttribute('aria-hidden');
-      canvas.hidden=true;
-      console.warn('Mobile texture morph unavailable; using canvas loop:',error);
-      return initCompactMorph(fallback,canvas,motion);
-    }
-  }
-
   async function init(mount){
     if(!mount||!mount.querySelector)return;
     var fallback=mount.querySelector('.home-protein-original'),canvas=mount.querySelector('.home-protein-canvas');
@@ -319,8 +262,7 @@
     var timer=null,version=0,decoder=null,failed=false;
     var motion=root.matchMedia('(prefers-reduced-motion: reduce)');
     var compact=root.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
-    if(compact)return initMobileMorph(fallback,canvas,motion);
-    if(!root.fetch)return initCompactMorph(fallback,canvas,motion);
+    if(compact||!root.fetch)return initCompactMorph(fallback,canvas,motion);
     var originalSrc=fallback.getAttribute('src');
     try{
       var response=await root.fetch(originalSrc);
