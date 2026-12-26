@@ -39,6 +39,19 @@
       "choiceLabel": "Tool"
     },
     {
+      "journal": "J. Chem. Inf. Model.",
+      "category": "RESEARCH",
+      "image": "images/linkedin-update-6.gif",
+      "imageAlt": "Animated AstraMEV multi-epitope vaccine design research illustration",
+      "title": "AstraMEV",
+      "description": "AI-guided structural assembly of multi-epitope vaccines against infectious bronchitis virus",
+      "link": "https://agrivax.studio/vaxchecker",
+      "host": "AgriVax.studio",
+      "year": 2025,
+      "paperLink": "https://doi.org/10.1021/acs.jcim.5c01809",
+      "choiceLabel": "VaxChecker"
+    },
+    {
       "journal": "NAR Gen. & Bioinf.",
       "category": "RESEARCH",
       "image": "images/carousel/publication-cards/seq2bind.png",
