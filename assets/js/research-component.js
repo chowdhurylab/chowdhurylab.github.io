@@ -35,8 +35,16 @@
   function figureMarkup(t, cls) {
     if (!t.image) return '';
     var size = t.figureSize === 'matched' ? ' research-figure-matched' : t.figureSize === 'wide' ? ' research-figure-wide' : '';
-    return '<figure class="' + cls + size + '"><img src="' + esc(t.image) + '" alt="' + esc(t.alt) +
-      '" loading="lazy" decoding="async">' +
+    var image = '<img src="' + esc(t.image) + '" alt="' + esc(t.alt) + '" loading="lazy" decoding="async">';
+    // The PixF composite contains original fluorescence channels above white chart panels.
+    // Preserve the microscopy colors and apply the dark conversion only to the plots.
+    if (t.image === 'assets/images/research/pixf-fluorescence.png') {
+      size += ' research-figure-fluorescence';
+      image = '<div class="research-fluorescence-composite">' + image +
+        '<img class="research-fluorescence-plots" src="' + esc(t.image) +
+        '" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>';
+    }
+    return '<figure class="' + cls + size + '">' + image +
       (t.credit ? '<figcaption>' + esc(t.credit) + '</figcaption>' : '') + '</figure>';
   }
   function chartMarkup(c) {
