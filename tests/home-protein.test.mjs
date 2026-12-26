@@ -89,9 +89,10 @@ test("phone morph uses the loaded image independently of GIF decoding and rotati
 });
 
 
-test("mobile protein uses the vivid orange-white-blue screen grade without altering desktop rendering",()=>{
+test("mobile protein keeps original colors with a thin black frame",()=>{
  const css=read("assets/css/components-home.css");
- assert.match(css,/@media \(max-width:767px\), \(max-height:500px\) and \(max-width:950px\) and \(pointer:coarse\) \{[\s\S]*?linear-gradient\(90deg,#ff8000 8%,rgba\(255,255,255,\.68\) 50%,#009dff 92%\);[\s\S]*?mix-blend-mode:screen/);
+ assert.match(css,/@media \(max-width:767px\), \(max-height:500px\) and \(max-width:950px\) and \(pointer:coarse\) \{\s*#home-hero-image::after \{[\s\S]*?border:1px solid #000/);
+ assert.doesNotMatch(css,/#home-hero-image .home-protein-canvas \{ filter:grayscale/);
  assert.doesNotMatch(css,/home-protein-mobile-playing/);
  assert.doesNotMatch(read("assets/js/home-protein.js"),/initMobileMorph/);
 });

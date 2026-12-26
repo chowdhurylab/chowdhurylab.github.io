@@ -794,16 +794,8 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
 }
 
 
-/* Phone-only vivid orange-to-blue grade. Screen blending lifts dark surface
-   shading into the bright palette without tinting the white background. */
+/* Phone-only frame: retain the original protein colors and animation. */
 @media (max-width:767px), (max-height:500px) and (max-width:950px) and (pointer:coarse) {
-  #home-hero-image {
-    isolation:isolate;
-    background:#fff;
-    overflow:hidden;
-  }
-  #home-hero-image .home-protein-original,
-  #home-hero-image .home-protein-canvas { filter:grayscale(1) contrast(1.15); }
   #home-hero-image::after {
     content:"";
     position:absolute;
@@ -811,7 +803,7 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
     z-index:3;
     pointer-events:none;
     border-radius:inherit;
-    background:linear-gradient(90deg,#ff8000 8%,rgba(255,255,255,.68) 50%,#009dff 92%);
-    mix-blend-mode:screen;
+    border:1px solid #000;
+    box-sizing:border-box;
   }
 }
