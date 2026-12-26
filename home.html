@@ -87,6 +87,21 @@
         scroll-snap-align: end;
       }
     </style>
+    <style>
+      /* Match the finite, native phone-only LinkedIn carousel. */
+      #carouselWrapper.is-finite {
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        touch-action: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+      }
+      #carouselWrapper.is-finite .carousel-track { transform: none; will-change: auto; }
+      #carouselWrapper.is-finite .card-wrapper { scroll-snap-align: start; }
+      #carouselWrapper.is-finite .card-wrapper:last-child { scroll-snap-align: end; }
+      .home-highlight-header > .home-highlight-pause[hidden] { display: none !important; }
+    </style>
   </head>
 
   <body class="is-preload">
@@ -221,7 +236,7 @@
     <script src="assets/js/home-wordmark.js"></script>
     <script src="assets/js/home-protein.js?v=transparent-protein-20261225"></script>
     <script src="assets/js/home-component.js?v=emsl-20261225"></script>
-    <script src="assets/js/carousel.js?v=astramev-20261226"></script>
-    <script src="assets/js/linkedin-component.js?v=finite-phone-20261226"></script>
+    <script src="assets/js/carousel.js?v=finite-highlights-20261226"></script>
+    <script src="assets/js/linkedin-component.js?v=pixf-release-20261226"></script>
   </body>
 </html>
