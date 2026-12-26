@@ -44,7 +44,8 @@ test("all site pages load the mobile theme; no image inversion",()=>{
     const page=read(p+".html");assert.match(page,/mobile-theme\.js/);assert.match(page,/mobile-theme\.css/);
   }
   assert.match(css,/@media \(max-width: 767px\), \(max-height: 500px\) and \(max-width: 950px\) and \(pointer: coarse\)/);
-  assert.match(css,/#home-hero-image[^\n]+background:#fff/);
+  assert.match(css,/#home-hero-image[^\n]+background:transparent/);
+  assert.match(css,/\.research-theme-figure img[^\n]+background:#fff/);
   assert.doesNotMatch(css,/(?:body|img)\s*\{\s*filter:invert/);
 });
 function luminance(h){const rgb=h.match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];}

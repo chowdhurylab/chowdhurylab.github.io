@@ -30,17 +30,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
     <link rel="stylesheet" href="assets/css/main.css?v=mobile-protein-outline-20261225" />
     <style>
+      #home-hero-image { background:transparent !important; }
       #home-hero-image .home-protein-original,
-      #home-hero-image .home-protein-canvas.home-protein-desktop {
+      #home-hero-image .home-protein-canvas {
         filter:url(#home-protein-silhouette-outline);
       }
-      #home-hero-image .home-protein-canvas.home-protein-desktop.home-protein-digital {
+      #home-hero-image .home-protein-canvas.home-protein-digital {
         filter:url(#home-protein-palette-only);
       }
     </style>
     <link rel="icon" href="images/rz.png" />
     <script src="assets/js/mobile-theme.js?v=mobile-theme-20261225"></script>
-    <link rel="stylesheet" href="assets/css/mobile-theme.css?v=mobile-theme-20261225" />
+    <link rel="stylesheet" href="assets/css/mobile-theme.css?v=transparent-protein-20261225" />
   </head>
 
   <body class="is-preload">
@@ -49,6 +50,12 @@
         <!-- Derive a mask from non-white pixels, expand it by a thin stroke,
              subtract the original mask, and overlay only that stroke. -->
         <filter id="home-protein-silhouette-outline" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <!-- White-key alpha on the exact source frame; no resampling or
+               regeneration. Pure white is transparent, chromatic pixels retain
+               their original RGB and opacity, and pale edge pixels fade softly. -->
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -16 -16 -16 0 48" result="whiteKeyAlpha"/>
+          <feComposite in="SourceGraphic" in2="whiteKeyAlpha" operator="in" result="transparentProtein"/>
           <feColorMatrix in="SourceGraphic" type="matrix"
             values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 -4 -4 0 11.6" result="nonWhite"/>
           <feComposite in="nonWhite" in2="SourceAlpha" operator="in" result="silhouette"/>
@@ -79,11 +86,17 @@
           <feColorMatrix in="SourceGraphic" type="matrix"
             values=".73 .73 0 0 0  .73 .73 0 0 0  0 0 0 0 0  0 0 0 1 0" result="brightYellow"/>
           <feComposite in="brightYellow" in2="goldYellowGreenMask" operator="in" result="recoloredYellow"/>
-          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="recoloredYellow"/><feMergeNode in="outline"/></feMerge>
+          <feMerge><feMergeNode in="transparentProtein"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="recoloredYellow"/><feMergeNode in="outline"/></feMerge>
         </filter>
         <!-- During the digital phase keep pixels and binary glyphs crisp:
              same colors, but no silhouette stroke on individual glyphs. -->
         <filter id="home-protein-palette-only" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <!-- White-key alpha on the exact source frame; no resampling or
+               regeneration. Pure white is transparent, chromatic pixels retain
+               their original RGB and opacity, and pale edge pixels fade softly. -->
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -16 -16 -16 0 48" result="whiteKeyAlpha"/>
+          <feComposite in="SourceGraphic" in2="whiteKeyAlpha" operator="in" result="transparentProtein"/>
           <!-- Isolate turquoise: green above red, and blue close to green.
                Soft masks avoid hard seams between turquoise and adjacent mint. -->
           <feColorMatrix in="SourceGraphic" type="matrix"
@@ -107,7 +120,7 @@
           <feColorMatrix in="SourceGraphic" type="matrix"
             values=".73 .73 0 0 0  .73 .73 0 0 0  0 0 0 0 0  0 0 0 1 0" result="brightYellow"/>
           <feComposite in="brightYellow" in2="goldYellowGreenMask" operator="in" result="recoloredYellow"/>
-          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="recoloredYellow"/></feMerge>
+          <feMerge><feMergeNode in="transparentProtein"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="recoloredYellow"/></feMerge>
         </filter>
       </defs>
     </svg>
@@ -161,7 +174,7 @@
     <script src="assets/js/top-navbar.js"></script>
     <script src="assets/js/back-to-top.js"></script>
     <script src="assets/js/home-wordmark.js"></script>
-    <script src="assets/js/home-protein.js?v=desktop-protein-palette-20261225"></script>
+    <script src="assets/js/home-protein.js?v=transparent-protein-20261225"></script>
     <script src="assets/js/home-component.js?v=emsl-20261225"></script>
     <script src="assets/js/carousel.js?v=mobile-20261224"></script>
     <script src="assets/js/linkedin-component.js"></script>

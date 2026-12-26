@@ -571,7 +571,8 @@
   :where(html[data-mobile-theme="dark"]) :is(a,button,input,select,textarea,[tabindex]):focus-visible { outline:2px solid #89BCFF; outline-offset:3px; }
   :where(html[data-mobile-theme="dark"]) .home-wordmark-canvas { filter:invert(1); }
   :where(html[data-mobile-theme="dark"]) .home-wordmark-fallback { filter:brightness(0) invert(1); }
-  :where(html[data-mobile-theme="dark"]) #home-hero-image, :where(html[data-mobile-theme="dark"]) .research-theme-figure img { background:#fff; }
+  :where(html[data-mobile-theme="dark"]) #home-hero-image { background:transparent; }
+  :where(html[data-mobile-theme="dark"]) .research-theme-figure img { background:#fff; }
   :where(html[data-mobile-theme="dark"]) .home-hero-external-logos { background:#fff; border-radius:5px; padding-block:.3rem; }
   :where(html[data-mobile-theme="dark"]) .home-external-logo-link:not(:last-child) { border-right-color:#d0d0d0; }
   :where(html[data-mobile-theme="dark"]) header.major.home-highlight-header > .home-highlight-title { color:#F1F4F8; }

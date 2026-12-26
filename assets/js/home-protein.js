@@ -177,12 +177,12 @@
       sampleCtx.drawImage(source,0,0,cols,rows);
       var data=sampleCtx.getImageData(0,0,cols,rows).data;
       // At full pixel conversion every source fragment is replaced, including
-      // the thin edges between tiles. The original white backdrop stays white.
-      if(phase.pixels===1){ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);}
+      // the thin edges between tiles. The digital stage has a transparent backdrop.
+      if(phase.pixels===1)ctx.clearRect(0,0,width,height);
       for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){
         if(rank(x,y,0)>=phase.pixels)continue;
         var k=(y*cols+x)*4,r=data[k],g=data[k+1],b=data[k+2],a=data[k+3];
-        // White negative space remains white; don't scatter binary outside
+        // White negative space stays transparent; don't scatter binary outside
         // the original protein silhouette. Keep colors from each live frame.
         if(a<24||Math.min(r,g,b)>242)continue;
         var left=Math.round(x*width/cols),top=Math.round(y*height/rows);
@@ -193,7 +193,6 @@
           ctx.fillStyle='rgba('+r+','+g+','+b+','+(a/255)+')';
           ctx.fillRect(left,top,w,h);
         }else{
-          ctx.fillStyle='#fff';ctx.fillRect(left,top,w,h);
           var lum=.2126*r+.7152*g+.0722*b,shade=lum>178?.78:1;
           ctx.fillStyle='rgba('+Math.round(r*shade)+','+Math.round(g*shade)+','+Math.round(b*shade)+','+(a/255)+')';
           var glyph=GLYPHS[rank(x,y,2)<.5?0:1],unit=Math.max(1,Math.floor(Math.min(w/4,h/6)));
@@ -228,7 +227,7 @@
         var phase=phaseAt(((elapsed+offset)%duration)/duration,duration);
         if(phase.pixels>0){
           // Display at its native aspect ratio, with the same crop as the image.
-          canvas.hidden=false;paint(phase);
+          paint(phase);canvas.hidden=false;fallback.classList.add('home-protein-covered');
         }else showOriginal();
         timer=root.setTimeout(tick,50);
       }catch(error){fail(error);}
@@ -247,10 +246,10 @@
       var ctx=snapshot.getContext('2d');
       if(!ctx)throw Error('Canvas unavailable');
       ctx.drawImage(fallback,0,0,size.width,size.height);
-      // The image remains loaded and visible underneath; the opaque overlay
-      // is shown only for the digital stage, retaining native rotation if it runs.
+      // Keep the image in the layout, but hide it behind the transparent
+      // digital stage so the structure cannot bleed through the binary glyphs.
       paint=makePainter(canvas,snapshot);
-      canvas.style.backgroundColor='#fff';
+      canvas.style.backgroundColor='transparent';
       if(motion.addEventListener)motion.addEventListener('change',sync);
       else if(motion.addListener)motion.addListener(sync);
       root.document.addEventListener('visibilitychange',sync);

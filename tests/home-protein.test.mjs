@@ -65,8 +65,8 @@ test("phone morph uses the loaded image independently of GIF decoding and rotati
   assert.equal(compact.width,960);
   assert.ok(Math.abs(compact.width/compact.height-1558/1198)<.002);
   const timers=[],painted=[],attrs={src:"images/protein2.gif"},events={};
-  let now=0;
-  const fallback={naturalWidth:47,naturalHeight:39,complete:true,getAttribute:k=>attrs[k],setAttribute(k,v){attrs[k]=v;},classList:{remove(){}}};
+  let now=0,covered=false;
+  const fallback={naturalWidth:47,naturalHeight:39,complete:true,getAttribute:k=>attrs[k],setAttribute(k,v){attrs[k]=v;},classList:{add(){covered=true;},remove(){covered=false;}}};
   function makeCanvas(display=false){
     const canvas={width:47,height:39,clientWidth:320,clientHeight:245,hidden:true,style:{}};
     const ctx={clearRect(){},drawImage(){if(display)painted.push("frame");},fillRect(x,y,w,h){if(display)painted.push(w<h*2 && h<12?"glyph":"pixel");},getImageData(_,__,w,h){const data=new Uint8ClampedArray(w*h*4);for(let i=0;i<data.length;i+=4){data[i]=170;data[i+1]=80;data[i+2]=200;data[i+3]=255;}return {data};}};
@@ -79,9 +79,9 @@ test("phone morph uses the loaded image independently of GIF decoding and rotati
   assert.equal(canvas.hidden,true);assert.equal(attrs.src,"images/protein2.gif");
   assert.ok(timers.length);
   function tick(ms){now=ms;timers.shift().fn();}
-  tick(3350);assert.equal(canvas.hidden,false);assert.ok(painted.includes("frame"));
+  tick(3350);assert.equal(canvas.hidden,false);assert.ok(covered);assert.ok(painted.includes("frame"));
   tick(4500);assert.equal(canvas.hidden,false);assert.ok(painted.includes("glyph"));
-  tick(6000);assert.equal(canvas.hidden,true);assert.equal(attrs.src,"images/protein2.gif");
+  tick(6000);assert.equal(canvas.hidden,true);assert.ok(!covered);assert.equal(attrs.src,"images/protein2.gif");
   tick(9350);assert.equal(canvas.hidden,false);
   tick(10500);assert.ok(painted.includes("glyph"));
   tick(12000);assert.equal(canvas.hidden,true);
@@ -91,8 +91,8 @@ test("phone morph uses the loaded image independently of GIF decoding and rotati
 
 test("protein palette and silhouette apply on desktop without outlining digital glyphs",()=>{
  const css=read("assets/css/components-home.css"), html=read("home.html");
- assert.match(html,/#home-hero-image \.home-protein-original,\s*#home-hero-image \.home-protein-canvas\.home-protein-desktop \{\s*filter:url\(#home-protein-silhouette-outline\)/);
- assert.match(html,/#home-hero-image \.home-protein-canvas\.home-protein-desktop\.home-protein-digital \{\s*filter:url\(#home-protein-palette-only\)/);
+ assert.match(html,/#home-hero-image \.home-protein-original,\s*#home-hero-image \.home-protein-canvas \{\s*filter:url\(#home-protein-silhouette-outline\)/);
+ assert.match(html,/#home-hero-image \.home-protein-canvas\.home-protein-digital \{\s*filter:url\(#home-protein-palette-only\)/);
  const digital=html.split('id="home-protein-palette-only"')[1].split('</filter>')[0];
  assert.doesNotMatch(digital,/feMorphology|in="outline"/);
  assert.match(digital,/recoloredTurquoise/);
@@ -102,7 +102,7 @@ test("protein palette and silhouette apply on desktop without outlining digital 
  assert.match(script,/if\(compact\)return initCompactMorph[\s\S]*?classList\.add\('home-protein-desktop'\)/);
  assert.match(html,/<feMorphology in="silhouette" operator="dilate" radius="1.2"/);
  assert.match(html,/<feComposite in="expanded" in2="silhouette" operator="out"/);
- assert.match(html,/<feMergeNode in="SourceGraphic"\/>/);
+ assert.match(html,/<feMergeNode in="transparentProtein"\/>/);
  assert.match(html,/<feComposite in="royalBlue" in2="turquoiseMask" operator="in"/);
  assert.match(html,/<feMergeNode in="recoloredTurquoise"\/>/);
  assert.match(html,/<feComposite in="brightYellow" in2="goldYellowGreenMask" operator="in"/);
@@ -111,4 +111,23 @@ test("protein palette and silhouette apply on desktop without outlining digital 
  assert.doesNotMatch(css,/#home-hero-image .home-protein-canvas \{ filter:grayscale/);
  assert.doesNotMatch(css,/home-protein-mobile-playing/);
  assert.doesNotMatch(read("assets/js/home-protein.js"),/initMobileMorph/);
+});
+
+test("both protein filters key white to true transparency while retaining colored pixels",()=>{
+ const html=read("home.html"), script=read("assets/js/home-protein.js");
+ for(const id of ["home-protein-silhouette-outline","home-protein-palette-only"]){
+  const filter=html.split('id="'+id+'"')[1].split("</filter>")[0];
+  assert.match(filter,/result="whiteKeyAlpha"/);
+  assert.match(filter,/<feComposite in="SourceGraphic" in2="whiteKeyAlpha" operator="in" result="transparentProtein"/);
+  assert.match(filter,/<feMergeNode in="transparentProtein"\/>/);
+  assert.doesNotMatch(filter,/<feMergeNode in="SourceGraphic"\/>/);
+  const matrix=filter.match(/values="([^"]+)" result="whiteKeyAlpha"/)[1].trim().split(/\s+/).map(Number);
+  const a=(r,g,b)=>Math.max(0,Math.min(1,matrix[15]*r/255+matrix[16]*g/255+matrix[17]*b/255+matrix[18]+matrix[19]));
+  assert.equal(a(255,255,255),0);
+  for(const c of [[45,247,205],[201,149,51],[185,245,59],[201,35,165],[48,92,222],[255,255,0]])assert.equal(a(...c),1);
+ }
+ assert.match(html,/#home-hero-image \{ background:transparent !important; \}/);
+ assert.match(script,/if\(phase\.pixels===1\)ctx\.clearRect/);
+ assert.match(script,/canvas\.style\.backgroundColor='transparent'/);
+ assert.doesNotMatch(script,/ctx\.fillStyle='#fff'/);
 });
