@@ -328,7 +328,7 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 .joinus-portfolio-row .joinus-history-track > span { background: var(--join-orange); }
 .joinus-phase { min-width: 0; }
 .joinus-phase-figure { margin: 0; width: 100%; max-width: 33rem; }
-.joinus-phase-plot { display: block; width: 100%; height: auto; }
+.joinus-phase-plot { display: block; width: 100%; height: auto; background: transparent; }
 .joinus-phase-grid line { stroke: rgba(65,65,65,.14); stroke-width: .6; }
 .joinus-phase-grid text, .joinus-phase-label {
   font-family: inherit;
@@ -338,7 +338,7 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 }
 .joinus-phase-label { font-weight: 500; }
 .joinus-phase-axes { fill: none; stroke: var(--join-muted); stroke-width: .7; pointer-events: none; }
-.joinus-phase-background { fill: #fff; }
+.joinus-phase-background { fill: none; }
 .joinus-phase-region { stroke: rgba(255,255,255,.8); stroke-width: .6; }
 .joinus-phase-outline { fill: none; stroke: #007fff; stroke-opacity: .7; stroke-width: .85; pointer-events: none; }
 .joinus-phase-frequency {

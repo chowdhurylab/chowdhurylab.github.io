@@ -16,34 +16,40 @@ function harness(matches, initial, blocked=false) {
   vm.runInNewContext(js,{window,document});
   return {attrs,storage,button,moon,sun,query,events,made};
 }
-test("mobile starts light, toggles both modes and persists preference",()=>{
+test("starts light, toggles both modes and persists preference",()=>{
   const h=harness(true);
-  assert.equal(h.attrs.has("data-mobile-theme"),false);
+  assert.equal(h.attrs.has("data-site-theme"),false);
   assert.equal(h.button.hidden,false);
   assert.equal(h.button.attrs.get("aria-pressed"),"false");
   assert.ok(h.sun.attrs.has("hidden"));
   h.button.handlers.click();
-  assert.equal(h.attrs.get("data-mobile-theme"),"dark");
+  assert.equal(h.attrs.get("data-site-theme"),"dark");
   assert.equal(h.storage.get("chowdhurylab-mobile-theme"),"dark");
   assert.equal(h.button.attrs.get("aria-pressed"),"true");
   assert.ok(h.moon.attrs.has("hidden"));assert.ok(!h.sun.attrs.has("hidden"));
   h.button.handlers.click();
-  assert.ok(!h.attrs.has("data-mobile-theme"));
+  assert.ok(!h.attrs.has("data-site-theme"));
 });
-test("saved dark theme restores on phones but never on desktop, including resize",()=>{
-  const h=harness(false,"dark");
-  assert.ok(h.button.hidden);assert.ok(!h.attrs.has("data-mobile-theme"));
-  h.query.matches=true; h.events.change();assert.equal(h.attrs.get("data-mobile-theme"),"dark");
-  h.query.matches=false;h.events.change();assert.ok(!h.attrs.has("data-mobile-theme"));assert.ok(h.button.hidden);
+test("desktop starts light and can toggle, and the saved theme restores on every screen",()=>{
+  const h=harness(false);assert.ok(!h.button.hidden);assert.ok(!h.attrs.has("data-site-theme"));
+  h.button.handlers.click();assert.equal(h.attrs.get("data-site-theme"),"dark");
+  assert.equal(h.storage.get("chowdhurylab-mobile-theme"),"dark");
+  for(const width of [true,false]){
+    const remembered=harness(width,"dark");assert.ok(!remembered.button.hidden);
+    assert.equal(remembered.attrs.get("data-site-theme"),"dark");
+    remembered.button.handlers.click();assert.ok(!remembered.attrs.has("data-site-theme"));
+  }
 });
 test("blocked localStorage still allows toggling",()=>{
-  const h=harness(true,null,true);h.button.handlers.click();assert.equal(h.attrs.get("data-mobile-theme"),"dark");
+  const h=harness(true,null,true);h.button.handlers.click();assert.equal(h.attrs.get("data-site-theme"),"dark");
 });
-test("all site pages load the mobile theme; no image inversion",()=>{
+test("all site pages load the site theme; no image inversion",()=>{
   for(const p of ["home","members","research","publications","moments","outreach","joinus","author"]){
     const page=read(p+".html");assert.match(page,/mobile-theme\.js/);assert.match(page,/mobile-theme\.css/);
   }
-  assert.match(css,/@media \(max-width: 767px\), \(max-height: 500px\) and \(max-width: 950px\) and \(pointer: coarse\)/);
+  assert.match(css,/@media \(min-width:901px\)/);
+  assert.match(css,/html\[data-site-theme="dark"\] \{ color-scheme:dark/);
+  assert.doesNotMatch(js,/query\.matches/);
   assert.match(css,/#home-hero-image[^\n]+background:transparent/);
   assert.match(css,/\.research-theme-figure img[^\n]+background:#fff/);
   assert.doesNotMatch(css,/(?:body|img)\s*\{\s*filter:invert/);
@@ -55,4 +61,16 @@ test("the primary and accent dark text palettes meet WCAG AA contrast on dark su
     for(const fg of ["F1F4F8","E4E9F0","C7D0DD","89BCFF","FFB575"])assert.ok(contrast(fg,bg)>=4.5,`${fg} on ${bg}: ${contrast(fg,bg)}`);
   }
   for(const bg of ["174D9B","934000","5E4700"])assert.ok(contrast("FFFFFF",bg)>=4.5);
+});
+
+test("Collaborative Score has a transparent plot and contrasting axes, ticks and labels",()=>{
+ const base=read("assets/css/components-joinus.css");
+ assert.match(base,/\.joinus-phase-background \{ fill: none; \}/);
+ assert.match(css,/\.joinus-phase-plot \{ background:transparent; \}/);
+ assert.match(css,/\.joinus-phase-background \{ fill:none; \}/);
+ assert.match(css,/\.joinus-phase-label \{ fill:#F1F4F8; \}/);
+ assert.match(css,/\.joinus-phase-axes \{ stroke:#E4E9F0; stroke-width:1\.15; \}/);
+ assert.match(css,/\.joinus-phase-grid line \{ stroke:#8290A3; stroke-opacity:\.6; \}/);
+ assert.ok(contrast("F1F4F8","202630")>=4.5);
+ assert.ok(contrast("E4E9F0","202630")>=4.5);
 });
