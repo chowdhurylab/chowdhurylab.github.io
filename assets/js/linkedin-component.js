@@ -145,7 +145,7 @@
 
   async function loadLinkedInData() {
     try {
-      var res = await fetch('assets/data/linkedin.json');
+      var res = await fetch('assets/data/linkedin.json?v=nonpaper-posts-20261226');
       var data = await res.json();
       renderCarousel((data && data.items) || []);
     } catch (err) {
