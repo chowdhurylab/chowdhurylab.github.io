@@ -42,6 +42,21 @@
     <link rel="icon" href="images/rz.png" />
     <script src="assets/js/mobile-theme.js?v=liquid-glass-20261226"></script>
     <link rel="stylesheet" href="assets/css/mobile-theme.css?v=liquid-glass-20261226" />
+    <style>
+      /* Treat paper cutouts as diagram artwork, not photos or journal covers.
+         The inverted white pixels screen to the blue-black card surface. */
+      html[data-site-theme="dark"] #carouselWrapper .carousel-card-media img:is(
+        [src$="/catrange.png"],
+        [src$="/lanmodulin-ph.png"],
+        [src$="/escaprrs-orf5.png"],
+        [src$="/seq2bind.png"],
+        [src$="/cyclome930.png"]
+      ) {
+        background: #fff;
+        filter: invert(1) hue-rotate(180deg);
+        mix-blend-mode: screen;
+      }
+    </style>
   </head>
 
   <body class="is-preload">
