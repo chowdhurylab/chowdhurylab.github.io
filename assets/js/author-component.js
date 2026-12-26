@@ -189,6 +189,7 @@
         '  <h3 class="author-paper-title">' + escapeHtml(pub.title) + '</h3>' +
         '  <div class="author-paper-meta author-paper-authors">' + authorLine + '</div>' +
         '  <a class="author-paper-link" href="' + escapeHtml(pub.link) + '" target="_blank" rel="noopener noreferrer">View publication</a>' +
+        (window.PublicationMedia ? window.PublicationMedia.render(pub) : '') +
         '</article>';
     }).join('') + '</div>';
   }
@@ -278,7 +279,7 @@
     try {
       var results = await Promise.all([
         fetch('assets/data/members.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
-        fetch('assets/data/publications.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/publications.json?v=media-20261226').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json?v=canonical-names-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
 
