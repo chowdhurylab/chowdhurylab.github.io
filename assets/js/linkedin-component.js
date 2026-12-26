@@ -4,6 +4,9 @@
   var previousTime = 0, carry = 0, dragging = false, pointer = null;
   var suppressClick = false, resumeAfter = 0;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Phone-sized portrait or landscape touch displays; tablets retain the desktop loop.
+  var phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
+  var finite = phone.matches, animationId = 0;
 
   function escapeHtml(value) {
     return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
@@ -36,6 +39,15 @@
   }
 
   function buildBatches(position) {
+    shell.classList.toggle('is-finite', finite);
+    repetitions = 1;
+    if (finite) {
+      // Exactly one copy: native inertial scrolling can stop at either end.
+      track.innerHTML = renderBatch(false);
+      batchWidth = 0;
+      shell.scrollLeft = 0;
+      return;
+    }
     track.innerHTML = renderBatch(true) + renderBatch(false) + renderBatch(true);
     batchWidth = measure();
     // Each batch must be wider than the viewport, even with a tiny post
@@ -49,7 +61,7 @@
   }
 
   function normalizeScroll() {
-    if (!batchWidth) return;
+    if (finite || !batchWidth) return;
     var left = shell.scrollLeft;
     var shift = left < batchWidth ? batchWidth : left >= 2*batchWidth ? -batchWidth : 0;
     if (shift) {
@@ -59,6 +71,8 @@
   }
 
   function frame(time) {
+    animationId = 0;
+    if (finite) return;
     var elapsed = previousTime ? Math.min(80,time-previousTime) : 0;
     previousTime = time;
     if (!reducedMotion.matches && !document.hidden && !dragging && !pointer &&
@@ -72,7 +86,24 @@
         normalizeScroll();
       }
     }
-    window.requestAnimationFrame(frame);
+    animationId = window.requestAnimationFrame(frame);
+  }
+
+  function syncMode() {
+    var next = phone.matches;
+    if (next !== finite) {
+      finite = next;
+      if (animationId) window.cancelAnimationFrame(animationId);
+      animationId = 0;
+      previousTime = 0;
+      carry = 0;
+      resumeAfter = 0;
+      pointer = null;
+      dragging = false;
+      shell.classList.remove('is-dragging');
+      buildBatches(0);
+    }
+    if (!finite && !animationId) animationId = window.requestAnimationFrame(frame);
   }
 
   function bindControls() {
@@ -118,13 +149,16 @@
       resumeAfter=performance.now()+1200;
     },{passive:true});
     window.addEventListener('resize',function(){
-      if(!batchWidth)return;
+      syncMode();
+      if(finite || !batchWidth)return;
       var position=((shell.scrollLeft/batchWidth)%1+1)%1;
       batchWidth=measure();
       if(batchWidth < shell.clientWidth+2) buildBatches(position);
       else shell.scrollLeft=batchWidth*(1+position);
     });
-    window.requestAnimationFrame(frame);
+    if (phone.addEventListener) phone.addEventListener('change', syncMode);
+    else if (phone.addListener) phone.addListener(syncMode);
+    syncMode();
   }
 
   function renderCarousel(data) {
