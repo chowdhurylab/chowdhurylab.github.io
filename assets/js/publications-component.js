@@ -13,20 +13,7 @@
   }
 
   function renderExtraLinks(pub) {
-    if (!pub.extraLinks || !pub.extraLinks.length) return '';
-
-    var links = pub.extraLinks
-      .map(function (link) {
-        return '<a href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer" class="publication-extra-link">' + escapeHtml(link.label) + '</a>';
-      })
-      .join('<span class="publication-sep">|</span>');
-
-    return (
-      '<div class="publication-extra-links">' +
-      '  <span class="icon solid fa-quote-left publication-extra-icon" aria-hidden="true"></span>' +
-      '  ' + links +
-      '</div>'
-    );
+    return window.PublicationMedia ? window.PublicationMedia.render(pub) : '';
   }
 
   // Lab members on the paper, in author order. The PI is never listed; papers
@@ -191,7 +178,7 @@
 
     try {
       var results = await Promise.all([
-        fetch('assets/data/publications.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/publications.json?v=media-20261226').then(function (res) { return res.json(); }),
         fetch('assets/data/members.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json?v=canonical-names-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
