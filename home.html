@@ -28,11 +28,34 @@
     <link rel="canonical" href="https://chowdhurylab.github.io/home" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="assets/css/main.css?v=mobile-protein-border-20261225" />
+    <link rel="stylesheet" href="assets/css/main.css?v=mobile-protein-outline-20261225" />
+    <style>
+      @media (max-width:767px), (max-height:500px) and (max-width:950px) and (pointer:coarse) {
+        #home-hero-image .home-protein-original {
+          filter:url(#home-protein-silhouette-outline);
+        }
+      }
+    </style>
     <link rel="icon" href="images/rz.png" />
   </head>
 
   <body class="is-preload">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+      <defs>
+        <!-- Derive a mask from non-white pixels, expand it by a thin stroke,
+             subtract the original mask, and overlay only that stroke. -->
+        <filter id="home-protein-silhouette-outline" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 -4 -4 0 11.6" result="nonWhite"/>
+          <feComposite in="nonWhite" in2="SourceAlpha" operator="in" result="silhouette"/>
+          <feMorphology in="silhouette" operator="dilate" radius="1.2" result="expanded"/>
+          <feComposite in="expanded" in2="silhouette" operator="out" result="ring"/>
+          <feFlood flood-color="#000" result="black"/>
+          <feComposite in="black" in2="ring" operator="in" result="outline"/>
+          <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="outline"/></feMerge>
+        </filter>
+      </defs>
+    </svg>
     <noscript>
       <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-536G93B5" height="0" width="0" style="display: none; visibility: hidden"></iframe>
     </noscript>
@@ -83,7 +106,7 @@
     <script src="assets/js/top-navbar.js"></script>
     <script src="assets/js/back-to-top.js"></script>
     <script src="assets/js/home-wordmark.js"></script>
-    <script src="assets/js/home-protein.js?v=mobile-protein-border-20261225"></script>
+    <script src="assets/js/home-protein.js?v=mobile-protein-outline-20261225"></script>
     <script src="assets/js/home-component.js?v=emsl-20261225"></script>
     <script src="assets/js/carousel.js?v=mobile-20261224"></script>
     <script src="assets/js/linkedin-component.js"></script>

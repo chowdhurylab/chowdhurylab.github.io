@@ -794,16 +794,5 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
 }
 
 
-/* Phone-only frame: retain the original protein colors and animation. */
-@media (max-width:767px), (max-height:500px) and (max-width:950px) and (pointer:coarse) {
-  #home-hero-image::after {
-    content:"";
-    position:absolute;
-    inset:0;
-    z-index:3;
-    pointer-events:none;
-    border-radius:inherit;
-    border:1px solid #000;
-    box-sizing:border-box;
-  }
-}
+/* Mobile outline is applied to the protein silhouette by the inline SVG filter.
+   Do not draw a border around the image panel. */
