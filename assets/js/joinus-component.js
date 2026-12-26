@@ -57,7 +57,7 @@
     var grid='';
     for(var n=step;n<=max;n+=step){
       var r=n*unit;
-      grid+='<path d="M'+(ox+r)+' '+oy+' A'+r+' '+r+' 0 0 0 '+ox+' '+(oy-r)+'"/>';
+      grid+='<path'+(n===max?' class="joinus-phase-outer"':'')+' d="M'+(ox+r)+' '+oy+' A'+r+' '+r+' 0 0 0 '+ox+' '+(oy-r)+'"/>';
     }
     for(var n=0;n<=max;n+=step){
       var r=n*unit;
@@ -96,7 +96,7 @@
       '<desc id="joinus-phase-desc">Quarter-circle grid with equal Cartesian scales. Horizontal axis: first-author papers. Vertical axis: co-author papers excluding first-author papers. Bubble area represents the number of current and former lab members at each exact count pair, excluding PI and members without publications. '+accessibleCounts+'.</desc>'+
       '<rect class="joinus-phase-background" width="430" height="424"/>'+
       '<g class="joinus-phase-grid">'+grid+'</g>'+
-      '<path class="joinus-phase-axes" d="M'+(ox-axisPad)+' '+(oy-extent)+'V'+(oy+axisPad)+'H'+(ox+extent)+'"/>'+bubbles+
+      '<path class="joinus-phase-axes" d="M'+(ox-axisPad)+' '+(oy-extent)+'V'+oy+' M'+ox+' '+(oy+axisPad)+'H'+(ox+extent)+'"/>'+bubbles+
       '<text class="joinus-phase-label" x="13" y="'+(oy-extent/2)+'" text-anchor="middle" transform="rotate(-90 13 '+(oy-extent/2)+')">Number of co-author papers</text>'+
       '<text class="joinus-phase-label" x="'+(ox+extent/2)+'" y="416" text-anchor="middle">Number of first-author papers</text>'+
       '</svg><figcaption class="joinus-phase-caption">Bubble area and number: current + former lab members.</figcaption></figure>';

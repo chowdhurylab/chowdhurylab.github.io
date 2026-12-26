@@ -32,3 +32,10 @@ test('nearby future observations share a scale without circles overlapping',()=>
  b.forEach(([x,y,r],i)=>b.slice(i+1).forEach(([u,v,s])=>assert.ok(Math.hypot(x-u,y-v)>r+s)));
 });
 test('empty authorship data has an accessible message',()=>assert.match(render({cells:[]}),/No authorship data/));
+
+test('axes begin at zero with a gap and the outer quadrant is individually styled',()=>{
+ const html=render({maxFrequency:1,cells:[{lead:0,co:2,count:1}]});
+ assert.match(html,/class="joinus-phase-axes" d="M49 30V350 M76 377H396"/);
+ assert.equal((html.match(/class="joinus-phase-outer"/g)||[]).length,1);
+ assert.match(html,/class="joinus-phase-outer" d="M396 350 A320 320 0 0 0 76 30"/);
+});
