@@ -10,18 +10,21 @@ const render=context.renderPhase;
 function circles(html){
   return [...html.matchAll(/<circle class="joinus-phase-bubble" cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/g)].map(m=>m.slice(1).map(Number));
 }
-test('polar distance represents total papers and angle represents co-authorship share',()=>{
+test('quarter-circle chart uses exact first- and co-author counts with equal scales and padded axes',()=>{
  const html=render({maxFrequency:4,cells:[{lead:0,co:2,count:4},{lead:2,co:0,count:1},{lead:1,co:1,count:2}]});
  const b=circles(html);
  assert.equal(b.length,3);
  assert.ok(Math.abs(b[0][2]**2/b[1][2]**2-4)<.01);
- assert.ok(b.every(([x,y])=>Math.abs(Math.hypot(x-41,y-364)-320)<.002));
- assert.equal(b[0][0],41);
- assert.equal(b[1][1],364);
- assert.ok(Math.abs((b[2][0]-41)-(364-b[2][1]))<.002);
+ assert.deepEqual(b[0].slice(0,2),[76,30]);
+ assert.deepEqual(b[1].slice(0,2),[396,350]);
+ assert.deepEqual(b[2].slice(0,2),[236,190]);
+ assert.ok(b.every(([x,y,r])=>x-r>49 && y+r<377));
  assert.equal(b[0][2],24);
- assert.doesNotMatch(html,/<polygon/);
- assert.match(html,/Quarter-circle polar plot/);
+ assert.match(html,/Number of first-author papers/);
+ assert.match(html,/Number of co-author papers/);
+ assert.match(html,/current and former lab members/);
+ assert.match(html,/Quarter-circle grid/);
+ assert.doesNotMatch(html,/100% first-author/);
 });
 test('nearby future observations share a scale without circles overlapping',()=>{
  const cells=[{lead:0,co:1,count:4},{lead:0,co:2,count:3},{lead:1,co:2,count:1},{lead:20,co:40,count:1}];
