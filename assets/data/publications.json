@@ -63,6 +63,20 @@
         "coordination chemistry",
         "thermodynamics",
         "separation"
+      ],
+      "extraLinks": [
+        {
+          "label": "Ames National Laboratory",
+          "url": "https://www.ameslab.gov/news/iowa-state-university-a-better-way-to-re-harvest-rare-earth-metals",
+          "category": "institution",
+          "scope": "program"
+        },
+        {
+          "label": "Iowa State Engineering",
+          "url": "https://jarboe.cbe.iastate.edu/2024/02/13/engineering/chemical-biological-engineering/a-better-way-to-reharvest-rare-earth-metals/",
+          "category": "institution",
+          "scope": "program"
+        }
       ]
     },
     {
@@ -269,6 +283,20 @@
         "Ankur Mali",
         "Rajib Saha",
         "Ratul Chowdhury"
+      ],
+      "extraLinks": [
+        {
+          "label": "PNAS Nexus · Engineering collection",
+          "url": "https://academic.oup.com/pnasnexus/pages/engineering-collection-from-pnas-nexus",
+          "category": "journal",
+          "scope": "paper"
+        },
+        {
+          "label": "Iowa EPSCoR · RealKcat",
+          "url": "https://chemurgy.vpresearch.iastate.edu/news/2025/ratul-chowdhury-robust-prediction-enzyme-variant-kinetics-realkcat",
+          "category": "institution",
+          "scope": "program"
+        }
       ]
     },
     {
@@ -310,6 +338,56 @@
         "Sakib Ferdous",
         "Riza Danurdoro",
         "Michael A. Zeller"
+      ],
+      "extraLinks": [
+        {
+          "label": "ISU News",
+          "url": "https://jarboe.cbe.iastate.edu/2026/04/07/engineering/chemical-biological-engineering/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves/",
+          "category": "institution",
+          "scope": "program"
+        },
+        {
+          "label": "Local 5 ABC News",
+          "url": "https://www.youtube.com/watch?v=itKO3RgRVmE",
+          "category": "tv",
+          "scope": "program"
+        },
+        {
+          "label": "KWWL News",
+          "url": "https://www.youtube.com/watch?v=JNqND_UWzRI",
+          "category": "tv",
+          "scope": "program"
+        },
+        {
+          "label": "Cultivation Corridor",
+          "url": "https://www.cultivationcorridor.org/news-events/industry-news/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "National Hog Farmer",
+          "url": "https://www.nationalhogfarmer.com/livestock-management/prrs-virus-meets-its-match-with-ai-powered-vaccine-innovation",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "Newswise",
+          "url": "https://www.newswise.com/articles/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "Iowa Public Radio",
+          "url": "https://chowdhurylab.github.io/assets/media/latest/ratul-prrs-ipr-2026.mp3",
+          "category": "radio",
+          "scope": "program"
+        },
+        {
+          "label": "The Big Show",
+          "url": "https://www.ivoox.com/en/4-9-26-sec-naig-on-iowa-farm-act-isu-audios-mp3_rf_171648250_1.html",
+          "category": "radio",
+          "scope": "program"
+        }
       ]
     },
     {
@@ -479,7 +557,21 @@
       "extraLinks": [
         {
           "label": "Interesting Engineering",
-          "url": "https://interestingengineering.com/energy/cellulose-dysprosium-rare-earth-separation"
+          "url": "https://interestingengineering.com/energy/cellulose-dysprosium-rare-earth-separation",
+          "category": "press",
+          "scope": "paper"
+        },
+        {
+          "label": "Penn State Engineering",
+          "url": "https://news.engr.psu.edu/2026/sheikhi-amir-rare-earth-element-plant-based-recovery.aspx",
+          "category": "institution",
+          "scope": "paper"
+        },
+        {
+          "label": "Advanced Functional Materials · Back cover",
+          "url": "https://doi.org/10.1002/adfm.75121",
+          "category": "journal",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -599,6 +691,32 @@
         "Matthew R. Beck",
         "Thomas J. Mansell",
         "Ratul Chowdhury"
+      ],
+      "extraLinks": [
+        {
+          "label": "Gerstner · Finding NEMO",
+          "url": "https://gerstner.org/program-areas/environment",
+          "category": "funding",
+          "scope": "program"
+        },
+        {
+          "label": "Iowa State Research",
+          "url": "https://research.iastate.edu/2026/07/16/iowa-state-university-fy26-non-federal-research-funding-overview/",
+          "category": "funding",
+          "scope": "program"
+        },
+        {
+          "label": "UC Davis · State of Science Summit",
+          "url": "https://www.youtube.com/watch?v=8caPzHQDF0k",
+          "category": "talks",
+          "scope": "program"
+        },
+        {
+          "label": "UC Davis · Summit report",
+          "url": "https://clear.ucdavis.edu/sites/g/files/dgvnsk7876/files/inline-files/2025-State-of-the-Science-Report-UC%20Davis-CLEAR-Center.pdf#page=40",
+          "category": "institution",
+          "scope": "program"
+        }
       ]
     },
     {
@@ -684,6 +802,14 @@
         "Casey Zelinski",
         "Qi Li",
         "Ratul Chowdhury"
+      ],
+      "extraLinks": [
+        {
+          "label": "Iowa EPSCoR",
+          "url": "https://chemurgy.vpresearch.iastate.edu/news/2025/ratul-chowdhury-seq2bind-webserver-binding-site-prediction-sequences-using-fine-tuned",
+          "category": "institution",
+          "scope": "paper"
+        }
       ]
     },
     {
@@ -696,15 +822,39 @@
       "extraLinks": [
         {
           "label": "ISU News",
-          "url": "https://www.news.iastate.edu/news/future-proofing-livestock-vaccines-anticipating-viruses-next-moves"
+          "url": "https://jarboe.cbe.iastate.edu/2026/04/07/engineering/chemical-biological-engineering/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves/",
+          "category": "institution",
+          "scope": "program"
         },
         {
           "label": "Local 5 ABC News",
-          "url": "https://www.news.iastate.edu/news/future-proofing-livestock-vaccines-anticipating-viruses-next-moves"
+          "url": "https://www.youtube.com/watch?v=itKO3RgRVmE",
+          "category": "tv",
+          "scope": "program"
         },
         {
           "label": "KWWL News",
-          "url": "https://www.kwwl.com/news/ai-helps-iowa-state-team-predict-livestock-disease-evolution/article_62e6cb2d-f9a1-4981-b2f9-9a8287267f77.html"
+          "url": "https://www.youtube.com/watch?v=JNqND_UWzRI",
+          "category": "tv",
+          "scope": "program"
+        },
+        {
+          "label": "Cultivation Corridor",
+          "url": "https://www.cultivationcorridor.org/news-events/industry-news/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "National Hog Farmer",
+          "url": "https://www.nationalhogfarmer.com/livestock-management/prrs-virus-meets-its-match-with-ai-powered-vaccine-innovation",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "Newswise",
+          "url": "https://www.newswise.com/articles/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+          "category": "press",
+          "scope": "program"
         }
       ],
       "fullAuthors": [
@@ -742,15 +892,51 @@
       "extraLinks": [
         {
           "label": "ISU News",
-          "url": "https://www.news.iastate.edu/news/future-proofing-livestock-vaccines-anticipating-viruses-next-moves"
+          "url": "https://jarboe.cbe.iastate.edu/2026/04/07/engineering/chemical-biological-engineering/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves/",
+          "category": "institution",
+          "scope": "program"
         },
         {
           "label": "Local 5 ABC News",
-          "url": "https://www.news.iastate.edu/news/future-proofing-livestock-vaccines-anticipating-viruses-next-moves"
+          "url": "https://www.youtube.com/watch?v=itKO3RgRVmE",
+          "category": "tv",
+          "scope": "program"
         },
         {
           "label": "KWWL News",
-          "url": "https://www.kwwl.com/news/ai-helps-iowa-state-team-predict-livestock-disease-evolution/article_62e6cb2d-f9a1-4981-b2f9-9a8287267f77.html"
+          "url": "https://www.youtube.com/watch?v=JNqND_UWzRI",
+          "category": "tv",
+          "scope": "program"
+        },
+        {
+          "label": "Cultivation Corridor",
+          "url": "https://www.cultivationcorridor.org/news-events/industry-news/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "National Hog Farmer",
+          "url": "https://www.nationalhogfarmer.com/livestock-management/prrs-virus-meets-its-match-with-ai-powered-vaccine-innovation",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "Newswise",
+          "url": "https://www.newswise.com/articles/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "Iowa Public Radio",
+          "url": "https://chowdhurylab.github.io/assets/media/latest/ratul-prrs-ipr-2026.mp3",
+          "category": "radio",
+          "scope": "program"
+        },
+        {
+          "label": "The Big Show",
+          "url": "https://www.ivoox.com/en/4-9-26-sec-naig-on-iowa-farm-act-isu-audios-mp3_rf_171648250_1.html",
+          "category": "radio",
+          "scope": "program"
         }
       ],
       "fullAuthors": [
@@ -818,15 +1004,45 @@
       "extraLinks": [
         {
           "label": "ISU News",
-          "url": "https://www.news.iastate.edu/news/future-proofing-livestock-vaccines-anticipating-viruses-next-moves"
+          "url": "https://jarboe.cbe.iastate.edu/2026/04/07/engineering/chemical-biological-engineering/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves/",
+          "category": "institution",
+          "scope": "program"
         },
         {
           "label": "Local 5 ABC News",
-          "url": "https://www.news.iastate.edu/news/future-proofing-livestock-vaccines-anticipating-viruses-next-moves"
+          "url": "https://www.youtube.com/watch?v=itKO3RgRVmE",
+          "category": "tv",
+          "scope": "program"
         },
         {
           "label": "KWWL News",
-          "url": "https://www.kwwl.com/news/ai-helps-iowa-state-team-predict-livestock-disease-evolution/article_62e6cb2d-f9a1-4981-b2f9-9a8287267f77.html"
+          "url": "https://www.youtube.com/watch?v=JNqND_UWzRI",
+          "category": "tv",
+          "scope": "program"
+        },
+        {
+          "label": "Cultivation Corridor",
+          "url": "https://www.cultivationcorridor.org/news-events/industry-news/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "National Hog Farmer",
+          "url": "https://www.nationalhogfarmer.com/livestock-management/prrs-virus-meets-its-match-with-ai-powered-vaccine-innovation",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "Newswise",
+          "url": "https://www.newswise.com/articles/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "Iowa EPSCoR",
+          "url": "https://chemurgy.vpresearch.iastate.edu/news/2025/ratul-chowdhury-viral-escape-inspired-framework-structure-guided-dual-bait-protein",
+          "category": "institution",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -929,7 +1145,21 @@
         "critical minerals",
         "protein engineering"
       ],
-      "doi": "10.1016/j.csbj.2025.02.005"
+      "doi": "10.1016/j.csbj.2025.02.005",
+      "extraLinks": [
+        {
+          "label": "Ames National Laboratory",
+          "url": "https://www.ameslab.gov/news/iowa-state-university-a-better-way-to-re-harvest-rare-earth-metals",
+          "category": "institution",
+          "scope": "program"
+        },
+        {
+          "label": "Iowa State Engineering",
+          "url": "https://jarboe.cbe.iastate.edu/2024/02/13/engineering/chemical-biological-engineering/a-better-way-to-reharvest-rare-earth-metals/",
+          "category": "institution",
+          "scope": "program"
+        }
+      ]
     },
     {
       "year": 2025,
@@ -1016,6 +1246,14 @@
         "Ankur Mali",
         "Rajib Saha",
         "Ratul Chowdhury"
+      ],
+      "extraLinks": [
+        {
+          "label": "Iowa EPSCoR",
+          "url": "https://chemurgy.vpresearch.iastate.edu/news/2025/ratul-chowdhury-robust-prediction-enzyme-variant-kinetics-realkcat",
+          "category": "institution",
+          "scope": "paper"
+        }
       ]
     },
     {
@@ -1089,6 +1327,32 @@
         "greenhouse gas",
         "machine learning",
         "metabolic modeling"
+      ],
+      "extraLinks": [
+        {
+          "label": "Gerstner · Finding NEMO",
+          "url": "https://gerstner.org/program-areas/environment",
+          "category": "funding",
+          "scope": "program"
+        },
+        {
+          "label": "Iowa State Research",
+          "url": "https://research.iastate.edu/2026/07/16/iowa-state-university-fy26-non-federal-research-funding-overview/",
+          "category": "funding",
+          "scope": "program"
+        },
+        {
+          "label": "UC Davis · State of Science Summit",
+          "url": "https://www.youtube.com/watch?v=8caPzHQDF0k",
+          "category": "talks",
+          "scope": "program"
+        },
+        {
+          "label": "UC Davis · Summit report",
+          "url": "https://clear.ucdavis.edu/sites/g/files/dgvnsk7876/files/inline-files/2025-State-of-the-Science-Report-UC%20Davis-CLEAR-Center.pdf#page=40",
+          "category": "institution",
+          "scope": "program"
+        }
       ]
     },
     {
@@ -1117,6 +1381,14 @@
         "systems biology",
         "metabolic networks",
         "alveolar cells"
+      ],
+      "extraLinks": [
+        {
+          "label": "Iowa EPSCoR",
+          "url": "https://chemurgy.vpresearch.iastate.edu/news/2024/ratul-chowdhury-dissecting-metabolic-landscape-alveolar-macrophage",
+          "category": "institution",
+          "scope": "paper"
+        }
       ]
     },
     {
@@ -1146,6 +1418,14 @@
         "membranes",
         "materials",
         "artificial compartments"
+      ],
+      "extraLinks": [
+        {
+          "label": "Iowa EPSCoR",
+          "url": "https://chemurgy.vpresearch.iastate.edu/news/2024/ratul-chowdhury-biomimetic-materials-fabricate-artificial-cells",
+          "category": "institution",
+          "scope": "paper"
+        }
       ]
     },
     {
@@ -1176,6 +1456,62 @@
         "antibody binding",
         "immunoinformatics",
         "computational virology"
+      ],
+      "extraLinks": [
+        {
+          "label": "ISU News",
+          "url": "https://jarboe.cbe.iastate.edu/2026/04/07/engineering/chemical-biological-engineering/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves/",
+          "category": "institution",
+          "scope": "program"
+        },
+        {
+          "label": "Local 5 ABC News",
+          "url": "https://www.youtube.com/watch?v=itKO3RgRVmE",
+          "category": "tv",
+          "scope": "program"
+        },
+        {
+          "label": "KWWL News",
+          "url": "https://www.youtube.com/watch?v=JNqND_UWzRI",
+          "category": "tv",
+          "scope": "program"
+        },
+        {
+          "label": "Cultivation Corridor",
+          "url": "https://www.cultivationcorridor.org/news-events/industry-news/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "National Hog Farmer",
+          "url": "https://www.nationalhogfarmer.com/livestock-management/prrs-virus-meets-its-match-with-ai-powered-vaccine-innovation",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "Newswise",
+          "url": "https://www.newswise.com/articles/future-proofing-livestock-vaccines-by-anticipating-viruses-next-moves",
+          "category": "press",
+          "scope": "program"
+        },
+        {
+          "label": "Iowa Public Radio",
+          "url": "https://chowdhurylab.github.io/assets/media/latest/ratul-prrs-ipr-2026.mp3",
+          "category": "radio",
+          "scope": "program"
+        },
+        {
+          "label": "The Big Show",
+          "url": "https://www.ivoox.com/en/4-9-26-sec-naig-on-iowa-farm-act-isu-audios-mp3_rf_171648250_1.html",
+          "category": "radio",
+          "scope": "program"
+        },
+        {
+          "label": "Iowa EPSCoR",
+          "url": "https://chemurgy.vpresearch.iastate.edu/news/2024/chowdhury-lab-publishes-prrsv-research-computational-structural-biotechnology-journal",
+          "category": "institution",
+          "scope": "paper"
+        }
       ]
     },
     {
@@ -1420,15 +1756,27 @@
       "extraLinks": [
         {
           "label": "Nature News",
-          "url": "https://www.nature.com/articles/s41587-022-01466-0"
+          "url": "https://www.nature.com/articles/s41587-022-01466-0",
+          "category": "journal",
+          "scope": "paper"
         },
         {
           "label": "ScienceMag",
-          "url": "https://www.science.org/content/blog-post/another-way-do-protein-structure-prediction"
+          "url": "https://www.science.org/content/blog-post/another-way-do-protein-structure-prediction",
+          "category": "press",
+          "scope": "paper"
         },
         {
           "label": "Forbes AI",
-          "url": "https://www.forbes.com/sites/robtoews/2021/10/03/alphafold-is-the-most-important-achievement-in-ai-ever/?sh=4c8e4b466e0a"
+          "url": "https://www.forbes.com/sites/robtoews/2021/10/03/alphafold-is-the-most-important-achievement-in-ai-ever/?sh=4c8e4b466e0a",
+          "category": "press",
+          "scope": "paper"
+        },
+        {
+          "label": "Nature Biotechnology · Cover",
+          "url": "https://www.nature.com/nbt/volumes/40/issues/11",
+          "category": "journal",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -1555,7 +1903,9 @@
       "extraLinks": [
         {
           "label": "The Scientist",
-          "url": "https://www.the-scientist.com/news-opinion/plenty-of-evidence-for-recombination-in-sars-cov-2-69156"
+          "url": "https://www.the-scientist.com/news-opinion/plenty-of-evidence-for-recombination-in-sars-cov-2-69156",
+          "category": "press",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -1589,11 +1939,15 @@
       "extraLinks": [
         {
           "label": "ScienMag",
-          "url": "https://scienmag.com/solving-a-natural-riddle-of-water-filtration/"
+          "url": "https://scienmag.com/solving-a-natural-riddle-of-water-filtration/",
+          "category": "press",
+          "scope": "paper"
         },
         {
           "label": "SciTech Daily",
-          "url": "https://scitechdaily.com/solving-a-natural-riddle-of-water-filtration-to-create-clean-water-while-consuming-less-energy/"
+          "url": "https://scitechdaily.com/solving-a-natural-riddle-of-water-filtration-to-create-clean-water-while-consuming-less-energy/",
+          "category": "press",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -1632,11 +1986,15 @@
       "extraLinks": [
         {
           "label": "News18",
-          "url": "https://www.news18.com/news/india/new-tool-predicts-changes-that-may-make-covid-variants-more-infectious-4266134.html"
+          "url": "https://www.news18.com/news/india/new-tool-predicts-changes-that-may-make-covid-variants-more-infectious-4266134.html",
+          "category": "press",
+          "scope": "paper"
         },
         {
           "label": "LabRoots",
-          "url": "https://www.labroots.com/trending/clinical-and-molecular-dx/21397/computational-crystal-ball-predicts-covid-variants-dangerous"
+          "url": "https://www.labroots.com/trending/clinical-and-molecular-dx/21397/computational-crystal-ball-predicts-covid-variants-dangerous",
+          "category": "press",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -1676,7 +2034,15 @@
       "extraLinks": [
         {
           "label": "ScienceDaily",
-          "url": "https://www.sciencedaily.com/releases/2020/12/201208163007.htm"
+          "url": "https://www.sciencedaily.com/releases/2020/12/201208163007.htm",
+          "category": "press",
+          "scope": "paper"
+        },
+        {
+          "label": "Penn State Engineering",
+          "url": "https://news.engr.psu.edu/2020/maranas-costas-covid-infection-mutation.aspx",
+          "category": "institution",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -1735,15 +2101,21 @@
       "extraLinks": [
         {
           "label": "Nature",
-          "url": "https://www.nature.com/articles/s41565-019-0617-5"
+          "url": "https://www.nature.com/articles/s41565-019-0617-5",
+          "category": "journal",
+          "scope": "paper"
         },
         {
           "label": "UT Austin",
-          "url": "https://cockrell.utexas.edu/news/archive/8886-how-we-transport-water-in-our-bodies-inspires-new-water-filtration-method"
+          "url": "https://cockrell.utexas.edu/news/archive/8886-how-we-transport-water-in-our-bodies-inspires-new-water-filtration-method",
+          "category": "institution",
+          "scope": "paper"
         },
         {
           "label": "Water Canada",
-          "url": "https://www.watercanada.net/how-we-transport-water-in-our-bodies-inspires-new-water-filtration-method/"
+          "url": "https://www.watercanada.net/how-we-transport-water-in-our-bodies-inspires-new-water-filtration-method/",
+          "category": "press",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -1814,11 +2186,15 @@
       "extraLinks": [
         {
           "label": "Technology Networks",
-          "url": "https://www.technologynetworks.com/tn/news/super-efficient-filtration-membranes-created-329984"
+          "url": "https://www.technologynetworks.com/tn/news/super-efficient-filtration-membranes-created-329984",
+          "category": "press",
+          "scope": "paper"
         },
         {
           "label": "Science Daily",
-          "url": "https://www.sciencedaily.com/releases/2020/01/200129091525.htm"
+          "url": "https://www.sciencedaily.com/releases/2020/01/200129091525.htm",
+          "category": "press",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -1898,7 +2274,9 @@
       "extraLinks": [
         {
           "label": "EU Policy Document",
-          "url": "https://op.europa.eu/en/publication-detail/-/publication/df6b2239-9b3e-11eb-b85c-01aa75ed71a1/language-en/format-PDF/source-199341291"
+          "url": "https://op.europa.eu/en/publication-detail/-/publication/df6b2239-9b3e-11eb-b85c-01aa75ed71a1/language-en/format-PDF/source-199341291",
+          "category": "policy",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -1926,7 +2304,9 @@
       "extraLinks": [
         {
           "label": "c&en",
-          "url": "https://cen.acs.org/environment/water/Filter-made-tropical-tree-seeds/97/web/2019/11"
+          "url": "https://cen.acs.org/environment/water/Filter-made-tropical-tree-seeds/97/web/2019/11",
+          "category": "press",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
@@ -2040,11 +2420,9 @@
       "extraLinks": [
         {
           "label": "Penn State",
-          "url": "https://www.psu.edu/news/research/story/poredesigner-improves-protein-channel-design-water-treatment-bioseparations/"
-        },
-        {
-          "label": "Phys.org",
-          "url": "https://phys.org/news/2019-03-poredesigner-protein-channel-treatment-bioseparations.html"
+          "url": "https://www.psu.edu/news/research/story/poredesigner-improves-protein-channel-design-water-treatment-bioseparations/",
+          "category": "institution",
+          "scope": "paper"
         }
       ],
       "fullAuthors": [
