@@ -7,8 +7,10 @@
   padding: 0;
   line-height: 1;
   border: 0;
-  border-radius: 8px;
-  background: rgba(255,255,255,.94);
+  border-radius: 50%;
+  background: rgba(255,255,255,.68);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
   color: #111 !important;
   box-shadow: none;
   display: inline-flex;
@@ -33,7 +35,7 @@
 .back-to-top-button:hover,
 .back-to-top-button:focus,
 .back-to-top-button:active {
-  background: #fff;
+  background: rgba(255,255,255,.82);
 }
 
 .back-to-top-button:focus-visible {

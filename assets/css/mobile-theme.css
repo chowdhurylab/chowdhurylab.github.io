@@ -452,10 +452,10 @@
 :where(html[data-site-theme="dark"]) .publication-author-link { color: #FFB575 !important; }
 
 /* components-back-to-top.css */
-:where(html[data-site-theme="dark"]) .back-to-top-button { background: #202630; color: #F1F4F8 !important; }
+:where(html[data-site-theme="dark"]) .back-to-top-button { background: rgba(32,38,48,.72); color: #F1F4F8 !important; }
 :where(html[data-site-theme="dark"]) .back-to-top-button:hover,
 :where(html[data-site-theme="dark"]) .back-to-top-button:focus,
-:where(html[data-site-theme="dark"]) .back-to-top-button:active { background: #202630; }
+:where(html[data-site-theme="dark"]) .back-to-top-button:active { background: rgba(32,38,48,.85); }
 
 /* components-page-header.css */
 :where(html[data-site-theme="dark"]) header.main.lab-page-header > h1 { color: #F1F4F8; }
