@@ -1,6 +1,13 @@
 {
   "items": [
     {
+      "title": "Ratul on NIH R01 award team",
+      "description": "Ratul is part of a team awarded an NIH R01 to develop influenza nanovaccines.",
+      "image": "images/nih-logo.png",
+      "imageAlt": "National Institutes of Health logo",
+      "href": "https://reporter.nih.gov/project-details/11434603"
+    },
+    {
       "title": "IowaBio panel discussion",
       "description": "Ratul Chowdhury joins Erin Rollenhagen, Reid Forgrave and Matthew Smalley on an IowaBio panel.",
       "image": "images/linkedin-update-1.jpeg",
