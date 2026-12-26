@@ -185,10 +185,10 @@
         : highlight(pub.authors);
       return '' +
         '<article class="author-paper-card">' +
-        '  <div class="author-paper-meta">' + escapeHtml(pub.year) + ' · ' + escapeHtml(pub.journal) + '</div>' +
+        '  <div class="author-paper-meta">' + escapeHtml(pub.year) + ' · <span class="author-paper-journal">' + escapeHtml(pub.journal) + '</span></div>' +
         '  <h3 class="author-paper-title">' + escapeHtml(pub.title) + '</h3>' +
         '  <div class="author-paper-meta author-paper-authors">' + authorLine + '</div>' +
-        '  <a class="author-paper-link" href="' + escapeHtml(pub.link) + '" target="_blank" rel="noopener noreferrer">View publication</a>' +
+        '  <a class="author-paper-link" href="' + escapeHtml(pub.link) + '" target="_blank" rel="noopener noreferrer"><span class="icon solid fa-chevron-circle-right" aria-hidden="true"></span> View publication</a>' +
         (window.PublicationMedia ? window.PublicationMedia.render(pub) : '') +
         '</article>';
     }).join('') + '</div>';
