@@ -345,12 +345,12 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 .joinus-phase-caption { font-size: .75rem; color: var(--join-muted); margin-top: .15rem; text-align: center; }
 .joinus-phase-frequency {
   font-family: inherit;
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
-.joinus-phase-frequency-outside { fill: var(--join-ink); font-size: 10px; }
+.joinus-phase-frequency-outside { fill: var(--join-ink); font-size: 15px; }
 .joinus-phase-frequency-light { fill: #fff; paint-order: stroke; stroke: #12549e; stroke-width: 1.2; stroke-linejoin: round; }
 .joinus-content .joinus-publications-button {
   font-size: .84rem;
