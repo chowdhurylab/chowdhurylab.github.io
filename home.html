@@ -58,6 +58,22 @@
         mix-blend-mode: screen;
       }
     </style>
+    <style>
+      /* Phone-only finite feed: preserve native elastic edge feedback, momentum
+         and vertical gestures without wrapping to a duplicate batch. */
+      #linkedin-carousel-mount .linkedin-loop-shell.is-finite {
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        cursor: auto;
+      }
+      #linkedin-carousel-mount .linkedin-loop-shell.is-finite .linkedin-loop-batch {
+        padding-right: 0;
+      }
+      #linkedin-carousel-mount .linkedin-loop-shell.is-finite .linkedin-loop-card:last-child {
+        scroll-snap-align: end;
+      }
+    </style>
   </head>
 
   <body class="is-preload">
@@ -193,6 +209,6 @@
     <script src="assets/js/home-protein.js?v=transparent-protein-20261225"></script>
     <script src="assets/js/home-component.js?v=emsl-20261225"></script>
     <script src="assets/js/carousel.js?v=astramev-20261226"></script>
-    <script src="assets/js/linkedin-component.js?v=nonpaper-posts-20261226"></script>
+    <script src="assets/js/linkedin-component.js?v=finite-phone-20261226"></script>
   </body>
 </html>
