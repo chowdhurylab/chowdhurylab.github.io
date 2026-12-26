@@ -339,16 +339,16 @@ body.joinus-page .mobile-nav-toggle-lines span { background: #fff; }
 .joinus-phase-label { font-weight: 500; }
 .joinus-phase-axes { fill: none; stroke: var(--join-muted); stroke-width: .7; pointer-events: none; }
 .joinus-phase-background { fill: none; }
-.joinus-phase-region { stroke: rgba(255,255,255,.8); stroke-width: .6; }
-.joinus-phase-outline { fill: none; stroke: #007fff; stroke-opacity: .7; stroke-width: .85; pointer-events: none; }
+.joinus-phase-bubble { fill: #1765c0; stroke: #004b9c; stroke-width: .9; }
+.joinus-phase-caption { font-size: .75rem; color: var(--join-muted); margin-top: .15rem; text-align: center; }
 .joinus-phase-frequency {
   font-family: inherit;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
-.joinus-phase-frequency-blue { fill: #00315b; }
+.joinus-phase-frequency-outside { fill: var(--join-ink); font-size: 10px; }
 .joinus-phase-frequency-light { fill: #fff; }
 .joinus-content .joinus-publications-button {
   font-size: .84rem;

@@ -593,7 +593,9 @@
   :where(html[data-site-theme="dark"]) .joinus-phase-label { fill:#F1F4F8; }
   :where(html[data-site-theme="dark"]) .joinus-phase-axes { stroke:#E4E9F0; stroke-width:1.15; }
   :where(html[data-site-theme="dark"]) .joinus-phase-grid line { stroke:#8290A3; stroke-opacity:.6; }
-  :where(html[data-site-theme="dark"]) .joinus-phase-outline { stroke:#89BCFF; stroke-opacity:1; }
+  :where(html[data-site-theme="dark"]) .joinus-phase-bubble { stroke:#89BCFF; }
+  :where(html[data-site-theme="dark"]) .joinus-phase-frequency-outside { fill:#F1F4F8; }
+  :where(html[data-site-theme="dark"]) .joinus-phase-caption { color:#C7D0DD; }
   :where(html[data-site-theme="dark"]) .joinus-history-track > span { background:#619EFF; }
   :where(html[data-site-theme="dark"]) .outreach-feed-media { background:#fff; }
   :where(html[data-site-theme="dark"]) .outreach-feed-no-image .outreach-feed-media { background:#272E39; }

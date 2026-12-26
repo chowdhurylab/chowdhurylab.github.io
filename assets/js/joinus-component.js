@@ -44,47 +44,14 @@
       '</div>';
   }
 
-  // Convex support around the observed integer coordinates. Voronoi clipping
-  // gives each measured frequency its own polygon, rather than a uniform grid.
-  function phaseHull(points) {
-    var sorted=points.slice().sort(function(a,b){return a.x-b.x || a.y-b.y;});
-    function cross(a,b,c){return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);}
-    function half(list){
-      var out=[];
-      list.forEach(function(p){
-        while(out.length>1 && cross(out[out.length-2],out[out.length-1],p)<=0) out.pop();
-        out.push(p);
-      });
-      return out;
-    }
-    var lo=half(sorted), hi=half(sorted.slice().reverse());
-    return lo.slice(0,-1).concat(hi.slice(0,-1));
-  }
-
-  function clipPhasePolygon(poly,a,b,c) {
-    var result=[];
-    if(!poly.length) return result;
-    var prev=poly[poly.length-1], dp=a*prev.x+b*prev.y-c;
-    poly.forEach(function(p){
-      var d=a*p.x+b*p.y-c;
-      if((dp<=0)!==(d<=0)){
-        var t=dp/(dp-d);
-        result.push({x:prev.x+t*(p.x-prev.x),y:prev.y+t*(p.y-prev.y)});
-      }
-      if(d<=0) result.push(p);
-      prev=p; dp=d;
-    });
-    return result;
-  }
-
   function renderCollaborationPhase(phase) {
     if (!phase.cells.length) return '<p class="joinus-history-note">No authorship data available yet.</p>';
-    // Fixed landscape dimensions; only the scales change when data exceed the bounds.
-    var left=48, right=468, top=10, bottom=166;
-    var sx=(right-left)/phase.xMax, sy=(bottom-top)/phase.yMax;
-    var px=function(n){return left+n*sx;}, py=function(n){return bottom-n*sy;};
+    // Pad the coordinate range itself, not the observations: zero remains zero,
+    // but circles on either zero coordinate never touch the drawn axes.
+    var left=48, right=468, top=10, bottom=216, pad=21;
+    var sx=(right-left-2*pad)/phase.xMax, sy=(bottom-top-2*pad)/phase.yMax;
+    var px=function(n){return left+pad+n*sx;}, py=function(n){return bottom-pad-n*sy;};
     function ticks(max) {
-      // Sparse, round tick labels, always including zero and the exact upper limit.
       var rough=max/3, power=Math.pow(10,Math.floor(Math.log10(Math.max(1,rough))));
       var step=[1,2,5,10].map(function(n){return n*power;}).find(function(n){return n>=rough;});
       step=Math.max(1,step);
@@ -93,66 +60,47 @@
       values.push(max); return values;
     }
     var grid=ticks(phase.xMax).map(function(n){
-      return '<line x1="'+px(n)+'" y1="'+top+'" x2="'+px(n)+'" y2="'+bottom+'"/>'+
+      return (n?'<line x1="'+px(n)+'" y1="'+top+'" x2="'+px(n)+'" y2="'+bottom+'"/>':'')+
         '<text x="'+px(n)+'" y="'+(bottom+16)+'" text-anchor="middle">'+n+'</text>';
     }).join('')+ticks(phase.yMax).map(function(n){
-      return '<line x1="'+left+'" y1="'+py(n)+'" x2="'+right+'" y2="'+py(n)+'"/>'+
+      return (n?'<line x1="'+left+'" y1="'+py(n)+'" x2="'+right+'" y2="'+py(n)+'"/>':'')+
         '<text x="'+(left-8)+'" y="'+(py(n)+3)+'" text-anchor="end">'+n+'</text>';
     }).join('');
     var sites=phase.cells.map(function(cell){
-      return {x:px(cell.lead),y:py(cell.co),lead:cell.lead,co:cell.co,count:cell.count};
+      return {x:px(cell.lead),y:py(cell.co),lead:cell.lead,co:cell.co,count:cell.count,
+        weight:Math.sqrt(cell.count/phase.maxFrequency)};
     });
-    var pad=Math.min(6,sx*.3,sy*.35), extended=[];
-    sites.forEach(function(p){
-      [-pad,pad].forEach(function(dx){
-        [-pad,pad].forEach(function(dy){
-          extended.push({x:Math.max(left,Math.min(right,p.x+dx)),y:Math.max(top,Math.min(bottom,p.y+dy))});
-        });
+    // The radius is proportional to sqrt(frequency), hence area to frequency.
+    // Use a common scale and reduce it if necessary to avoid overlapping circles.
+    var scale=17;
+    sites.forEach(function(p,i){
+      sites.slice(i+1).forEach(function(q){
+        scale=Math.min(scale,(Math.hypot(p.x-q.x,p.y-q.y)-2)/(p.weight+q.weight));
       });
     });
-    var hull=phaseHull(extended);
-    function pointsAttr(poly){return poly.map(function(p){return p.x.toFixed(2)+','+p.y.toFixed(2);}).join(' ');}
-    // Opaque white-to-blue ramp; square-root scaling lifts rare locations
-    // without changing their ordering. Zero is white; highest frequency is #007FFF.
-    function frequencyColor(n){
-      var t=Math.sqrt(n/phase.maxFrequency);
-      return 'rgb('+Math.round(255*(1-t))+','+Math.round(255-128*t)+',255)';
-    }
-    function centroid(poly, fallback) {
-      var area2=0, cx=0, cy=0;
-      for(var i=0;i<poly.length;i++){
-        var a=poly[i], b=poly[(i+1)%poly.length], cross=a.x*b.y-b.x*a.y;
-        area2+=cross; cx+=(a.x+b.x)*cross; cy+=(a.y+b.y)*cross;
-      }
-      return Math.abs(area2)>1e-7 ? {x:cx/(3*area2),y:cy/(3*area2)} : fallback;
-    }
-    var labels=[];
-    var polygons=sites.map(function(p){
-      var poly=hull.slice();
-      sites.forEach(function(q){
-        if(p===q || !poly.length) return;
-        poly=clipPhasePolygon(poly,2*(q.x-p.x),2*(q.y-p.y),q.x*q.x+q.y*q.y-p.x*p.x-p.y*p.y);
-      });
-      var center=centroid(poly,p);
-      var dark=Math.sqrt(p.count/phase.maxFrequency)>=.9;
-      labels.push('<text class="joinus-phase-frequency '+(dark?'joinus-phase-frequency-light':'joinus-phase-frequency-blue')+
-        '" x="'+center.x.toFixed(2)+'" y="'+center.y.toFixed(2)+'" text-anchor="middle" dominant-baseline="central">'+p.count+'</text>');
-      return '<polygon class="joinus-phase-region" points="'+pointsAttr(poly)+'" fill="'+frequencyColor(p.count)+'"/>';
+    scale=Math.max(.1,scale);
+    var bubbles=sites.map(function(p){
+      var radius=scale*p.weight;
+      var title=p.lead+' first-author, '+p.co+' co-author: '+p.count+(p.count===1?' member':' members');
+      // Keep tiny counts legible outside their bubble when there is no room inside.
+      var inside=radius>=6;
+      return '<g class="joinus-phase-point"><title>'+title+'</title>'+
+        '<circle class="joinus-phase-bubble" cx="'+p.x.toFixed(3)+'" cy="'+p.y.toFixed(3)+'" r="'+radius.toFixed(3)+'"/>'+
+        '<text class="joinus-phase-frequency '+(inside?'joinus-phase-frequency-light':'joinus-phase-frequency-outside')+
+        '" x="'+(inside?p.x:p.x+radius+3).toFixed(3)+'" y="'+p.y.toFixed(3)+'" text-anchor="'+(inside?'middle':'start')+'" dominant-baseline="central">'+p.count+'</text></g>';
     }).join('');
     var accessibleCounts=sites.map(function(p){
       return p.lead+' first-author, '+p.co+' co-author: '+p.count+' members';
     }).join('; ');
     return '<figure class="joinus-phase-figure">'+
-      '<svg class="joinus-phase-plot" viewBox="0 0 480 205" role="img" aria-label="Collaborative Score" aria-describedby="joinus-phase-desc">'+
-      '<desc id="joinus-phase-desc">First-author papers, 0 to '+phase.xMax+'; co-author papers, 0 to '+phase.yMax+'. The zero-zero origin is excluded. Opaque white-to-blue shading uses square-root-scaled frequency at the nearest observed location. Current and former members with publications, excluding PI. '+accessibleCounts+'.</desc>'+
-      '<defs><clipPath id="joinus-phase-bounds"><rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'"/></clipPath></defs>'+
+      '<svg class="joinus-phase-plot" viewBox="0 0 480 254" role="img" aria-label="Collaborative Score" aria-describedby="joinus-phase-desc">'+
+      '<desc id="joinus-phase-desc">First-author papers, 0 to '+phase.xMax+'; co-author papers, 0 to '+phase.yMax+'. The zero-zero origin is excluded. Bubble area represents member count at each exact observed coordinate. Current and former members with publications, excluding PI. '+accessibleCounts+'.</desc>'+
       '<rect class="joinus-phase-background" x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'"/>'+
       '<g class="joinus-phase-grid">'+grid+'</g>'+
-      '<g clip-path="url(#joinus-phase-bounds)">'+polygons+'<polygon class="joinus-phase-outline" points="'+pointsAttr(hull)+'"/></g>'+
-      '<path class="joinus-phase-axes" d="M'+left+' '+top+'V'+bottom+'H'+right+'"/>'+labels.join('')+
-      '<text class="joinus-phase-label" x="'+((left+right)/2)+'" y="201" text-anchor="middle">First-author papers</text>'+
+      '<path class="joinus-phase-axes" d="M'+left+' '+top+'V'+bottom+'H'+right+'"/>'+bubbles+
+      '<text class="joinus-phase-label" x="'+((left+right)/2)+'" y="251" text-anchor="middle">First-author papers</text>'+
       '<text class="joinus-phase-label" x="0" y="0" text-anchor="middle" transform="translate(12 '+((top+bottom)/2)+') rotate(-90)">Co-author papers</text>'+
-      '</svg></figure>';
+      '</svg><figcaption class="joinus-phase-caption">Bubble area and number show the number of lab members.</figcaption></figure>';
   }
 
   function renderResearchStats(data, publications, members, authors, inventory) {
