@@ -87,3 +87,34 @@ test("phone morph uses the loaded image independently of GIF decoding and rotati
   tick(12000);assert.equal(canvas.hidden,true);
   root.document.hidden=true;events.visibilitychange();assert.equal(canvas.hidden,true);
 });
+
+test("phone creates two protein textures and delegates repeating morph to CSS, without timers",async()=>{
+ const started=[], events={}, classes=new Set(), nodes=[];
+ const mkClasses=()=>{const c=new Set();return {add:x=>c.add(x),remove:x=>c.delete(x),has:x=>c.has(x),toggle(x,on){if(on)c.add(x);else c.delete(x);}}};
+ let reduced=false;
+ const motion={get matches(){return reduced;},addEventListener(n,fn){events[n]=fn;}};
+ function node(tag){
+  const el={tag,hidden:true,width:47,height:39,clientWidth:320,clientHeight:240,style:{},classList:mkClasses(),setAttribute(){},removeAttribute(){},addEventListener(n,fn){this[n]=fn;}};
+  el.getContext=()=>({clearRect(){},drawImage(){},fillRect(){started.push(tag);},getImageData(_,__,w,h){let data=new Uint8ClampedArray(w*h*4);for(let i=0;i<data.length;i+=4)data.set([170,80,200,255],i);return {data};}});
+  return el;
+ }
+ const fallback={naturalWidth:47,naturalHeight:39,complete:true,classList:mkClasses()};
+ const canvas=node("original canvas");
+ const mount={classList:{add:x=>classes.add(x),toggle(x,on){if(on)classes.add(x);else classes.delete(x);}},querySelector:s=>s===".home-protein-original"?fallback:canvas,appendChild(el){nodes.push(el);el.parentNode=this;}};
+ canvas.parentNode=mount;
+ const root={document:{createElement:node},matchMedia:q=>q.includes("pointer: coarse")?{matches:true}:motion,fetch(){throw Error("no fetch");},setTimeout(){throw Error("no animation timer");}};
+ vm.runInNewContext(read("assets/js/home-protein.js"),{window:root,console});
+ await root.HomeProtein.init(mount);
+ assert.equal(canvas.hidden,false);
+ assert.ok(classes.has("home-protein-mobile-playing"));
+ assert.equal(nodes.length,2);
+ assert.match(nodes[0].className,/home-protein-mobile-binary/);
+ assert.ok(started.length>0);
+ const control=nodes[1];assert.equal(control.hidden,true);
+ reduced=true;events.change();assert.equal(control.hidden,false);assert.ok(!classes.has("home-protein-mobile-playing"));
+ control.click();assert.ok(classes.has("home-protein-mobile-playing"));
+ control.click();assert.ok(!classes.has("home-protein-mobile-playing"));
+ const css=read("assets/css/components-home.css");
+ assert.match(css,/animation:home-protein-pixels 6s linear infinite/);
+ assert.match(css,/animation:home-protein-binary 6s linear infinite/);
+});

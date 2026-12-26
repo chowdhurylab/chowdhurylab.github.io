@@ -792,3 +792,43 @@ header.major.home-highlight-header > .home-highlight-pause:focus-visible {
     transition: none;
   }
 }
+
+/* Mobile protein morph: the browser compositor cycles two prepainted textures. */
+#home-hero-image.home-protein-mobile-ready .home-protein-mobile-pixels,
+#home-hero-image.home-protein-mobile-ready .home-protein-mobile-binary {
+  opacity:0;
+  background:#fff;
+  visibility:visible;
+  z-index:2;
+}
+#home-hero-image.home-protein-mobile-ready .home-protein-mobile-binary { z-index:3; }
+#home-hero-image.home-protein-mobile-playing .home-protein-mobile-pixels {
+  animation:home-protein-pixels 6s linear infinite;
+}
+#home-hero-image.home-protein-mobile-playing .home-protein-mobile-binary {
+  animation:home-protein-binary 6s linear infinite;
+}
+@keyframes home-protein-pixels {
+  0%,5%,55%,100% { opacity:0; }
+  17%,43% { opacity:1; }
+}
+@keyframes home-protein-binary {
+  0%,17%,43%,100% { opacity:0; }
+  25%,35% { opacity:1; }
+}
+#home-hero-image .home-protein-mobile-play {
+  position:absolute;
+  z-index:4;
+  right:.5rem;
+  bottom:.5rem;
+  width:2rem;
+  height:2rem;
+  padding:0;
+  background:#fff;
+  color:#111 !important;
+  border:1px solid #aaa;
+  box-shadow:none;
+  border-radius:50%;
+  font:400 .85rem/1 system-ui,sans-serif;
+}
+#home-hero-image .home-protein-mobile-play[hidden] { display:none; }
