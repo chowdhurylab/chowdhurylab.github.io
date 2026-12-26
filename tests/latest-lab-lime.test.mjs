@@ -33,7 +33,7 @@ test("publication news is excluded but mobile carousel retains both features and
  assert.match(elements["latest-feature-slide"].innerHTML,/<a class="latest-feature-card" href=/);
  assert.match(elements["latest-feature-slide"].innerHTML,/<span class="latest-feature-title">openPTM<\/span>/);
  const css=read("assets/css/nav-latest-lab.css");
- assert.match(css,/--latest-lime: #7CFC00/);
+ assert.match(css,/--latest-lime: #00FF00/);
  assert.match(css,/\.latest-lab-icon\s*\{\s*color: var\(--latest-lime\)/);
  assert.doesNotMatch(css,/\.latest-feature-card \.latest-feature-title,\n/);
  assert.match(css,/\.latest-lab-panel \.inline-audio-progress \{ background:var\(--latest-lime\)/);

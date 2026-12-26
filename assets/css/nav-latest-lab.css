@@ -2,7 +2,7 @@
 .latest-lab-panel {
   --latest-font: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --latest-font-size: .76rem;
-  --latest-lime: #7CFC00;
+  --latest-lime: #00FF00;
   font: 400 var(--latest-font-size)/1.45 var(--latest-font);
   position: fixed;
   right: 0;
@@ -380,7 +380,7 @@
   color:#000 !important;
   background:var(--latest-lime);
 }
-.latest-lab-panel .inline-audio-panel { border-color:var(--latest-lime); background:rgba(124,252,0,.08); }
+.latest-lab-panel .inline-audio-panel { border-color:var(--latest-lime); background:rgba(0,255,0,.08); }
 .latest-lab-panel .inline-audio-progress { background:var(--latest-lime); }
 .latest-lab-panel .inline-audio-time { color:var(--latest-lime); }
 @media (prefers-reduced-motion:reduce) {
