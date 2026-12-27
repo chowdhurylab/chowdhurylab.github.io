@@ -95,7 +95,7 @@ test("protein palette and silhouette apply on desktop without outlining digital 
  assert.match(html,/#home-hero-image \.home-protein-canvas\.home-protein-digital \{\s*filter:url\(#home-protein-palette-only\)/);
  const digital=html.split('id="home-protein-palette-only"')[1].split('</filter>')[0];
  assert.doesNotMatch(digital,/feMorphology|in="outline"/);
- assert.match(digital,/recoloredBlue/);
+ assert.match(digital,/recoloredYellow/);
  assert.match(digital,/recoloredMagenta/);
  assert.match(digital,/recoloredGreen/);
  const script=read("assets/js/home-protein.js");
@@ -104,9 +104,9 @@ test("protein palette and silhouette apply on desktop without outlining digital 
  assert.match(html,/<feMorphology in="silhouette" operator="dilate" radius="1.2"/);
  assert.match(html,/<feComposite in="expanded" in2="silhouette" operator="out"/);
  assert.match(html,/<feMergeNode in="recoloredProtein"\/>/);
- assert.match(html,/<feComposite in="electricBlue" in2="blueMask" operator="in"/);
+ assert.match(html,/<feComposite in="electricYellow" in2="blueMask" operator="in"/);
  assert.match(html,/<feComposite in="magenta" in2="magentaMask" operator="in"/);
- assert.match(html,/<feMergeNode in="recoloredBlue"\/>/);
+ assert.match(html,/<feMergeNode in="recoloredYellow"\/>/);
  assert.match(html,/<feMergeNode in="recoloredMagenta"\/>/);
  assert.match(html,/<feComposite in="neonGreen" in2="yellowMask" operator="in"/);
  assert.match(html,/<feMergeNode in="recoloredGreen"\/>/);
@@ -153,11 +153,11 @@ test("both filters assign each of the eight palette swatches to the selected thr
 });
 
 
-test("both filters use the exact cyberpunk display colors",()=>{
+test("both filters use the exact neon display colors",()=>{
  const html=read("home.html");
  for(const id of ["home-protein-silhouette-outline","home-protein-palette-only"]){
   const filter=html.split('id="'+id+'"')[1].split("</filter>")[0];
-  for(const [name,expected] of [["neonGreen",[57,255,20]],["electricBlue",[0,191,255]],["magenta",[255,0,229]]]){
+  for(const [name,expected] of [["neonGreen",[57,255,20]],["electricYellow",[255,221,0]],["magenta",[255,0,229]]]){
    const m=filter.match(new RegExp('values="([^"]+)" result="'+name+'"'))[1].trim().split(/\s+/).map(Number);
    assert.deepEqual([0,5,10].map(i=>Math.round(m[i]*255)),expected);
   }

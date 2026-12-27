@@ -224,17 +224,17 @@
             values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 0 1" result="blueValue"/>
           <feBlend in="redValue" in2="greenValue" mode="lighten" result="redGreenValue"/>
           <feBlend in="redGreenValue" in2="blueValue" mode="lighten" result="value"/>
-          <!-- Cyberpunk: neon green #39FF14, electric blue #00BFFF, hot magenta #FF00E5. -->
+          <!-- Cyberpunk: neon green #39FF14, electric yellow #FFDD00, hot magenta #FF00E5. -->
           <feColorMatrix in="value" type="matrix"
             values=".223529 0 0 0 0  1 0 0 0 0  .078431 0 0 0 0  0 0 0 1 0" result="neonGreen"/>
           <feComposite in="neonGreen" in2="yellowMask" operator="in" result="recoloredGreen"/>
           <feColorMatrix in="value" type="matrix"
-            values="0 0 0 0 0  .749020 0 0 0 0  1 0 0 0 0  0 0 0 1 0" result="electricBlue"/>
-          <feComposite in="electricBlue" in2="blueMask" operator="in" result="recoloredBlue"/>
+            values="1 0 0 0 0  .866667 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="electricYellow"/>
+          <feComposite in="electricYellow" in2="blueMask" operator="in" result="recoloredYellow"/>
           <feColorMatrix in="value" type="matrix"
             values="1 0 0 0 0  0 0 0 0 0  .898039 0 0 0 0  0 0 0 1 0" result="magenta"/>
           <feComposite in="magenta" in2="magentaMask" operator="in" result="recoloredMagenta"/>
-          <feMerge result="threeColorPalette"><feMergeNode in="recoloredGreen"/><feMergeNode in="recoloredBlue"/><feMergeNode in="recoloredMagenta"/></feMerge>
+          <feMerge result="threeColorPalette"><feMergeNode in="recoloredGreen"/><feMergeNode in="recoloredYellow"/><feMergeNode in="recoloredMagenta"/></feMerge>
           <feComposite in="threeColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/>
           <feMerge><feMergeNode in="recoloredProtein"/><feMergeNode in="outline"/></feMerge>
         </filter>
@@ -278,17 +278,17 @@
             values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 0 1" result="blueValue"/>
           <feBlend in="redValue" in2="greenValue" mode="lighten" result="redGreenValue"/>
           <feBlend in="redGreenValue" in2="blueValue" mode="lighten" result="value"/>
-          <!-- Cyberpunk: neon green #39FF14, electric blue #00BFFF, hot magenta #FF00E5. -->
+          <!-- Cyberpunk: neon green #39FF14, electric yellow #FFDD00, hot magenta #FF00E5. -->
           <feColorMatrix in="value" type="matrix"
             values=".223529 0 0 0 0  1 0 0 0 0  .078431 0 0 0 0  0 0 0 1 0" result="neonGreen"/>
           <feComposite in="neonGreen" in2="yellowMask" operator="in" result="recoloredGreen"/>
           <feColorMatrix in="value" type="matrix"
-            values="0 0 0 0 0  .749020 0 0 0 0  1 0 0 0 0  0 0 0 1 0" result="electricBlue"/>
-          <feComposite in="electricBlue" in2="blueMask" operator="in" result="recoloredBlue"/>
+            values="1 0 0 0 0  .866667 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="electricYellow"/>
+          <feComposite in="electricYellow" in2="blueMask" operator="in" result="recoloredYellow"/>
           <feColorMatrix in="value" type="matrix"
             values="1 0 0 0 0  0 0 0 0 0  .898039 0 0 0 0  0 0 0 1 0" result="magenta"/>
           <feComposite in="magenta" in2="magentaMask" operator="in" result="recoloredMagenta"/>
-          <feMerge result="threeColorPalette"><feMergeNode in="recoloredGreen"/><feMergeNode in="recoloredBlue"/><feMergeNode in="recoloredMagenta"/></feMerge>
+          <feMerge result="threeColorPalette"><feMergeNode in="recoloredGreen"/><feMergeNode in="recoloredYellow"/><feMergeNode in="recoloredMagenta"/></feMerge>
           <feComposite in="threeColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/>
         </filter>
       </defs>
