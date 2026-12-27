@@ -179,7 +179,7 @@
 
   async function loadLinkedInData() {
     try {
-      var res = await fetch('assets/data/linkedin.json?v=nih-r01-20261226');
+      var res = await fetch('assets/data/linkedin.json?v=nih-r01-photo-20261226');
       var data = await res.json();
       renderCarousel((data && data.items) || []);
     } catch (err) {
