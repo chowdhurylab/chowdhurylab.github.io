@@ -125,6 +125,22 @@
       html[data-site-theme="dark"] .home-carousel-indicator { background: rgba(255,255,255,.13); }
       html[data-site-theme="dark"] .home-carousel-indicator > span { background: rgba(255,255,255,.6); }
       .home-carousel-indicator.is-scrollable { display: block; }
+      /* Compact publication-year marker, outside the image area. */
+      #linkedin-carousel-mount .linkedin-loop-card { position: relative; }
+      #linkedin-carousel-mount .linkedin-loop-year {
+        position: absolute;
+        top: .62rem;
+        right: .85rem;
+        font-size: .72rem;
+        line-height: 1;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        color: #62666c;
+        z-index: 1;
+        pointer-events: none;
+      }
+      #linkedin-carousel-mount .linkedin-loop-media { padding-top: 1.75rem; }
+      html[data-site-theme="dark"] #linkedin-carousel-mount .linkedin-loop-year { color: #bbbfc8; }
     </style>
   </head>
 
@@ -261,7 +277,7 @@
     <script src="assets/js/home-protein.js?v=transparent-protein-20261225"></script>
     <script src="assets/js/home-component.js?v=emsl-20261225"></script>
     <script src="assets/js/carousel.js?v=finite-highlights-20261226"></script>
-    <script src="assets/js/linkedin-component.js?v=nih-r01-photo-20261226"></script>
+    <script src="assets/js/linkedin-component.js?v=dated-news-20261226"></script>
     <script>
       (function () {
         'use strict';

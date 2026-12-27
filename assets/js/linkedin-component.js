@@ -19,8 +19,11 @@
     var title = escapeHtml(item.title);
     var description = escapeHtml(item.description);
     var href = escapeHtml(item.href || '#');
+    var date = String(item.date || '');
+    var year = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date.slice(0,4) : '';
+    var yearLabel = year ? '<time class="linkedin-loop-year" datetime="' + escapeHtml(date) + '">' + year + '</time>' : '';
     return '<a class="linkedin-loop-card" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + title + '"' + hiddenAttr + tabAttr + ' draggable="false">' +
-      '<div class="linkedin-loop-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.imageAlt || item.title) + '" draggable="false" /></div>' +
+      yearLabel + '<div class="linkedin-loop-media"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.imageAlt || item.title) + '" draggable="false" /></div>' +
       '<div class="linkedin-loop-content"><h3 title="' + title + '">' + title + '</h3>' +
       '<p title="' + description + '">' + description + '</p></div></a>';
   }
@@ -164,7 +167,7 @@
   function renderCarousel(data) {
     var mount = document.getElementById('linkedin-carousel-mount');
     if (!mount) return;
-    items = data || [];
+    items = (data || []).slice().sort(function(a,b) { return String(b.date || '').localeCompare(String(a.date || '')); });
     if (!items.length) {
       mount.innerHTML = '<p class="carousel-empty">No LinkedIn highlights available.</p>';
       return;
@@ -179,7 +182,7 @@
 
   async function loadLinkedInData() {
     try {
-      var res = await fetch('assets/data/linkedin.json?v=nih-r01-photo-20261226');
+      var res = await fetch('assets/data/linkedin.json?v=dated-news-20261226');
       var data = await res.json();
       renderCarousel((data && data.items) || []);
     } catch (err) {

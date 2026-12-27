@@ -5,28 +5,48 @@
       "description": "Structural immunoinformatics of influenza will be done by the lab.",
       "image": "images/linkedin-nih-r01-team.jpg",
       "imageAlt": "NIH R01 award team photo shared by the Nanovaccine Institute",
-      "href": "https://lnkd.in/p/gzCmgikd"
+      "href": "https://lnkd.in/p/gzCmgikd",
+      "date": "2026-12-10"
     },
     {
       "title": "IowaBio panel discussion",
       "description": "Ratul joins Erin Rollenhagen, Reid Forgrave and Matthew Smalley on an IowaBio panel.",
       "image": "images/linkedin-update-1.jpeg",
       "imageAlt": "LinkedIn update 1 image",
-      "href": "https://www.linkedin.com/feed/update/urn:li:activity:7442736401181409280/?originTrackingId=fh56%2FsGaz%2BJDSVNkxmctkw%3D%3D"
+      "href": "https://www.linkedin.com/feed/update/urn:li:activity:7442736401181409280/?originTrackingId=fh56%2FsGaz%2BJDSVNkxmctkw%3D%3D",
+      "date": "2026-03-26"
     },
     {
       "title": "First release of PixF tools",
       "description": "PixF.studio releases its first image-processing utility for rapid, web-based fluorescence imaging and segmentation.",
       "image": "images/linkedin-update-4.png",
       "imageAlt": "LinkedIn update 4 image",
-      "href": "https://www.linkedin.com/feed/update/urn:li:activity:7407486932428980224/?originTrackingId=LQIThQDFEPOIsADDWPesMQ%3D%3D"
+      "href": "https://www.linkedin.com/feed/update/urn:li:activity:7407486932428980224/?originTrackingId=LQIThQDFEPOIsADDWPesMQ%3D%3D",
+      "date": "2025-12-18"
+    },
+    {
+      "title": "DOE critical minerals award",
+      "description": "Ratul is co-PI on a DOE-funded project using AI to recover critical minerals.",
+      "image": "images/us-department-of-energy.png",
+      "imageAlt": "U.S. Department of Energy logo",
+      "href": "https://www.ameslab.gov/news/ames-lab-researchers-awarded-funding-for-new-approach-to-critical-mineral-extraction",
+      "date": "2025-11-19"
     },
     {
       "title": "DOE Supercomputing SC25",
       "description": "Ratul presents Ames Lab’s OpenREEpo+ critical-mineral simulation database at SC25.",
       "image": "images/linkedin-update-5.jpeg",
       "imageAlt": "LinkedIn update 5 image",
-      "href": "https://www.linkedin.com/feed/update/urn:li:activity:7396625030203305984/?originTrackingId=%2B0u4TEWJo3qW8ZisPf7Akg%3D%3D"
+      "href": "https://www.linkedin.com/feed/update/urn:li:activity:7396625030203305984/?originTrackingId=%2B0u4TEWJo3qW8ZisPf7Akg%3D%3D",
+      "date": "2025-11-18"
+    },
+    {
+      "title": "A better way to recover rare earths",
+      "description": "Ratul joins a CMI team using protein design to recover rare-earth metals from waste.",
+      "image": "images/linkedin-cmi-logo.jpg",
+      "imageAlt": "Critical Materials Institute logo",
+      "href": "https://www.ameslab.gov/news/iowa-state-university-a-better-way-to-re-harvest-rare-earth-metals",
+      "date": "2024-02-14"
     }
   ]
 }
