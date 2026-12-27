@@ -70,7 +70,7 @@
       if (!Number.isSafeInteger(data.visits) || data.visits < 0) return;
       document.querySelectorAll('[data-site-visits]').forEach(function (el) {
         el.textContent = data.visits.toLocaleString('en-US');
-        if (data.updatedAt) el.parentElement.title = 'Cloudflare visits across tracked apps' + (data.periodStart && data.periodEnd ? ' · ' + data.periodStart + ' to ' + data.periodEnd + ' UTC' : '') + ' · Updated ' + data.updatedAt.slice(0,10);
+        if (data.updatedAt) el.parentElement.title = 'Cloudflare visits across tracked apps' + (data.periodStart && data.periodEnd ? ' · ' + data.periodStart + ' to ' + data.periodEnd + (data.timezone === 'America/Chicago' ? ' CT' : ' UTC') : '') + ' · Updated ' + data.updatedAt.slice(0,10);
       });
     }).catch(function () { /* Never invent a traffic count. */ });
 

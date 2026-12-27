@@ -27,7 +27,8 @@ jobs:
           import os
           import re
           import urllib.request
-          from datetime import datetime, date, timedelta, timezone
+          from datetime import datetime, date, time, timedelta, timezone
+          from zoneinfo import ZoneInfo
           from pathlib import Path
 
           account = os.environ['CF_ACCOUNT_ID'].strip()
@@ -41,10 +42,13 @@ jobs:
           old = json.loads(path.read_text()) if path.exists() else {}
           # Keep a cumulative aggregate, backfilling the available six-month
           # history on the first run. Short nonoverlapping query windows avoid
-          # API query-window limits. Query completed UTC days only.
-          end = datetime.now(timezone.utc).date()
+          # API query-window limits. Match the dashboard's Central time and bot filter.
+          local_tz = ZoneInfo('America/Chicago')
+          def utc_midnight(day):
+              return datetime.combine(day, time.min, tzinfo=local_tz).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+          end = datetime.now(local_tz).date()
           earliest = end - timedelta(days=179)
-          if isinstance(old.get('visits'), int) and old.get('periodEnd') and old.get('source') == 'cloudflare-web-analytics':
+          if isinstance(old.get('visits'), int) and old.get('periodEnd') and old.get('source') == 'cloudflare-web-analytics' and old.get('timezone') == 'America/Chicago' and old.get('excludeBots') is True:
               total = old['visits']
               start = date.fromisoformat(old['periodStart'])
               cursor = date.fromisoformat(old['periodEnd']) + timedelta(days=1)
@@ -60,8 +64,8 @@ jobs:
               query = (
                   'query { viewer { accounts(filter: {accountTag: "' + account + '"}) { '
                   'rumPageloadEventsAdaptiveGroups(limit: 1, filter: {datetime_geq: "' +
-                  cursor.isoformat() + 'T00:00:00Z", datetime_lt: "' +
-                  stop.isoformat() + 'T00:00:00Z"}) { sum { visits } } } } }'
+                  utc_midnight(cursor) + '", datetime_lt: "' +
+                  utc_midnight(stop) + '", bot: 0}) { sum { visits } } } } }'
               )
               req = urllib.request.Request(
                   'https://api.cloudflare.com/client/v4/graphql',
@@ -80,6 +84,8 @@ jobs:
               cursor = stop
           path.write_text(json.dumps({
               'source': 'cloudflare-web-analytics',
+              'timezone': 'America/Chicago',
+              'excludeBots': True,
               'visits': total,
               'periodStart': start.isoformat(),
               'periodEnd': (end - timedelta(days=1)).isoformat(),

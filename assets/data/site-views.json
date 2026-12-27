@@ -1,5 +1,9 @@
 {
-  "visits": null,
-  "updatedAt": null,
-  "source": "cloudflare-web-analytics"
+  "source": "cloudflare-web-analytics",
+  "visits": 2660,
+  "periodStart": "2026-06-30",
+  "periodEnd": "2026-12-25",
+  "timezone": "America/Chicago",
+  "excludeBots": true,
+  "updatedAt": "2026-12-26"
 }
