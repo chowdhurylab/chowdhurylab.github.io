@@ -97,19 +97,19 @@ test("protein palette and silhouette apply on desktop without outlining digital 
  assert.doesNotMatch(digital,/feMorphology|in="outline"/);
  assert.match(digital,/recoloredBlue/);
  assert.match(digital,/recoloredMagenta/);
- assert.match(digital,/recoloredYellow/);
+ assert.match(digital,/recoloredGreen/);
  const script=read("assets/js/home-protein.js");
  assert.match(script,/classList\.toggle\('home-protein-digital',phase\.pixels>0\)/);
  assert.match(script,/if\(compact\)return initCompactMorph[\s\S]*?classList\.add\('home-protein-desktop'\)/);
  assert.match(html,/<feMorphology in="silhouette" operator="dilate" radius="1.2"/);
  assert.match(html,/<feComposite in="expanded" in2="silhouette" operator="out"/);
  assert.match(html,/<feMergeNode in="recoloredProtein"\/>/);
- assert.match(html,/<feComposite in="royalBlue" in2="blueMask" operator="in"/);
+ assert.match(html,/<feComposite in="electricBlue" in2="blueMask" operator="in"/);
  assert.match(html,/<feComposite in="magenta" in2="magentaMask" operator="in"/);
  assert.match(html,/<feMergeNode in="recoloredBlue"\/>/);
  assert.match(html,/<feMergeNode in="recoloredMagenta"\/>/);
- assert.match(html,/<feComposite in="brightYellow" in2="yellowMask" operator="in"/);
- assert.match(html,/<feMergeNode in="recoloredYellow"\/>/);
+ assert.match(html,/<feComposite in="neonGreen" in2="yellowMask" operator="in"/);
+ assert.match(html,/<feMergeNode in="recoloredGreen"\/>/);
  assert.doesNotMatch(css,/#home-hero-image::after/);
  assert.doesNotMatch(css,/#home-hero-image .home-protein-canvas \{ filter:grayscale/);
  assert.doesNotMatch(css,/home-protein-mobile-playing/);
@@ -149,5 +149,17 @@ test("both filters assign each of the eight palette swatches to the selected thr
    assert.equal(yellow?"yellow":blue?"blue":"magenta",expected,rgb.join(","));
   }
   assert.match(filter,/result="threeColorPalette"/);
+ }
+});
+
+
+test("both filters use the exact cyberpunk display colors",()=>{
+ const html=read("home.html");
+ for(const id of ["home-protein-silhouette-outline","home-protein-palette-only"]){
+  const filter=html.split('id="'+id+'"')[1].split("</filter>")[0];
+  for(const [name,expected] of [["neonGreen",[57,255,20]],["electricBlue",[0,191,255]],["magenta",[255,0,229]]]){
+   const m=filter.match(new RegExp('values="([^"]+)" result="'+name+'"'))[1].trim().split(/\s+/).map(Number);
+   assert.deepEqual([0,5,10].map(i=>Math.round(m[i]*255)),expected);
+  }
  }
 });
