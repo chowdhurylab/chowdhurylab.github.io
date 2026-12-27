@@ -1,4 +1,4 @@
-name: Update public page-view total
+name: Update Cloudflare Visits total
 on:
   workflow_dispatch:
   schedule:
@@ -11,63 +11,90 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    env:
-      GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
-      GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Obtain aggregate Analytics page views
-        if: env.GA4_PROPERTY_ID != '' && env.GA4_SERVICE_ACCOUNT_JSON != ''
+      - name: Retrieve account-level Web Analytics visits
+        id: report
+        env:
+          CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
         run: |
-          pip install --quiet google-auth requests
           python - <<'PY'
           import json
           import os
-          from datetime import datetime, timezone
+          import re
+          import urllib.request
+          from datetime import datetime, date, timedelta, timezone
           from pathlib import Path
-          from google.oauth2 import service_account
-          from google.auth.transport.requests import AuthorizedSession
 
-          property_id = os.environ['GA4_PROPERTY_ID'].strip()
-          if not property_id.isdecimal():
-              raise ValueError('GA4_PROPERTY_ID must be the numeric property ID, not the G- measurement ID.')
-          creds = service_account.Credentials.from_service_account_info(
-              json.loads(os.environ['GA4_SERVICE_ACCOUNT_JSON']),
-              scopes=['https://www.googleapis.com/auth/analytics.readonly'],
-          )
-          session = AuthorizedSession(creds)
-          response = session.post(
-              f'https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:runReport',
-              json={
-                  'dateRanges': [{'startDate': '2020-01-01', 'endDate': 'yesterday'}],
-                  'metrics': [{'name': 'screenPageViews'}],
-                  'dimensionFilter': {'filter': {'fieldName': 'hostName', 'stringFilter': {
-                      'matchType': 'EXACT', 'value': 'chowdhurylab.github.io', 'caseSensitive': False
-                  }}},
-              },
-              timeout=30,
-          )
-          response.raise_for_status()
-          result = response.json()
-          views = sum(int(row['metricValues'][0]['value']) for row in result.get('rows', []))
+          account = os.environ['CF_ACCOUNT_ID'].strip()
+          token = os.environ['CF_ANALYTICS_TOKEN'].strip()
+          if not account or not token:
+              print('::notice::Set the CF_ACCOUNT_ID repository variable and CF_ANALYTICS_TOKEN read-only repository secret.')
+              raise SystemExit(0)
+          if not re.fullmatch(r'[0-9a-fA-F]{32}', account):
+              raise ValueError('CF_ACCOUNT_ID must be the Cloudflare account ID.')
           path = Path('assets/data/site-views.json')
           old = json.loads(path.read_text()) if path.exists() else {}
-          if old.get('views') != views:
-              path.write_text(json.dumps({'views': views, 'updatedAt': datetime.now(timezone.utc).isoformat()}, indent=2) + '\n')
+          # Keep a cumulative aggregate, backfilling the available six-month
+          # history on the first run. Short nonoverlapping query windows avoid
+          # API query-window limits. Query completed UTC days only.
+          end = datetime.now(timezone.utc).date()
+          earliest = end - timedelta(days=179)
+          if isinstance(old.get('visits'), int) and old.get('periodEnd') and old.get('source') == 'cloudflare-web-analytics':
+              total = old['visits']
+              start = date.fromisoformat(old['periodStart'])
+              cursor = date.fromisoformat(old['periodEnd']) + timedelta(days=1)
+              if cursor < earliest:
+                  raise ValueError('Gap outside the available analytics history; manual reconciliation required.')
+              if cursor >= end:
+                  raise SystemExit(0)
+          else:
+              total = 0
+              start = cursor = earliest
+          while cursor < end:
+              stop = min(cursor + timedelta(days=7), end)
+              query = (
+                  'query { viewer { accounts(filter: {accountTag: "' + account + '"}) { '
+                  'rumPageloadEventsAdaptiveGroups(limit: 1, filter: {datetime_geq: "' +
+                  cursor.isoformat() + 'T00:00:00Z", datetime_lt: "' +
+                  stop.isoformat() + 'T00:00:00Z"}) { sum { visits } } } } }'
+              )
+              req = urllib.request.Request(
+                  'https://api.cloudflare.com/client/v4/graphql',
+                  data=json.dumps({'query': query}).encode(),
+                  headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'},
+              )
+              with urllib.request.urlopen(req, timeout=45) as response:
+                  result = json.load(response)
+              if result.get('errors'):
+                  raise RuntimeError('Cloudflare analytics query failed: ' + str(result['errors']))
+              accounts = result['data']['viewer']['accounts']
+              if len(accounts) != 1:
+                  raise RuntimeError('Cloudflare account inaccessible.')
+              rows = accounts[0]['rumPageloadEventsAdaptiveGroups']
+              total += sum(int(round(row['sum']['visits'])) for row in rows)
+              cursor = stop
+          path.write_text(json.dumps({
+              'source': 'cloudflare-web-analytics',
+              'visits': total,
+              'periodStart': start.isoformat(),
+              'periodEnd': (end - timedelta(days=1)).isoformat(),
+              'updatedAt': datetime.now(timezone.utc).isoformat(),
+          }, indent=2) + '\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('ready=true', file=out)
           PY
-      - name: Publish the aggregate count only
-        if: env.GA4_PROPERTY_ID != '' && env.GA4_SERVICE_ACCOUNT_JSON != ''
+      - name: Publish only the aggregate
+        if: steps.report.outputs.ready == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add assets/data/site-views.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update aggregate site page views"
+            git commit -m "Refresh aggregate Cloudflare Visits"
             git push
           fi
-      - name: Configuration required
-        if: env.GA4_PROPERTY_ID == '' || env.GA4_SERVICE_ACCOUNT_JSON == ''
-        run: echo "::notice::Set GA4_PROPERTY_ID (repository variable) and GA4_SERVICE_ACCOUNT_JSON (repository secret) to enable the public view count."
