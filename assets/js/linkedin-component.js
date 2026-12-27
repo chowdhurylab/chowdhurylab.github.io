@@ -7,6 +7,7 @@
   // Phone-sized portrait or landscape touch displays; tablets retain the desktop loop.
   var phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
   var finite = phone.matches, animationId = 0, manualMode = false, touchOrigin = null;
+  var manualResumeTimer = null, resumedWhileHovered = false, manualIdleDelay = 3500;
 
   function escapeHtml(value) {
     return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
@@ -79,7 +80,7 @@
     var elapsed = previousTime ? Math.min(80,time-previousTime) : 0;
     previousTime = time;
     if (!reducedMotion.matches && !document.hidden && !dragging && !pointer &&
-        !shell.matches(':hover') && !shell.contains(document.activeElement) && time >= resumeAfter) {
+        (resumedWhileHovered || !shell.matches(':hover')) && (!shell.contains(document.activeElement) || document.activeElement === shell) && time >= resumeAfter) {
       // Accumulate fractional pixels rather than rounding each animation tick.
       carry += elapsed * .055;
       var pixels = Math.floor(carry);
@@ -112,6 +113,34 @@
     shell.classList.add('is-manual');
     buildBatches(offset);
     if (hadFocus) shell.focus({preventScroll:true});
+    scheduleManualResume();
+  }
+
+  function scheduleManualResume() {
+    if (!manualMode) return;
+    if (manualResumeTimer !== null) window.clearTimeout(manualResumeTimer);
+    manualResumeTimer = window.setTimeout(resumeManualLoop, manualIdleDelay);
+  }
+
+  function resumeManualLoop() {
+    manualResumeTimer = null;
+    if (!manualMode) return;
+    if (pointer || touchOrigin) {
+      scheduleManualResume();
+      return;
+    }
+    var offset = shell.scrollLeft;
+    var hadFocus = shell.contains(document.activeElement);
+    manualMode = false;
+    shell.classList.remove('is-manual');
+    if (phone.matches) return; // Phones remain finite.
+    finite = false;
+    resumedWhileHovered = true;
+    previousTime = carry = resumeAfter = 0;
+    buildBatches(0);
+    shell.scrollLeft = batchWidth + offset;
+    if (hadFocus) shell.focus({preventScroll:true});
+    syncMode();
   }
 
   function syncMode() {
@@ -132,7 +161,8 @@
   }
 
   function bindControls() {
-    shell.addEventListener('scroll', normalizeScroll, {passive:true});
+    shell.addEventListener('scroll', function () { scheduleManualResume(); normalizeScroll(); }, {passive:true});
+    shell.addEventListener('mouseleave', function () { resumedWhileHovered = false; });
     // Native touch scrolling retains vertical page gestures and momentum.
     shell.addEventListener('touchstart',function(event){
       resumeAfter=Infinity;
@@ -143,7 +173,7 @@
       var dx = event.touches[0].clientX-touchOrigin.x, dy = event.touches[0].clientY-touchOrigin.y;
       if (Math.abs(dx)>8 && Math.abs(dx)>Math.abs(dy)*1.25) enterManualMode();
     },{passive:true});
-    function resumeTouch(){touchOrigin=null;resumeAfter=performance.now()+1800;}
+    function resumeTouch(){touchOrigin=null;resumeAfter=performance.now()+1800;scheduleManualResume();}
     shell.addEventListener('touchend',resumeTouch,{passive:true});
     shell.addEventListener('touchcancel',resumeTouch,{passive:true});
     shell.addEventListener('pointerdown',function(event){
@@ -164,6 +194,7 @@
       }
       event.preventDefault();
       shell.scrollLeft=pointer.left-distance;
+      scheduleManualResume();
       normalizeScroll();
     });
     function finish(event){
@@ -173,6 +204,7 @@
       dragging=false;
       shell.classList.remove('is-dragging');
       resumeAfter=performance.now()+1200;
+      scheduleManualResume();
       if(suppressClick) window.setTimeout(function(){suppressClick=false;},0);
     }
     window.addEventListener('pointerup',finish);
@@ -186,6 +218,7 @@
       if (event.ctrlKey || !dx || Math.abs(dx)<=Math.abs(dy)) return;
       var wasLooping = !finite;
       enterManualMode();
+      scheduleManualResume();
       if((wasLooping || (event.shiftKey && !event.deltaX)) && event.cancelable!==false){
         event.preventDefault();
         shell.scrollLeft += dx*(event.deltaMode===1?16:event.deltaMode===2?shell.clientWidth:1);
@@ -195,6 +228,7 @@
       if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
       event.preventDefault();
       enterManualMode();
+      scheduleManualResume();
       var card=track.querySelector('.linkedin-loop-card');
       if(card) shell.scrollBy({left:(card.getBoundingClientRect().width+16)*(event.key==='ArrowRight'?1:-1),behavior:reducedMotion.matches?'auto':'smooth'});
     });

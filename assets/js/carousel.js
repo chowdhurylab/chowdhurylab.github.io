@@ -22,7 +22,8 @@
   var nativeScroll = false;
   var finiteViewport = null;
   var finiteScroll = false;
-  var manualMode = false;
+  var manualMode = false, manualResumeTimer = null, resumedWhileHovered = false;
+  var manualIdleDelay = 3500;
   var dragPointer = null, dragging = false;
   var animationTimer = null;
   var visibleFirst = -1, visibleEnd = -1;
@@ -122,7 +123,7 @@
     if (finiteScroll || cards.length < 2) return;
     autoplayTimer = window.setInterval(function () {
       if (autoplayPaused || activeChoice || touchOrigin || dragPointer || Date.now() < touchCooldown || (reducedMotion && reducedMotion.matches) || document.hidden ||
-          (shell && ((!nativeScroll && shell.matches(':hover')) || shell.contains(document.activeElement)))) return;
+          (shell && ((!resumedWhileHovered && !nativeScroll && shell.matches(':hover')) || (shell.contains(document.activeElement) && document.activeElement !== wrapper)))) return;
       window.scrollCarousel(1);
     }, 2000);
   }
@@ -213,10 +214,21 @@
     track = wrapper.querySelector('.carousel-track');
 
     updateMeasurements();
-    if (typeof logicalOffset === 'number' && finiteScroll) {
-      wrapper.scrollLeft = Math.max(0, Math.min(logicalOffset, wrapper.scrollWidth - wrapper.clientWidth));
-      currentVirtualIndex = getVisibleIndex();
-      lastKnownScrollLeft = wrapper.scrollLeft;
+    if (typeof logicalOffset === 'number') {
+      var position = finiteScroll
+        ? Math.max(0, Math.min(logicalOffset, wrapper.scrollWidth - wrapper.clientWidth))
+        : getMiddleBatchStart() * stepWidth + logicalOffset;
+      currentVirtualIndex = Math.round(position / stepWidth);
+      lastKnownScrollLeft = position;
+      track.style.transition = 'none';
+      if (nativeScroll) {
+        track.style.transform = 'none';
+        wrapper.scrollLeft = position;
+      } else {
+        wrapper.scrollLeft = 0;
+        track.style.transform = 'translate3d(' + (-position) + 'px, 0, 0)';
+      }
+      syncVisibleCards();
     } else {
       setPositionForVirtualIndex(getMiddleBatchStart() + (logicalIndex || 0), 'auto');
     }
@@ -245,6 +257,44 @@
     wrapper.classList.add('is-manual');
     renderCards(cards, 0, offset);
     if (hadFocus) wrapper.focus({preventScroll:true});
+    scheduleManualResume();
+  }
+
+  // Restart the countdown for every manual gesture, including at the soft ends.
+  function scheduleManualResume() {
+    if (!manualMode) return;
+    if (manualResumeTimer !== null) window.clearTimeout(manualResumeTimer);
+    manualResumeTimer = window.setTimeout(resumeManualLoop, manualIdleDelay);
+  }
+
+  function resumeManualLoop() {
+    manualResumeTimer = null;
+    if (!manualMode) return;
+    if (dragPointer || touchOrigin || activeChoice) {
+      scheduleManualResume();
+      return;
+    }
+    var offset = wrapper.scrollLeft;
+    var hadFocus = wrapper.contains(document.activeElement);
+    manualMode = false;
+    wrapper.classList.remove('is-manual');
+    if (finiteViewport.matches) return; // Phones remain finite.
+    if (animationTimer !== null) window.clearTimeout(animationTimer);
+    animationTimer = null;
+    isAnimating = false;
+    finiteScroll = false;
+    nativeScroll = mobileViewport.matches;
+    resumedWhileHovered = true;
+    touchCooldown = 0;
+    renderCards(cards, 0, offset);
+    if (hadFocus) wrapper.focus({preventScroll:true});
+    // Paint the preserved position before the first automatic step.
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if (!finiteScroll && !autoplayPaused && !activeChoice && !dragPointer && !touchOrigin &&
+            !(reducedMotion && reducedMotion.matches) && !document.hidden) window.scrollCarousel(1);
+      });
+    });
   }
 
   async function loadCarouselData() {
@@ -343,6 +393,7 @@
       pause.textContent = autoplayPaused ? '▶' : 'Ⅱ';
     });
     if (wrapper) {
+      if (shell) shell.addEventListener('mouseleave', function () { resumedWhileHovered = false; });
       // A deliberate horizontal gesture exits the loop; vertical page scrolling does not.
       wrapper.addEventListener('wheel', function (event) {
         var dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
@@ -350,6 +401,7 @@
         if (event.ctrlKey || !dx || Math.abs(dx) <= Math.abs(dy)) return;
         var wasLooping = !finiteScroll;
         enterManualMode();
+        scheduleManualResume();
         if ((wasLooping || (event.shiftKey && !event.deltaX)) && event.cancelable !== false) {
           event.preventDefault();
           wrapper.scrollLeft += dx * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? wrapper.clientWidth : 1);
@@ -373,6 +425,7 @@
         }
         event.preventDefault();
         wrapper.scrollLeft = dragPointer.left - dx;
+        scheduleManualResume();
       });
       function endDrag(event) {
         if (!dragPointer || event.pointerId !== dragPointer.id) return;
@@ -380,11 +433,13 @@
         dragPointer = null;
         dragging = false;
         wrapper.classList.remove('is-dragging');
+        scheduleManualResume();
       }
       window.addEventListener('pointerup', endDrag);
       window.addEventListener('pointercancel', endDrag);
       wrapper.addEventListener('scroll', function() {
         if (!nativeScroll || !stepWidth) return;
+        scheduleManualResume();
         lastKnownScrollLeft = wrapper.scrollLeft;
         currentVirtualIndex = getVisibleIndex();
         syncVisibleCards();
@@ -414,6 +469,7 @@
       wrapper.addEventListener('touchend', function(event) {
         var origin = touchOrigin;
         touchOrigin = null;
+        scheduleManualResume();
         touchCooldown = Date.now() + 1200;
         if (nativeScroll) queueRecentering();
         if (!origin || !event.changedTouches.length) return;
@@ -423,11 +479,12 @@
         suppressTouchClickUntil = Date.now() + 500;
         if (!nativeScroll) window.scrollCarousel(dx < 0 ? 1 : -1);
       }, {passive:true});
-      wrapper.addEventListener('touchcancel', function() { touchOrigin = null; touchCooldown = Date.now() + 1200; if(nativeScroll)queueRecentering(); }, {passive:true});
+      wrapper.addEventListener('touchcancel', function() { touchOrigin = null; scheduleManualResume(); touchCooldown = Date.now() + 1200; if(nativeScroll)queueRecentering(); }, {passive:true});
       wrapper.addEventListener('keydown', function(event) {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
         enterManualMode();
+        scheduleManualResume();
         window.scrollCarousel(event.key === 'ArrowRight' ? 1 : -1);
       });
 
