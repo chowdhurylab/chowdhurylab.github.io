@@ -263,6 +263,10 @@
   text-decoration: underline;
   text-underline-offset: .15em;
 }
+/* Keep only the PI's linked name underlined; other lab names retain their links and styling. */
+.author-paper-colleague:not([href^="/author?author=ratul-chowdhury&"]) {
+  text-decoration: none;
+}
 .author-paper-person-link:hover,
 .author-paper-person-link:focus-visible { transform: scale(1.04); }
 .author-paper-person-link:focus-visible { outline: 1px solid #000; outline-offset: 2px; }
