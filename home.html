@@ -193,30 +193,50 @@
           <feComposite in="expanded" in2="silhouette" operator="out" result="ring"/>
           <feFlood flood-color="#000" result="black"/>
           <feComposite in="black" in2="ring" operator="in" result="outline"/>
-          <!-- Isolate turquoise: green above red, and blue close to green.
-               Soft masks avoid hard seams between turquoise and adjacent mint. -->
+          <!-- Partition the entire source hue wheel into three non-overlapping
+               bands: yellow/chartreuse (38–90°), green/teal/blue (90–255°),
+               and the remaining copper/red/rose/magenta hues. -->
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -8 8 0 0 -.8" result="greenOverRed"/>
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6.33333 10 -3.66667 0 .5" result="yellowStartRaw"/>
+          <feComponentTransfer in="yellowStartRaw" result="yellowStart"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -12 16 0 -.15" result="blueNearGreen"/>
-          <feComposite in="greenOverRed" in2="blueNearGreen" operator="in" result="turquoiseMask"/>
-          <!-- Map the representative turquoise #2DF7CD to #305CDE;
-               scale by its original green intensity to preserve shading. -->
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  10 -5 -5 0 .5" result="yellowEndRaw"/>
+          <feComponentTransfer in="yellowEndRaw" result="yellowEnd"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+          <feComposite in="yellowStart" in2="yellowEnd" operator="in" result="yellowMask"/>
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 .194332 0 0 0  0 .372470 0 0 0  0 .898785 0 0 0  0 0 0 1 0" result="royalBlue"/>
-          <feComposite in="royalBlue" in2="turquoiseMask" operator="in" result="recoloredTurquoise"/>
-          <!-- Gold and yellow-green occupy the hue range between coral and lime.
-               Intersect two hue masks so neighboring colors remain intact. -->
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 5 5 0 .5" result="blueStartRaw"/>
+          <feComponentTransfer in="blueStartRaw" result="blueStart"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 17 -11 0 -.15" result="aboveCoral"/>
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 7.5 2.5 0 .5" result="blueEndRaw"/>
+          <feComponentTransfer in="blueEndRaw" result="blueEnd"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+          <feComposite in="blueStart" in2="blueEnd" operator="in" result="blueBand"/>
+          <feComposite in="blueBand" in2="yellowMask" operator="out" result="blueMask"/>
+          <feComposite in="yellowMask" in2="blueMask" operator="over" result="yellowOrBlue"/>
+          <feFlood flood-color="#000" result="allHues"/>
+          <feComposite in="allHues" in2="yellowOrBlue" operator="out" result="magentaMask"/>
+          <!-- HSV value (max RGB channel) retains the original lighting and
+               shadows while each pixel is tinted with exactly one base hue. -->
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  16 -12 -4 0 -.15" result="belowLime"/>
-          <feComposite in="aboveCoral" in2="belowLime" operator="in" result="goldYellowGreenMask"/>
-          <!-- Bright yellow #FFFF00 in illuminated areas; retain darker yellow shading. -->
+            values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="redValue"/>
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values=".73 .73 0 0 0  .73 .73 0 0 0  0 0 0 0 0  0 0 0 1 0" result="brightYellow"/>
-          <feComposite in="brightYellow" in2="goldYellowGreenMask" operator="in" result="recoloredYellow"/>
-          <feMerge><feMergeNode in="transparentProtein"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="recoloredYellow"/><feMergeNode in="outline"/></feMerge>
+            values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 0 1" result="greenValue"/>
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 0 1" result="blueValue"/>
+          <feBlend in="redValue" in2="greenValue" mode="lighten" result="redGreenValue"/>
+          <feBlend in="redGreenValue" in2="blueValue" mode="lighten" result="value"/>
+          <!-- Yellow #FFFF00, royal blue #305CDE, magenta #C000AD. -->
+          <feColorMatrix in="value" type="matrix"
+            values="1 0 0 0 0  1 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="brightYellow"/>
+          <feComposite in="brightYellow" in2="yellowMask" operator="in" result="recoloredYellow"/>
+          <feColorMatrix in="value" type="matrix"
+            values=".188235 0 0 0 0  .360784 0 0 0 0  .870588 0 0 0 0  0 0 0 1 0" result="royalBlue"/>
+          <feComposite in="royalBlue" in2="blueMask" operator="in" result="recoloredBlue"/>
+          <feColorMatrix in="value" type="matrix"
+            values=".752941 0 0 0 0  0 0 0 0 0  .678431 0 0 0 0  0 0 0 1 0" result="magenta"/>
+          <feComposite in="magenta" in2="magentaMask" operator="in" result="recoloredMagenta"/>
+          <feMerge result="threeColorPalette"><feMergeNode in="recoloredYellow"/><feMergeNode in="recoloredBlue"/><feMergeNode in="recoloredMagenta"/></feMerge>
+          <feComposite in="threeColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/>
+          <feMerge><feMergeNode in="recoloredProtein"/><feMergeNode in="outline"/></feMerge>
         </filter>
         <!-- During the digital phase keep pixels and binary glyphs crisp:
              same colors, but no silhouette stroke on individual glyphs. -->
@@ -227,30 +247,49 @@
           <feColorMatrix in="SourceGraphic" type="matrix"
             values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -16 -16 -16 0 48" result="whiteKeyAlpha"/>
           <feComposite in="SourceGraphic" in2="whiteKeyAlpha" operator="in" result="transparentProtein"/>
-          <!-- Isolate turquoise: green above red, and blue close to green.
-               Soft masks avoid hard seams between turquoise and adjacent mint. -->
+          <!-- Partition the entire source hue wheel into three non-overlapping
+               bands: yellow/chartreuse (38–90°), green/teal/blue (90–255°),
+               and the remaining copper/red/rose/magenta hues. -->
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -8 8 0 0 -.8" result="greenOverRed"/>
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6.33333 10 -3.66667 0 .5" result="yellowStartRaw"/>
+          <feComponentTransfer in="yellowStartRaw" result="yellowStart"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -12 16 0 -.15" result="blueNearGreen"/>
-          <feComposite in="greenOverRed" in2="blueNearGreen" operator="in" result="turquoiseMask"/>
-          <!-- Map the representative turquoise #2DF7CD to #305CDE;
-               scale by its original green intensity to preserve shading. -->
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  10 -5 -5 0 .5" result="yellowEndRaw"/>
+          <feComponentTransfer in="yellowEndRaw" result="yellowEnd"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+          <feComposite in="yellowStart" in2="yellowEnd" operator="in" result="yellowMask"/>
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 .194332 0 0 0  0 .372470 0 0 0  0 .898785 0 0 0  0 0 0 1 0" result="royalBlue"/>
-          <feComposite in="royalBlue" in2="turquoiseMask" operator="in" result="recoloredTurquoise"/>
-          <!-- Gold and yellow-green occupy the hue range between coral and lime.
-               Intersect two hue masks so neighboring colors remain intact. -->
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 5 5 0 .5" result="blueStartRaw"/>
+          <feComponentTransfer in="blueStartRaw" result="blueStart"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6 17 -11 0 -.15" result="aboveCoral"/>
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 7.5 2.5 0 .5" result="blueEndRaw"/>
+          <feComponentTransfer in="blueEndRaw" result="blueEnd"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+          <feComposite in="blueStart" in2="blueEnd" operator="in" result="blueBand"/>
+          <feComposite in="blueBand" in2="yellowMask" operator="out" result="blueMask"/>
+          <feComposite in="yellowMask" in2="blueMask" operator="over" result="yellowOrBlue"/>
+          <feFlood flood-color="#000" result="allHues"/>
+          <feComposite in="allHues" in2="yellowOrBlue" operator="out" result="magentaMask"/>
+          <!-- HSV value (max RGB channel) retains the original lighting and
+               shadows while each pixel is tinted with exactly one base hue. -->
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  16 -12 -4 0 -.15" result="belowLime"/>
-          <feComposite in="aboveCoral" in2="belowLime" operator="in" result="goldYellowGreenMask"/>
-          <!-- Bright yellow #FFFF00 in illuminated areas; retain darker yellow shading. -->
+            values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="redValue"/>
           <feColorMatrix in="SourceGraphic" type="matrix"
-            values=".73 .73 0 0 0  .73 .73 0 0 0  0 0 0 0 0  0 0 0 1 0" result="brightYellow"/>
-          <feComposite in="brightYellow" in2="goldYellowGreenMask" operator="in" result="recoloredYellow"/>
-          <feMerge><feMergeNode in="transparentProtein"/><feMergeNode in="recoloredTurquoise"/><feMergeNode in="recoloredYellow"/></feMerge>
+            values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 0 1" result="greenValue"/>
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 0 1" result="blueValue"/>
+          <feBlend in="redValue" in2="greenValue" mode="lighten" result="redGreenValue"/>
+          <feBlend in="redGreenValue" in2="blueValue" mode="lighten" result="value"/>
+          <!-- Yellow #FFFF00, royal blue #305CDE, magenta #C000AD. -->
+          <feColorMatrix in="value" type="matrix"
+            values="1 0 0 0 0  1 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="brightYellow"/>
+          <feComposite in="brightYellow" in2="yellowMask" operator="in" result="recoloredYellow"/>
+          <feColorMatrix in="value" type="matrix"
+            values=".188235 0 0 0 0  .360784 0 0 0 0  .870588 0 0 0 0  0 0 0 1 0" result="royalBlue"/>
+          <feComposite in="royalBlue" in2="blueMask" operator="in" result="recoloredBlue"/>
+          <feColorMatrix in="value" type="matrix"
+            values=".752941 0 0 0 0  0 0 0 0 0  .678431 0 0 0 0  0 0 0 1 0" result="magenta"/>
+          <feComposite in="magenta" in2="magentaMask" operator="in" result="recoloredMagenta"/>
+          <feMerge result="threeColorPalette"><feMergeNode in="recoloredYellow"/><feMergeNode in="recoloredBlue"/><feMergeNode in="recoloredMagenta"/></feMerge>
+          <feComposite in="threeColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/>
         </filter>
       </defs>
     </svg>

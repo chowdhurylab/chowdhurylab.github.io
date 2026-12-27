@@ -95,17 +95,20 @@ test("protein palette and silhouette apply on desktop without outlining digital 
  assert.match(html,/#home-hero-image \.home-protein-canvas\.home-protein-digital \{\s*filter:url\(#home-protein-palette-only\)/);
  const digital=html.split('id="home-protein-palette-only"')[1].split('</filter>')[0];
  assert.doesNotMatch(digital,/feMorphology|in="outline"/);
- assert.match(digital,/recoloredTurquoise/);
+ assert.match(digital,/recoloredBlue/);
+ assert.match(digital,/recoloredMagenta/);
  assert.match(digital,/recoloredYellow/);
  const script=read("assets/js/home-protein.js");
  assert.match(script,/classList\.toggle\('home-protein-digital',phase\.pixels>0\)/);
  assert.match(script,/if\(compact\)return initCompactMorph[\s\S]*?classList\.add\('home-protein-desktop'\)/);
  assert.match(html,/<feMorphology in="silhouette" operator="dilate" radius="1.2"/);
  assert.match(html,/<feComposite in="expanded" in2="silhouette" operator="out"/);
- assert.match(html,/<feMergeNode in="transparentProtein"\/>/);
- assert.match(html,/<feComposite in="royalBlue" in2="turquoiseMask" operator="in"/);
- assert.match(html,/<feMergeNode in="recoloredTurquoise"\/>/);
- assert.match(html,/<feComposite in="brightYellow" in2="goldYellowGreenMask" operator="in"/);
+ assert.match(html,/<feMergeNode in="recoloredProtein"\/>/);
+ assert.match(html,/<feComposite in="royalBlue" in2="blueMask" operator="in"/);
+ assert.match(html,/<feComposite in="magenta" in2="magentaMask" operator="in"/);
+ assert.match(html,/<feMergeNode in="recoloredBlue"\/>/);
+ assert.match(html,/<feMergeNode in="recoloredMagenta"\/>/);
+ assert.match(html,/<feComposite in="brightYellow" in2="yellowMask" operator="in"/);
  assert.match(html,/<feMergeNode in="recoloredYellow"\/>/);
  assert.doesNotMatch(css,/#home-hero-image::after/);
  assert.doesNotMatch(css,/#home-hero-image .home-protein-canvas \{ filter:grayscale/);
@@ -119,7 +122,8 @@ test("both protein filters key white to true transparency while retaining colore
   const filter=html.split('id="'+id+'"')[1].split("</filter>")[0];
   assert.match(filter,/result="whiteKeyAlpha"/);
   assert.match(filter,/<feComposite in="SourceGraphic" in2="whiteKeyAlpha" operator="in" result="transparentProtein"/);
-  assert.match(filter,/<feMergeNode in="transparentProtein"\/>/);
+  assert.match(filter,/<feComposite in="threeColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/);
+  assert.doesNotMatch(filter,/<feMergeNode in="transparentProtein"\/>/);
   assert.doesNotMatch(filter,/<feMergeNode in="SourceGraphic"\/>/);
   const matrix=filter.match(/values="([^"]+)" result="whiteKeyAlpha"/)[1].trim().split(/\s+/).map(Number);
   const a=(r,g,b)=>Math.max(0,Math.min(1,matrix[15]*r/255+matrix[16]*g/255+matrix[17]*b/255+matrix[18]+matrix[19]));
@@ -130,4 +134,20 @@ test("both protein filters key white to true transparency while retaining colore
  assert.match(script,/if\(phase\.pixels===1\)ctx\.clearRect/);
  assert.match(script,/canvas\.style\.backgroundColor='transparent'/);
  assert.doesNotMatch(script,/ctx\.fillStyle='#fff'/);
+});
+
+
+test("both filters assign each of the eight palette swatches to the selected three hues",()=>{
+ const html=read("home.html");
+ const samples=[["yellow",[232,230,0]],["yellow",[173,216,60]],["blue",[112,200,120]],["blue",[66,157,168]],["blue",[49,91,196]],["magenta",[192,0,173]],["magenta",[191,72,130]],["magenta",[168,121,88]]];
+ for(const id of ["home-protein-silhouette-outline","home-protein-palette-only"]){
+  const filter=html.split('id="'+id+'"')[1].split("</filter>")[0];
+  const mask=(name,rgb)=>{const m=filter.match(new RegExp('values="([^"]+)" result="'+name+'Raw"'))[1].trim().split(/\s+/).map(Number);return rgb.reduce((s,v,i)=>s+m[15+i]*v/255,m[19])>=.5;};
+  for(const [expected,rgb] of samples){
+   const yellow=mask("yellowStart",rgb)&&mask("yellowEnd",rgb);
+   const blue=!yellow&&mask("blueStart",rgb)&&mask("blueEnd",rgb);
+   assert.equal(yellow?"yellow":blue?"blue":"magenta",expected,rgb.join(","));
+  }
+  assert.match(filter,/result="threeColorPalette"/);
+ }
 });
