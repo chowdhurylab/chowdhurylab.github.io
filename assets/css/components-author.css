@@ -244,6 +244,9 @@
 .author-paper-subject {
   font-weight: 700;
   color: #000;
+  text-decoration: underline;
+  text-decoration-thickness: .5px;
+  text-underline-offset: .15em;
 }
 .author-paper-authors .author-paper-author,
 .author-paper-authors .author-paper-subject {
@@ -261,11 +264,8 @@
   font-weight: 200;
   border: 0;
   text-decoration: underline;
+  text-decoration-thickness: .5px;
   text-underline-offset: .15em;
-}
-/* Keep only the PI's linked name underlined; other lab names retain their links and styling. */
-.author-paper-colleague:not([href^="/author?author=ratul-chowdhury&"]) {
-  text-decoration: none;
 }
 .author-paper-person-link:hover,
 .author-paper-person-link:focus-visible { transform: scale(1.04); }

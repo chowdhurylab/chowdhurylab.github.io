@@ -51,6 +51,9 @@ test("Casey, Alvin, and Rohan are alumni, not active stats profiles; author styl
   assert.match(css,/\.author-paper-authors .author-paper-author \{ color: #6b7280; font-weight: 200; \}/);
   assert.match(css,/\.author-paper-person-link:visited \{[^}]*color: #000 !important;[^}]*font-weight: 200;[^}]*text-decoration: underline/);
   assert.match(css,/\.author-paper-subject \{[^}]*font-weight: 700;[^}]*color: #000/);
+  assert.match(css,/\.author-paper-person-link:visited \{[^}]*text-decoration: underline;[^}]*text-decoration-thickness: \.5px/);
+  assert.match(css,/\.author-paper-subject \{[^}]*text-decoration: underline;[^}]*text-decoration-thickness: \.5px/);
+  assert.doesNotMatch(css,/\.author-paper-colleague:not\(/);
   for(const item of ["education","research","loves"])assert.match(membersCSS,new RegExp("\\.member-"+item+" \\{[^}]*font-weight: 200;"));
   assert.match(read("assets/js/members-component.js"),/a\.ended \? ' <span class="members-alumni-tenure">· through '/);
 });
