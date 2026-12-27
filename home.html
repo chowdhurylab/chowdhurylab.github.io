@@ -193,9 +193,9 @@
           <feComposite in="expanded" in2="silhouette" operator="out" result="ring"/>
           <feFlood flood-color="#000" result="black"/>
           <feComposite in="black" in2="ring" operator="in" result="outline"/>
-          <!-- Partition the entire source hue wheel into three non-overlapping
-               bands: yellow/chartreuse (38–90°), green/teal/blue (90–255°),
-               and the remaining copper/red/rose/magenta hues. -->
+          <!-- Partition the entire source hue wheel into four non-overlapping
+               bands: yellow/chartreuse (38–90°), green (90–155°),
+               cyan/teal/blue (155–255°), and the remaining copper/red/rose/magenta hues. -->
           <feColorMatrix in="SourceGraphic" type="matrix"
             values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6.33333 10 -3.66667 0 .5" result="yellowStartRaw"/>
           <feComponentTransfer in="yellowStartRaw" result="yellowStart"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
@@ -211,6 +211,11 @@
           <feComponentTransfer in="blueEndRaw" result="blueEnd"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
           <feComposite in="blueStart" in2="blueEnd" operator="in" result="blueBand"/>
           <feComposite in="blueBand" in2="yellowMask" operator="out" result="blueMask"/>
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4.166667 -5.833333 10 0 .5" result="cyanStartRaw"/>
+          <feComponentTransfer in="cyanStartRaw" result="cyanStart"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+          <feComposite in="blueMask" in2="cyanStart" operator="in" result="cyanMask"/>
+          <feComposite in="blueMask" in2="cyanMask" operator="out" result="greenMask"/>
           <feComposite in="yellowMask" in2="blueMask" operator="over" result="yellowOrBlue"/>
           <feFlood flood-color="#000" result="allHues"/>
           <feComposite in="allHues" in2="yellowOrBlue" operator="out" result="magentaMask"/>
@@ -224,18 +229,21 @@
             values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 0 1" result="blueValue"/>
           <feBlend in="redValue" in2="greenValue" mode="lighten" result="redGreenValue"/>
           <feBlend in="redGreenValue" in2="blueValue" mode="lighten" result="value"/>
-          <!-- Cyberpunk: neon green #39FF14, electric yellow #FFDD00, hot magenta #FF00E5. -->
+          <!-- Neon palette: magenta #FF00CE, yellow #FBFF00, green #39FF16, cyan #00EEFF. -->
           <feColorMatrix in="value" type="matrix"
-            values=".223529 0 0 0 0  1 0 0 0 0  .078431 0 0 0 0  0 0 0 1 0" result="neonGreen"/>
-          <feComposite in="neonGreen" in2="yellowMask" operator="in" result="recoloredGreen"/>
+            values=".223529 0 0 0 0  1 0 0 0 0  .086275 0 0 0 0  0 0 0 1 0" result="neonGreen"/>
+          <feComposite in="neonGreen" in2="greenMask" operator="in" result="recoloredGreen"/>
           <feColorMatrix in="value" type="matrix"
-            values="1 0 0 0 0  .866667 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="electricYellow"/>
-          <feComposite in="electricYellow" in2="blueMask" operator="in" result="recoloredYellow"/>
+            values=".984314 0 0 0 0  1 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="electricYellow"/>
+          <feComposite in="electricYellow" in2="yellowMask" operator="in" result="recoloredYellow"/>
           <feColorMatrix in="value" type="matrix"
-            values="1 0 0 0 0  0 0 0 0 0  .898039 0 0 0 0  0 0 0 1 0" result="magenta"/>
+            values="0 0 0 0 0  .933333 0 0 0 0  1 0 0 0 0  0 0 0 1 0" result="neonCyan"/>
+          <feComposite in="neonCyan" in2="cyanMask" operator="in" result="recoloredCyan"/>
+          <feColorMatrix in="value" type="matrix"
+            values="1 0 0 0 0  0 0 0 0 0  .807843 0 0 0 0  0 0 0 1 0" result="magenta"/>
           <feComposite in="magenta" in2="magentaMask" operator="in" result="recoloredMagenta"/>
-          <feMerge result="threeColorPalette"><feMergeNode in="recoloredGreen"/><feMergeNode in="recoloredYellow"/><feMergeNode in="recoloredMagenta"/></feMerge>
-          <feComposite in="threeColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/>
+          <feMerge result="fourColorPalette"><feMergeNode in="recoloredGreen"/><feMergeNode in="recoloredYellow"/><feMergeNode in="recoloredCyan"/><feMergeNode in="recoloredMagenta"/></feMerge>
+          <feComposite in="fourColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/>
           <feMerge><feMergeNode in="recoloredProtein"/><feMergeNode in="outline"/></feMerge>
         </filter>
         <!-- During the digital phase keep pixels and binary glyphs crisp:
@@ -247,9 +255,9 @@
           <feColorMatrix in="SourceGraphic" type="matrix"
             values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -16 -16 -16 0 48" result="whiteKeyAlpha"/>
           <feComposite in="SourceGraphic" in2="whiteKeyAlpha" operator="in" result="transparentProtein"/>
-          <!-- Partition the entire source hue wheel into three non-overlapping
-               bands: yellow/chartreuse (38–90°), green/teal/blue (90–255°),
-               and the remaining copper/red/rose/magenta hues. -->
+          <!-- Partition the entire source hue wheel into four non-overlapping
+               bands: yellow/chartreuse (38–90°), green (90–155°),
+               cyan/teal/blue (155–255°), and the remaining copper/red/rose/magenta hues. -->
           <feColorMatrix in="SourceGraphic" type="matrix"
             values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -6.33333 10 -3.66667 0 .5" result="yellowStartRaw"/>
           <feComponentTransfer in="yellowStartRaw" result="yellowStart"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
@@ -265,6 +273,11 @@
           <feComponentTransfer in="blueEndRaw" result="blueEnd"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
           <feComposite in="blueStart" in2="blueEnd" operator="in" result="blueBand"/>
           <feComposite in="blueBand" in2="yellowMask" operator="out" result="blueMask"/>
+          <feColorMatrix in="SourceGraphic" type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4.166667 -5.833333 10 0 .5" result="cyanStartRaw"/>
+          <feComponentTransfer in="cyanStartRaw" result="cyanStart"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+          <feComposite in="blueMask" in2="cyanStart" operator="in" result="cyanMask"/>
+          <feComposite in="blueMask" in2="cyanMask" operator="out" result="greenMask"/>
           <feComposite in="yellowMask" in2="blueMask" operator="over" result="yellowOrBlue"/>
           <feFlood flood-color="#000" result="allHues"/>
           <feComposite in="allHues" in2="yellowOrBlue" operator="out" result="magentaMask"/>
@@ -278,18 +291,21 @@
             values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 0 1" result="blueValue"/>
           <feBlend in="redValue" in2="greenValue" mode="lighten" result="redGreenValue"/>
           <feBlend in="redGreenValue" in2="blueValue" mode="lighten" result="value"/>
-          <!-- Cyberpunk: neon green #39FF14, electric yellow #FFDD00, hot magenta #FF00E5. -->
+          <!-- Neon palette: magenta #FF00CE, yellow #FBFF00, green #39FF16, cyan #00EEFF. -->
           <feColorMatrix in="value" type="matrix"
-            values=".223529 0 0 0 0  1 0 0 0 0  .078431 0 0 0 0  0 0 0 1 0" result="neonGreen"/>
-          <feComposite in="neonGreen" in2="yellowMask" operator="in" result="recoloredGreen"/>
+            values=".223529 0 0 0 0  1 0 0 0 0  .086275 0 0 0 0  0 0 0 1 0" result="neonGreen"/>
+          <feComposite in="neonGreen" in2="greenMask" operator="in" result="recoloredGreen"/>
           <feColorMatrix in="value" type="matrix"
-            values="1 0 0 0 0  .866667 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="electricYellow"/>
-          <feComposite in="electricYellow" in2="blueMask" operator="in" result="recoloredYellow"/>
+            values=".984314 0 0 0 0  1 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="electricYellow"/>
+          <feComposite in="electricYellow" in2="yellowMask" operator="in" result="recoloredYellow"/>
           <feColorMatrix in="value" type="matrix"
-            values="1 0 0 0 0  0 0 0 0 0  .898039 0 0 0 0  0 0 0 1 0" result="magenta"/>
+            values="0 0 0 0 0  .933333 0 0 0 0  1 0 0 0 0  0 0 0 1 0" result="neonCyan"/>
+          <feComposite in="neonCyan" in2="cyanMask" operator="in" result="recoloredCyan"/>
+          <feColorMatrix in="value" type="matrix"
+            values="1 0 0 0 0  0 0 0 0 0  .807843 0 0 0 0  0 0 0 1 0" result="magenta"/>
           <feComposite in="magenta" in2="magentaMask" operator="in" result="recoloredMagenta"/>
-          <feMerge result="threeColorPalette"><feMergeNode in="recoloredGreen"/><feMergeNode in="recoloredYellow"/><feMergeNode in="recoloredMagenta"/></feMerge>
-          <feComposite in="threeColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/>
+          <feMerge result="fourColorPalette"><feMergeNode in="recoloredGreen"/><feMergeNode in="recoloredYellow"/><feMergeNode in="recoloredCyan"/><feMergeNode in="recoloredMagenta"/></feMerge>
+          <feComposite in="fourColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/>
         </filter>
       </defs>
     </svg>

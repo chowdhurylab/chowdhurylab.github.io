@@ -98,18 +98,21 @@ test("protein palette and silhouette apply on desktop without outlining digital 
  assert.match(digital,/recoloredYellow/);
  assert.match(digital,/recoloredMagenta/);
  assert.match(digital,/recoloredGreen/);
+ assert.match(digital,/recoloredCyan/);
  const script=read("assets/js/home-protein.js");
  assert.match(script,/classList\.toggle\('home-protein-digital',phase\.pixels>0\)/);
  assert.match(script,/if\(compact\)return initCompactMorph[\s\S]*?classList\.add\('home-protein-desktop'\)/);
  assert.match(html,/<feMorphology in="silhouette" operator="dilate" radius="1.2"/);
  assert.match(html,/<feComposite in="expanded" in2="silhouette" operator="out"/);
  assert.match(html,/<feMergeNode in="recoloredProtein"\/>/);
- assert.match(html,/<feComposite in="electricYellow" in2="blueMask" operator="in"/);
+ assert.match(html,/<feComposite in="electricYellow" in2="yellowMask" operator="in"/);
  assert.match(html,/<feComposite in="magenta" in2="magentaMask" operator="in"/);
  assert.match(html,/<feMergeNode in="recoloredYellow"\/>/);
  assert.match(html,/<feMergeNode in="recoloredMagenta"\/>/);
- assert.match(html,/<feComposite in="neonGreen" in2="yellowMask" operator="in"/);
+ assert.match(html,/<feComposite in="neonGreen" in2="greenMask" operator="in"/);
  assert.match(html,/<feMergeNode in="recoloredGreen"\/>/);
+ assert.match(html,/<feComposite in="neonCyan" in2="cyanMask" operator="in"/);
+ assert.match(html,/<feMergeNode in="recoloredCyan"\/>/);
  assert.doesNotMatch(css,/#home-hero-image::after/);
  assert.doesNotMatch(css,/#home-hero-image .home-protein-canvas \{ filter:grayscale/);
  assert.doesNotMatch(css,/home-protein-mobile-playing/);
@@ -122,7 +125,7 @@ test("both protein filters key white to true transparency while retaining colore
   const filter=html.split('id="'+id+'"')[1].split("</filter>")[0];
   assert.match(filter,/result="whiteKeyAlpha"/);
   assert.match(filter,/<feComposite in="SourceGraphic" in2="whiteKeyAlpha" operator="in" result="transparentProtein"/);
-  assert.match(filter,/<feComposite in="threeColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/);
+  assert.match(filter,/<feComposite in="fourColorPalette" in2="transparentProtein" operator="in" result="recoloredProtein"/);
   assert.doesNotMatch(filter,/<feMergeNode in="transparentProtein"\/>/);
   assert.doesNotMatch(filter,/<feMergeNode in="SourceGraphic"\/>/);
   const matrix=filter.match(/values="([^"]+)" result="whiteKeyAlpha"/)[1].trim().split(/\s+/).map(Number);
@@ -137,18 +140,19 @@ test("both protein filters key white to true transparency while retaining colore
 });
 
 
-test("both filters assign each of the eight palette swatches to the selected three hues",()=>{
+test("both filters assign each of the eight palette swatches to the selected four hues",()=>{
  const html=read("home.html");
- const samples=[["yellow",[232,230,0]],["yellow",[173,216,60]],["blue",[112,200,120]],["blue",[66,157,168]],["blue",[49,91,196]],["magenta",[192,0,173]],["magenta",[191,72,130]],["magenta",[168,121,88]]];
+ const samples=[["yellow",[232,230,0]],["yellow",[173,216,60]],["green",[112,200,120]],["cyan",[66,157,168]],["cyan",[49,91,196]],["magenta",[192,0,173]],["magenta",[191,72,130]],["magenta",[168,121,88]]];
  for(const id of ["home-protein-silhouette-outline","home-protein-palette-only"]){
   const filter=html.split('id="'+id+'"')[1].split("</filter>")[0];
   const mask=(name,rgb)=>{const m=filter.match(new RegExp('values="([^"]+)" result="'+name+'Raw"'))[1].trim().split(/\s+/).map(Number);return rgb.reduce((s,v,i)=>s+m[15+i]*v/255,m[19])>=.5;};
   for(const [expected,rgb] of samples){
    const yellow=mask("yellowStart",rgb)&&mask("yellowEnd",rgb);
    const blue=!yellow&&mask("blueStart",rgb)&&mask("blueEnd",rgb);
-   assert.equal(yellow?"yellow":blue?"blue":"magenta",expected,rgb.join(","));
+   const cyan=blue&&mask("cyanStart",rgb);
+   assert.equal(yellow?"yellow":cyan?"cyan":blue?"green":"magenta",expected,rgb.join(","));
   }
-  assert.match(filter,/result="threeColorPalette"/);
+  assert.match(filter,/result="fourColorPalette"/);
  }
 });
 
@@ -157,7 +161,7 @@ test("both filters use the exact neon display colors",()=>{
  const html=read("home.html");
  for(const id of ["home-protein-silhouette-outline","home-protein-palette-only"]){
   const filter=html.split('id="'+id+'"')[1].split("</filter>")[0];
-  for(const [name,expected] of [["neonGreen",[57,255,20]],["electricYellow",[255,221,0]],["magenta",[255,0,229]]]){
+  for(const [name,expected] of [["neonGreen",[57,255,22]],["electricYellow",[251,255,0]],["neonCyan",[0,238,255]],["magenta",[255,0,206]]]){
    const m=filter.match(new RegExp('values="([^"]+)" result="'+name+'"'))[1].trim().split(/\s+/).map(Number);
    assert.deepEqual([0,5,10].map(i=>Math.round(m[i]*255)),expected);
   }
