@@ -6,7 +6,7 @@
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   // Phone-sized portrait or landscape touch displays; tablets retain the desktop loop.
   var phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
-  var finite = phone.matches, animationId = 0;
+  var finite = phone.matches, animationId = 0, manualMode = false, touchOrigin = null;
 
   function escapeHtml(value) {
     return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
@@ -48,7 +48,7 @@
       // Exactly one copy: native inertial scrolling can stop at either end.
       track.innerHTML = renderBatch(false);
       batchWidth = 0;
-      shell.scrollLeft = 0;
+      shell.scrollLeft = Math.max(0, Math.min(position || 0, shell.scrollWidth - shell.clientWidth));
       return;
     }
     track.innerHTML = renderBatch(true) + renderBatch(false) + renderBatch(true);
@@ -92,8 +92,30 @@
     animationId = window.requestAnimationFrame(frame);
   }
 
+  function enterManualMode() {
+    if (finite || !batchWidth) return;
+    var batch = track.querySelector('.linkedin-loop-batch');
+    var cards = batch ? Array.from(batch.children) : [];
+    var repeat = cards.length > 1 ? cards.findIndex(function(card, i) {
+      return i > 0 && card.getAttribute('aria-label') === cards[0].getAttribute('aria-label');
+    }) : -1;
+    var cycle = repeat > 0
+      ? cards[repeat].getBoundingClientRect().left - cards[0].getBoundingClientRect().left
+      : batchWidth;
+    var offset = ((shell.scrollLeft % cycle) + cycle) % cycle;
+    if (offset < .5 || cycle - offset < .5) offset = 0;
+    var hadFocus = shell.contains(document.activeElement);
+    manualMode = finite = true;
+    if (animationId) window.cancelAnimationFrame(animationId);
+    animationId = 0;
+    previousTime = carry = 0;
+    shell.classList.add('is-manual');
+    buildBatches(offset);
+    if (hadFocus) shell.focus({preventScroll:true});
+  }
+
   function syncMode() {
-    var next = phone.matches;
+    var next = manualMode || phone.matches;
     if (next !== finite) {
       finite = next;
       if (animationId) window.cancelAnimationFrame(animationId);
@@ -112,8 +134,16 @@
   function bindControls() {
     shell.addEventListener('scroll', normalizeScroll, {passive:true});
     // Native touch scrolling retains vertical page gestures and momentum.
-    shell.addEventListener('touchstart',function(){resumeAfter=Infinity;},{passive:true});
-    function resumeTouch(){resumeAfter=performance.now()+1800;}
+    shell.addEventListener('touchstart',function(event){
+      resumeAfter=Infinity;
+      touchOrigin = event.touches.length === 1 ? {x:event.touches[0].clientX,y:event.touches[0].clientY} : null;
+    },{passive:true});
+    shell.addEventListener('touchmove',function(event){
+      if (finite || !touchOrigin || event.touches.length !== 1) return;
+      var dx = event.touches[0].clientX-touchOrigin.x, dy = event.touches[0].clientY-touchOrigin.y;
+      if (Math.abs(dx)>8 && Math.abs(dx)>Math.abs(dy)*1.25) enterManualMode();
+    },{passive:true});
+    function resumeTouch(){touchOrigin=null;resumeAfter=performance.now()+1800;}
     shell.addEventListener('touchend',resumeTouch,{passive:true});
     shell.addEventListener('touchcancel',resumeTouch,{passive:true});
     shell.addEventListener('pointerdown',function(event){
@@ -126,6 +156,8 @@
       var distance=event.clientX-pointer.x;
       if(!dragging && Math.abs(distance)<5) return;
       if(!dragging){
+        enterManualMode();
+        pointer.left=shell.scrollLeft;
         dragging=true;
         shell.classList.add('is-dragging');
         shell.setPointerCapture(event.pointerId);
@@ -148,9 +180,24 @@
     shell.addEventListener('click',function(event){
       if(suppressClick){event.preventDefault();event.stopPropagation();suppressClick=false;}
     },true);
-    shell.addEventListener('wheel',function(){
-      resumeAfter=performance.now()+1200;
-    },{passive:true});
+    shell.addEventListener('wheel',function(event){
+      var dx=event.deltaX || (event.shiftKey ? event.deltaY : 0);
+      var dy=event.shiftKey ? 0 : event.deltaY;
+      if (event.ctrlKey || !dx || Math.abs(dx)<=Math.abs(dy)) return;
+      var wasLooping = !finite;
+      enterManualMode();
+      if((wasLooping || (event.shiftKey && !event.deltaX)) && event.cancelable!==false){
+        event.preventDefault();
+        shell.scrollLeft += dx*(event.deltaMode===1?16:event.deltaMode===2?shell.clientWidth:1);
+      }
+    },{passive:false});
+    shell.addEventListener('keydown',function(event){
+      if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+      event.preventDefault();
+      enterManualMode();
+      var card=track.querySelector('.linkedin-loop-card');
+      if(card) shell.scrollBy({left:(card.getBoundingClientRect().width+16)*(event.key==='ArrowRight'?1:-1),behavior:reducedMotion.matches?'auto':'smooth'});
+    });
     window.addEventListener('resize',function(){
       syncMode();
       if(finite || !batchWidth)return;
@@ -172,7 +219,7 @@
       mount.innerHTML = '<p class="carousel-empty">No LinkedIn highlights available.</p>';
       return;
     }
-    mount.innerHTML = '<div class="linkedin-loop-shell" role="region" aria-label="LinkedIn lab updates">' +
+    mount.innerHTML = '<div class="linkedin-loop-shell" tabindex="0" role="region" aria-label="LinkedIn lab updates. Scroll or use arrow keys to browse.">' +
       '<div class="linkedin-loop-track" id="linkedinLoopTrack"></div></div>';
     shell=mount.querySelector('.linkedin-loop-shell');
     track=mount.querySelector('.linkedin-loop-track');

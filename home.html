@@ -100,6 +100,24 @@
       #carouselWrapper.is-finite .carousel-track { transform: none; will-change: auto; }
       #carouselWrapper.is-finite .card-wrapper { scroll-snap-align: start; }
       #carouselWrapper.is-finite .card-wrapper:last-child { scroll-snap-align: end; }
+      /* After deliberate desktop interaction, preserve continuous native drag/trackpad
+         movement but clamp it to a single copy of the cards. */
+      #carouselWrapper.is-manual, #linkedin-carousel-mount .linkedin-loop-shell.is-manual {
+        scroll-snap-type: none;
+        scroll-behavior: auto;
+      }
+      @media (pointer: fine) {
+        #carouselWrapper, #linkedin-carousel-mount .linkedin-loop-shell.is-manual { cursor: grab; }
+        #carouselWrapper.is-dragging, #linkedin-carousel-mount .linkedin-loop-shell.is-dragging {
+          cursor: grabbing;
+          scroll-snap-type: none;
+          user-select: none;
+        }
+        #carouselWrapper.is-dragging *, #linkedin-carousel-mount .linkedin-loop-shell.is-dragging * {
+          cursor: grabbing;
+          user-select: none;
+        }
+      }
       .home-highlight-header > .home-highlight-pause[hidden] { display: none !important; }
     </style>
     <style>
@@ -276,8 +294,8 @@
     <script src="assets/js/home-wordmark.js"></script>
     <script src="assets/js/home-protein.js?v=transparent-protein-20261225"></script>
     <script src="assets/js/home-component.js?v=emsl-20261225"></script>
-    <script src="assets/js/carousel.js?v=finite-highlights-20261226"></script>
-    <script src="assets/js/linkedin-component.js?v=dated-news-20261226"></script>
+    <script src="assets/js/carousel.js?v=manual-finite-20261226"></script>
+    <script src="assets/js/linkedin-component.js?v=manual-finite-20261226"></script>
     <script>
       (function () {
         'use strict';

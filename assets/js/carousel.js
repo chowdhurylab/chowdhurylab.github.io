@@ -22,6 +22,8 @@
   var nativeScroll = false;
   var finiteViewport = null;
   var finiteScroll = false;
+  var manualMode = false;
+  var dragPointer = null, dragging = false;
   var animationTimer = null;
   var visibleFirst = -1, visibleEnd = -1;
 
@@ -119,7 +121,7 @@
     autoplayTimer = null;
     if (finiteScroll || cards.length < 2) return;
     autoplayTimer = window.setInterval(function () {
-      if (autoplayPaused || activeChoice || touchOrigin || Date.now() < touchCooldown || (reducedMotion && reducedMotion.matches) || document.hidden ||
+      if (autoplayPaused || activeChoice || touchOrigin || dragPointer || Date.now() < touchCooldown || (reducedMotion && reducedMotion.matches) || document.hidden ||
           (shell && ((!nativeScroll && shell.matches(':hover')) || shell.contains(document.activeElement)))) return;
       window.scrollCarousel(1);
     }, 2000);
@@ -181,7 +183,7 @@
     }, nativeScroll ? 180 : 40);
   }
 
-  function renderCards(nextCards, logicalIndex) {
+  function renderCards(nextCards, logicalIndex, logicalOffset) {
     if (!wrapper) return;
 
     cards = nextCards || [];
@@ -210,11 +212,39 @@
     wrapper.innerHTML = '<div class="carousel-track">' + html + '</div>';
     track = wrapper.querySelector('.carousel-track');
 
-    window.requestAnimationFrame(function () {
-      updateMeasurements();
+    updateMeasurements();
+    if (typeof logicalOffset === 'number' && finiteScroll) {
+      wrapper.scrollLeft = Math.max(0, Math.min(logicalOffset, wrapper.scrollWidth - wrapper.clientWidth));
+      currentVirtualIndex = getVisibleIndex();
+      lastKnownScrollLeft = wrapper.scrollLeft;
+    } else {
       setPositionForVirtualIndex(getMiddleBatchStart() + (logicalIndex || 0), 'auto');
-      startAutoplay();
-    });
+    }
+    startAutoplay();
+  }
+
+  function enterManualMode() {
+    if (finiteScroll || !cards.length || !stepWidth) return;
+    var position = nativeScroll ? wrapper.scrollLeft : lastKnownScrollLeft;
+    if (!nativeScroll) {
+      var transform = window.getComputedStyle(track).transform;
+      var matrix = transform && transform.match(/^matrix(3d)?\((.+)\)$/);
+      if (matrix) position = -(matrix[2].split(',').map(Number)[matrix[1] ? 12 : 4] || 0);
+    }
+    var cycle = cards.length * stepWidth;
+    var offset = ((position % cycle) + cycle) % cycle;
+    if (offset < .5 || cycle - offset < .5) offset = 0;
+    var hadFocus = wrapper.contains(document.activeElement);
+    closeChoice(false);
+    if (animationTimer !== null) window.clearTimeout(animationTimer);
+    if (recenterTimer !== null) window.clearTimeout(recenterTimer);
+    if (autoplayTimer !== null) window.clearInterval(autoplayTimer);
+    autoplayTimer = animationTimer = recenterTimer = null;
+    isAnimating = false;
+    manualMode = finiteScroll = nativeScroll = true;
+    wrapper.classList.add('is-manual');
+    renderCards(cards, 0, offset);
+    if (hadFocus) wrapper.focus({preventScroll:true});
   }
 
   async function loadCarouselData() {
@@ -313,15 +343,46 @@
       pause.textContent = autoplayPaused ? '▶' : 'Ⅱ';
     });
     if (wrapper) {
-      // Ignore vertical scroll; horizontal trackpad or deliberate Shift-wheel advances a card.
+      // A deliberate horizontal gesture exits the loop; vertical page scrolling does not.
       wrapper.addEventListener('wheel', function (event) {
-        if (nativeScroll) return;
         var dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
         var dy = event.shiftKey ? 0 : event.deltaY;
-        if (event.ctrlKey || Math.abs(dx) < 4 || Math.abs(dx) <= Math.abs(dy)) return;
-        if (event.cancelable !== false) event.preventDefault();
-        window.scrollCarousel(dx > 0 ? 1 : -1);
+        if (event.ctrlKey || !dx || Math.abs(dx) <= Math.abs(dy)) return;
+        var wasLooping = !finiteScroll;
+        enterManualMode();
+        if ((wasLooping || (event.shiftKey && !event.deltaX)) && event.cancelable !== false) {
+          event.preventDefault();
+          wrapper.scrollLeft += dx * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? wrapper.clientWidth : 1);
+        }
       }, { passive: false });
+      wrapper.addEventListener('pointerdown', function(event) {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        dragPointer = {id:event.pointerId, x:event.clientX, y:event.clientY, left:wrapper.scrollLeft};
+      });
+      window.addEventListener('pointermove', function(event) {
+        if (!dragPointer || event.pointerId !== dragPointer.id) return;
+        var dx = event.clientX - dragPointer.x;
+        if (!dragging && (Math.abs(dx) < 5 || Math.abs(dx) <= Math.abs(event.clientY - dragPointer.y))) return;
+        if (!dragging) {
+          enterManualMode();
+          if (!finiteScroll) return;
+          dragPointer.left = wrapper.scrollLeft;
+          dragging = true;
+          wrapper.classList.add('is-dragging');
+          wrapper.setPointerCapture(event.pointerId);
+        }
+        event.preventDefault();
+        wrapper.scrollLeft = dragPointer.left - dx;
+      });
+      function endDrag(event) {
+        if (!dragPointer || event.pointerId !== dragPointer.id) return;
+        if (dragging) suppressTouchClickUntil = Date.now() + 300;
+        dragPointer = null;
+        dragging = false;
+        wrapper.classList.remove('is-dragging');
+      }
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
       wrapper.addEventListener('scroll', function() {
         if (!nativeScroll || !stepWidth) return;
         lastKnownScrollLeft = wrapper.scrollLeft;
@@ -344,6 +405,12 @@
           isAnimating = false;
         }
       }, {passive:true});
+      wrapper.addEventListener('touchmove', function(event) {
+        if (finiteScroll || !touchOrigin || event.touches.length !== 1) return;
+        var dx = event.touches[0].clientX - touchOrigin.x;
+        var dy = event.touches[0].clientY - touchOrigin.y;
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.25) enterManualMode();
+      }, {passive:true});
       wrapper.addEventListener('touchend', function(event) {
         var origin = touchOrigin;
         touchOrigin = null;
@@ -360,6 +427,7 @@
       wrapper.addEventListener('keydown', function(event) {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
+        enterManualMode();
         window.scrollCarousel(event.key === 'ArrowRight' ? 1 : -1);
       });
 
@@ -367,8 +435,8 @@
         var index = getVisibleIndex();
         var previousMode = nativeScroll;
         var previousFinite = finiteScroll;
-        nativeScroll = mobileViewport.matches;
-        finiteScroll = finiteViewport.matches;
+        nativeScroll = manualMode || mobileViewport.matches;
+        finiteScroll = manualMode || finiteViewport.matches;
         if (previousFinite !== finiteScroll) {
           closeChoice(false);
           if (animationTimer !== null) window.clearTimeout(animationTimer);
@@ -387,6 +455,7 @@
           animationTimer = null; isAnimating = false;
           if (!nativeScroll) wrapper.scrollLeft = 0;
         }
+        if (manualMode) { updateMeasurements(); return; }
         updateMeasurements();
         setPositionForVirtualIndex(index, 'auto');
         recenterIfNeeded();
