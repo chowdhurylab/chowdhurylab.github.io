@@ -118,7 +118,19 @@
           user-select: none;
         }
       }
-      .home-highlight-header > .home-highlight-pause[hidden] { display: none !important; }
+      .home-hero-external-logos { scroll-behavior: auto; scroll-snap-type: none; overscroll-behavior-x: contain; scrollbar-width: none; }
+      .home-hero-external-logos::-webkit-scrollbar { display: none; }
+      .home-funding-track, .home-funding-batch { display: flex; flex: 0 0 auto; align-items: center; width: max-content; }
+      .home-funding-batch .home-external-logo-link { padding-inline: .8rem; border-right: 1px solid #d0d0d0; user-select: none; }
+      .home-hero-external-logos.is-finite .home-funding-batch .home-external-logo-link:last-child { border-right: 0; }
+      .home-hero-external-logos.is-finite:not(.is-manual) { scroll-snap-type: x proximity; }
+      .home-hero-external-logos.is-finite:not(.is-manual) .home-external-logo-link:last-child { scroll-snap-align: end; }
+      .home-hero-external-logos.is-manual { scroll-snap-type: none; }
+      @media (pointer: fine) {
+        .home-hero-external-logos { cursor: grab; }
+        .home-hero-external-logos.is-dragging, .home-hero-external-logos.is-dragging * { cursor: grabbing; user-select: none; }
+      }
+      @media (max-width: 767px) { .home-funding-batch .home-external-logo-link { padding-inline: .6rem; } }
     </style>
     <style>
       /* Minimal horizontal position slit, not an extra control. */
@@ -260,7 +272,6 @@
           <section>
             <header class="major home-highlight-header">
               <h2 class="home-section-title home-highlight-title"><span class="home-highlight-text">Lab Highlights</span></h2>
-              <button type="button" class="home-highlight-pause" data-highlight-pause aria-label="Pause Lab Highlights carousel" aria-pressed="false">Ⅱ</button>
             </header>
 
             <div class="carousel-shell">
@@ -285,7 +296,7 @@
     <script src="assets/js/browser.min.js"></script>
     <script src="assets/js/breakpoints.min.js"></script>
     <script src="assets/js/util.js"></script>
-    <script src="assets/js/navbar-component.js?v=phone-carousel-20261225"></script>
+    <script src="assets/js/navbar-component.js?v=site-views-20261226"></script>
     <script src="assets/js/inline-audio-component.js"></script>
     <script src="assets/js/latest-lab-panel.js?v=phone-carousel-20261225"></script>
     <script src="assets/js/core-layout.js"></script>
@@ -293,9 +304,9 @@
     <script src="assets/js/back-to-top.js?v=floating-controls-20261226"></script>
     <script src="assets/js/home-wordmark.js"></script>
     <script src="assets/js/home-protein.js?v=transparent-protein-20261225"></script>
-    <script src="assets/js/home-component.js?v=emsl-20261225"></script>
-    <script src="assets/js/carousel.js?v=manual-resume-20261226"></script>
-    <script src="assets/js/linkedin-component.js?v=manual-resume-20261226"></script>
+    <script src="assets/js/home-component.js?v=funding-loop-20261226"></script>
+    <script src="assets/js/carousel.js?v=funding-loop-20261226"></script>
+    <script src="assets/js/linkedin-component.js?v=funding-loop-20261226"></script>
     <script>
       (function () {
         'use strict';

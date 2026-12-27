@@ -10,7 +10,6 @@
   var recenterTimer = null;
   var lastKnownScrollLeft = 0;
   var autoplayTimer = null;
-  var autoplayPaused = false;
   var reducedMotion = null;
   var shell = null;
   var activeChoice = null;
@@ -122,7 +121,7 @@
     autoplayTimer = null;
     if (finiteScroll || cards.length < 2) return;
     autoplayTimer = window.setInterval(function () {
-      if (autoplayPaused || activeChoice || touchOrigin || dragPointer || Date.now() < touchCooldown || (reducedMotion && reducedMotion.matches) || document.hidden ||
+      if (activeChoice || touchOrigin || dragPointer || Date.now() < touchCooldown || (reducedMotion && reducedMotion.matches) || document.hidden ||
           (shell && ((!resumedWhileHovered && !nativeScroll && shell.matches(':hover')) || (shell.contains(document.activeElement) && document.activeElement !== wrapper)))) return;
       window.scrollCarousel(1);
     }, 2000);
@@ -190,8 +189,6 @@
     cards = nextCards || [];
     visibleFirst = -1; visibleEnd = -1;
     wrapper.classList.toggle('is-finite', finiteScroll);
-    var pause = document.querySelector('[data-highlight-pause]');
-    if (pause) pause.hidden = finiteScroll;
     currentVirtualIndex = getMiddleBatchStart() + (logicalIndex || 0);
     stepWidth = 0;
     lastKnownScrollLeft = 0;
@@ -291,7 +288,7 @@
     // Paint the preserved position before the first automatic step.
     window.requestAnimationFrame(function () {
       window.requestAnimationFrame(function () {
-        if (!finiteScroll && !autoplayPaused && !activeChoice && !dragPointer && !touchOrigin &&
+        if (!finiteScroll && !activeChoice && !dragPointer && !touchOrigin &&
             !(reducedMotion && reducedMotion.matches) && !document.hidden) window.scrollCarousel(1);
       });
     });
@@ -385,13 +382,6 @@
 
   function bindControls() {
     bindDatabaseChooser();
-    var pause = document.querySelector('[data-highlight-pause]');
-    if (pause) pause.addEventListener('click', function () {
-      autoplayPaused = !autoplayPaused;
-      pause.setAttribute('aria-pressed', String(autoplayPaused));
-      pause.setAttribute('aria-label', autoplayPaused ? 'Resume Lab Highlights carousel' : 'Pause Lab Highlights carousel');
-      pause.textContent = autoplayPaused ? '▶' : 'Ⅱ';
-    });
     if (wrapper) {
       if (shell) shell.addEventListener('mouseleave', function () { resumedWhileHovered = false; });
       // A deliberate horizontal gesture exits the loop; vertical page scrolling does not.

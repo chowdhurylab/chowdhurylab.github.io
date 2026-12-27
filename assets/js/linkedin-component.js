@@ -1,14 +1,5 @@
 (function () {
   'use strict';
-  var shell, track, items = [], batchWidth = 0, repetitions = 1;
-  var previousTime = 0, carry = 0, dragging = false, pointer = null;
-  var suppressClick = false, resumeAfter = 0;
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  // Phone-sized portrait or landscape touch displays; tablets retain the desktop loop.
-  var phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
-  var finite = phone.matches, animationId = 0, manualMode = false, touchOrigin = null;
-  var manualResumeTimer = null, resumedWhileHovered = false, manualIdleDelay = 3500;
-
   function escapeHtml(value) {
     return String(value || '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -29,16 +20,27 @@
       '<p title="' + description + '">' + description + '</p></div></a>';
   }
 
+  function initContinuousLoop(shell, track, items, renderCard, options) {
+  var batchWidth = 0, repetitions = 1;
+  var batchClass = options.batchClass, cardSelector = options.cardSelector;
+  var previousTime = 0, carry = 0, dragging = false, pointer = null;
+  var suppressClick = false, resumeAfter = 0;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Phone-sized portrait or landscape touch displays; tablets retain the desktop loop.
+  var phone = window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)');
+  var finite = phone.matches, animationId = 0, manualMode = false, touchOrigin = null;
+  var manualResumeTimer = null, resumedWhileHovered = false, manualIdleDelay = 3500;
+
   function renderBatch(duplicate) {
     var cards = '';
     for (var i=0; i<repetitions; i++) {
       cards += items.map(function(item){ return renderCard(item,duplicate || i>0); }).join('');
     }
-    return '<div class="linkedin-loop-batch"' + (duplicate?' aria-hidden="true"':'') + '>' + cards + '</div>';
+    return '<div class="' + batchClass + '"' + (duplicate?' aria-hidden="true"':'') + '>' + cards + '</div>';
   }
 
   function measure() {
-    var batch = track.querySelector('.linkedin-loop-batch');
+    var batch = track.querySelector('.' + batchClass);
     return batch ? batch.getBoundingClientRect().width : 0;
   }
 
@@ -95,7 +97,7 @@
 
   function enterManualMode() {
     if (finite || !batchWidth) return;
-    var batch = track.querySelector('.linkedin-loop-batch');
+    var batch = track.querySelector('.' + batchClass);
     var cards = batch ? Array.from(batch.children) : [];
     var repeat = cards.length > 1 ? cards.findIndex(function(card, i) {
       return i > 0 && card.getAttribute('aria-label') === cards[0].getAttribute('aria-label');
@@ -229,8 +231,8 @@
       event.preventDefault();
       enterManualMode();
       scheduleManualResume();
-      var card=track.querySelector('.linkedin-loop-card');
-      if(card) shell.scrollBy({left:(card.getBoundingClientRect().width+16)*(event.key==='ArrowRight'?1:-1),behavior:reducedMotion.matches?'auto':'smooth'});
+      var card=track.querySelector(cardSelector);
+      if(card) shell.scrollBy({left:(card.getBoundingClientRect().width+(options.stepGap || 0))*(event.key==='ArrowRight'?1:-1),behavior:reducedMotion.matches?'auto':'smooth'});
     });
     window.addEventListener('resize',function(){
       syncMode();
@@ -245,20 +247,22 @@
     syncMode();
   }
 
+    buildBatches(0);
+    bindControls();
+  }
+  window.initContinuousLoop = initContinuousLoop;
+
   function renderCarousel(data) {
     var mount = document.getElementById('linkedin-carousel-mount');
     if (!mount) return;
-    items = (data || []).slice().sort(function(a,b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    var items = (data || []).slice().sort(function(a,b) { return String(b.date || '').localeCompare(String(a.date || '')); });
     if (!items.length) {
       mount.innerHTML = '<p class="carousel-empty">No LinkedIn highlights available.</p>';
       return;
     }
     mount.innerHTML = '<div class="linkedin-loop-shell" tabindex="0" role="region" aria-label="LinkedIn lab updates. Scroll or use arrow keys to browse.">' +
       '<div class="linkedin-loop-track" id="linkedinLoopTrack"></div></div>';
-    shell=mount.querySelector('.linkedin-loop-shell');
-    track=mount.querySelector('.linkedin-loop-track');
-    buildBatches(0);
-    bindControls();
+    initContinuousLoop(mount.querySelector('.linkedin-loop-shell'), mount.querySelector('.linkedin-loop-track'), items, renderCard, {batchClass:'linkedin-loop-batch',cardSelector:'.linkedin-loop-card',stepGap:16});
   }
 
   async function loadLinkedInData() {

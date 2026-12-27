@@ -20,6 +20,7 @@
       <li class="top-nav-dropdown">
         <button type="button" class="top-nav-dropdown-toggle" aria-expanded="false">Software</button>
         <div class="top-nav-dropdown-menu" aria-label="Software links">
+          <div class="site-viewers-count" style="box-sizing:border-box;background:#e8e8e8;color:#000;font:700 15.6px/1.4 system-ui,-apple-system,sans-serif;padding:6px 9px;border-radius:4px;cursor:default" title="Total recorded page views (not unique people); report not yet available">Viewers = <span data-site-views>—</span></div>
           <a href="https://github.com/orgs/chowdhurylab-studio/repositories" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://huggingface.co/chowdhury-lab/protein-binding-affinity" target="_blank" rel="noopener noreferrer">HuggingFace</a>
           <hr>
@@ -61,6 +62,17 @@
     top.innerHTML = `<nav id="top-menu"><header class="major"></header>${links}</nav>`;
     document.body.appendChild(top);
   }
+
+  // GitHub Actions publishes only the aggregate; no Analytics credentials reach browsers.
+  fetch('https://raw.githubusercontent.com/chowdhurylab/chowdhurylab.github.io/main/assets/data/site-views.json', {cache:'no-cache'})
+    .then(function (res) { if (!res.ok) throw new Error('View count unavailable'); return res.json(); })
+    .then(function (data) {
+      if (!Number.isSafeInteger(data.views) || data.views < 0) return;
+      document.querySelectorAll('[data-site-views]').forEach(function (el) {
+        el.textContent = data.views.toLocaleString('en-US');
+        if (data.updatedAt) el.parentElement.title = 'Total recorded page views · Updated ' + data.updatedAt.slice(0,10);
+      });
+    }).catch(function () { /* Never invent a traffic count. */ });
 
   if (!document.getElementById('mobile-nav-toggle')) {
     var mobileToggle = document.createElement('button');

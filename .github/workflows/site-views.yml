@@ -1,0 +1,73 @@
+name: Update public page-view total
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 12 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: site-view-total
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+      GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Obtain aggregate Analytics page views
+        if: env.GA4_PROPERTY_ID != '' && env.GA4_SERVICE_ACCOUNT_JSON != ''
+        run: |
+          pip install --quiet google-auth requests
+          python - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import AuthorizedSession
+
+          property_id = os.environ['GA4_PROPERTY_ID'].strip()
+          if not property_id.isdecimal():
+              raise ValueError('GA4_PROPERTY_ID must be the numeric property ID, not the G- measurement ID.')
+          creds = service_account.Credentials.from_service_account_info(
+              json.loads(os.environ['GA4_SERVICE_ACCOUNT_JSON']),
+              scopes=['https://www.googleapis.com/auth/analytics.readonly'],
+          )
+          session = AuthorizedSession(creds)
+          response = session.post(
+              f'https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:runReport',
+              json={
+                  'dateRanges': [{'startDate': '2020-01-01', 'endDate': 'yesterday'}],
+                  'metrics': [{'name': 'screenPageViews'}],
+                  'dimensionFilter': {'filter': {'fieldName': 'hostName', 'stringFilter': {
+                      'matchType': 'EXACT', 'value': 'chowdhurylab.github.io', 'caseSensitive': False
+                  }}},
+              },
+              timeout=30,
+          )
+          response.raise_for_status()
+          result = response.json()
+          views = sum(int(row['metricValues'][0]['value']) for row in result.get('rows', []))
+          path = Path('assets/data/site-views.json')
+          old = json.loads(path.read_text()) if path.exists() else {}
+          if old.get('views') != views:
+              path.write_text(json.dumps({'views': views, 'updatedAt': datetime.now(timezone.utc).isoformat()}, indent=2) + '\n')
+          PY
+      - name: Publish the aggregate count only
+        if: env.GA4_PROPERTY_ID != '' && env.GA4_SERVICE_ACCOUNT_JSON != ''
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/data/site-views.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update aggregate site page views"
+            git push
+          fi
+      - name: Configuration required
+        if: env.GA4_PROPERTY_ID == '' || env.GA4_SERVICE_ACCOUNT_JSON == ''
+        run: echo "::notice::Set GA4_PROPERTY_ID (repository variable) and GA4_SERVICE_ACCOUNT_JSON (repository secret) to enable the public view count."

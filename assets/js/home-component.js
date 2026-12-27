@@ -49,39 +49,33 @@
     return links.join(', ');
   }
 
-  function initFundingCarousel(mount) {
-    if (!mount.querySelector) return;
+  function renderFundingLogo(logo, duplicate) {
+    var attrs = duplicate ? ' aria-hidden="true" tabindex="-1"' : '';
+    var size = logo.width && logo.height ? ' width="' + logo.width + '" height="' + logo.height + '"' : '';
+    return '<a class="home-external-logo-link" href="' + escapeHtml(logo.href) +
+      '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHtml(logo.alt) +
+      '" draggable="false"' + attrs + '><img class="home-external-logo" src="' +
+      escapeHtml(logo.src) + '" alt="' + escapeHtml(logo.alt) + '" draggable="false"' + size + ' /></a>';
+  }
+
+  function initFundingCarousel(mount, logos) {
     var viewport = mount.querySelector('.home-hero-external-logos');
-    var shell = mount.querySelector('.home-hero-external');
-    if (!viewport || !shell) return;
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var paused = false;
-    function move(direction) {
-      var max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-      if (max < 2) return;
-      var current = viewport.scrollLeft;
-      var step = Math.max(100, viewport.clientWidth * .75);
-      var target = direction > 0
-        ? (current >= max - 2 ? 0 : Math.min(max, current + step))
-        : (current <= 2 ? max : Math.max(0, current - step));
-      viewport.scrollTo({left:target,behavior:reducedMotion.matches?'instant':'smooth'});
-    }
-    shell.querySelectorAll('[data-funding-action]').forEach(function(button){
-      button.addEventListener('click',function(){
-        var action = button.getAttribute('data-funding-action');
-        if (action === 'pause') {
-          paused = !paused;
-          button.setAttribute('aria-pressed',String(paused));
-          button.setAttribute('aria-label',paused?'Resume funding logo carousel':'Pause funding logo carousel');
-          button.textContent = paused?'▶':'Ⅱ';
-        }
+    var track = mount.querySelector('.home-funding-track');
+    if (!viewport || !track || !window.initContinuousLoop) return;
+    // Measure the real logo aspect ratios before assembling identical loop batches.
+    var images = Array.from(track.querySelectorAll('img'));
+    Promise.all(images.map(function (img, i) {
+      var ready = img.complete ? Promise.resolve() : new Promise(function (resolve) {
+        img.addEventListener('load', resolve, {once:true});
+        img.addEventListener('error', resolve, {once:true});
       });
+      return ready.then(function () {
+        logos[i].width = img.naturalWidth; logos[i].height = img.naturalHeight;
+      });
+    })).then(function () {
+      window.initContinuousLoop(viewport, track, logos, renderFundingLogo,
+        {batchClass:'home-funding-batch',cardSelector:'.home-external-logo-link'});
     });
-    window.setInterval(function(){
-      if (paused || reducedMotion.matches || document.hidden ||
-          shell.matches(':hover') || shell.contains(document.activeElement)) return;
-      move(1);
-    }, 4500);
   }
 
   function renderHero(data) {
@@ -105,9 +99,7 @@
       { src: 'images/iowa-economic-development.png', alt: 'Iowa Economic Development', href: 'https://iowaeda.com/' },
       { src: 'images/emsl-logo.png', alt: 'Environmental Molecular Sciences Laboratory (EMSL)', href: 'https://www.emsl.pnnl.gov/' }
     ];
-    var externalLogosMarkup = externalLogos.map(function (logo) {
-      return '<a class="home-external-logo-link" href="' + logo.href + '" target="_blank" rel="noopener noreferrer" aria-label="' + logo.alt + '"><img class="home-external-logo" src="' + logo.src + '" alt="' + logo.alt + '" loading="lazy" /></a>';
-    }).join('');
+    var externalLogosMarkup = externalLogos.map(function (logo) { return renderFundingLogo(logo, false); }).join('');
 
     mount.innerHTML = '' +
       '<header class="home-hero-branding">' +
@@ -122,13 +114,11 @@
       (cta.subtitle ? '<span class="home-hero-cta-subtitle">' + escapeHtml(cta.subtitle) + '</span>' : '') + '</a></li>' +
       '</ul>' +
       '<section class="home-hero-external" aria-label="External funding logos" aria-roledescription="carousel">' +
-      '<div class="home-funding-header"><span class="home-hero-external-label">External Funding</span>' +
-      '<div class="home-funding-controls" role="group" aria-label="Funding logo carousel controls">' +
-      '<button type="button" data-funding-action="pause" aria-label="Pause funding logo carousel" aria-pressed="false">Ⅱ</button></div></div>' +
-      '<div class="home-hero-external-logos" tabindex="0" aria-label="Funding organizations">' + externalLogosMarkup + '</div></section>';
+      '<div class="home-funding-header"><span class="home-hero-external-label">External Funding</span></div>' +
+      '<div class="home-hero-external-logos" tabindex="0" aria-label="Funding organizations"><div class="home-funding-track"><div class="home-funding-batch">' + externalLogosMarkup + '</div></div></div></section>';
 
     if (typeof window !== 'undefined' && window.HomeWordmark) window.HomeWordmark.init(mount);
-    initFundingCarousel(mount);
+    initFundingCarousel(mount, externalLogos);
     imageMount.innerHTML = '<img class="home-protein-original" src="' + escapeHtml(image.src || '') + '" alt="' + escapeHtml(image.alt || '') + '" />' +
       '<canvas class="home-protein-canvas" role="img" aria-label="Rotating protein structure morphing into binary code" hidden></canvas>';
     if (typeof window !== 'undefined' && window.HomeProtein) window.HomeProtein.init(imageMount);
