@@ -524,6 +524,7 @@
 :where(html[data-site-theme="dark"]) .outreach-initials { background: #1A1A1A; }
 :where(html[data-site-theme="dark"]) .outreach-initials { color: #C7D0DD; }
 :where(html[data-site-theme="dark"]) .outreach-name { color: #F1F4F8; }
+:where(html[data-site-theme="dark"]) .outreach-ai-logo { filter: brightness(0) invert(1); }
 :where(html[data-site-theme="dark"]) .outreach-page .outreach-ai-title { color: #F1F4F8; }
 :where(html[data-site-theme="dark"]) .outreach-ai-summary { color: #C7D0DD; }
 :where(html[data-site-theme="dark"]) .outreach-page .outreach-invite { border: 1px solid #D8E0EB; }
