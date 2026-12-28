@@ -2,7 +2,7 @@
   "pi": [
     {
       "name": "Ratul Chowdhury, PhD",
-      "image": "images/ratul-green-dp.jpeg",
+      "image": "images/ratul-yellow-dp.jpeg",
       "email": "ratul@iastate.edu",
       "positionLines": [
         "Assistant Professor",
@@ -18,9 +18,9 @@
         "linkedin": "https://www.linkedin.com/in/mrprotein/"
       },
       "portrait": {
-        "zoom": 1.36,
-        "shiftX": 12,
-        "shiftY": 13
+        "zoom": 1,
+        "shiftX": 0,
+        "shiftY": 0
       },
       "joinedYear": 2022,
       "joinedYearSource": "Lab founding year"

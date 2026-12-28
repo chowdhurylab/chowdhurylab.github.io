@@ -278,7 +278,7 @@
 
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=canonical-names-20261225').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=yellow-portrait-20261228').then(function (res) { return res.json(); }),
         fetch('assets/data/publications.json?v=media-20261226').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json?v=canonical-names-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);

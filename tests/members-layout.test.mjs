@@ -19,7 +19,7 @@ test('roles and crop data are consistent', () => {
       assert.ok(Math.abs(p.shiftY) <= (p.zoom - 1)*50 + 1e-8, member.name);
     }
   }
-  assert.equal(members.pi[0].image, 'images/ratul-green-dp.jpeg');
+  assert.equal(members.pi[0].image, 'images/ratul-yellow-dp.jpeg');
   assert.doesNotMatch(css, /--portrait-background|grayscale\(|saturate\(|mask-image:/);
 });
 
@@ -32,7 +32,7 @@ test('members renderer groups all alumni by descending joining term', async () =
     fetch: async path => ({json: async () => path.includes('members.json') ? members : { authors: [] }})
   });
   await start();
-  assert.match(containers['pi-container'].innerHTML, /ratul-green-dp.jpeg/);
+  assert.match(containers['pi-container'].innerHTML, /ratul-yellow-dp.jpeg/);
   assert.match(containers['postdocs-container'].innerHTML, /members-portrait--postdocs/);
   assert.match(containers['graduates-container'].innerHTML, /members-portrait--graduates/);
   assert.match(containers['undergraduates-container'].innerHTML, /members-portrait--undergraduates/);
