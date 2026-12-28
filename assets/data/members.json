@@ -18,9 +18,9 @@
         "linkedin": "https://www.linkedin.com/in/mrprotein/"
       },
       "portrait": {
-        "zoom": 1,
-        "shiftX": 0,
-        "shiftY": 0
+        "zoom": 1.4,
+        "shiftX": 8,
+        "shiftY": 12
       },
       "joinedYear": 2022,
       "joinedYearSource": "Lab founding year"

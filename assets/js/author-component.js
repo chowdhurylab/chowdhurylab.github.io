@@ -215,11 +215,25 @@
       '</section>';
   }
 
+  function renderPortrait(author, person) {
+    var src = escapeHtml(author.image || 'images/rz.png');
+    var alt = escapeHtml(author.fullName || author.name);
+    var crop = person && person.isPI && person.member && person.member.portrait;
+    if (!crop) return '<img class="author-hero-image" src="' + src + '" alt="' + alt + '">';
+    var zoom = Math.max(1, Math.min(5, Number(crop.zoom) || 1));
+    var limit = (zoom - 1) * 50;
+    function shift(value) { return Math.max(-limit, Math.min(limit, Number(value) || 0)); }
+    return '<div class="author-hero-image author-pi-portrait" style="overflow:hidden;position:relative">' +
+      '<img src="' + src + '" alt="' + alt + '" style="width:100%;height:100%;object-fit:cover;display:block;transform:translate(' +
+      shift(crop.shiftX) + '%,' + shift(crop.shiftY) + '%) scale(' + zoom + ')">' +
+      '</div>';
+  }
+
   function renderAuthorPage(author, papers, expertise, mount, person, directory) {
     mount.innerHTML = '' +
       backLink() +
       '<div class="author-hero">' +
-      '  <img class="author-hero-image" src="' + escapeHtml(author.image || 'images/rz.png') + '" alt="' + escapeHtml(author.fullName || author.name) + '">' +
+      renderPortrait(author, person) +
       '  <div class="author-hero-copy">' +
       '    <h1 class="author-name">' + escapeHtml(author.fullName || author.name) + '</h1>' +
       (author.joinedYear ? '<p class="author-joined">Joined ' + escapeHtml(author.joinedYear) + '</p>' : '') +
@@ -278,7 +292,7 @@
 
     try {
       var results = await Promise.all([
-        fetch('assets/data/members.json?v=yellow-portrait-20261228').then(function (res) { return res.json(); }),
+        fetch('assets/data/members.json?v=zoomed-portrait-20261228').then(function (res) { return res.json(); }),
         fetch('assets/data/publications.json?v=media-20261226').then(function (res) { return res.json(); }),
         fetch('assets/data/authors.json?v=canonical-names-20261225').then(function (res) { return res.json(); }).catch(function () { return { authors: [] }; })
       ]);
