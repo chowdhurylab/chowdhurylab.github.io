@@ -303,6 +303,22 @@
       "lovesDisplay": "Cooking, Volleyball, Soccer"
     },
     {
+      "name": "Ashmita Mainali",
+      "image": "images/ashmita-mainali.png",
+      "email": "amainali@iastate.edu",
+      "affiliation": "BTech in Biotechnology, Kathmandu University (KU)",
+      "research": "CRISPR, Biologics & Protein Therapeutics",
+      "loves": "",
+      "links": {
+        "linkedin": "https://www.linkedin.com/in/ashmita-mainali/",
+        "scholar": "https://scholar.google.com/citations?hl=en&user=jFlINN4AAAAJ"
+      },
+      "joinedYear": 2024,
+      "joinedYearSource": "User-provided",
+      "department": "Molecular, Cellular, and Developmental Biology",
+      "educationDisplay": "BTech in Biotechnology\nKathmandu University (KU)"
+    },
+    {
       "name": "Madison Ellis",
       "image": "images/madison.jpg",
       "email": "mellis10@iastate.edu",
